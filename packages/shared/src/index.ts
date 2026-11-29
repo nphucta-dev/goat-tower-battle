@@ -1,0 +1,129 @@
+import { z } from 'zod';
+
+export const teamSchema = z.enum(['messi', 'ronaldo']);
+export const roundStatusSchema = z.enum(['IDLE', 'RUNNING', 'PAUSED', 'FINISHED', 'STOPPED']);
+
+export const giftRuleSchema = z.strictObject({
+  id: z.string().min(1).max(80),
+  team: teamSchema,
+  label: z.string().min(1).max(120),
+  giftId: z.string().min(1).max(128).nullable(),
+  enabled: z.boolean(),
+  action: z.enum(['build', 'break']),
+  amount: z.number().int().positive().max(1_000_000),
+  effectKey: z.string().min(1).max(80),
+  soundKey: z.string().min(1).max(80),
+  order: z.number().int().nonnegative(),
+});
+
+const defaultsObjectSchema = z.strictObject({
+  targetBricks: z.number().int().min(1).max(1_000_000),
+  initialBricks: z.number().int().nonnegative(),
+  autoNext: z.boolean(),
+  celebrationMs: z.number().int().nonnegative().max(2_147_483_647),
+  visual: z.strictObject({
+    brickStepPx: z.number().positive(),
+    cameraMs: z.number().nonnegative(),
+    singleDropMs: z.number().nonnegative(),
+    comboStepMs: z.number().positive(),
+    maxBatchMs: z.number().positive(),
+    maxVisibleBricksPerTeam: z.number().int().positive(),
+    maxParticles: z.number().int().nonnegative(),
+    cameraShake: z.literal(false),
+    animateBackground: z.literal(false),
+    showGiftLegendOnOverlay: z.literal(false),
+  }),
+  provider: z.enum(['mock', 'tikfinity']),
+  tikfinityUrl: z.literal('ws://127.0.0.1:21213/'),
+  rules: z.array(giftRuleSchema),
+});
+export const defaultsSchema = defaultsObjectSchema.refine((value) => value.initialBricks < value.targetBricks, {
+  message: 'initialBricks must be less than targetBricks',
+  path: ['initialBricks'],
+});
+
+export const bootstrapStatusSchema = z.strictObject({
+  application: z.literal('goat-tower-battle'),
+  milestone: z.enum(['00', '01']),
+  status: z.literal('ok'),
+  nodeVersion: z.string(),
+  sqliteVersion: z.string(),
+  providerConnected: z.literal(false),
+});
+
+export const bootstrapMessageSchema = z.strictObject({
+  type: z.literal('bootstrap.status'),
+  payload: bootstrapStatusSchema,
+});
+
+export type Team = z.infer<typeof teamSchema>;
+export type RoundStatus = z.infer<typeof roundStatusSchema>;
+export type GiftRule = z.infer<typeof giftRuleSchema>;
+export type Defaults = z.infer<typeof defaultsSchema>;
+export type BootstrapStatus = z.infer<typeof bootstrapStatusSchema>;
+export type BootstrapMessage = z.infer<typeof bootstrapMessageSchema>;
+
+export const sourceSchema = z.enum(['mock', 'tikfinity']);
+export const settingsSchema = defaultsObjectSchema.omit({ rules: true }).refine((value) => value.initialBricks < value.targetBricks, {
+  message: 'initialBricks must be less than targetBricks', path: ['initialBricks'],
+});
+export const settingsPatchSchema = defaultsObjectSchema.omit({ rules: true }).partial().extend({
+  visual: defaultsObjectSchema.shape.visual.partial().optional(),
+});
+export const rulePatchSchema = giftRuleSchema.omit({ id: true }).partial();
+export const confirmationSchema = z.strictObject({ confirm: z.literal(true) });
+export const pageSchema = z.strictObject({
+  limit: z.coerce.number().int().min(1).max(100).default(50),
+  offset: z.coerce.number().int().min(0).max(1_000_000).default(0),
+  source: sourceSchema.optional(),
+});
+const identitySchema = z.string().min(1).max(128).refine((value) => [...value].every((character) => {
+  const code = character.charCodeAt(0);
+  return code >= 32 && code !== 127;
+}), 'Control characters are not allowed');
+const eventFields = {
+  id: identitySchema,
+  timestamp: z.iso.datetime().transform((value) => new Date(value).toISOString()),
+  userId: identitySchema,
+  giftId: identitySchema.nullable(),
+  ruleId: z.string().min(1).max(80).optional(),
+  quantity: z.number().int().min(1).max(1_000_000),
+  streak: z.strictObject({
+    key: identitySchema.optional(),
+    cumulative: z.number().int().min(1).max(1_000_000),
+    final: z.boolean(),
+    finalTrusted: z.boolean().default(false),
+  }).optional(),
+  // Trusted connector metadata only. Never supplied by the mock HTTP endpoint.
+  coinValue: z.number().int().min(0).max(1_000_000).optional(),
+};
+export const normalizedEventSchema = z.strictObject({ ...eventFields, source: sourceSchema }).refine(
+  (event) => event.source === 'mock' || event.ruleId === undefined,
+  { message: 'Live events must resolve rules by giftId', path: ['ruleId'] },
+);
+export const mockEventSchema = z.strictObject({
+  ...eventFields,
+  id: identitySchema.optional(),
+  timestamp: z.iso.datetime().optional(),
+  userId: identitySchema.default('mock-user'),
+  giftId: identitySchema.nullable().default(null),
+  quantity: z.number().int().min(1).max(1_000_000).default(1),
+  coinValue: z.never().optional(),
+});
+export const roundSchema = z.strictObject({
+  id: z.string(), source: sourceSchema, status: roundStatusSchema,
+  targetBricks: z.number().int().min(1).max(1_000_000), initialBricks: z.number().int().nonnegative(),
+  bricks: z.strictObject({ messi: z.number().int().nonnegative(), ronaldo: z.number().int().nonnegative() }),
+  winner: teamSchema.nullable(), startedAt: z.iso.datetime(), endedAt: z.iso.datetime().nullable(), autoNextAt: z.iso.datetime().nullable(),
+});
+export const emptyCommandSchema = z.strictObject({});
+export const configImportSchema = z.strictObject({
+  version: z.literal(1), confirm: z.literal(true), settings: settingsSchema, rules: z.array(giftRuleSchema),
+});
+export { ZodError } from 'zod';
+export type Source = z.infer<typeof sourceSchema>;
+export type Settings = z.infer<typeof settingsSchema>;
+export type NormalizedEvent = z.infer<typeof normalizedEventSchema>;
+export type MockEventInput = z.input<typeof mockEventSchema>;
+export type Round = z.infer<typeof roundSchema>;
+export type Page = z.infer<typeof pageSchema>;

@@ -1,0 +1,1 @@
+Đọc AGENTS.md và STATUS.md. Phân tích log/screenshot lỗi tôi gửi; tái hiện, tìm nguyên nhân, sửa tối thiểu, thêm regression test. Không xóa DB, không reset git, không làm lại dự án. Chạy test liên quan, báo kết quả thật, cập nhật STATUS.md. Nếu thiếu log cần thiết nêu lệnh cụ thể để tôi chạy.

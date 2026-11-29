@@ -1,0 +1,1 @@
+Đọc AGENTS.md, docs/STATUS.md, docs/PLAN.md, git status và diff hiện tại. Kiểm tra code thật trước khi tiếp tục. Hoàn thành milestone đang dang dở và test của nó; không làm lại phần đã pass, không ghi đè thay đổi chưa commit, không tự mở milestone kế tiếp. Cập nhật STATUS.md.

@@ -1,0 +1,44 @@
+# Nguồn tham khảo
+- UI/animation: ảnh do người dùng cung cấp và ảnh AI từ cuộc trao đổi; reference only, không phải asset tách lớp. Không suy diễn quyền thương mại hình ảnh cầu thủ/logo.
+- Kiến trúc tham khảo: https://github.com/mashupsolution/tu-tien-online ; không thấy license cấp repo khi phân tích trước đó, không sao chép code hay art.
+- GameDev skills tùy chọn: https://github.com/gamedev-skills/awesome-gamedev-agent-skills ; kiểm tra upstream license, skill content, pinned revision và tương thích Phaser 3 trước khi cài; chỉ chọn skill cần thiết (phaser-core nếu phù hợp, create-game-assets, performance-optimization, audio-design). Không bắt buộc skill để bootstrap. Không dùng skill Phaser 4 cho API Phaser 3.
+- Codex: https://developers.openai.com/learn/codex ; https://developers.openai.com/cookbook/examples/codex/iterating-development-workflows-with-codex
+- TikFinity: https://tikfinity.zerody.one/tiktok/dapi ; https://tikfinity.zerody.one/ ; local event WebSocket ws://localhost:21213/.
+- Phaser: https://docs.phaser.io/ ; React: https://react.dev/ ; Node: https://nodejs.org/ ; Playwright: https://playwright.dev/ ; OBS: https://obsproject.com/ . Verify docs matching installed versions.
+
+## Bootstrap 00 — 2026-11-30
+
+Dependency lấy từ npm registry chính thức, khóa phiên bản bằng package-lock.json. Không chạy create-project hay tải/chạy script bên ngoài; `.npmrc` tắt dependency lifecycle scripts. License dưới đây đọc từ package metadata đã cài; license đầy đủ đi kèm trong node_modules. SQLite dùng bản bundled Node, không thêm native SQLite npm package.
+
+| Dependency | Phiên bản | License |
+| --- | --- | --- |
+| phaser | 3.90.0 | MIT |
+| react / react-dom | 19.3.1 | MIT |
+| vite | 8.4.0 | MIT |
+| @vitejs/plugin-react | 6.3.0 | MIT |
+| express | 5.3.0 | MIT |
+| ws | 8.23.1 | MIT |
+| zod | 4.6.7 | MIT |
+| typescript | 5.9.3 | Apache-2.0 |
+| eslint / @eslint/js | 10.16.0 / 10.0.1 | MIT |
+| typescript-eslint | 8.74.0 | MIT |
+| @playwright/test | 1.65.1 | Apache-2.0 |
+| @types/node / express / ws / react / react-dom | 24.19.4 / 5.0.6 / 8.18.2 / 19.3.3 / 19.3.0 | MIT |
+
+Skill đã dùng:
+
+- `.agents/skills/router`, `.agents/skills/phaser-core`: nguồn/revision/hash giữ nguyên trong `skills-lock.json`, upstream commit `c6ca6c41c839b68319ffc08430b99ab768debc32`. [LICENSE upstream tại revision này](https://github.com/gamedev-skills/awesome-gamedev-agent-skills/blob/c6ca6c41c839b68319ffc08430b99ab768debc32/LICENSE) là Apache-2.0. `phaser-core` mặc định hướng tới Phaser 4 nhưng nêu rõ hỗ trợ giữ 3.90; chỉ dùng lifecycle/config tương thích Phaser 3 và đối chiếu [source v3.90.0](https://github.com/phaserjs/phaser/tree/v3.90.0). Không nâng engine.
+- Superpowers: `using-superpowers`, `verification-before-completion`, `systematic-debugging`, `requesting-code-review`; skill cục bộ, tham chiếu [obra/superpowers](https://github.com/obra/superpowers). License MIT được kiểm tra ở cache Superpowers 7.0.2. Dùng kiểm chứng, truy nguyên lỗi watch/teardown và review bootstrap; không áp dụng workflow worktree/commit vì thư mục chưa có Git repository.
+- Ponytail 5.3.3: skill cache `ponytail/ponytail`, MIT (DietrichGebert, 2026); ưu tiên standard library và phạm vi 00. Không đưa skill vào bundle runtime.
+- `browser-testing-with-devtools`: hướng dẫn cục bộ, không có DevTools MCP trong phiên; browser QA thực hiện bằng Playwright/Edge profile tạm. Chưa xác minh license riêng của bản skill cục bộ, không phân phối thêm nội dung skill.
+- `create-game-assets`, `performance-optimization`, `audio-design`, Impeccable: chưa dùng ở bootstrap vì chưa sản xuất art/audio hoặc tối ưu gameplay. Không đọc thêm nội dung các skill này.
+
+API được đối chiếu với [Node 24.12.0 SQLite](https://nodejs.org/download/release/v24.12.0/docs/api/sqlite.html), [Vite guide](https://vite.dev/guide/) và typings Vite 8.4.0 đã cài (`server.ws.server`). TypeScript 5.9.3 nằm trong peer range `<6.1.0` của typescript-eslint đã chọn; không lấy TypeScript 7 latest ngoài range.
+
+Không thêm asset bên ngoài. Frame/chữ placeholder là code mới của dự án, font hệ thống Segoe UI/Arial không được đóng gói. Bốn ảnh references giữ nguyên, không được import hoặc phục vụ làm game runtime. Ảnh QA tự chụp skeleton local, không có dữ liệu cá nhân/live.
+
+## Game Core 01 — 2026-11-30
+
+Không cài dependency/skill mới, không đổi package-lock hoặc phiên bản engine. Core/store/provider/API/tests là code mới trong dự án, dùng Zod qua shared và `node:sqlite` bundled Node. SQLite DatabaseSync, transaction/PRAGMA, prepared statements và backup đối chiếu [Node 24.12.0 SQLite API](https://nodejs.org/download/release/v24.12.0/docs/api/sqlite.html); không lấy code từ repo game tham chiếu.
+
+Skill dùng: Superpowers `test-driven-development` (cache 7.0.2, MIT), `systematic-debugging`, `verification-before-completion`, `requesting-code-review` (review độc lập read-only) và Ponytail 5.3.3 (MIT), cùng guide TDD cục bộ `C:/Users/ASUS/.agents/skills/test-driven-development/SKILL.md` (chưa xác minh license riêng, không phân phối thêm nội dung). Nguồn/quyền các bộ skill đã ghi tại mục 00. Không dùng skill đồ họa/âm thanh, không tạo art hoặc nhập asset mới. Fixture source=tikfinity trong unit test được tạo synthetic nội bộ, không lấy từ tài khoản hoặc feed thật.

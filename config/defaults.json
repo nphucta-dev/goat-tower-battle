@@ -1,0 +1,142 @@
+{
+  "targetBricks": 10000,
+  "initialBricks": 0,
+  "autoNext": true,
+  "celebrationMs": 5000,
+  "visual": {
+    "brickStepPx": 45,
+    "cameraMs": 300,
+    "singleDropMs": 180,
+    "comboStepMs": 100,
+    "maxBatchMs": 2000,
+    "maxVisibleBricksPerTeam": 20,
+    "maxParticles": 120,
+    "cameraShake": false,
+    "animateBackground": false,
+    "showGiftLegendOnOverlay": false
+  },
+  "provider": "mock",
+  "tikfinityUrl": "ws://127.0.0.1:21213/",
+  "rules": [
+    {
+      "id": "messi_1",
+      "team": "messi",
+      "label": "Xây thường",
+      "action": "build",
+      "amount": 1,
+      "giftId": null,
+      "enabled": true,
+      "effectKey": "build_single",
+      "soundKey": "build_single",
+      "order": 1
+    },
+    {
+      "id": "messi_2",
+      "team": "messi",
+      "label": "Xây nhanh",
+      "action": "build",
+      "amount": 10,
+      "giftId": null,
+      "enabled": true,
+      "effectKey": "build_combo",
+      "soundKey": "build_combo",
+      "order": 2
+    },
+    {
+      "id": "messi_3",
+      "team": "messi",
+      "label": "Phá hủy",
+      "action": "break",
+      "amount": 20,
+      "giftId": null,
+      "enabled": true,
+      "effectKey": "break_small",
+      "soundKey": "break_small",
+      "order": 3
+    },
+    {
+      "id": "messi_4",
+      "team": "messi",
+      "label": "Tấn công lớn",
+      "action": "break",
+      "amount": 50,
+      "giftId": null,
+      "enabled": true,
+      "effectKey": "break_large",
+      "soundKey": "break_large",
+      "order": 4
+    },
+    {
+      "id": "messi_5",
+      "team": "messi",
+      "label": "Siêu xây dựng",
+      "action": "build",
+      "amount": 100,
+      "giftId": null,
+      "enabled": true,
+      "effectKey": "build_super",
+      "soundKey": "build_super",
+      "order": 5
+    },
+    {
+      "id": "ronaldo_1",
+      "team": "ronaldo",
+      "label": "Xây thường",
+      "action": "build",
+      "amount": 1,
+      "giftId": null,
+      "enabled": true,
+      "effectKey": "build_single",
+      "soundKey": "build_single",
+      "order": 1
+    },
+    {
+      "id": "ronaldo_2",
+      "team": "ronaldo",
+      "label": "Xây nhanh",
+      "action": "build",
+      "amount": 10,
+      "giftId": null,
+      "enabled": true,
+      "effectKey": "build_combo",
+      "soundKey": "build_combo",
+      "order": 2
+    },
+    {
+      "id": "ronaldo_3",
+      "team": "ronaldo",
+      "label": "Phá hủy",
+      "action": "break",
+      "amount": 20,
+      "giftId": null,
+      "enabled": true,
+      "effectKey": "break_small",
+      "soundKey": "break_small",
+      "order": 3
+    },
+    {
+      "id": "ronaldo_4",
+      "team": "ronaldo",
+      "label": "Tấn công lớn",
+      "action": "break",
+      "amount": 50,
+      "giftId": null,
+      "enabled": true,
+      "effectKey": "break_large",
+      "soundKey": "break_large",
+      "order": 4
+    },
+    {
+      "id": "ronaldo_5",
+      "team": "ronaldo",
+      "label": "Siêu xây dựng",
+      "action": "build",
+      "amount": 100,
+      "giftId": null,
+      "enabled": true,
+      "effectKey": "build_super",
+      "soundKey": "build_super",
+      "order": 5
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+# API milestone 01 — Game Core
+
+Base `http://127.0.0.1:3001/api`. Backend là nguồn state duy nhất; frontend vẫn là skeleton. Không có connector TikFinity thật hoặc API nhận event live bên ngoài ở milestone này.
+
+Mutations cần header `Origin: http://127.0.0.1:3001`; POST/PATCH cần `Content-Type: application/json`. Host và socket phải local theo Bootstrap. Body JSON tối đa 16 KiB, riêng import config 1 MiB; không chấp nhận compressed body. WS `/ws` giữ read-only Bootstrap, payload 16 KiB/32 clients; snapshot/reconnect game WS thuộc mốc 02. HTTP tối đa 128 socket connections, không có queue mutations async.
+
+| Method / path | Nội dung |
+| --- | --- |
+| GET `/status` | Health tương thích skeleton, milestone=`01`, phiên bản runtime thật, providerConnected=false |
+| GET `/state` | sessionId (mỗi lần khởi động), revision bền vững, roundId, status, source, round snapshot, wins của source đó |
+| GET / PATCH `/settings` | Đọc/sửa cấu hình; PATCH visual gộp theo field. Target/initial mới dùng cho trận kế |
+| GET / POST `/rules` | Danh sách đang không archived / thêm rule (201) |
+| PATCH / DELETE `/rules/:id` | Sửa/bật/tắt/reorder bằng order / archive (204), giữ ledger cũ |
+| POST `/rules/restore` | `{ "confirm": true }`, archive các rule hiện tại, khôi phục defaults gốc |
+| POST `/round/start` | `{}`, snapshot cấu hình và bắt đầu; không start chồng RUNNING/PAUSED |
+| POST `/round/pause`, `/round/resume`, `/round/stop` | `{}`, kiểm tra chuyển trạng thái hợp lệ |
+| POST `/round/reset` | `{ "confirm": true }`, trở về IDLE; không xóa wins/history/dedup |
+| POST `/mock/event` | Chỉ mock mode, ép source=mock; không cho gửi source hoặc coinValue |
+| GET `/events`, `/rounds`, `/audit` | Phân trang `limit=1..100` (50), `offset=0..1000000` (0), events/rounds hỗ trợ `source=mock|tikfinity` |
+| GET `/stats` | Hai nhóm mock/tikfinity riêng, gifts/applied/wins/coin coverage; không có tổng gộp giả |
+| GET `/config/export` | `{version:1,settings,rules}`; không export DB, ledger, token hoặc dữ liệu người dùng |
+| POST `/config/import` | Exported object + `confirm:true`; validate toàn bộ, thay settings/rules atomically, archive rule bị loại |
+
+Lỗi: 400 schema/JSON/xác nhận không hợp lệ, 403 Origin/Host hoặc sai mock mode, 404 rule/route không có, 409 state transition/duplicate active mapping, 413 quá payload, 415 sai content type/encoding, 500 lỗi lưu dữ liệu (transaction rollback). Không gửi stack/payload người dùng vào console log. Mọi timestamp được chuẩn hóa UTC millisecond ISO trước khi so với round start.
+
+## Mock và combo
+
+Ví dụ một event: `{"id":"offline-1","ruleId":"messi_1","quantity":10}`. ID có thể tự sinh theo `mock:<session seed>:<sequence>`; gửi ID rõ ràng để test dedup. `timestamp` và `userId` là optional ở mock; mặc định thời điểm nhận và `mock-user`. Gift ID thật không tự gán; mock có thể dùng ruleId kể cả giftId null.
+
+Combo: thêm `streak:{key:"offline-streak-1",cumulative:5,final:false,finalTrusted:false}`. Với cùng source/user/key, chuỗi cumulative `1,2,5,5(final)` chỉ tính tổng 5. Các update phải có event ID riêng; gửi lại cùng source+ID trả `duplicate` và không thay đổi state/stats/revision. Count cũ/final lặp không cộng thêm; tăng sau finalized bị quarantine. Thay user tạo identity streak khác. Rule snapshot trong ledger không đổi khi sửa mapping.
+
+Thiếu key: non-final được ghi pending, không cộng; chỉ final có finalTrusted=true và ID hợp lệ mới được xem xét. Nếu đã quan sát pending đi qua pause/round/source boundary thì quarantine final, không đoán. Flag finalTrusted của mock chỉ dùng test offline; milestone 04 phải tự xác minh độ tin cậy payload connector, không tin giá trị raw bên ngoài.
+
+Event chỉ tác động RUNNING, đúng source của round và không có timestamp trước round start. Event ignored vẫn được ledger/dedup và tiêu thụ cumulative để không cộng bù sau resume/trận mới. Winner theo thứ tự commit, chỉ tăng wins một lần. `quantityDelta` là số quà mới, `brickDelta` là số gạch thực sau clamp, không phải coin. Status/reason giúp host kiểm tra applied/ignored/unmapped/pending/quarantined/duplicate qua API; UI hiển thị thuộc mốc 02.
+
+Không đổi provider khi RUNNING/PAUSED. Chọn tikfinity chỉ lưu chế độ, không tạo kết nối; mock endpoint sẽ bị chặn. Wins gắn source của từng round. `coinTotal` luôn null với mock; live chỉ có tổng khi mọi quantity đã có coinValue đáng tin từ normalized adapter nội bộ. Không tính doanh thu ước lượng ở mốc này.
+
+## Ví dụ PowerShell offline
+
+Chạy server trước, rồi ở terminal thứ hai:
+
+```powershell
+$base = 'http://127.0.0.1:3001/api'
+$headers = @{ Origin = 'http://127.0.0.1:3001' }
+Invoke-RestMethod -Uri "$base/state"
+Invoke-RestMethod -Uri "$base/round/start" -Method Post -Headers $headers -ContentType 'application/json' -Body '{}'
+Invoke-RestMethod -Uri "$base/mock/event" -Method Post -Headers $headers -ContentType 'application/json' -Body '{"id":"offline-demo-1","ruleId":"messi_2","quantity":1}'
+Invoke-RestMethod -Uri "$base/state"
+Invoke-RestMethod -Uri "$base/events?limit=10&source=mock"
+```
+
+Ví dụ dùng sau khi đã kết thúc/dừng round cũ; gọi start khi đang RUNNING sẽ trả 409. Để reset bằng API phải chủ động gửi `{"confirm":true}`. Không tự xóa file DB để bắt đầu round mới.
