@@ -4,12 +4,14 @@ import type { AddressInfo } from 'node:net';
 import { fileURLToPath } from 'node:url';
 import express from 'express';
 import { WebSocketServer } from 'ws';
-import { bootstrapMessageSchema, bootstrapStatusSchema, defaultsSchema } from '@goat/shared';
+import type { WebSocket } from 'ws';
+import { snapshotSchema, bootstrapStatusSchema, defaultsSchema } from '@goat/shared';
 import type { ViteDevServer } from 'vite';
 import { GameStore } from './db/store.ts';
 import { GameEngine } from './core/engine.ts';
 import { MockProvider } from './providers/mock.ts';
 import { coreRouter } from './api/core.ts';
+import { sendSnapshot } from './sync.ts';
 
 const projectRoot = new URL('../../../', import.meta.url);
 const webRoot = new URL('apps/web/', projectRoot);
@@ -36,7 +38,7 @@ export async function startServer({ port = 3001, dev = false, serveWeb = true,
   const mock = new MockProvider(engine);
   const sqliteVersion = String(store.db.prepare('SELECT sqlite_version() AS version').get()?.['version']);
   const status = bootstrapStatusSchema.parse({
-    application: 'goat-tower-battle', milestone: '01', status: 'ok',
+    application: 'goat-tower-battle', milestone: '02', status: 'ok',
     nodeVersion: process.versions.node, sqliteVersion, providerConnected: false,
   });
 
@@ -47,6 +49,7 @@ export async function startServer({ port = 3001, dev = false, serveWeb = true,
   server.maxRequestsPerSocket = 100;
   server.maxConnections = 128;
   const currentPort = () => (server.address() as AddressInfo | null)?.port ?? port;
+  let notify = () => {};
   app.use((req, res, next) => {
     const mutation = !['GET', 'HEAD', 'OPTIONS'].includes(req.method);
     if (!trustedRequest(req, currentPort(), mutation)) {
@@ -55,6 +58,7 @@ export async function startServer({ port = 3001, dev = false, serveWeb = true,
     }
     res.setHeader('X-Content-Type-Options', 'nosniff');
     res.setHeader('Referrer-Policy', 'no-referrer');
+    res.once('finish', () => notify());
     next();
   });
   app.get('/api/status', (_req, res) => { res.setHeader('Cache-Control', 'no-store'); res.json(status); });
@@ -87,6 +91,29 @@ export async function startServer({ port = 3001, dev = false, serveWeb = true,
   app.use((_req, res) => { res.status(404).json({ error: 'Not found.' }); });
 
   const wss = new WebSocketServer({ noServer: true, maxPayload: 16 * 1024, perMessageDeflate: false });
+  const snapshot = () => {
+    const state = engine.state();
+    return JSON.stringify(snapshotSchema.parse({ type: 'game.snapshot', sessionId: state.sessionId,
+      revision: state.revision, roundId: state.roundId, state, visual: store.settings().visual }));
+  };
+  let publishedRevision = -1;
+  notify = () => {
+    if (publishedRevision === store.revision()) return;
+    publishedRevision = store.revision();
+    if (!wss.clients.size) return;
+    const data = snapshot();
+    for (const client of wss.clients) {
+      sendSnapshot(client, data);
+    }
+  };
+  const alive = new WeakSet<WebSocket>();
+  const heartbeat = setInterval(() => {
+    for (const client of wss.clients) {
+      if (!alive.has(client)) { client.terminate(); continue; }
+      alive.delete(client); client.ping();
+    }
+  }, 30_000);
+  heartbeat.unref();
   server.prependListener('upgrade', (req, socket, head) => {
     const fail = (code: number, text: string) => {
       socket.end(`HTTP/1.1 ${code} ${text}\r\nConnection: close\r\nContent-Length: 0\r\n\r\n`);
@@ -99,7 +126,8 @@ export async function startServer({ port = 3001, dev = false, serveWeb = true,
     wss.handleUpgrade(req, socket, head, (client) => {
       client.on('error', () => { client.terminate(); });
       client.on('message', () => { client.close(1008, 'Bootstrap socket is read-only.'); });
-      client.send(JSON.stringify(bootstrapMessageSchema.parse({ type: 'bootstrap.status', payload: status })));
+      alive.add(client); client.on('pong', () => alive.add(client));
+      client.send(snapshot());
     });
   });
 
@@ -112,6 +140,7 @@ export async function startServer({ port = 3001, dev = false, serveWeb = true,
   } catch (error) {
     await vite?.close();
     wss.close();
+    clearInterval(heartbeat);
     store.close();
     throw error;
   }
@@ -119,7 +148,7 @@ export async function startServer({ port = 3001, dev = false, serveWeb = true,
   // This clock advances finished rounds only; running rounds have no time limit.
   let autoNextFailed = false;
   const autoNext = setInterval(() => {
-    try { engine.tick(); autoNextFailed = false; }
+    try { if (engine.tick()) notify(); autoNextFailed = false; }
     catch { if (!autoNextFailed) console.error('Auto-next transaction failed; will retry.'); autoNextFailed = true; }
   }, 100);
   autoNext.unref();
@@ -130,6 +159,7 @@ export async function startServer({ port = 3001, dev = false, serveWeb = true,
       if (closing) return closing;
       closing = (async () => {
       clearInterval(autoNext);
+      clearInterval(heartbeat);
       for (const client of wss.clients) client.terminate();
       await new Promise<void>((resolve) => { wss.close(() => resolve()); });
       await vite?.close();

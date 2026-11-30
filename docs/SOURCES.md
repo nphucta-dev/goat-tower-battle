@@ -42,3 +42,9 @@ Không thêm asset bên ngoài. Frame/chữ placeholder là code mới của d�
 Không cài dependency/skill mới, không đổi package-lock hoặc phiên bản engine. Core/store/provider/API/tests là code mới trong dự án, dùng Zod qua shared và `node:sqlite` bundled Node. SQLite DatabaseSync, transaction/PRAGMA, prepared statements và backup đối chiếu [Node 24.12.0 SQLite API](https://nodejs.org/download/release/v24.12.0/docs/api/sqlite.html); không lấy code từ repo game tham chiếu.
 
 Skill dùng: Superpowers `test-driven-development` (cache 7.0.2, MIT), `systematic-debugging`, `verification-before-completion`, `requesting-code-review` (review độc lập read-only) và Ponytail 5.3.3 (MIT), cùng guide TDD cục bộ `C:/Users/ASUS/.agents/skills/test-driven-development/SKILL.md` (chưa xác minh license riêng, không phân phối thêm nội dung). Nguồn/quyền các bộ skill đã ghi tại mục 00. Không dùng skill đồ họa/âm thanh, không tạo art hoặc nhập asset mới. Fixture source=tikfinity trong unit test được tạo synthetic nội bộ, không lấy từ tài khoản hoặc feed thật.
+
+## Playable 02 — 2026-11-30
+
+Không thêm dependency hoặc asset bên ngoài. Placeholder chibi/background/glass là geometry/text do source mới tạo; không sao chép code/art từ repo tham chiếu, không dùng approved-ui làm runtime. QA WebM được quay local bằng canvas.captureStream/MediaRecorder của Edge, không có dữ liệu live/cá nhân.
+
+Skills: phaser-core và performance-optimization trong .agents/skills (upstream/hash/license Apache-2.0 ghi trong lock và mục00); Superpowers TDD/debug/verification, dispatching-parallel-agents cho dashboard/renderer độc lập và review read-only (MIT); Impeccable cục bộ cho Operate/craft-floor (không phân phối nội dung skill, license riêng bản local chưa xác minh). Không dùng skill/audio hoặc sản xuất official art. Tỷ lệ115VNĐ/xu là yêu cầu được chủ dự án xác minh trong prompt02, không suy ra từ tên quà/coin giả hoặc nguồn bên ngoài.

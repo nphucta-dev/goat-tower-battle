@@ -2,7 +2,9 @@
 
 Driver: `node:sqlite` bundled Node 24.12.0 (SQLite 3.50.4 trên máy đã test); ExperimentalWarning vẫn hiện thật. Không thêm SQLite npm package. DB mặc định `data/goat-tower-battle.sqlite`; thư mục data và `*.sqlite*` được .gitignore. Chỉ seed từ config/defaults.json khi DB mới, không ghi đè cấu hình đã lưu khi restart.
 
-`GameStore` mở foreign_keys, WAL và synchronous=FULL, busy timeout 1000 ms. Migrations nằm trong `apps/server/src/db/migrations.ts`, phiên bản hiện tại **1**. Mỗi migration + seed chạy transaction; theo dõi bằng PRAGMA user_version và schema_migrations. Không downgrade, reset hoặc tự xóa DB; version mới hơn server sẽ báo lỗi và đóng connection.
+`GameStore` mở foreign_keys, WAL và synchronous=FULL, busy timeout 1000 ms. Migrations nằm trong `apps/server/src/db/migrations.ts`, phiên bản hiện tại **2**. Mỗi migration + seed chạy transaction; theo dõi bằng PRAGMA user_version và schema_migrations. Không downgrade, reset hoặc tự xóa DB; version mới hơn server sẽ báo lỗi và đóng connection.
+
+Migration 2 chuẩn hóa các số visual cũ vượt giới hạn an toàn, giữ cấu hình hợp lệ, bổ sung tỷ lệ mặc định 115 VNĐ thực nhận/xu nếu thiếu. Thay đổi được audit `settings.safety-upgrade` kèm before/after và tăng revision trong cùng transaction. Không xóa round/event/streak/dedup hoặc reset thống kê.
 
 | Table | Vai trò |
 | --- | --- |

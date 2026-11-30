@@ -37,7 +37,9 @@ export class GameEngine {
   }
   stats(source: Source) {
     const stats = this.store.stats(source);
-    return { source, ...stats, coinTotal: source === 'mock' || stats.giftQuantity === 0 || stats.unknownCoinQuantity > 0 ? null : stats.knownCoinTotal };
+    const coinTotal = source === 'mock' || stats.giftQuantity === 0 || stats.unknownCoinQuantity > 0 ? null : stats.knownCoinTotal;
+    const revenueVndPerCoin = this.store.settings().revenueVndPerCoin;
+    return { source, ...stats, coinTotal, revenueVndPerCoin, estimatedNetVnd: coinTotal === null ? null : coinTotal * revenueVndPerCoin };
   }
   start() {
     return this.mutate(() => {

@@ -22,18 +22,19 @@ const defaultsObjectSchema = z.strictObject({
   autoNext: z.boolean(),
   celebrationMs: z.number().int().nonnegative().max(2_147_483_647),
   visual: z.strictObject({
-    brickStepPx: z.number().positive(),
-    cameraMs: z.number().nonnegative(),
-    singleDropMs: z.number().nonnegative(),
-    comboStepMs: z.number().positive(),
-    maxBatchMs: z.number().positive(),
-    maxVisibleBricksPerTeam: z.number().int().positive(),
-    maxParticles: z.number().int().nonnegative(),
+    brickStepPx: z.number().min(20).max(80),
+    cameraMs: z.number().min(0).max(2000),
+    singleDropMs: z.number().min(0).max(2000),
+    comboStepMs: z.number().min(20).max(500),
+    maxBatchMs: z.number().min(100).max(2000),
+    maxVisibleBricksPerTeam: z.number().int().min(1).max(20),
+    maxParticles: z.number().int().min(0).max(120),
     cameraShake: z.literal(false),
     animateBackground: z.literal(false),
     showGiftLegendOnOverlay: z.literal(false),
   }),
   provider: z.enum(['mock', 'tikfinity']),
+  revenueVndPerCoin: z.number().min(0).max(1_000_000).default(115),
   tikfinityUrl: z.literal('ws://127.0.0.1:21213/'),
   rules: z.array(giftRuleSchema),
 });
@@ -44,7 +45,7 @@ export const defaultsSchema = defaultsObjectSchema.refine((value) => value.initi
 
 export const bootstrapStatusSchema = z.strictObject({
   application: z.literal('goat-tower-battle'),
-  milestone: z.enum(['00', '01']),
+  milestone: z.enum(['00', '01', '02']),
   status: z.literal('ok'),
   nodeVersion: z.string(),
   sqliteVersion: z.string(),
@@ -69,6 +70,7 @@ export const settingsSchema = defaultsObjectSchema.omit({ rules: true }).refine(
 });
 export const settingsPatchSchema = defaultsObjectSchema.omit({ rules: true }).partial().extend({
   visual: defaultsObjectSchema.shape.visual.partial().optional(),
+  revenueVndPerCoin: z.number().min(0).max(1_000_000).optional(),
 });
 export const rulePatchSchema = giftRuleSchema.omit({ id: true }).partial();
 export const confirmationSchema = z.strictObject({ confirm: z.literal(true) });
@@ -127,3 +129,16 @@ export type NormalizedEvent = z.infer<typeof normalizedEventSchema>;
 export type MockEventInput = z.input<typeof mockEventSchema>;
 export type Round = z.infer<typeof roundSchema>;
 export type Page = z.infer<typeof pageSchema>;
+
+export const snapshotSchema = z.strictObject({
+  type: z.literal('game.snapshot'),
+  sessionId: z.string().min(1), revision: z.number().int().nonnegative(), roundId: z.string().nullable(),
+  state: z.strictObject({
+    sessionId: z.string(), revision: z.number().int().nonnegative(), roundId: z.string().nullable(),
+    status: roundStatusSchema, round: roundSchema.nullable(), source: sourceSchema,
+    wins: z.strictObject({ messi: z.number().int().nonnegative(), ronaldo: z.number().int().nonnegative() }),
+  }),
+  visual: defaultsObjectSchema.shape.visual,
+}).refine((value) => value.roundId === value.state.roundId && value.roundId === (value.state.round?.id ?? null)
+  && value.sessionId === value.state.sessionId && value.revision === value.state.revision, 'Snapshot identity mismatch');
+export type GameSnapshot = z.infer<typeof snapshotSchema>;

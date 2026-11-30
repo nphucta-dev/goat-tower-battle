@@ -16,6 +16,7 @@
     "showGiftLegendOnOverlay": false
   },
   "provider": "mock",
+  "revenueVndPerCoin": 115,
   "tikfinityUrl": "ws://127.0.0.1:21213/",
   "rules": [
     {

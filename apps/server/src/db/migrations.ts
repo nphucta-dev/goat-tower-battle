@@ -40,4 +40,4 @@ CREATE TABLE pending_streaks(
   PRIMARY KEY(source,user_id,gift_identity)
 ) STRICT;
 CREATE TABLE audit_log(sequence INTEGER PRIMARY KEY, timestamp TEXT NOT NULL, action TEXT NOT NULL, data TEXT NOT NULL CHECK(json_valid(data))) STRICT;
-` }];
+` }, { version: 2, sql: 'SELECT 1; -- Settings safety normalization is applied in the same transaction by GameStore.' }];

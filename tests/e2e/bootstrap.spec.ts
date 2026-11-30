@@ -4,7 +4,7 @@ import { expect, test } from '@playwright/test';
 test('admin, Phaser game and overlay load locally without browser errors', async ({ page }) => {
   const errors: string[] = [];
   const mode = process.env['QA_DEV'] === '1' ? 'dev' : 'production';
-  const artifacts = 'docs/qa/01-core';
+  const artifacts = 'docs/qa/02-playable';
   page.on('pageerror', (error) => errors.push(error.message));
   page.on('console', (message) => {
     if (message.type() === 'error' || message.type() === 'warning') errors.push(message.text());
@@ -18,16 +18,17 @@ test('admin, Phaser game and overlay load locally without browser errors', async
   await mkdir(artifacts, { recursive: true });
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto('/admin');
-  await expect(page.getByRole('heading', { name: 'Khởi tạo môi trường' })).toBeVisible();
-  await expect(page.getByRole('status')).toHaveText('Server localhost sẵn sàng');
-  await expect(page.getByText('Chưa kết nối', { exact: true })).toBeVisible();
-  await page.getByRole('link', { name: 'Mở màn hình game' }).focus();
-  await expect(page.getByRole('link', { name: 'Mở màn hình game' })).toBeFocused();
+  await expect(page.getByRole('heading', { name: 'Điều khiển trận đấu' })).toBeVisible();
+  await page.locator('a[href="/game"]').first().focus();
+  await expect(page.locator('a[href="/game"]').first()).toBeFocused();
   await page.screenshot({ path: `${artifacts}/${mode}-admin.png`, fullPage: true });
-  await page.getByRole('link', { name: 'Mở màn hình game' }).click();
+  const popupReady = page.waitForEvent('popup');
+  await page.locator('a[href="/game"]').first().click();
+  const popup = await popupReady; await popup.waitForURL('**/game'); await popup.close();
+  await page.goto('/game');
   await expect(page).toHaveURL('/game');
   await expect(page.locator('canvas')).toHaveCount(1);
-  await expect(page.locator('canvas')).toHaveAttribute('data-scene', 'bootstrap');
+  await expect(page.locator('canvas')).toHaveAttribute('data-scene', 'play');
   await expect(page.locator('canvas')).toHaveAttribute('data-phaser-version', '3.90.0');
   await expect(page.locator('canvas')).toHaveAttribute('data-renderer', 'webgl');
   await page.screenshot({ path: `${artifacts}/${mode}-game.png`, fullPage: true });
@@ -36,7 +37,7 @@ test('admin, Phaser game and overlay load locally without browser errors', async
     await page.setViewportSize(viewport);
     await page.goto('/overlay');
     const canvas = page.locator('canvas');
-    await expect(canvas).toHaveAttribute('data-scene', 'bootstrap');
+    await expect(canvas).toHaveAttribute('data-scene', 'play');
     await expect(page.getByRole('navigation')).toHaveCount(0);
     await expect(canvas).toHaveAttribute('width', '1080');
     await expect(canvas).toHaveAttribute('height', '1920');

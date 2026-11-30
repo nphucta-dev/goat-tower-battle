@@ -1,5 +1,54 @@
 # Trạng thái dự án
 
+## 2026-11-30 — hoàn thành 02 Playable
+
+**Hiện tại: 00/01/02 hoàn thành triển khai và kiểm thử. Mốc tiếp theo 03 Visual chưa bắt đầu.** Tiếp nối source local commit `d027ebd` được chủ dự án review. Không commit/push; không nâng Phaser 3.90.0, không thêm dependency hay thay lockfile. Báo cáo mốc 00/01 bên dưới là lịch sử.
+
+### Đã triển khai
+
+- Dashboard `/admin`: START/PAUSE/RESUME/STOP/RESET (xác nhận reset), target/initial/auto-next, tốc độ xây/camera/batch, tỷ lệ ròng tùy chỉnh; CRUD/enable/archive/order rule động, restore defaults có xác nhận; import/export JSON, mock từng rule/số lượng/combo cumulative/đồng thời; score/wins/status/history theo source. REST refresh coalesce 350 ms, không ghi đè draft đang sửa. Header hiển thị Milestone 02.
+- `/game` và `/overlay` canvas 1080×1920 giữ tỷ lệ: hai camera viewport riêng, zoom 1, lên/xuống theo build/break; HUD/background/nhân vật placeholder tĩnh, không shake/parallax/gift strip. Pool 20 brick mỗi phe, không sinh object theo chiều cao tháp; world rebase mỗi 1000 gạch. HUD dùng điểm server ngay; displayScore chỉ dùng trình diễn, gộp tối đa 20 bước cuối và batch <=2 giây. Reset/reconnect/round mới hủy cả camera/build tween và snap.
+- WS `/ws`: full public game.snapshot với sessionId/revision/roundId/state/visual, snapshot khi connect và revision đổi; không gửi event ledger/rules/private admin data. Client reconnect 250 ms..5 giây, giữ tối đa snapshot mới nhất; socket cũ không cập nhật state, revision trùng/cũ bị bỏ. Không replay event sau reconnect. Slow client buffer >64 KiB bị ngắt, heartbeat 30 giây, 32 clients và 16 KiB payload; WS read-only và Host/Origin/loopback guards giữ nguyên.
+- Visual validation: brickStepPx20..80, camera/singleDrop0..2000ms, comboStep20..500ms, batch100..2000ms, visible1..20/phe, particles0..120. Migration 2 chuẩn hóa legacy config vượt ngưỡng, thêm rate nếu thiếu, audit before/after + tăng revision; không xóa score/round/history/dedup. Ghi mới vượt ngưỡng bị từ chối.
+- API audit trả `{sequence,timestamp,action,data}`. Doanh thu dự toán theo **115 VNĐ thực nhận/xu**, không trừ thêm chiết khấu; settings `revenueVndPerCoin` chỉnh được. Mock luôn `coinTotal/estimatedNetVnd=null`, live thiếu coin coverage cũng null. Không coi gạch là xu, không tự xóa history/dedup.
+
+### File thay đổi
+
+Mới: `apps/server/src/sync.ts`, `apps/web/src/live.ts`, `apps/web/src/game/PlayScene.ts`, `apps/web/src/pages/admin.css`; `tests/integration/sync.test.ts`, `tests/unit/playable-contract.test.ts`, `tests/unit/sync-client.test.ts`, `tests/e2e/dashboard.spec.ts`, `tests/e2e/playable.spec.ts`; QA trong `docs/qa/02-playable/`.
+
+Sửa: shared schemas; server startup/WS; core stats; SQLite store/migrations; AdminPage/GamePage; defaults thêm rate115 (không đổi gameplay/mapping mặc định); tests server/store và browser smoke; docs GAMEPLAY/API/DATABASE/STATUS/PLAN/SOURCES, README. Không import ảnh approved-ui/storyboards vào runtime, không tải/copy asset bên ngoài; placeholder geometry là code mới có nhãn, không phải art chính thức.
+
+### Lệnh và kết quả thực tế
+
+| Lệnh | Kết quả cuối |
+| --- | --- |
+| `npm.cmd run lint` | Exit0, không lỗi/warning lint |
+| `npm.cmd run typecheck` | Exit0, strict server/web/shared/tests/tools |
+| `npm.cmd test` | Exit0, **35/35** unit/smoke/integration (tính parent/subtests), không skip |
+| `npm.cmd run build` | Exit0, giữ Phaser3.90.0; warning chunk engine lớn còn như mốc trước |
+| `node node_modules/@playwright/test/cli.js test` | Exit0, **4/4** Edge production, localhost + DB memory, tự start/teardown |
+| `$env:QA_DEV='1'; node node_modules/@playwright/test/cli.js test` | Exit0, **4/4** Edge dev/HMR |
+| `git diff --check` | Exit0; chỉ cảnh báo line ending Windows, không commit/push |
+
+`npm run test:e2e` đã chạy build + browser; lần đầu 3/4 do selector getByLabel exact trên select có options. Đổi sang role combobox theo accessible name; hai lần toàn bộ suite cuối nêu trên đều đạt. Lint/typecheck/build không bị hạ cấu hình.
+
+E2E đã thực hiện: Messi xây không dịch camera Ronaldo và ngược lại; đồng thời hai phe; break hạ camera; combo100/1000/10000; hai client game/overlay cùng score; forced WS close và reconnect nhận snapshot; duplicate ID không đổi điểm/camera; reset lúc trình diễn; winner/auto-next; dashboard thêm rule thứ11, sửa amount, enable/disable/archive, restore10, import/export file, mock đồng thời và cumulative, pause/resume/stop/reset; viewport1080×1920 và390×693 không overflow. Browser smoke không page error/console warning hoặc request ngoài local. Slow-client cap kiểm tra bằng unit peer; snapshot/reconnect bằng socket/browser thật, chưa chạy soak slow network vật lý.
+
+### Lỗi tìm được và sửa
+
+- Review phát hiện schema visual mới làm DB cũ không start: migration2 + test legacy DB RED→GREEN, audit rõ thay đổi; không reset DB.
+- Review phát hiện camera300ms chạy trước displayScore2s làm tower biến mất giữa combo: đồng bộ duration/easing camera với build presentation. Browser regression đã tái hiện **0 visible bricks tại500ms** (RED), sau sửa toàn bộ E2E GREEN.
+- Zod default rate trong partial PATCH làm reset rate tùy chỉnh về115: test RED→GREEN; PATCH rate dùng optional không có default, default chỉ cho đọc config đầy đủ/legacy.
+- Connected status overlay trước đó đè footer: chuyển connected status thành accessible visually-hidden, chỉ hiện cảnh báo khi mất kết nối.
+
+### QA và giới hạn
+
+Ảnh thật dashboard desktop/mobile, game, overlay1080/mobile và burst trong `docs/qa/02-playable/`. Video `gameplay-demo.webm` quay từ canvas.captureStream/MediaRecorder trong Edge, ~4.5s build/đồng thời/break, synthetic MOCK. Không tải FFmpeg/script lạ. Đã mở ảnh dashboard-mobile và burst để kiểm tra.
+
+`frame-sample.json`: 89 khoảng requestAnimationFrame, Edge headless WebGL390×693 idle sau burst, mean khoảng6.94ms, p95 khoảng7.1ms, **58 scene objects gồm40 pooled brick**. Đây là mẫu ngắn headless, không phải CPU/GPU profiler, FPS benchmark lúc OBS, soak30phút hay cam kết máy phát thật. Không suy ra visual gate mốc03 đã đạt.
+
+Blocker mốc02: **không còn**. Art/chibi chính thức, âm thanh/effects hoàn thiện, connector TikFinity và OBS/LIVE thật chưa triển khai/kiểm thử; còn SQLite ExperimentalWarning và chunk Phaser ~1.2MB. Không tự mở mốc03/04, không tự xóa lịch sử/dedup, không commit/push. Hướng dẫn chạy Windows: README (`npm.cmd run dev` hoặc build/start), `/admin` điều khiển, `/overlay` hiển thị.
+
 ## 2026-11-30 — hoàn thành 01 Game Core
 
 **Hiện tại: milestone 01 đã triển khai và kiểm chứng. Tiếp theo: 02 Playable, chưa bắt đầu.** Báo cáo 00 bên dưới giữ làm lịch sử nghiệm thu. Không đổi docs/GAMEPLAY.md, PRODUCT.md, ART.md, ARCHITECTURE.md, config/defaults.json hoặc Phaser 3.90.0; không thêm dependency và không sửa package-lock.

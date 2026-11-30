@@ -30,6 +30,7 @@ export class GameStore {
         for (const migration of migrations) {
           if (migration.version <= version) continue;
           this.db.exec(migration.sql);
+          if (migration.version === 2) this.upgradeVisualSettings();
           this.db.prepare('INSERT INTO schema_migrations VALUES (?,?)').run(migration.version, new Date().toISOString());
           this.db.exec(`PRAGMA user_version=${migration.version}`);
         }
@@ -56,6 +57,24 @@ export class GameStore {
       this.db.exec('COMMIT');
       return value;
     } catch (error) { this.db.exec('ROLLBACK'); throw error; }
+  }
+
+  private upgradeVisualSettings() {
+    const before = this.json('SELECT data FROM settings WHERE id=1') as Record<string, unknown> | null;
+    if (!before) return;
+    const visual = { ...(before['visual'] as Record<string, unknown>) };
+    // Frozen v2 migration policy; new writes still use the strict shared schema.
+    const bounds: Record<string, [number, number]> = { brickStepPx: [20, 80], cameraMs: [0, 2000], singleDropMs: [0, 2000],
+      comboStepMs: [20, 500], maxBatchMs: [100, 2000], maxVisibleBricksPerTeam: [1, 20], maxParticles: [0, 120] };
+    for (const [key, [min, max]] of Object.entries(bounds)) {
+      const value = visual[key];
+      if (typeof value === 'number' && Number.isFinite(value)) visual[key] = Math.max(min, Math.min(max, value));
+    }
+    const after = settingsSchema.parse({ ...before, visual });
+    if (JSON.stringify(before) !== JSON.stringify(after)) {
+      this.writeSettings(after); this.bumpRevision();
+      this.audit('settings.safety-upgrade', { before, after }, new Date().toISOString());
+    }
   }
 
   json(sql: string, ...params: SQLInputValue[]): unknown {
@@ -103,8 +122,8 @@ export class GameStore {
     const filter = page.source && table !== 'audit_log' ? ' WHERE source=?' : '';
     const values = filter ? [page.source!] : [];
     const order = table === 'rounds' ? 'rowid' : 'sequence';
-    return this.db.prepare(`SELECT data FROM ${table}${filter} ORDER BY ${order} DESC LIMIT ? OFFSET ?`).all(...values, page.limit, page.offset)
-      .map((row) => JSON.parse(String(row['data'])) as unknown);
+    return this.db.prepare(`SELECT ${table === 'audit_log' ? 'sequence,timestamp,action,data' : 'data'} FROM ${table}${filter} ORDER BY ${order} DESC LIMIT ? OFFSET ?`).all(...values, page.limit, page.offset)
+      .map((row) => table === 'audit_log' ? { ...row, data: JSON.parse(String(row['data'])) as unknown } : JSON.parse(String(row['data'])) as unknown);
   }
   async backup() { if (this.path !== ':memory:') await backup(this.db, `${this.path}.backup.sqlite`); }
   close() { this.db.close(); }

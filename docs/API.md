@@ -1,12 +1,12 @@
-# API milestone 01 — Game Core
+# API milestone 02 — Playable
 
-Base `http://127.0.0.1:3001/api`. Backend là nguồn state duy nhất; frontend vẫn là skeleton. Không có connector TikFinity thật hoặc API nhận event live bên ngoài ở milestone này.
+Base `http://127.0.0.1:3001/api`. Backend là nguồn state duy nhất; frontend gồm dashboard và renderer placeholder. Chưa có connector TikFinity thật hoặc API nhận event live bên ngoài.
 
-Mutations cần header `Origin: http://127.0.0.1:3001`; POST/PATCH cần `Content-Type: application/json`. Host và socket phải local theo Bootstrap. Body JSON tối đa 16 KiB, riêng import config 1 MiB; không chấp nhận compressed body. WS `/ws` giữ read-only Bootstrap, payload 16 KiB/32 clients; snapshot/reconnect game WS thuộc mốc 02. HTTP tối đa 128 socket connections, không có queue mutations async.
+Mutations cần header `Origin: http://127.0.0.1:3001`; POST/PATCH cần `Content-Type: application/json`. Host và socket phải local theo Bootstrap. Body JSON tối đa 16 KiB, riêng import config 1 MiB; không chấp nhận compressed body. WS `/ws` read-only, payload 16 KiB/32 clients; protocol snapshot/reconnect mô tả cuối tài liệu. HTTP tối đa 128 socket connections, không có queue mutations async.
 
 | Method / path | Nội dung |
 | --- | --- |
-| GET `/status` | Health tương thích skeleton, milestone=`01`, phiên bản runtime thật, providerConnected=false |
+| GET `/status` | Health tương thích skeleton, milestone=`02`, phiên bản runtime thật, providerConnected=false |
 | GET `/state` | sessionId (mỗi lần khởi động), revision bền vững, roundId, status, source, round snapshot, wins của source đó |
 | GET / PATCH `/settings` | Đọc/sửa cấu hình; PATCH visual gộp theo field. Target/initial mới dùng cho trận kế |
 | GET / POST `/rules` | Danh sách đang không archived / thêm rule (201) |
@@ -33,7 +33,7 @@ Thiếu key: non-final được ghi pending, không cộng; chỉ final có fina
 
 Event chỉ tác động RUNNING, đúng source của round và không có timestamp trước round start. Event ignored vẫn được ledger/dedup và tiêu thụ cumulative để không cộng bù sau resume/trận mới. Winner theo thứ tự commit, chỉ tăng wins một lần. `quantityDelta` là số quà mới, `brickDelta` là số gạch thực sau clamp, không phải coin. Status/reason giúp host kiểm tra applied/ignored/unmapped/pending/quarantined/duplicate qua API; UI hiển thị thuộc mốc 02.
 
-Không đổi provider khi RUNNING/PAUSED. Chọn tikfinity chỉ lưu chế độ, không tạo kết nối; mock endpoint sẽ bị chặn. Wins gắn source của từng round. `coinTotal` luôn null với mock; live chỉ có tổng khi mọi quantity đã có coinValue đáng tin từ normalized adapter nội bộ. Không tính doanh thu ước lượng ở mốc này.
+Không đổi provider khi RUNNING/PAUSED. Chọn tikfinity chỉ lưu chế độ, không tạo kết nối; mock endpoint sẽ bị chặn. Wins gắn source của từng round. `coinTotal` luôn null với mock; live chỉ có tổng khi mọi quantity đã có coinValue đáng tin từ normalized adapter nội bộ. Dự toán ròng theo tỷ lệ mặc định 115 VNĐ/xu thực nhận, tùy chỉnh qua settings.
 
 ## Ví dụ PowerShell offline
 
@@ -50,3 +50,9 @@ Invoke-RestMethod -Uri "$base/events?limit=10&source=mock"
 ```
 
 Ví dụ dùng sau khi đã kết thúc/dừng round cũ; gọi start khi đang RUNNING sẽ trả 409. Để reset bằng API phải chủ động gửi `{"confirm":true}`. Không tự xóa file DB để bắt đầu round mới.
+
+GET /audit trả từng object {sequence,timestamp,action,data}. Giới hạn visual: brickStepPx 20..80, cameraMs/singleDropMs 0..2000, comboStepMs 20..500, maxBatchMs 100..2000, maxVisibleBricksPerTeam 1..20, maxParticles 0..120; flags shake/background animation/gift legend luôn false. Config cũ được migration 2 chuẩn hóa có audit; lần ghi mới vượt ngưỡng trả 400.
+
+WS `/ws` gửi full `game.snapshot` gồm sessionId/revision/roundId/state/visual khi connect và khi revision thay đổi. Không gửi ledger/rules/private admin data. Client reconnect backoff 250 ms..5 giây, snapshot đầu mỗi connection snap và không replay; snapshot cùng session có revision cũ/trùng bị bỏ. Slow client buffer trên 64 KiB bị ngắt, heartbeat 30 giây; không queue event. Chỉ HTTP mutations thay state.
+
+Dự toán estimatedNetVnd = coinTotal × revenueVndPerCoin (mặc định 115 VNĐ/xu thực nhận sau chiết khấu, không trừ thêm 70%). Tỷ lệ chỉnh qua PATCH settings; mock hoặc thiếu coin coverage trả null.

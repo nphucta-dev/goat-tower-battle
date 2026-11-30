@@ -3,7 +3,7 @@ import { request } from 'node:http';
 import { once } from 'node:events';
 import test from 'node:test';
 import { WebSocket } from 'ws';
-import { bootstrapMessageSchema, bootstrapStatusSchema } from '@goat/shared';
+import { snapshotSchema, bootstrapStatusSchema } from '@goat/shared';
 import { startServer } from '../../apps/server/src/server.ts';
 
 test('HTTP and WebSocket bootstrap smoke with loopback and input guards', { timeout: 15_000 }, async (t) => {
@@ -45,8 +45,8 @@ test('HTTP and WebSocket bootstrap smoke with loopback and input guards', { time
     const socket = new WebSocket(baseUrl.replace('http:', 'ws:') + '/ws', { origin: baseUrl });
     t.after(() => socket.terminate());
     const [raw] = await once(socket, 'message');
-    const message = bootstrapMessageSchema.parse(JSON.parse(String(raw)) as unknown);
-    assert.equal(message.payload.providerConnected, false);
+    const message = snapshotSchema.parse(JSON.parse(String(raw)) as unknown);
+    assert.equal(message.state.status, 'IDLE');
     const closed = once(socket, 'close');
     socket.send('{"type":"round.start"}');
     const [code] = await closed;
