@@ -100,7 +100,7 @@ export class GameEngine {
     const patch = settingsPatchSchema.parse(input);
     return this.mutate(() => {
       const before = this.store.settings();
-      const next = settingsSchema.parse({ ...before, ...patch, visual: { ...before.visual, ...patch.visual } });
+      const next = settingsSchema.parse({ ...before, ...patch, visual: { ...before.visual, ...patch.visual }, audio: { ...before.audio, ...patch.audio } });
       const round = this.store.currentRound();
       if (next.provider !== before.provider && (round?.status === 'RUNNING' || round?.status === 'PAUSED')) {
         throw new CoreError(409, 'Stop the active round before changing provider mode.');

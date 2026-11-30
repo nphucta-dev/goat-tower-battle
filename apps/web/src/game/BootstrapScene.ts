@@ -13,7 +13,7 @@ export class BootstrapScene extends Phaser.Scene {
     this.add.text(540, 925, 'BOOTSTRAP 00', {
       fontFamily: 'Arial, sans-serif', fontSize: '32px', color: '#9cc9ef',
     }).setOrigin(0.5);
-    this.add.text(540, 1025, 'Placeholder · Chưa có giao diện game', {
+    this.add.text(540, 1025, 'WAITING TO START', {
       fontFamily: 'Arial, sans-serif', fontSize: '28px', color: '#b6c2d2',
     }).setOrigin(0.5);
     this.game.canvas.dataset['scene'] = 'bootstrap';

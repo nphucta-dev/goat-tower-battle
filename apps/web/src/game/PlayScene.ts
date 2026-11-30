@@ -121,14 +121,13 @@ export class PlayScene extends Phaser.Scene {
       this.add.image(x, 805, 'art-hud', wing).setDisplaySize(480, 105);
       this.label(x, 808, team === 'messi' ? 'MESSI' : 'RONALDO', 36).setFontStyle('bold italic');
       this.add.image(x, 1640, 'art-hud', wing).setDisplaySize(480, 115);
-      this.label(x - 152, 1642, 'BRICKS', 22, '#dceaff').setFontStyle('bold italic');
-      this.scoreTexts[team] = this.label(x + 35, 1642, '0', 52, team === 'messi' ? '#5ce8ff' : '#ff6f8b').setFontStyle('bold');
+      this.label(x - 82, 1642, 'BRICKS', 22, '#dceaff').setFontStyle('bold italic');
+      this.scoreTexts[team] = this.label(x + 36, 1642, '0', 52, team === 'messi' ? '#5ce8ff' : '#ff6f8b').setFontStyle('bold');
       this.winTexts[team] = this.label(x, 238, 'WINS 0', 24);
     }
     this.targetText = this.label(540, 238, 'TARGET --', 22, '#f3dfb0');
     this.statusText = this.label(540, 1730, 'WAITING FOR SERVER', 24, '#e2edfa');
     this.resultText = this.label(540, 1790, '', 30, '#ffd486');
-    this.label(540, 1870, '03B · MOCK / LOCAL PREVIEW', 20, '#f4d49a');
   }
   clearEffects() {
     this.effects?.clear();
@@ -164,8 +163,9 @@ export class PlayScene extends Phaser.Scene {
       const score = round?.bricks[team] ?? 0;
       const changed = lane.score !== score;
       lane.score = score;
-      this.scoreTexts[team]?.setText(score.toLocaleString('vi-VN'));
-      this.winTexts[team]?.setText(`THẮNG ${snapshot.state.wins[team].toLocaleString('vi-VN')}`);
+      const text = this.scoreTexts[team]!; text.setText(score.toLocaleString('en-US')).setFontSize(52); text.setFontSize(Math.min(52, 52 * 170 / Math.max(1, text.width))); text.setOrigin(0, .5).setX(team === 'messi' ? 278 : 818);
+      this.game.canvas.dataset[`${team}ScoreWidth`] = String(text.width);
+      this.winTexts[team]?.setText(`WINS ${snapshot.state.wins[team].toLocaleString('en-US')}`);
       if (!changed && !reset) continue;
       lane.tween?.stop();
       lane.buildTween?.stop();
@@ -211,13 +211,13 @@ export class PlayScene extends Phaser.Scene {
         });
       }
     }
-    this.targetText.setText(`MỤC TIÊU ${round?.targetBricks.toLocaleString('vi-VN') ?? '—'}`);
-    this.statusText.setText(`${snapshot.state.source === 'mock' ? 'MOCK • DỮ LIỆU THỬ' : 'TIKFINITY • CHƯA XÁC MINH LIVE'} • ${snapshot.state.status}`);
-    this.resultText.setText(round?.winner ? `${round.winner === 'messi' ? 'MESSI' : 'RONALDO'} THẮNG` : '');
+    this.targetText.setText(`TARGET ${round?.targetBricks.toLocaleString('en-US') ?? '—'}`);
+    this.statusText.setText(`${snapshot.state.source === 'mock' ? 'TEST MODE • ' : ''}${{ IDLE: 'WAITING TO START', RUNNING: 'BATTLE IN PROGRESS', PAUSED: 'PAUSED', STOPPED: 'STOPPED', FINISHED: 'BATTLE FINISHED' }[snapshot.state.status]}`);
+    this.resultText.setText(round?.winner ? `${round.winner.toUpperCase()} WINS!` : '');
     this.game.canvas.dataset['revision'] = String(snapshot.revision);
     this.game.canvas.dataset['roundId'] = snapshot.roundId ?? '';
     this.game.canvas.dataset['status'] = snapshot.state.status;
-    this.game.canvas.setAttribute('aria-label', `GOAT Tower Battle, 03B animation preview. ${snapshot.state.source}. ${snapshot.state.status}. Messi ${round?.bricks.messi ?? 0} gạch, ${snapshot.state.wins.messi} trận thắng. Ronaldo ${round?.bricks.ronaldo ?? 0} gạch, ${snapshot.state.wins.ronaldo} trận thắng. Mục tiêu ${round?.targetBricks ?? 'chưa có'}.`);
+    this.game.canvas.setAttribute('aria-label', `GOAT Tower Battle. ${this.statusText.text}. Messi ${round?.bricks.messi.toLocaleString('en-US') ?? 0} BRICKS, ${snapshot.state.wins.messi} WINS. Ronaldo ${round?.bricks.ronaldo.toLocaleString('en-US') ?? 0} BRICKS, ${snapshot.state.wins.ronaldo} WINS. TARGET ${round?.targetBricks.toLocaleString('en-US') ?? 'not set'}.`);
     this.update();
   }
 

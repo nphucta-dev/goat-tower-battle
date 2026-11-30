@@ -94,7 +94,7 @@ export async function startServer({ port = 3001, dev = false, serveWeb = true,
   const snapshot = () => {
     const state = engine.state();
     return JSON.stringify(snapshotSchema.parse({ type: 'game.snapshot', sessionId: state.sessionId,
-      revision: state.revision, roundId: state.roundId, state, visual: store.settings().visual }));
+      revision: state.revision, roundId: state.roundId, state, visual: store.settings().visual, audio: store.settings().audio }));
   };
   let publishedRevision = -1;
   notify = () => {

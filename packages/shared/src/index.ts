@@ -16,7 +16,10 @@ export const giftRuleSchema = z.strictObject({
   order: z.number().int().nonnegative(),
 });
 
+export const audioSchema = z.strictObject({ master: z.number().min(0).max(100).default(70), sfx: z.number().min(0).max(100).default(70), muted: z.boolean().default(false), victory: z.boolean().default(true) });
+export type AudioSettings = z.infer<typeof audioSchema>;
 const defaultsObjectSchema = z.strictObject({
+  audio: audioSchema.default({ master: 70, sfx: 70, muted: false, victory: true }),
   targetBricks: z.number().int().min(1).max(1_000_000),
   initialBricks: z.number().int().nonnegative(),
   autoNext: z.boolean(),
@@ -69,6 +72,7 @@ export const settingsSchema = defaultsObjectSchema.omit({ rules: true }).refine(
   message: 'initialBricks must be less than targetBricks', path: ['initialBricks'],
 });
 export const settingsPatchSchema = defaultsObjectSchema.omit({ rules: true }).partial().extend({
+  audio: z.strictObject({ master: z.number().min(0).max(100).optional(), sfx: z.number().min(0).max(100).optional(), muted: z.boolean().optional(), victory: z.boolean().optional() }).optional(),
   visual: defaultsObjectSchema.shape.visual.partial().optional(),
   revenueVndPerCoin: z.number().min(0).max(1_000_000).optional(),
 });
@@ -139,6 +143,7 @@ export const snapshotSchema = z.strictObject({
     wins: z.strictObject({ messi: z.number().int().nonnegative(), ronaldo: z.number().int().nonnegative() }),
   }),
   visual: defaultsObjectSchema.shape.visual,
+  audio: defaultsObjectSchema.shape.audio,
 }).refine((value) => value.roundId === value.state.roundId && value.roundId === (value.state.round?.id ?? null)
   && value.sessionId === value.state.sessionId && value.revision === value.state.revision, 'Snapshot identity mismatch');
 export type GameSnapshot = z.infer<typeof snapshotSchema>;

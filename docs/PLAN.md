@@ -5,6 +5,7 @@
 - [ ] 03 Visual: separated assets, approved UI, single/combo/break/victory animations, no shake/no animated background/no gift strip; screenshots/video + owner review.
   - [x] 03A: chủ dự án xác nhận nghiệm thu bố cục trong yêu cầu tiếp tục từ `b079123` (2026-11-30). Sáu asset rời; nguồn/quyền thương mại vẫn chưa xác minh độc lập. QA03A giữ nguyên tại docs/qa/03a-visual.
   - [ ] 03B: đã triển khai single/combo/super, crack/shards, cúp/confetti; metadata sau commit, pool40brick+2drop+120particle, batch≤2s. Lint/typecheck/build,39 unit/integration và7 Edge E2E đạt;5 video effect + ảnh1080/mobile tại docs/qa/03b-animation. **Chờ chủ dự án review animation**, chưa làm03C/audio hoặc TikFinity.
+  - [ ] 03C: đã triển khai English game/overlay + en-US/ARIA/lang, HUD co font và6SFX tự tổng hợp, audio config lưuSQLite/độc quyềntab. Lint/typecheck/build,41 unit/integration và8 Edge E2E đạt; QA tại docs/qa/03c-final. **Chờ owner nghiệm thu nghe/nhìn**, chưa làm04.
 - [ ] 04 TikFinity: provider + fixtures + mapping; test offline/reconnect, record live unknowns.
 - [ ] 05 Release: regression, performance/soak, OBS local source, Windows readme; report results.
 - [ ] 06 Live smoke: real authorized LIVE if available, verify connector, audio and display; otherwise mark blocked.

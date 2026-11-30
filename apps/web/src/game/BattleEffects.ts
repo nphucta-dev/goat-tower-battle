@@ -98,9 +98,11 @@ export class BattleEffects {
     if (accent.badgeUntil <= now || accent.kind !== kind) { accent.total = 0; accent.batchStart = now; }
     accent.total += Math.abs(event.brickDelta); accent.kind = kind;
     accent.badgeUntil = Math.min(now + 1100, accent.batchStart + this.batchMs);
-    const prefix = kind === 'break' ? `${event.actorTeam.toUpperCase()} → ${event.targetTeam.toUpperCase()}\nPHÁ`
-      : kind === 'super' ? 'SIÊU XÂY' : kind === 'combo' ? 'COMBO' : 'XÂY';
-    accent.badge.setText(`${prefix} ${event.action === 'break' ? '−' : '+'}${accent.total.toLocaleString('vi-VN')} GẠCH`).setVisible(true);
+    const prefix = kind === 'break' ? `${event.actorTeam.toUpperCase()} → ${event.targetTeam.toUpperCase()}\nATTACK`
+      : kind === 'super' ? 'SUPER BUILD' : kind === 'combo' ? 'COMBO' : 'BUILD';
+    accent.badge.setText(`${prefix} ${event.action === 'break' ? '−' : '+'}${accent.total.toLocaleString('en-US')} BRICKS`).setVisible(true);
+    accent.badge.setFontSize(30); accent.badge.setFontSize(Math.min(30, 30 * 450 / Math.max(1, accent.badge.width)));
+    this.scene.game.canvas.dataset[`${event.targetTeam}BadgeWidth`] = String(accent.badge.width);
     if (kind === 'break') {
       accent.crackUntil = Math.min(now + 220, accent.batchStart + this.batchMs);
       this.emit(event.targetTeam, 'fx-shard', event.effectKey === 'break_large' ? 24 : 14, 80);
@@ -145,7 +147,7 @@ export class BattleEffects {
   private victory(team: Team) {
     this.victoryStart = this.scene.time.now;
     this.victoryUntil = this.victoryStart + this.batchMs;
-    (this.trophy.list[2] as Phaser.GameObjects.Text).setText(`${team.toUpperCase()} CHIẾN THẮNG`);
+    (this.trophy.list[2] as Phaser.GameObjects.Text).setText(`${team.toUpperCase()} WINS!`);
     this.trophy.setVisible(true).setAlpha(1);
     for (const accent of Object.values(this.accents)) { accent.badgeUntil = 0; accent.badge.setVisible(false); }
     this.emit(null, 'fx-confetti', 60);

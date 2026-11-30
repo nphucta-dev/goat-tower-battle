@@ -49,8 +49,8 @@ test('bottom glass rests on its own pedestal while building and breaking', async
   await expect(canvas).toHaveAttribute('data-messi-score', '3');
   await expect(canvas).toHaveAttribute('data-animating', 'false');
   await sample('three bricks after break across rebase');
-  await mkdir('docs/qa/03b-animation', { recursive: true });
-  await page.screenshot({ path: 'docs/qa/03b-animation/pedestal-after-break-1080x1920.png' });
+  await mkdir('docs/qa/03c-final', { recursive: true });
+  await page.screenshot({ path: 'docs/qa/03c-final/pedestal-after-break-1080x1920.png' });
   for (const initialBricks of [1, 10, 0]) {
     await api('/round/reset', { confirm: true });
     await api('/settings', { initialBricks }, 'PATCH');
@@ -66,9 +66,9 @@ test('bottom glass rests on its own pedestal while building and breaking', async
       await expect(canvas).toHaveAttribute('data-messi-visible-bricks', '0');
       await expect(canvas).toHaveAttribute('data-messi-pedestal-contact-y', '1260');
     }
-    await page.screenshot({ path: `docs/qa/03b-animation/pedestal-${initialBricks}-bricks-1080x1920.png` });
+    await page.screenshot({ path: `docs/qa/03c-final/pedestal-${initialBricks}-bricks-1080x1920.png` });
   }
-  await writeFile('docs/qa/03b-animation/pedestal-contact.json', JSON.stringify(samples, null, 2));
+  await writeFile('docs/qa/03c-final/pedestal-contact.json', JSON.stringify(samples, null, 2));
 });
 
 test('03A six separate assets; proportional static characters and two portrait screenshots', async ({ page, request }) => {
@@ -107,11 +107,11 @@ test('03A six separate assets; proportional static characters and two portrait s
     expect(character.scaleX).toBe(character.scaleY);
     expect(character.flipX).toBe(false);
   }
-  await mkdir('docs/qa/03b-animation', { recursive: true });
-  await page.screenshot({ path: 'docs/qa/03b-animation/overlay-1080x1920.png' });
+  await mkdir('docs/qa/03c-final', { recursive: true });
+  await page.screenshot({ path: 'docs/qa/03c-final/overlay-1080x1920.png' });
   await page.setViewportSize({ width: 390, height: 693 });
   await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
-  await page.screenshot({ path: 'docs/qa/03b-animation/overlay-390x693.png' });
+  await page.screenshot({ path: 'docs/qa/03c-final/overlay-390x693.png' });
   expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThanOrEqual(693);
   await page.setViewportSize({ width: 1080, height: 1920 });
   const header = await page.screenshot({ clip: { x: 0, y: 0, width: 1080, height: 860 } });

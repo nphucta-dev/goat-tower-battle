@@ -1,4 +1,15 @@
 # Art direction, asset và animation
+
+## 03C — giao diện và âm thanh
+
+Game/overlay dùng tiếng Anh, en-US (1,000,000), document lang=en; admin vẫn tiếng Việt/lang=vi. WINS/TARGET/BRICKS/BUILD/COMBO/SUPER BUILD/ATTACK và thông báo thắng/trạng thái đều dịch ở presentation, không đổi enum backend. Bỏ footer milestone/mock preview; nguồn mock luôn hiện TEST MODE.
+
+BRICKS đặt tại tâm lane−82, số bắt đầu lane+8 (x278/818), cùng baseline1642; font52 tự thu theo bề rộng đo thực170px, giữ khoảng cách với label/laurel. Badge effect tối đa450px/lane, tự thu font. Phải kiểm ảnh0/1/999/10,000/100,000/1,000,000 ở1080×1920 và390×693. Bệ/camera/asset chibi không đổi so03B.
+
+Sáu SFX tự tổng hợp bằng Web Audio: kính đặt, nhịp xây3 hit, siêu xây thấp/mạnh, nứt nhẹ, vỡ mạnh, arpeggio thắng ngắn. Không nhạc nền hoặc asset âm thanh tải ngoài. Master×SFX theo gain bình phương, mute ở0, compressor, tối đa4voices, cooldown80ms, không queue quà. Phát theo soundKey của committed presentation và victory; reset/disconnect dừng voice, reconnect không replay.
+
+Audio cần người dùng bấm ENABLE AUDIO trên127.0.0.1. Một Web Lock theo origin/profile giữ quyền phát cho một tab; preview admin cũng cần quyền đó. Không giả định lock chia sẻ giữa Edge/OBS hoặc browser profile khác: chỉ kích hoạt một nơi phát. Chưa đo LUFS/true peak hoặc nghiệm thu nghe bằng loa/OBS thực. 03C vẫn cần chủ dự án duyệt nghe/nhìn; quyền asset hình ảnh chưa được xác minh thương mại.
+
 Ảnh chuẩn references/approved-ui.png (941x1672, gần 9:16); scale giữ tỷ lệ. Không dùng ảnh hoàn chỉnh làm background vì đã chứa chữ, gạch, số, gift strip. Bỏ bảng quà đáy, không giả logo TikTok hoặc số người xem. Chibi M10/CR7 quay vào nhau, tĩnh; sân vận động neon xanh/đỏ tĩnh. Không rung, không parallax nền, không animate người/đám đông. Giữ màu, ánh sáng, đối xứng, góc nhìn gần. Asset tách lớp cần tạo: stadium background không chữ/nhân vật/gạch; chibi trái/phải trong suốt; hai khối kính cùng geometry; pedestal, HUD frames, effect textures/sound. Tạo asset độc lập có provenance; không lấy hình từ repo tham chiếu, không tự nhận có quyền thương mại với likeness/logo. Nếu chưa có công cụ image generation thì dùng placeholder rõ ràng, lập danh sách asset còn thiếu, không tuyên bố đạt visual gate. Kiểm tra quyền hình ảnh người nổi tiếng trước khi phát/kinh doanh; ảnh AI không tự cấp quyền.
 ## Bố cục chuẩn 1080x1920 (tọa độ đề xuất)
 - 0..190: headline hai phe, VS, tỷ số/target. 190..780: chibi tĩnh và nameplates. 780..1570: hai viewport 540px rộng, HUD không che camera. 1570..1710: số gạch to, tương phản cao. 1710..1920: khoảng an toàn cho TikTok UI, không gift bar. Kiểm tra vùng bị app che bằng thử live, không coi đây là safe zone chính thức.

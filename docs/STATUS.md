@@ -1,5 +1,41 @@
 # Trạng thái dự án
 
+## 2026-11-30 — 03C Audio/UI: triển khai và kiểm thử; chờ chủ dự án nghiệm thu nghe/nhìn
+
+Baseline `9392aaa`. Game/overlay chuyển sang tiếng Anh, admin giữ tiếng Việt; không tự coi mốc Visual Acceptance là chủ dự án đã duyệt hình/âm thanh. Không triển khai04 TikFinity, không commit/push. Quyền thương mại/likeness/logo của asset hình ảnh vẫn chưa xác minh; không đổi sáu PNG hoặc Phaser3.90.0.
+
+### Đã làm
+
+- PlayScene/BattleEffects/GamePage/main: WINS/TARGET/BRICKS/BUILD/COMBO/SUPER BUILD/ATTACK, winner/status/ARIA/navigation/connection đều English, số en-US. `document.lang` en trên game/overlay, vi trên admin; title không Bootstrap. Bỏ footer03B MOCK/LOCAL PREVIEW; mock vẫn hiển thị TEST MODE. Không đổi enum/state/gameplay để dịch.
+- BRICKS nằm trong khung, tâm label−82px so lane; số bắt đầu x278/818, cùng baseline/font52, tự thu theo chiều rộng đo thực170px. Badge combo/attack tự thu theo450px/lane. QA các giá trị0/1/999/10,000/100,000/1,000,000, cả hai frame; có ảnh Ronaldo1,000,000 và attack−999,999. Đã mở ảnh desktop/mobile để kiểm tra, không chỉ tính tọa độ.
+- `audio.ts`:6 SFX tự tổng hợp sine partial/noise/envelope, seed cố định, không sample hoặc nhạc tải ngoài. build_single kính đặt, combo3hit, super thấp/mạnh, break_small/large noise khác mức, victory arpeggio4note. Gọi theo soundKey của presentation đã qua gate sau commit; winner gọi victory nếu bật. Không audio từ snapshot; reset/disconnect dừng voice, reconnect không replay.
+- Master/SFX gain bình phương, mute, victory toggle; tối đa4voice, cooldown80ms, không queue, có compressor. Waveform source peak đo cao nhất khoảng0,213; đây là sample peak, không đo LUFS/truepeak/mastering hoặc loa thực.
+- Dashboard thêm AudioPanel tiếng Việt: Master/SFX0–100%, Mute, victory, nghe thử6key, Lưu âm thanh và Dừng nghe thử. `settings.audio` lưu trong SQLite JSON hiện có, default cho config cũ; PATCH gộp theo field không reset slider khác; export/import gồm audio. Snapshot bổ sung audio để điều khiển tab phát, không dùng thêm backend làm nguồn điểm hoặc đổi luật/DB schema.
+- User bấm ENABLE AUDIO để resume AudioContext; hiển thị blocked/unavailable/another-tab/enabled. Web Lock độc quyền cùng origin/profile, cả preview admin dùng chung. Chỉ bật audio tại127.0.0.1 để tránh localhost thành origin khác. Đóng/rời tab hoặc Dừng nghe thử admin để nhả quyền. Không tự phát ở admin/game/overlay đồng thời.
+
+### File / kiểm chứng
+
+Mới: `apps/web/src/audio.ts`, `pages/AudioPanel.tsx`, `tests/unit/audio.test.ts`, `tests/e2e/final.spec.ts`, `docs/qa/03c-final/`.
+Sửa: PlayScene/BattleEffects/BootstrapScene (text cũ không dùng), GamePage/AdminPage/main/index.html; shared audio schema, engine merge audio settings và server snapshot; E2E chuyển output sang03C, giữ nguyên QA03A/03B. Cập nhật STATUS/PLAN/ART/SOURCES/README/API. Không cài dependency hoặc đổi lockfile/asset nhân vật.
+
+| Lệnh | Kết quả thực tế |
+| --- | --- |
+| `npm.cmd run lint` | Exit0 |
+| `npm.cmd run typecheck` | Exit0 |
+| `npm.cmd test` | Exit0, **41/41** unit/smoke/integration |
+| `npm.cmd run test:e2e` | Exit0, build + **8/8** Edge production |
+| `node --test tests/unit/audio.test.ts` | Exit0,2/2 waveform và SQLite reopen/partial PATCH |
+| `node node_modules/@playwright/test/cli.js test tests/e2e/final.spec.ts` | Exit0,1/1 sau bổ sung kiểm Master0/SFX0, capture lại ảnh không footer |
+| `git diff --check` | Exit0; nhắc line ending Windows |
+
+Bài QA mới kiểm lang/ARIA/số, six-size HUD, soundKey tương ứng, audio lock giữa2tab, mute, reconnect không tăng số lần phát; cap4voice. Bộ hồi quy vẫn kiểm single/combo/super/break/victory, reset/auto-next, hai phe đồng thời, burst10.000, state sync/dedup, camera/bệ và CRUD. Kiểm source game không còn chuỗi tiếng Việt. Các lỗi sửa trong vòng test: fingerprint lấy mẫu quá sớm khiến single/combo trùng ở hit đầu (đổi so waveform đầy đủ); Zod defaults làm PATCH audio thiếu field reset volume/mute (schema PATCH không default); test particle220ms cần poll đủ nhanh để không bỏ lỡ thời gian sống; phát hiện footer còn khi xem screenshot và đã xóa.
+
+### QA và giới hạn nghiệm thu
+
+Thư mục `docs/qa/03c-final/`: `hud-*-1080.png`/`hud-*-390.png`, overlay1080/mobile, attack lớn, video `gameplay-with-audio.webm` (canvas+WebAudio destination audio track, không microphone), các regression clip/ảnh và README. Đã mở screenshot điểm lớn1080/390 và kiểm bề rộng runtime. Ảnh/video đều TEST MODE, không TikTok/OBS thật.
+
+**Chờ chủ dự án duyệt âm sắc/nhịp/loudness, khung HUD và visual cuối.** Web Locks không chia sẻ giữa browser profile hoặc OBS/Edge khác nhau: operator chỉ kích hoạt một nơi phát, không coi lock là lease toàn máy. Không có cam kết LUFS/truepeak hay nghe thử loa vật lý trong môi trường headless; cần kiểm OBS thực. Còn warning SQLite experimental/engine chunk lớn. Mute/volume phải Lưu âm thanh để áp dụng game; nghe thử admin giữ quyền tới khi dừng/rời trang. Không tự nghiệm thu quyền asset hoặc chuyển milestone04.
+
 ## 2026-11-30 — 03A được nghiệm thu bố cục; 03B hoàn thành triển khai và kiểm thử, chờ review animation
 
 Baseline `b079123`, working tree sạch khi bắt đầu. Chủ dự án xác nhận nghiệm thu **bố cục 03A** trong yêu cầu tiếp tục 03B. Đã cập nhật manifest/PLAN theo xác nhận này; **quyền thương mại, likeness/logo và nguồn cấp phép asset vẫn chưa xác minh độc lập**. Các mục phía dưới là lịch sử. Không triển khai 03C/audio hoặc TikFinity, không commit/push.

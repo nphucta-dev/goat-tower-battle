@@ -1,6 +1,8 @@
 # GOAT Tower Battle V1.0
 
-Milestone 03B: bố cục 03A đã được chủ dự án nghiệm thu; renderer có xây/combo/siêu xây, phá kính và cúp/confetti. Dashboard CRUD/mock, WebSocket snapshot và presentation sau commit, hai camera độc lập. Chưa triển khai 03C/audio hoặc connector thật; quyền thương mại asset chưa xác minh. Xem [STATUS](docs/STATUS.md), [PLAN](docs/PLAN.md), [API](docs/API.md) và [Database](docs/DATABASE.md).
+03C: game/overlay dùng tiếng Anh, admin tiếng Việt; HUD co font theo điểm, sáu SFX tự tổng hợp. Chạy như dưới, mở `/overlay` tại **127.0.0.1:3001**, bấm **ENABLE AUDIO** trong tab muốn phát. Chỉ một tab cùng origin/profile có quyền phát; đóng tab đó hoặc rời trang để nhả quyền. Không bật đồng thời Edge preview và OBS/profile khác. Dashboard có Master/SFX/Mute, victory toggle, nghe thử và lưu SQLite. Preview admin cần dừng bằng nút Dừng nghe thử để nhả quyền. QA mới: [03c-final](docs/qa/03c-final/README.md). Chưa nghiệm thu nghe/nhìn trên OBS thật; không triển khai TikFinity.
+
+Nền tảng 03B: bố cục 03A đã được chủ dự án nghiệm thu; renderer có xây/combo/siêu xây, phá kính và cúp/confetti. Dashboard CRUD/mock, WebSocket snapshot và presentation sau commit, hai camera độc lập. Chưa triển khai connector thật; quyền thương mại asset chưa xác minh. Xem [STATUS](docs/STATUS.md), [PLAN](docs/PLAN.md), [API](docs/API.md) và [Database](docs/DATABASE.md).
 
 ## Chạy trên Windows
 

@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test';
 
 test('03B effects, commit metadata, net-zero bursts, budgets and reconnect without replay', async ({ page, request, context }) => {
   test.setTimeout(120_000);
-  const dir = 'docs/qa/03b-animation';
+  const dir = 'docs/qa/03c-final';
   const base = 'http://127.0.0.1:3001';
   const api = async (path: string, data: unknown = {}, method = 'POST') => {
     const response = await request.fetch(`${base}/api${path}`, { method, headers: { Origin: base }, data });
@@ -162,7 +162,7 @@ test('03B effects, commit metadata, net-zero bursts, budgets and reconnect witho
   await start(998);
   await api('/mock/event', { ruleId: 'messi_1' });
   await expect(canvas).toHaveAttribute('data-animating', 'false');
-  await expect.poll(() => count('messi-particles')).toBeGreaterThan(0);
+  await expect.poll(() => count('messi-particles'), { intervals: [10, 20] }).toBeGreaterThan(0);
   await api('/mock/event', { ruleId: 'messi_1' });
   await expect(canvas).toHaveAttribute('data-messi-score', '1000');
   await expect.poll(() => count('messi-particle-min-y')).toBeGreaterThan(800);

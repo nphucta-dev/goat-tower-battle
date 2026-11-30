@@ -1,5 +1,7 @@
 # API milestone 03B — Playable và presentation
 
+03C bổ sung `settings.audio` và `game.snapshot.audio`: `{master:70,sfx:70,muted:false,victory:true}`. Master/SFX0..100, booleans strict. PATCH audio là partial, gộp theo field; export/import giữ audio, config cũ thiếu audio nhận default. Lưu trong settings JSON hiện có, không migration hoặc đổi enum/luật để dịch giao diện. Snapshot audio chỉ điều khiển gain/mute; SFX phát từ committed presentation đã qua revision gate, không phát từ snapshot.
+
 Base `http://127.0.0.1:3001/api`. Backend là nguồn state duy nhất; frontend gồm dashboard và renderer. Chưa có connector TikFinity thật hoặc API nhận event live bên ngoài.
 
 Mutations cần header `Origin: http://127.0.0.1:3001`; POST/PATCH cần `Content-Type: application/json`. Host và socket phải local theo Bootstrap. Body JSON tối đa 16 KiB, riêng import config 1 MiB; không chấp nhận compressed body. WS `/ws` read-only, payload 16 KiB/32 clients; protocol snapshot/reconnect mô tả cuối tài liệu. HTTP tối đa 128 socket connections, không có queue mutations async.

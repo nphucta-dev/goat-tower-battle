@@ -4,6 +4,7 @@ import { configImportSchema, giftRuleSchema, roundSchema, settingsSchema } from 
 import type { GiftRule, Round, Settings, Source } from '@goat/shared';
 import { useLiveState } from '../live.ts';
 import './admin.css';
+import { AudioPanel } from './AudioPanel';
 
 const effectKeys = ['build_single', 'build_combo', 'break_small', 'break_large', 'build_super'];
 const statusLabels = { IDLE: 'Chờ bắt đầu', RUNNING: 'Đang thi đấu', PAUSED: 'Tạm dừng', FINISHED: 'Đã có người thắng', STOPPED: 'Đã dừng' };
@@ -141,6 +142,7 @@ export function AdminPage() {
   const validQuantity = Number.isInteger(quantity) && quantity >= 1 && quantity <= 1_000_000;
 
   return <main className="admin dashboard">
+    <AudioPanel />
     <header className="dashboard-header"><div><h1>Điều khiển trận đấu</h1><p>GOAT Tower Battle · Milestone 03B — Animation · localhost</p></div><nav aria-label="Màn hình game"><a href="/game" target="_blank" rel="noreferrer">Mở game</a><a href="/overlay" target="_blank" rel="noreferrer">Mở overlay</a></nav></header>
     <div className="connection-strip"><span className={`connection-dot ${online ? 'online' : ''}`} aria-hidden="true" /><strong>{online ? 'Đã đồng bộ server' : connection === 'connecting' ? 'Đang kết nối server…' : 'Mất kết nối · đang thử lại…'}</strong><span>Nguồn: {state?.source === 'mock' ? 'MOCK · thử nghiệm' : state?.source === 'tikfinity' ? 'TikFinity · chưa có connector live' : 'Đang đọc…'}</span><span>Revision {snapshot?.revision ?? '—'}</span></div>
     <div className="feedback" aria-live="polite">{busy ? <p role="status">Đang gửi yêu cầu…</p> : notice && <p role="status">{notice}</p>}{error && <p className="error" role="alert">{error} <button type="button" onClick={() => { setError(''); dirty.current = true; }}>Thử tải dữ liệu lại</button></p>}</div>
