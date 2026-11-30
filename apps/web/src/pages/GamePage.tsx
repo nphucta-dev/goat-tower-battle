@@ -24,7 +24,7 @@ export default function GamePage({ overlay }: { overlay: boolean }) {
       scene: [play],
     });
     game.canvas.setAttribute('role', 'img');
-    game.canvas.setAttribute('aria-label', 'GOAT Tower Battle — hai tháp độc lập, hình ảnh placeholder mốc 02');
+    game.canvas.setAttribute('aria-label', 'GOAT Tower Battle — đang tải giao diện 03A, hai tháp độc lập');
     return () => { scene.current = null; appliedGeneration.current = -1; game.destroy(true); };
   }, []);
 

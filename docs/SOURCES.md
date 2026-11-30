@@ -56,3 +56,9 @@ Bốn PNG mới do built-in image_gen tạo theo brief owner; `approved-ui.png` 
 **Quyền sử dụng chưa được xác minh:** không đảm bảo quyền thương mại với reference, likeness/logo hoặc output AI. Asset hiện chờ owner review. Hai request chibi public figures bị tool từ chối, không có character asset được ship; owner cần cung cấp PNG và nguồn/quyền. Không lấy code/art từ repo khác; không dùng emoji hoặc khối hình học làm nhân vật chính thức.
 
 Skills đã dùng: create-game-assets/phaser-core local, source/revision/hash và Apache-2.0 trong skills-lock và mục00; system imagegen theo built-in mode; Impeccable local context/craft-floor theo art direction đã chốt. Không cài skill hoặc dependency mới; Pillow12.2.0 đã có trong môi trường dùng cho QA và normalize deterministic, không dùng để vẽ nhân vật/thay thế tool bị chặn. Không tạo âm thanh/animation nâng cao.
+
+## 03A — bổ sung nhân vật và sửa tiếp xúc bệ, 2026-11-30
+
+Chủ dự án cung cấp trực tiếp `apps/web/public/assets/03a/messi-chibi.png` và `ronaldo-chibi.png`. Cả hai PNG RGBA 1086×1448 có alpha thật; source bytes được giữ nguyên, không crop/vẽ lại/lật ảnh. Runtime chỉ thu nhỏ đồng nhất hai trục; Messi nhìn phải, Ronaldo nhìn trái ngay trong ảnh gốc. SHA256, alpha, kích thước, nguồn owner-supplied và ghi chú chất lượng được lưu trong manifest. Chưa có thông tin tác giả/công cụ tạo hoặc giấy phép; quyền likeness/logo/thương mại **chưa được xác minh độc lập**. Các ảnh generated của đợt trước và approved-ui không bị thay đổi.
+
+Đợt này dùng create-game-assets/phaser-core cho QA và tích hợp Phaser 3.90.0; systematic-debugging, TDD, verification-before-completion và requesting-code-review cục bộ cho lỗi tiếp xúc và review read-only. Nguồn/quyền skill xem các mục trước; không đóng gói nội dung skill vào game. Không tạo ảnh mới bằng imagegen, không thêm dependency. Contact sheet là ảnh kiểm tra QA bằng script Pillow có sẵn, không phải sửa asset nhân vật.

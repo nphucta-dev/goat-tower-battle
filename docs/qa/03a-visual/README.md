@@ -1,13 +1,17 @@
-# 03A — QA kỹ thuật của phần asset/layout chưa hoàn thành
+# QA 03A — nhân vật và tiếp xúc gạch–bệ
 
-Ngày2026-11-30, baseline ed08284. Có4asset riêng: stadium, glass, pedestal, hud. **Thiếu hai nhân vật Messi/Ronaldo**, image_gen trả moderation_blocked/public-figure. Không phải bản giao diện đạt approved-ui hoặc visual gate; nhãn thiếu PNG hiện rõ trong overlay. Đầu vào owner cần trong STATUS/PROMPTS.md.
+Ngày 2026-11-30. Build production local, Edge headless, dữ liệu MOCK, SQLite memory. Chưa nghiệm thu hình ảnh bởi chủ dự án; không có phiên OBS/TikTok thật.
 
-- `overlay-1080x1920.png`: overlay thật với initialBricks3 mỗi phe.
-- `overlay-390x693.png`: overlay sau mock Messi+10, score13/3; không overflow.
-- `contact-sheet.png`:4ảnh độc lập trên checkerboard QA, không phải runtime background.
-- `alpha-report.json`, `background-report.json`: alpha thật cho3sprite và nền1080×1920.
-- `production-*`, dashboard, burst, gameplay-demo/frame-sample: regression snapshot từ renderer hiện tại; `regression-*` là bản capture ở lần kiểm tra đầu. Các số đều từ server mock, không live.
+- `overlay-1080x1920.png`, `overlay-390x693.png`: cùng trạng thái 3/3 gạch, hai nhân vật tĩnh, đúng tỷ lệ, không overflow. Chụp từ trang `/overlay` thực tế bằng Playwright.
+- `pedestal-0-bricks-1080x1920.png`, `pedestal-1-bricks-1080x1920.png`, `pedestal-10-bricks-1080x1920.png`: kiểm tra bệ khi không có gạch, viên đầu đặt lên bệ và bệ rời viewport khi camera nâng theo tháp.
+- `pedestal-after-break-1080x1920.png`: xây Messi lên 10.003, phá về 3 qua mốc rebase; Ronaldo vẫn 3, camera/bệ riêng không di chuyển.
+- `pedestal-contact.json`: mẫu khoảng cách landmark đáy kính–mặt bệ trước/trong/sau xây và sau phá; ngưỡng test ≤0,5 px. Đo vị trí sprite, không phải pixel diff hình học bề mặt.
+- `character-report.json`, `characters-contact-sheet.png`: định dạng, alpha và preview hai PNG owner cung cấp. Manifest giữ nguồn/hash/quyền chưa xác minh. Viền sáng mảnh và crop chạm biên ảnh gốc được giữ nguyên.
+- Các ảnh dashboard/burst và `gameplay-demo.webm`, `frame-sample.json` do bộ regression Playable ghi lại trên renderer hiện tại; không phải animation mới của 03B. Frame sample ngắn headless không thay thế benchmark OBS hoặc soak test.
+- `contact-sheet.png`, `alpha-report.json`, `background-report.json`: kiểm tra bốn asset generated của đợt trước; `regression-*` giữ capture lịch sử đợt đầu. QA00/01/02 được giữ nguyên.
 
-Lint/typecheck/unit-integration35/35/build/E2E5/5 đã chạy đạt. Test mới kiểm loader4PNG riêng và pixel header tĩnh trước/sau build; camera independence/zoom, sync/reconnect/reset và pool40 vẫn qua regression. Đã mở ảnh và contact sheet. QA00/01/02 giữ nguyên; không claim visual final từ test kỹ thuật.
+Lệnh: `npm.cmd run lint`, `npm.cmd run typecheck`, `npm.cmd test` (35/35), `npm.cmd run test:e2e` (build + 6/6). Test `visual-assets.spec.ts` xác nhận tải đủ sáu texture, scale đồng nhất, header/chibi tĩnh và tiếp xúc bệ. Regression đã RED trên source cũ với sai lệch 39,8717 px tại 3 gạch trước khi sửa.
 
-Không có asset nhân vật gần giống/emoji/hình khối thay người chính thức; không tự cắt người từ toàn mockup hoặc lách moderation. Quyền dùng reference/AI/public figure chưa xác minh; owner duyệt source và quyền trước khi nghiệm thu/publish. Không triển khai03B hoặcTikFinity.
+Sau review, chạy riêng `visual-assets.spec.ts` đạt 2/2 với kiểm tra pixel viewport Ronaldo không đổi khi Messi xây. Capture desktop đợi hai animation frame sau snapshot để Phaser render đầy đủ texture/text trước khi lưu ảnh.
+
+Đối chiếu với `references/approved-ui.png` để chủ dự án nghiệm thu bố cục, không sử dụng ảnh reference nguyên khối trong runtime. 03B chưa triển khai.

@@ -1,0 +1,45 @@
+{
+  "ok": true,
+  "assets": [
+    {
+      "path": "apps/web/public/assets/03a/messi-chibi.png",
+      "format": "PNG",
+      "mode": "RGBA",
+      "width": 1086,
+      "height": 1448,
+      "bytes": 1924892,
+      "color_count": ">65535",
+      "has_alpha": true,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 635400,
+      "content_bounds": [
+        0,
+        0,
+        1078,
+        1448
+      ],
+      "problems": []
+    },
+    {
+      "path": "apps/web/public/assets/03a/ronaldo-chibi.png",
+      "format": "PNG",
+      "mode": "RGBA",
+      "width": 1086,
+      "height": 1448,
+      "bytes": 1771902,
+      "color_count": ">65535",
+      "has_alpha": true,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 695683,
+      "content_bounds": [
+        0,
+        0,
+        1073,
+        1448
+      ],
+      "problems": []
+    }
+  ]
+}

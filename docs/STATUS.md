@@ -1,5 +1,49 @@
 # Trạng thái dự án
 
+## 2026-11-30 — 03A: tích hợp đủ nhân vật, sửa tiếp xúc gạch–bệ; chờ nghiệm thu giao diện
+
+Tiếp nối HEAD `5411aa0` và hai PNG do chủ dự án cung cấp. **Đã triển khai phần kỹ thuật 03A, chờ chủ dự án nghiệm thu hình ảnh.** Blocker thiếu nhân vật trong báo cáo trước đã được giải quyết bằng asset owner cung cấp. Chưa triển khai 03B hoặc TikFinity; các mục cũ bên dưới là lịch sử.
+
+### Asset và bố cục
+
+- `messi-chibi.png` và `ronaldo-chibi.png` đều PNG RGBA **1086×1448**, kiểm tra decode/PNG integrity thành công. Alpha có cả 0 và 255; lần lượt 635.400 và 695.683 pixel trong suốt hoàn toàn. Không có nền checkerboard giả. Báo cáo tại `docs/qa/03a-visual/character-report.json`; đã mở hai ảnh gốc và contact sheet.
+- Hai ảnh có độ chi tiết tốt ở kích thước hiển thị, style/ánh sáng phù hợp nền hiện tại. Messi nhìn phải, Ronaldo nhìn trái ngay từ source. Giữ nguyên bytes, không crop, tô lại hoặc lật; hash gốc ghi trong manifest. Có viền sáng mảnh ở một số mép tay, tóc/đùi chạm mép canvas gốc; giữ nguyên để chủ dự án đánh giá, không tự sửa art direction.
+- PlayScene preload đủ 6 asset riêng. Bỏ các dòng chữ placeholder nhân vật; mỗi chibi hiển thị **352,5×470**, tâm x270/810, cùng đáy y722, dùng một hệ số scale cho cả hai trục. Background, chibi và HUD thuộc lớp cố định, không tween/parallax/shake. Nhãn chờ asset được đổi thành chờ nghiệm thu 03A; cập nhật ARIA cả lúc tải và sau snapshot.
+- Nguồn nhân vật là owner-supplied; chưa có thông tin tác giả/công cụ tạo/giấy phép. Quyền likeness/logo/thương mại chưa xác minh độc lập. Manifest ghi `implementation_complete: true`, `owner_approved: false`, `complete: false` cho tới nghiệm thu; không còn trạng thái thiếu PNG.
+
+### Lỗi gạch–bệ
+
+Nguyên nhân: bệ vẽ ở camera HUD cố định nhưng gạch nằm trong camera cuộn; thêm sai lệch neo viên đầu và mép alpha khiến gạch hở/xuyên bệ tùy chiều cao. Regression Edge trên source cũ đo lệch **39,8717 px** tại 3 gạch (RED).
+
+Bệ nay thuộc world của đúng phe, vẽ trước gạch, cùng scroll và rebase; main camera và camera đối phương bỏ qua cả bệ lẫn gạch. Căn đáy phần kính thực vào mặt bệ, bù 5/81 chiều cao alpha ở đáy texture. Bệ ra khỏi viewport được cull, trở lại khi phá xuống; không còn bệ HUD cố định cắt ngang tháp cao. Giữ camera viewport x0/540, y780, 540×790, zoom1 và cơ chế tween hiện tại. Pool vẫn 20 gạch/phe, chỉ thêm hai ảnh nhân vật thay chữ; không tạo object theo số điểm.
+
+Regression mới kiểm tra 0/1/3/10 gạch, lúc xây, xây lên 10.003 rồi phá về 3 qua mốc rebase. Khoảng cách giữa hai landmark tiếp xúc bằng 0 trong các mẫu đã ghi, ngưỡng test 0,5 px; xem `pedestal-contact.json`. Đây là phép đo vị trí sprite, đi kèm kiểm tra ảnh thực, không phải tuyên bố mọi pixel của texture đều là hình học vật lý. Đã mở ảnh bệ 1/3/10 và overlay để kiểm tra trực quan.
+
+### File và kiểm chứng thực tế
+
+- Source: `apps/web/src/game/PlayScene.ts`, `apps/web/src/pages/GamePage.tsx` (ARIA).
+- Asset: hai PNG owner cung cấp và `apps/web/public/assets/03a/manifest.json`; nguồn/quyền bổ sung ở `docs/SOURCES.md`.
+- Test: `tests/e2e/visual-assets.spec.ts`; ảnh/report/video QA cập nhật riêng trong `docs/qa/03a-visual/`, không ghi đè bộ QA00/01/02.
+- Hồ sơ: STATUS, PLAN và `docs/qa/03a-visual/README.md`. Không thêm dependency hoặc đổi lockfile/Phaser **3.90.0**. Diff backend/shared/config rỗng; background stadium có hash không đổi. Không commit/push.
+
+| Lệnh | Kết quả |
+| --- | --- |
+| `asset_report.py` hai PNG `--expect-size 1086x1448 --require-alpha --json` | Exit0, cả hai đạt |
+| Pillow `verify()` + decode và SHA256 | Thành công; hai PNG gốc và stadium giữ nguyên |
+| `build_preview_sheet.py` hai PNG | Exit0, đã mở contact sheet |
+| `npm.cmd run lint` | Exit0 |
+| `npm.cmd run typecheck` | Exit0 |
+| `npm.cmd test` | Exit0, **35/35** unit/smoke/integration |
+| `npm.cmd run test:e2e` | Exit0, build production + **6/6** Edge E2E |
+| `node node_modules/@playwright/test/cli.js test tests/e2e/visual-assets.spec.ts` | **2/2** đạt sau khi bổ sung so sánh pixel viewport Ronaldo |
+| `git diff --check` | Exit0; chỉ nhắc chuyển line ending Windows |
+
+E2E xác nhận sáu texture trả 200, nhân vật cùng scaleX/scaleY và đúng tỷ lệ gốc; vùng header/chibi y0..780 và toàn viewport tháp Ronaldo giữ nguyên pixel sau Messi xây. Bộ regression hiện có tiếp tục xác nhận camera hai phe độc lập, build/break/burst 100/1.000/10.000, đa client/reconnect/reset, winner/auto-next và dashboard CRUD. Ảnh overlay chính ở cùng trạng thái **3/3 gạch MOCK**, kích thước **1080×1920** và **390×693**, không overflow ngang/dọc. Capture chờ hai animation frame sau snapshot để tránh chụp trước frame Phaser đầu tiên hoàn chỉnh. Review độc lập read-only không có finding Critical/Important.
+
+### Bàn giao
+
+Ảnh chính: `docs/qa/03a-visual/overlay-1080x1920.png` và `overlay-390x693.png`. Có thêm ảnh bệ 0/1/10 gạch và sau phá để đối chiếu. Còn warning SQLite experimental và engine chunk lớn như trước; chưa test OBS/TikTok thật. **Chờ chủ dự án nghiệm thu giao diện 03A, không chuyển sang 03B.** Nguồn/quyền asset chưa xác minh không được suy ra là đã có phép từ kết quả kiểm thử kỹ thuật.
+
 ## 2026-11-30 — 03A Visual Assets & Layout: triển khai một phần, chưa nghiệm thu
 
 Tiếp nối `ed08284` (02). **03A chưa hoàn thành**, không đánh dấu visual gate đạt: thiếu hai asset nhân vật. Công cụ built-in image_gen tạo được nền/kính/bệ/HUD nhưng request chibi Messi/Ronaldo bị HTTP400 `moderation_blocked`, category `public-figure` (request09a75630-2439-4227-97fa-d018afb9ab47). Không retry bằng danh tính gần giống, không dùng hình khối/emoji thay người rồi tuyên bố hoàn thành. Không tự chuyển sang CLI/API key hoặc công cụ khác để lách từ chối.

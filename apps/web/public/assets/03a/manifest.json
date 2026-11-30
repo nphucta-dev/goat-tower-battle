@@ -52,7 +52,11 @@
       "runtime": {
         "static": true,
         "tint": "cyan/ruby",
-        "pivot": "center-bottom"
+        "pivot": "center-bottom",
+        "bottom_alpha_padding": {
+          "pixels": 5,
+          "texture_height": 81
+        }
       }
     },
     {
@@ -78,7 +82,12 @@
       "runtime": {
         "static": true,
         "tint": "cyan/ruby",
-        "pivot": "center"
+        "pivot": "center",
+        "camera": "own lane world; shares scroll and rebase with glass",
+        "deck_contact_row": {
+          "row": 140,
+          "texture_height": 341
+        }
       }
     },
     {
@@ -109,23 +118,112 @@
     },
     {
       "id": "messi-chibi",
-      "file": null,
-      "expected_file": "messi-chibi.png",
-      "status": "missing: image tool rejected public-figure generation",
+      "file": "messi-chibi.png",
+      "status": "integrated; pending owner visual review",
       "facing": "right",
-      "technical_checks_passed": false,
-      "rights": "must be supplied/verified by owner"
+      "technical_checks_passed": true,
+      "rights": "unverified; owner supplied PNG, license/likeness/logo rights not independently verified",
+      "format": "PNG",
+      "size": [
+        1086,
+        1448
+      ],
+      "mode": "RGBA",
+      "bytes": 1924892,
+      "sha256": "9db8d276b7c7f908c9dda69d1131238ee9ebde29e7097d018b282e7aaf3f1b43",
+      "approval": "pending owner visual review",
+      "source": {
+        "kind": "owner-supplied",
+        "provided_date": "2026-11-30",
+        "original": "apps/web/public/assets/03a/messi-chibi.png",
+        "generator_or_artist": "not supplied; not independently verified"
+      },
+      "alpha": {
+        "min": 0,
+        "max": 255,
+        "transparent_pixels": 635400,
+        "partial_pixels": 937030,
+        "opaque_pixels": 98,
+        "bounds_alpha_gt_32": [
+          48,
+          0,
+          1053,
+          1448
+        ]
+      },
+      "quality_notes": "Detailed artwork at native size; slight bright edge fringe near hands and silhouette touches canvas edges. Source bytes preserved.",
+      "runtime": {
+        "static": true,
+        "pivot": "center-bottom",
+        "position": [
+          270,
+          722
+        ],
+        "fit_box": [
+          480,
+          470
+        ],
+        "preserve_aspect_ratio": true,
+        "flip_x": false,
+        "tint": "none"
+      }
     },
     {
       "id": "ronaldo-chibi",
-      "file": null,
-      "expected_file": "ronaldo-chibi.png",
-      "status": "missing: image tool rejected public-figure generation",
+      "file": "ronaldo-chibi.png",
+      "status": "integrated; pending owner visual review",
       "facing": "left",
-      "technical_checks_passed": false,
-      "rights": "must be supplied/verified by owner"
+      "technical_checks_passed": true,
+      "rights": "unverified; owner supplied PNG, license/likeness/logo rights not independently verified",
+      "format": "PNG",
+      "size": [
+        1086,
+        1448
+      ],
+      "mode": "RGBA",
+      "bytes": 1771902,
+      "sha256": "a485ca757c506040085efb7a83dc613c7cd35e628d90d2344ee8d86a54ecbd91",
+      "approval": "pending owner visual review",
+      "source": {
+        "kind": "owner-supplied",
+        "provided_date": "2026-11-30",
+        "original": "apps/web/public/assets/03a/ronaldo-chibi.png",
+        "generator_or_artist": "not supplied; not independently verified"
+      },
+      "alpha": {
+        "min": 0,
+        "max": 255,
+        "transparent_pixels": 695683,
+        "partial_pixels": 876619,
+        "opaque_pixels": 226,
+        "bounds_alpha_gt_32": [
+          48,
+          5,
+          1063,
+          1448
+        ]
+      },
+      "quality_notes": "Detailed artwork at native size; slight bright edge fringe near hands and silhouette touches canvas edges. Source bytes preserved.",
+      "runtime": {
+        "static": true,
+        "pivot": "center-bottom",
+        "position": [
+          810,
+          722
+        ],
+        "fit_box": [
+          480,
+          470
+        ],
+        "preserve_aspect_ratio": true,
+        "flip_x": false,
+        "tint": "none"
+      }
     }
   ],
-  "normalization": "Deterministic crop at alpha>32 bounds plus16px padding and Lanczos resize; original source PNGs preserved unmodified, including source metadata. No repainting or simulated alpha.",
-  "renderer_budget": "40 pooled glass images, fixed stage, same two lane cameras at zoom1; no advanced animation added."
+  "normalization": "Generated stadium/glass/pedestal/HUD: deterministic crop at alpha>32 bounds plus16px padding and Lanczos resize. Owner-supplied character PNGs are unchanged: no crop, repaint, flip or resample; uniform runtime scale only. Originals and source metadata preserved.",
+  "renderer_budget": "40 pooled glass images + 2 world pedestals; fixed stadium/characters/HUD; same two lane cameras at zoom1; no advanced animation added.",
+  "implementation_complete": true,
+  "owner_approved": false,
+  "status": "ready for owner visual review; 03B not started"
 }
