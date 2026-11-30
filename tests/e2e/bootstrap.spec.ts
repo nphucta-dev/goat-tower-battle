@@ -4,14 +4,15 @@ import { expect, test } from '@playwright/test';
 test('admin, Phaser game and overlay load locally without browser errors', async ({ page }) => {
   const errors: string[] = [];
   const mode = process.env['QA_DEV'] === '1' ? 'dev' : 'production';
-  const artifacts = 'docs/qa/02-playable';
+  const artifacts = 'docs/qa/03a-visual';
   page.on('pageerror', (error) => errors.push(error.message));
   page.on('console', (message) => {
     if (message.type() === 'error' || message.type() === 'warning') errors.push(message.text());
   });
   page.on('response', (response) => { if (response.status() >= 400) errors.push(`${response.status()} ${response.url()}`); });
   page.on('request', (request) => {
-    if (!request.url().startsWith('http://127.0.0.1:3001/') && !request.url().startsWith('data:')) {
+    if (!request.url().startsWith('http://127.0.0.1:3001/') && !request.url().startsWith('data:')
+      && !request.url().startsWith('blob:http://127.0.0.1:3001/')) {
       errors.push(`Non-local request: ${request.url()}`);
     }
   });

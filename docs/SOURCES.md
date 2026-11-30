@@ -48,3 +48,11 @@ Skill dùng: Superpowers `test-driven-development` (cache 7.0.2, MIT), `systemat
 Không thêm dependency hoặc asset bên ngoài. Placeholder chibi/background/glass là geometry/text do source mới tạo; không sao chép code/art từ repo tham chiếu, không dùng approved-ui làm runtime. QA WebM được quay local bằng canvas.captureStream/MediaRecorder của Edge, không có dữ liệu live/cá nhân.
 
 Skills: phaser-core và performance-optimization trong .agents/skills (upstream/hash/license Apache-2.0 ghi trong lock và mục00); Superpowers TDD/debug/verification, dispatching-parallel-agents cho dashboard/renderer độc lập và review read-only (MIT); Impeccable cục bộ cho Operate/craft-floor (không phân phối nội dung skill, license riêng bản local chưa xác minh). Không dùng skill/audio hoặc sản xuất official art. Tỷ lệ115VNĐ/xu là yêu cầu được chủ dự án xác minh trong prompt02, không suy ra từ tên quà/coin giả hoặc nguồn bên ngoài.
+
+## 03A — 2026-11-30, partial / chưa được duyệt
+
+Bốn PNG mới do built-in image_gen tạo theo brief owner; `approved-ui.png` chỉ làm tham chiếu style cho nền/HUD, không làm runtime composite. Glass/pedestal là asset nguyên khối mới, achromatic để tint hai phe. Raw sources, full prompts và generation filenames ở references/generated-03a; manifest/hashes/alpha/sizes ở apps/web/public/assets/03a/manifest.json. Normalization chỉ crop/resize; raw source giữ nguyên metadata, không coi derivative còn giữ chữ ký C2PA hợp lệ của original.
+
+**Quyền sử dụng chưa được xác minh:** không đảm bảo quyền thương mại với reference, likeness/logo hoặc output AI. Asset hiện chờ owner review. Hai request chibi public figures bị tool từ chối, không có character asset được ship; owner cần cung cấp PNG và nguồn/quyền. Không lấy code/art từ repo khác; không dùng emoji hoặc khối hình học làm nhân vật chính thức.
+
+Skills đã dùng: create-game-assets/phaser-core local, source/revision/hash và Apache-2.0 trong skills-lock và mục00; system imagegen theo built-in mode; Impeccable local context/craft-floor theo art direction đã chốt. Không cài skill hoặc dependency mới; Pillow12.2.0 đã có trong môi trường dùng cho QA và normalize deterministic, không dùng để vẽ nhân vật/thay thế tool bị chặn. Không tạo âm thanh/animation nâng cao.

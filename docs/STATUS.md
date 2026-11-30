@@ -1,5 +1,46 @@
 # Trạng thái dự án
 
+## 2026-11-30 — 03A Visual Assets & Layout: triển khai một phần, chưa nghiệm thu
+
+Tiếp nối `ed08284` (02). **03A chưa hoàn thành**, không đánh dấu visual gate đạt: thiếu hai asset nhân vật. Công cụ built-in image_gen tạo được nền/kính/bệ/HUD nhưng request chibi Messi/Ronaldo bị HTTP400 `moderation_blocked`, category `public-figure` (request09a75630-2439-4227-97fa-d018afb9ab47). Không retry bằng danh tính gần giống, không dùng hình khối/emoji thay người rồi tuyên bố hoàn thành. Không tự chuyển sang CLI/API key hoặc công cụ khác để lách từ chối.
+
+### Đã làm trong phần không bị chặn
+
+- Đọc AGENTS/ART/prompt03 và xem đủ approved-ui, build-storyboard, combo-storyboard, glass-reference. Chỉ 03A; không thêm animation nâng cao, audio hoặc TikFinity.
+- Tạo 4 ảnh độc lập bằng image_gen: sân vận động neon cyan/ruby không chữ/người/gạch/UI; một slab kính nguyên vẹn; bệ kim loại; khung HUD hai màu/crown/laurel không chữ. Source PNG gốc được giữ tại `references/generated-03a/`; derivatives runtime tại `apps/web/public/assets/03a/`.
+- Runtime: stadium1080×1920 RGB; glass640×81 RGBA; pedestal1024×341 RGBA; HUD1080×244 RGBA. Kính/bệ dùng chung geometry và tint cyan/ruby theo phe. PNG RGBA kiểm tra có alpha0 thật; không checkerboard giả. Crop/resize deterministic bằng Pillow12.2.0 có sẵn, giữ raw source/metadata và hash trong manifest; không vẽ lại hoặc giả alpha.
+- PlayScene preload 4 texture riêng; bỏ người hình khối của mốc02, để nhãn rõ hai chỗ thiếu PNG. Dựng header/VS, nameplates, bệ và số liệu từ server; bố trí phần tháp thấp hơn trong viewport, slab350×75 tại runtime. HUD/background tĩnh; không gift strip/TikTok logo/viewer giả. Pool40 brick, hai camera x0/540,y780,h790, zoom1, cơ chế scroll/rebase/tween/sync mốc02 giữ nguyên. Không đổi backend, gameplay, DB, shared contract hoặc config.
+- Nguồn, prompt nguyên văn, edit history, source/runtime SHA256 và quyền chưa xác minh được lưu tại `manifest.json` và `references/generated-03a/PROMPTS.md`. Không tuyên bố có quyền thương mại với likeness/logo/reference hoặc asset AI.
+
+### File
+
+Sửa `apps/web/src/game/PlayScene.ts`; các test E2E chuyển output sang thư mục03A để giữ bộ QA02 đã nghiệm thu. Thêm `tests/e2e/visual-assets.spec.ts`, `scripts/prepare-03a-assets.py`, `apps/web/public/assets/03a/{stadium,glass,pedestal,hud}.png`, `manifest.json`, `references/generated-03a/` (4 source + PROMPTS.md), `docs/qa/03a-visual/` (ảnh/report/contact sheet). Cập nhật STATUS/PLAN/SOURCES. Không thêm dependency/npm lock change; không commit/push.
+
+### Kiểm chứng thực tế
+
+| Lệnh | Kết quả |
+| --- | --- |
+| `python scripts/prepare-03a-assets.py` | Exit0, normalize4asset, nền1080×1920 |
+| `python .agents/skills/create-game-assets/scripts/asset_report.py ... --require-alpha --json` | Exit0,3RGBA có alpha thật; report alpha-report.json |
+| asset_report stadium `--expect-size 1080x1920 --json` | Exit0, background-report.json |
+| build_preview_sheet.py4asset | Exit0; đã mở contact-sheet.png |
+| `npm.cmd run lint` | Exit0 |
+| `npm.cmd run typecheck` | Exit0 |
+| `npm.cmd test` | Exit0,35/35 unit/smoke/integration |
+| `npm.cmd run test:e2e` | Exit0, build +5/5 Edge production E2E |
+
+Browser regression xác nhận loader lấy đúng4asset rời, camera hai phe độc lập, zoom/cull/pool/sync/reset/reconnect/winner/CRUD vẫn chạy. Test mới screenshot header trước/sau build giống hệt pixel (phần y0..780 tĩnh); chụp overlay thật1080×1920 và390×693, không overflow. Đã mở ảnh mobile/desktop và contact sheet. Ảnh desktop ở3/3 gạch, mobile ở13/3 sau event mock kiểm camera; không phải số giả live. Source/rights/character approval chưa đạt không bị suy ra từ test kỹ thuật pass.
+
+Lỗi xử lý: smoke allowlist ban đầu nhận nhầm `blob:http://127.0.0.1:3001/...` do Phaser decodePNG là request ngoài local; chỉ bổ sung đúng blob origin localhost, không nới server guard. Texture HUD có subframe khiến default frame bị đổi; chỉ rõ __BASE cho header sau khi xem ảnh. Bộ QA02 từng bị test ghi output, đã giữ ảnh mới riêng và phục hồi byte artifact gốc từ git show HEAD (không Git reset); các lần chạy sau chỉ ghi03A.
+
+### Blocker / đầu vào cần chủ dự án
+
+- `messi-chibi.png`: RGBA alpha thật, chibi Argentina10, đứng trái, nhìn phải/giơ nắm tay vào giữa.
+- `ronaldo-chibi.png`: RGBA alpha thật, chibi Portugal7, đứng phải, nhìn trái vào giữa.
+- Khuyến nghị cao>=768px, toàn bộ tóc/nắm tay nằm trong ảnh, crop nửa người/eo theo approved-ui; cùng style/ánh sáng, nhân vật tĩnh. Cần nguồn tạo/cấp phép và quyền sử dụng được owner xác nhận. Ảnh hiện có approved-ui là reference, không tự coi là asset runtime/cấp quyền thương mại.
+
+**Bước tiếp theo:** owner cung cấp2PNG đã duyệt, tích hợp vào các slot và chụp lại QA để owner đối chiếu approved-ui. Không đánh dấu03A/03 hoàn thành, không triển khai03B hoặc04. Còn cảnh báo SQLite experimental/Phaser chunk lớn như mốc02; chưa test OBS/TikTok thật. Bộ ảnh hiện tại chỉ thể hiện phần asset/layout đang làm, không phải giao diện đã tái hiện đầy đủ.
+
 ## 2026-11-30 — hoàn thành 02 Playable
 
 **Hiện tại: 00/01/02 hoàn thành triển khai và kiểm thử. Mốc tiếp theo 03 Visual chưa bắt đầu.** Tiếp nối source local commit `d027ebd` được chủ dự án review. Không commit/push; không nâng Phaser 3.90.0, không thêm dependency hay thay lockfile. Báo cáo mốc 00/01 bên dưới là lịch sử.

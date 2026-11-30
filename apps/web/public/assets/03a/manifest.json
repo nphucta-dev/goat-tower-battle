@@ -1,0 +1,131 @@
+{
+  "milestone": "03A",
+  "complete": false,
+  "date": "2026-11-30",
+  "assets": [
+    {
+      "id": "stadium",
+      "file": "stadium.png",
+      "size": [
+        1080,
+        1920
+      ],
+      "mode": "RGB",
+      "sha256": "41376b61ae56df5f1a4abaf5aa33477149a911880a9d53bf665d169d9a845f2e",
+      "source_sha256": "671d15a37cd29cfd757e177a6124eb63daf18ee0bc4fe3fd88650f56a760213a",
+      "source": {
+        "kind": "ai-generated",
+        "tool": "built-in image_gen.imagegen",
+        "generated_filename": "exec-4b582e0d-2919-4ad6-aad0-5362228e87ae.png",
+        "original": "references/generated-03a/stadium.png",
+        "prompt": "references/generated-03a/PROMPTS.md"
+      },
+      "technical_checks_passed": true,
+      "approval": "pending owner visual review",
+      "rights": "unverified; no commercial-rights warranty",
+      "runtime": {
+        "static": true,
+        "tint": "none",
+        "pivot": "center"
+      }
+    },
+    {
+      "id": "glass",
+      "file": "glass.png",
+      "size": [
+        640,
+        81
+      ],
+      "mode": "RGBA",
+      "sha256": "f845308c2cd0b88c1fff589e9505eff065b2060008d70bd23de336049593516d",
+      "source_sha256": "085ec47f07b866d08328794a8fc3be7dd7379d9aff5c165b28caa6b021ca7281",
+      "source": {
+        "kind": "ai-generated",
+        "tool": "built-in image_gen.imagegen",
+        "generated_filename": "exec-55269a6c-1f28-401b-b1d0-a9dbf578725a.png",
+        "original": "references/generated-03a/glass.png",
+        "prompt": "references/generated-03a/PROMPTS.md"
+      },
+      "technical_checks_passed": true,
+      "approval": "pending owner visual review",
+      "rights": "unverified; no commercial-rights warranty",
+      "runtime": {
+        "static": true,
+        "tint": "cyan/ruby",
+        "pivot": "center-bottom"
+      }
+    },
+    {
+      "id": "pedestal",
+      "file": "pedestal.png",
+      "size": [
+        1024,
+        341
+      ],
+      "mode": "RGBA",
+      "sha256": "cbae682600c3d97c669fb5c885d0c9ff86bd8a73dd4857c468b4e692c5a7d1ee",
+      "source_sha256": "32b98c7595e4e84f2cbd77c560d138052c6bfb5c29ec04efa93a252d89147fba",
+      "source": {
+        "kind": "ai-generated",
+        "tool": "built-in image_gen.imagegen",
+        "generated_filename": "exec-2a014560-5f2b-48dd-b176-f1b505b0278d.png",
+        "original": "references/generated-03a/pedestal.png",
+        "prompt": "references/generated-03a/PROMPTS.md"
+      },
+      "technical_checks_passed": true,
+      "approval": "pending owner visual review",
+      "rights": "unverified; no commercial-rights warranty",
+      "runtime": {
+        "static": true,
+        "tint": "cyan/ruby",
+        "pivot": "center"
+      }
+    },
+    {
+      "id": "hud",
+      "file": "hud.png",
+      "size": [
+        1080,
+        244
+      ],
+      "mode": "RGBA",
+      "sha256": "4691b3168847de413cb654e5a53910e6da4547e23c0ca3e59b18f5619419dfa5",
+      "source_sha256": "3e2767d57f347efdce889a9366d3dd1d9a603ad0afdfff2d47b53b682cfb73f4",
+      "source": {
+        "kind": "ai-generated",
+        "tool": "built-in image_gen.imagegen",
+        "generated_filename": "exec-5ae06033-8970-4f3b-9f67-d932dca405d4.png",
+        "original": "references/generated-03a/hud.png",
+        "prompt": "references/generated-03a/PROMPTS.md"
+      },
+      "technical_checks_passed": true,
+      "approval": "pending owner visual review",
+      "rights": "unverified; no commercial-rights warranty",
+      "runtime": {
+        "static": true,
+        "tint": "none",
+        "pivot": "center"
+      }
+    },
+    {
+      "id": "messi-chibi",
+      "file": null,
+      "expected_file": "messi-chibi.png",
+      "status": "missing: image tool rejected public-figure generation",
+      "facing": "right",
+      "technical_checks_passed": false,
+      "rights": "must be supplied/verified by owner"
+    },
+    {
+      "id": "ronaldo-chibi",
+      "file": null,
+      "expected_file": "ronaldo-chibi.png",
+      "status": "missing: image tool rejected public-figure generation",
+      "facing": "left",
+      "technical_checks_passed": false,
+      "rights": "must be supplied/verified by owner"
+    }
+  ],
+  "normalization": "Deterministic crop at alpha>32 bounds plus16px padding and Lanczos resize; original source PNGs preserved unmodified, including source metadata. No repainting or simulated alpha.",
+  "renderer_budget": "40 pooled glass images, fixed stage, same two lane cameras at zoom1; no advanced animation added."
+}

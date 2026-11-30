@@ -1,0 +1,25 @@
+﻿{
+  "ok": true,
+  "assets": [
+    {
+      "path": "apps/web/public/assets/03a/stadium.png",
+      "format": "PNG",
+      "mode": "RGB",
+      "width": 1080,
+      "height": 1920,
+      "bytes": 2288528,
+      "color_count": ">65535",
+      "has_alpha": false,
+      "alpha_min": 255,
+      "alpha_max": 255,
+      "transparent_pixels": 0,
+      "content_bounds": [
+        0,
+        0,
+        1080,
+        1920
+      ],
+      "problems": []
+    }
+  ]
+}

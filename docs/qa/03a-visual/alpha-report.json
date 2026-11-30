@@ -1,0 +1,65 @@
+﻿{
+  "ok": true,
+  "assets": [
+    {
+      "path": "apps/web/public/assets/03a/glass.png",
+      "format": "PNG",
+      "mode": "RGBA",
+      "width": 640,
+      "height": 81,
+      "bytes": 64956,
+      "color_count": 18424,
+      "has_alpha": true,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 8245,
+      "content_bounds": [
+        0,
+        0,
+        640,
+        81
+      ],
+      "problems": []
+    },
+    {
+      "path": "apps/web/public/assets/03a/pedestal.png",
+      "format": "PNG",
+      "mode": "RGBA",
+      "width": 1024,
+      "height": 341,
+      "bytes": 469960,
+      "color_count": 23478,
+      "has_alpha": true,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 76807,
+      "content_bounds": [
+        0,
+        5,
+        1024,
+        341
+      ],
+      "problems": []
+    },
+    {
+      "path": "apps/web/public/assets/03a/hud.png",
+      "format": "PNG",
+      "mode": "RGBA",
+      "width": 1080,
+      "height": 244,
+      "bytes": 272714,
+      "color_count": ">65535",
+      "has_alpha": true,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 86945,
+      "content_bounds": [
+        0,
+        0,
+        1080,
+        244
+      ],
+      "problems": []
+    }
+  ]
+}

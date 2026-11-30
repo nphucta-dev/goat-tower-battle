@@ -4,7 +4,7 @@ import type { GameSnapshot, Team } from '@goat/shared';
 const VIEWPORT_Y = 780;
 const VIEWPORT_HEIGHT = 790;
 const MAX_BRICKS = 20;
-const GROUND_Y = 270;
+const GROUND_Y = 550;
 const teams = ['messi', 'ronaldo'] as const;
 
 interface Lane {
@@ -32,15 +32,18 @@ export class PlayScene extends Phaser.Scene {
 
   constructor() { super('play'); }
 
+  preload() {
+    for (const key of ['stadium', 'glass', 'pedestal', 'hud']) this.load.image(`art-${key}`, `/assets/03a/${key}.png`);
+  }
+
   create() {
     this.drawFixedStage();
     const fixedObjects = [...this.children.list];
     for (const [index, team] of teams.entries()) {
-      this.makeBrickTexture(team, team === 'messi' ? 0x39dcff : 0xff4867);
       const camera = this.cameras.add(index * 540, VIEWPORT_Y, 540, VIEWPORT_HEIGHT, false, team);
       camera.setZoom(1).setScroll(0, 0).ignore(fixedObjects);
-      const bricks = Array.from({ length: MAX_BRICKS }, () => this.add.image(270, 0, `glass-${team}`)
-        .setOrigin(0.5, 1).setVisible(false));
+      const bricks = Array.from({ length: MAX_BRICKS }, () => this.add.image(270, 0, 'art-glass')
+        .setDisplaySize(350, 75).setTint(team === 'messi' ? 0x39dcff : 0xff4867).setOrigin(0.5, 1).setVisible(false));
       this.lanes[team] = { camera, bricks, score: 0, displayScore: 0, base: 0, batchUntil: 0, tween: null, buildTween: null };
       this.cameras.main.ignore(bricks);
     }
@@ -70,62 +73,34 @@ export class PlayScene extends Phaser.Scene {
   }
 
   private drawFixedStage() {
-    const stage = this.add.graphics();
-    stage.fillStyle(0x091221).fillRect(0, 0, 1080, 1920);
-    stage.fillStyle(0x102c3e).fillRect(0, 190, 540, 1380);
-    stage.fillStyle(0x321a30).fillRect(540, 190, 540, 1380);
-    // Original geometric placeholders; these are deliberately static, separate layers.
+    this.add.image(540, 960, 'art-stadium').setDisplaySize(1080, 1920);
+    const hud = this.textures.get('art-hud');
+    hud.add('left-wing', 0, 0, 65, 430, 165);
+    hud.add('right-wing', 0, 650, 65, 430, 165);
+    this.add.image(540, 126, 'art-hud', '__BASE').setDisplaySize(1030, 200);
+    this.label(270, 146, 'MESSI', 44, '#ffffff').setFontStyle('bold italic');
+    this.label(810, 146, 'RONALDO', 44, '#ffffff').setFontStyle('bold italic');
+    this.label(540, 146, 'VS', 42, '#ffda7d').setFontStyle('bold');
     for (const [index, team] of teams.entries()) {
-      const x = index * 540;
-      const color = team === 'messi' ? 0x39dcff : 0xff4867;
-      stage.lineStyle(3, color, 0.2);
-      for (let beam = 0; beam < 6; beam++) {
-        stage.lineBetween(x + 30 + beam * 90, 220, x + 270, 760);
-      }
-      stage.lineStyle(2, color, 0.35).strokeRect(x + 20, VIEWPORT_Y + 12, 500, VIEWPORT_HEIGHT - 24);
-      stage.fillStyle(0x081522, 0.8).fillRoundedRect(x + 70, 240, 400, 480, 28);
-      stage.fillStyle(0xd7b6a1).fillCircle(x + 270, 380, 63);
-      stage.fillStyle(color, 0.8).fillRoundedRect(x + 185, 450, 170, 160, 24);
-      this.label(x + 270, 530, team === 'messi' ? '10' : '7', 68, '#091221');
-      this.label(x + 270, 653, 'CHIBI PLACEHOLDER', 23, '#d6e2ef');
-      this.label(x + 270, 735, team === 'messi' ? 'MESSI' : 'RONALDO', 38, team === 'messi' ? '#69e6ff' : '#ff8ba0');
-      this.scoreTexts[team] = this.label(x + 270, 1620, '0', 72);
-      this.winTexts[team] = this.label(x + 270, 137, 'THẮNG 0', 27);
+      const x = 270 + index * 540;
+      const color = team === 'messi' ? 0x40dfff : 0xff4068;
+      const wing = team === 'messi' ? 'left-wing' : 'right-wing';
+      // Character generation was blocked; no geometric replacement is passed off as art.
+      this.label(x, 430, team === 'messi' ? 'MESSI' : 'RONALDO', 34, '#f4f7fb');
+      this.label(x, 480, 'CHỜ PNG CHIBI TÁCH NỀN', 21, '#c4d6e9');
+      this.add.image(x, 735, 'art-hud', wing).setDisplaySize(480, 105);
+      this.label(x, 738, team === 'messi' ? 'MESSI' : 'RONALDO', 36).setFontStyle('bold italic');
+      this.add.image(x, 1470, 'art-pedestal').setDisplaySize(485, 165).setTint(color);
+      this.add.image(x, 1640, 'art-hud', wing).setDisplaySize(480, 115);
+      this.label(x - 152, 1642, 'BRICKS', 22, '#dceaff').setFontStyle('bold italic');
+      this.scoreTexts[team] = this.label(x + 35, 1642, '0', 52, team === 'messi' ? '#5ce8ff' : '#ff6f8b').setFontStyle('bold');
+      this.winTexts[team] = this.label(x, 238, 'WINS 0', 24);
     }
-    stage.lineStyle(2, 0xc0d0df, 0.25).lineBetween(540, 210, 540, 1695);
-    this.label(270, 60, 'TEAM M10', 43, '#69e6ff');
-    this.label(810, 60, 'TEAM CR7', 43, '#ff8ba0');
-    this.label(540, 87, 'VS', 33, '#ffd486');
-    this.targetText = this.label(540, 180, 'MỤC TIÊU —', 24);
-    this.statusText = this.label(540, 1730, 'ĐANG CHỜ SNAPSHOT SERVER', 26, '#c0d0df');
-    this.resultText = this.label(540, 1800, '', 32, '#ffd486');
-    this.label(540, 1880, 'PLACEHOLDER • MỐC 02 • CHƯA DUYỆT MỸ THUẬT', 20, '#b6c2d2');
+    this.targetText = this.label(540, 238, 'TARGET --', 22, '#f3dfb0');
+    this.statusText = this.label(540, 1730, 'WAITING FOR SERVER', 24, '#e2edfa');
+    this.resultText = this.label(540, 1790, '', 30, '#ffd486');
+    this.label(540, 1870, '03A CHƯA HOÀN THÀNH · THIẾU ASSET NHÂN VẬT', 20, '#f4d49a');
   }
-
-  private makeBrickTexture(team: Team, color: number) {
-    if (this.textures.exists(`glass-${team}`)) return;
-    const glass = this.make.graphics({ x: 0, y: 0 });
-    // One shared 2.5D geometry, only the lane colour changes. Anchor: centre-bottom.
-    glass.fillStyle(color, 0.27).fillPoints([
-      { x: 1, y: 26 }, { x: 301, y: 26 }, { x: 301, y: 70 }, { x: 1, y: 70 },
-    ], true);
-    glass.fillStyle(color, 0.68).fillPoints([
-      { x: 1, y: 26 }, { x: 22, y: 1 }, { x: 322, y: 1 }, { x: 301, y: 26 },
-    ], true);
-    glass.fillStyle(color, 0.45).fillPoints([
-      { x: 301, y: 26 }, { x: 322, y: 1 }, { x: 322, y: 45 }, { x: 301, y: 70 },
-    ], true);
-    glass.lineStyle(2, color, 0.95).strokePoints([
-      { x: 1, y: 26 }, { x: 22, y: 1 }, { x: 322, y: 1 }, { x: 322, y: 45 },
-      { x: 301, y: 70 }, { x: 1, y: 70 }, { x: 1, y: 26 }, { x: 301, y: 26 },
-      { x: 322, y: 1 },
-    ], false);
-    glass.lineStyle(2, 0xffffff, 0.55).lineBetween(19, 35, 278, 35);
-    glass.fillStyle(0xffffff, 0.12).fillRect(18, 42, 50, 19);
-    glass.generateTexture(`glass-${team}`, 324, 72);
-    glass.destroy();
-  }
-
   applySnapshot(snapshot: GameSnapshot, snap: boolean) {
     const previous = this.latest;
     this.latest = snapshot;
@@ -194,7 +169,7 @@ export class PlayScene extends Phaser.Scene {
     this.game.canvas.dataset['revision'] = String(snapshot.revision);
     this.game.canvas.dataset['roundId'] = snapshot.roundId ?? '';
     this.game.canvas.dataset['status'] = snapshot.state.status;
-    this.game.canvas.setAttribute('aria-label', `GOAT Tower Battle, placeholder mốc 02. ${snapshot.state.source}. ${snapshot.state.status}. Messi ${round?.bricks.messi ?? 0} gạch, ${snapshot.state.wins.messi} trận thắng. Ronaldo ${round?.bricks.ronaldo ?? 0} gạch, ${snapshot.state.wins.ronaldo} trận thắng. Mục tiêu ${round?.targetBricks ?? 'chưa có'}.`);
+    this.game.canvas.setAttribute('aria-label', `GOAT Tower Battle, 03A chưa hoàn thành: thiếu PNG chibi. ${snapshot.state.source}. ${snapshot.state.status}. Messi ${round?.bricks.messi ?? 0} gạch, ${snapshot.state.wins.messi} trận thắng. Ronaldo ${round?.bricks.ronaldo ?? 0} gạch, ${snapshot.state.wins.ronaldo} trận thắng. Mục tiêu ${round?.targetBricks ?? 'chưa có'}.`);
     this.update();
   }
 
