@@ -38,7 +38,7 @@ export async function startServer({ port = 3001, dev = false, serveWeb = true,
   const mock = new MockProvider(engine);
   const sqliteVersion = String(store.db.prepare('SELECT sqlite_version() AS version').get()?.['version']);
   const status = bootstrapStatusSchema.parse({
-    application: 'goat-tower-battle', milestone: '02', status: 'ok',
+    application: 'goat-tower-battle', milestone: '03B', status: 'ok',
     nodeVersion: process.versions.node, sqliteVersion, providerConnected: false,
   });
 
@@ -106,6 +106,12 @@ export async function startServer({ port = 3001, dev = false, serveWeb = true,
       sendSnapshot(client, data);
     }
   };
+  const unsubscribePresentation = engine.onPresentation((event) => {
+    // Ordered on the same socket: authoritative snapshot, then its cosmetic metadata.
+    notify();
+    const data = JSON.stringify(event);
+    for (const client of wss.clients) sendSnapshot(client, data);
+  });
   const alive = new WeakSet<WebSocket>();
   const heartbeat = setInterval(() => {
     for (const client of wss.clients) {
@@ -158,6 +164,7 @@ export async function startServer({ port = 3001, dev = false, serveWeb = true,
     close() {
       if (closing) return closing;
       closing = (async () => {
+      unsubscribePresentation();
       clearInterval(autoNext);
       clearInterval(heartbeat);
       for (const client of wss.clients) client.terminate();

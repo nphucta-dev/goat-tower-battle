@@ -49,8 +49,8 @@ test('bottom glass rests on its own pedestal while building and breaking', async
   await expect(canvas).toHaveAttribute('data-messi-score', '3');
   await expect(canvas).toHaveAttribute('data-animating', 'false');
   await sample('three bricks after break across rebase');
-  await mkdir('docs/qa/03a-visual', { recursive: true });
-  await page.screenshot({ path: 'docs/qa/03a-visual/pedestal-after-break-1080x1920.png' });
+  await mkdir('docs/qa/03b-animation', { recursive: true });
+  await page.screenshot({ path: 'docs/qa/03b-animation/pedestal-after-break-1080x1920.png' });
   for (const initialBricks of [1, 10, 0]) {
     await api('/round/reset', { confirm: true });
     await api('/settings', { initialBricks }, 'PATCH');
@@ -64,11 +64,11 @@ test('bottom glass rests on its own pedestal while building and breaking', async
       expect(Number(await canvas.getAttribute('data-messi-pedestal-contact-y'))).toBeGreaterThan(1570);
     } else {
       await expect(canvas).toHaveAttribute('data-messi-visible-bricks', '0');
-      await expect(canvas).toHaveAttribute('data-messi-pedestal-contact-y', '1320');
+      await expect(canvas).toHaveAttribute('data-messi-pedestal-contact-y', '1260');
     }
-    await page.screenshot({ path: `docs/qa/03a-visual/pedestal-${initialBricks}-bricks-1080x1920.png` });
+    await page.screenshot({ path: `docs/qa/03b-animation/pedestal-${initialBricks}-bricks-1080x1920.png` });
   }
-  await writeFile('docs/qa/03a-visual/pedestal-contact.json', JSON.stringify(samples, null, 2));
+  await writeFile('docs/qa/03b-animation/pedestal-contact.json', JSON.stringify(samples, null, 2));
 });
 
 test('03A six separate assets; proportional static characters and two portrait screenshots', async ({ page, request }) => {
@@ -101,26 +101,26 @@ test('03A six separate assets; proportional static characters and two portrait s
     }));
   for (const [index, character] of characters.entries()) {
     expect(character.x).toBe(270 + index * 540);
-    expect(character.y).toBe(722);
-    expect(character.height).toBeCloseTo(470, 6);
+    expect(character.y).toBe(793);
+    expect(character.height).toBeCloseTo(541, 6);
     expect(character.width / character.height).toBeCloseTo(1086 / 1448, 10);
     expect(character.scaleX).toBe(character.scaleY);
     expect(character.flipX).toBe(false);
   }
-  await mkdir('docs/qa/03a-visual', { recursive: true });
-  await page.screenshot({ path: 'docs/qa/03a-visual/overlay-1080x1920.png' });
+  await mkdir('docs/qa/03b-animation', { recursive: true });
+  await page.screenshot({ path: 'docs/qa/03b-animation/overlay-1080x1920.png' });
   await page.setViewportSize({ width: 390, height: 693 });
   await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
-  await page.screenshot({ path: 'docs/qa/03a-visual/overlay-390x693.png' });
+  await page.screenshot({ path: 'docs/qa/03b-animation/overlay-390x693.png' });
   expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThanOrEqual(693);
   await page.setViewportSize({ width: 1080, height: 1920 });
-  const header = await page.screenshot({ clip: { x: 0, y: 0, width: 1080, height: 780 } });
+  const header = await page.screenshot({ clip: { x: 0, y: 0, width: 1080, height: 860 } });
   const rightLane = await page.screenshot({ clip: { x: 540, y: 780, width: 540, height: 790 } });
   const rightCamera = await canvas.getAttribute('data-ronaldo-camera');
   await request.post(`${base}/api/mock/event`, { headers: { Origin: base }, data: { ruleId: 'messi_2' } });
   await expect(canvas).toHaveAttribute('data-messi-score', '13');
   await expect(canvas).toHaveAttribute('data-animating', 'false');
-  expect(await page.screenshot({ clip: { x: 0, y: 0, width: 1080, height: 780 } })).toEqual(header);
+  expect(await page.screenshot({ clip: { x: 0, y: 0, width: 1080, height: 860 } })).toEqual(header);
   expect(await page.screenshot({ clip: { x: 540, y: 780, width: 540, height: 790 } })).toEqual(rightLane);
   expect(await canvas.getAttribute('data-ronaldo-camera')).toBe(rightCamera);
   expect(errors).toEqual([]);

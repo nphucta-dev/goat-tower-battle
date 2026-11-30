@@ -1,12 +1,12 @@
-# API milestone 02 — Playable
+# API milestone 03B — Playable và presentation
 
-Base `http://127.0.0.1:3001/api`. Backend là nguồn state duy nhất; frontend gồm dashboard và renderer placeholder. Chưa có connector TikFinity thật hoặc API nhận event live bên ngoài.
+Base `http://127.0.0.1:3001/api`. Backend là nguồn state duy nhất; frontend gồm dashboard và renderer. Chưa có connector TikFinity thật hoặc API nhận event live bên ngoài.
 
 Mutations cần header `Origin: http://127.0.0.1:3001`; POST/PATCH cần `Content-Type: application/json`. Host và socket phải local theo Bootstrap. Body JSON tối đa 16 KiB, riêng import config 1 MiB; không chấp nhận compressed body. WS `/ws` read-only, payload 16 KiB/32 clients; protocol snapshot/reconnect mô tả cuối tài liệu. HTTP tối đa 128 socket connections, không có queue mutations async.
 
 | Method / path | Nội dung |
 | --- | --- |
-| GET `/status` | Health tương thích skeleton, milestone=`02`, phiên bản runtime thật, providerConnected=false |
+| GET `/status` | Health tương thích skeleton, milestone=`03B`, phiên bản runtime thật, providerConnected=false |
 | GET `/state` | sessionId (mỗi lần khởi động), revision bền vững, roundId, status, source, round snapshot, wins của source đó |
 | GET / PATCH `/settings` | Đọc/sửa cấu hình; PATCH visual gộp theo field. Target/initial mới dùng cho trận kế |
 | GET / POST `/rules` | Danh sách đang không archived / thêm rule (201) |
@@ -54,5 +54,19 @@ Ví dụ dùng sau khi đã kết thúc/dừng round cũ; gọi start khi đang 
 GET /audit trả từng object {sequence,timestamp,action,data}. Giới hạn visual: brickStepPx 20..80, cameraMs/singleDropMs 0..2000, comboStepMs 20..500, maxBatchMs 100..2000, maxVisibleBricksPerTeam 1..20, maxParticles 0..120; flags shake/background animation/gift legend luôn false. Config cũ được migration 2 chuẩn hóa có audit; lần ghi mới vượt ngưỡng trả 400.
 
 WS `/ws` gửi full `game.snapshot` gồm sessionId/revision/roundId/state/visual khi connect và khi revision thay đổi. Không gửi ledger/rules/private admin data. Client reconnect backoff 250 ms..5 giây, snapshot đầu mỗi connection snap và không replay; snapshot cùng session có revision cũ/trùng bị bỏ. Slow client buffer trên 64 KiB bị ngắt, heartbeat 30 giây; không queue event. Chỉ HTTP mutations thay state.
+
+## Presentation 03B
+
+Sau khi transaction ingest COMMIT thành công và có `brickDelta != 0`, engine phát một thông báo tạm thời. Server gửi snapshot mới nhất trước, rồi `game.presentation` trên cùng WS. Các hành động liên tiếp có delta triệt tiêu nhau vẫn có hai presentation riêng, không suy đoán từ chênh lệch snapshot.
+
+```json
+{"type":"game.presentation","sessionId":"server-session","revision":12,"roundId":"round-id","eventId":"gift-id","timestamp":"2026-11-30T00:00:00.000Z","source":"mock","actorTeam":"ronaldo","targetTeam":"messi","ruleId":"ronaldo_4","action":"break","effectKey":"break_large","soundKey":"break_large","quantityDelta":1,"brickDelta":-3,"beforeBricks":3,"afterBricks":0,"winner":null}
+```
+
+`actorTeam` là phe có kỹ năng, `targetTeam` là phe thực sự thay đổi gạch. Delta là số gạch sau clamp, không phải coin hoặc số lượng quà danh nghĩa. Schema kiểm tra hướng build/break, dấu delta và before/after. Không gửi userId, gift ledger, doanh thu hoặc payload ngoài vào overlay. `soundKey` chỉ là metadata cho giai đoạn âm thanh sau; 03B không phát âm thanh.
+
+Không phát presentation cho rollback, duplicate, ignored, pending, unmapped hoặc tác động bằng 0. Event không lưu vào snapshot/outbox hoặc replay khi reconnect. Đây là kênh trình diễn best-effort; ledger và state vẫn bền vững trong SQLite. Không có chính sách xóa history/dedup mới.
+
+Client kiểm sessionId/roundId, bỏ revision đã tiêu thụ, bỏ event trước/đúng revision baseline khi kết nối và event vượt snapshot đã nhận. Handler chạy trực tiếp theo thứ tự WS, trước khi React gộp state render. Renderer không queue từng quà: cập nhật badge/ánh sáng, cấp slot trong pool có giới hạn; các burst lớn chỉ trình diễn tối đa 20 bước cuối. Khi pool đầy, bỏ particle phụ; vẫn cập nhật điểm chính thức và badge actual delta. Snapshot đầu connection, round mới, reset hoặc đổi brick step hủy trình diễn cũ; disconnect dọn hiệu ứng. Không cộng điểm từ hiệu ứng.
 
 Dự toán estimatedNetVnd = coinTotal × revenueVndPerCoin (mặc định 115 VNĐ/xu thực nhận sau chiết khấu, không trừ thêm 70%). Tỷ lệ chỉnh qua PATCH settings; mock hoặc thiếu coin coverage trả null.

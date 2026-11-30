@@ -1,6 +1,6 @@
 {
   "milestone": "03A",
-  "complete": false,
+  "complete": true,
   "date": "2026-11-30",
   "assets": [
     {
@@ -21,7 +21,7 @@
         "prompt": "references/generated-03a/PROMPTS.md"
       },
       "technical_checks_passed": true,
-      "approval": "pending owner visual review",
+      "approval": "03A layout accepted by owner on 2026-11-30; commercial rights unverified",
       "rights": "unverified; no commercial-rights warranty",
       "runtime": {
         "static": true,
@@ -47,7 +47,7 @@
         "prompt": "references/generated-03a/PROMPTS.md"
       },
       "technical_checks_passed": true,
-      "approval": "pending owner visual review",
+      "approval": "03A layout accepted by owner on 2026-11-30; commercial rights unverified",
       "rights": "unverified; no commercial-rights warranty",
       "runtime": {
         "static": true,
@@ -56,7 +56,9 @@
         "bottom_alpha_padding": {
           "pixels": 5,
           "texture_height": 81
-        }
+        },
+        "alpha": 0.72,
+        "edge_reflections": "bounded Phaser Graphics contour and top-edge highlight; source PNG unchanged"
       }
     },
     {
@@ -77,7 +79,7 @@
         "prompt": "references/generated-03a/PROMPTS.md"
       },
       "technical_checks_passed": true,
-      "approval": "pending owner visual review",
+      "approval": "03A layout accepted by owner on 2026-11-30; commercial rights unverified",
       "rights": "unverified; no commercial-rights warranty",
       "runtime": {
         "static": true,
@@ -108,7 +110,7 @@
         "prompt": "references/generated-03a/PROMPTS.md"
       },
       "technical_checks_passed": true,
-      "approval": "pending owner visual review",
+      "approval": "03A layout accepted by owner on 2026-11-30; commercial rights unverified",
       "rights": "unverified; no commercial-rights warranty",
       "runtime": {
         "static": true,
@@ -119,7 +121,7 @@
     {
       "id": "messi-chibi",
       "file": "messi-chibi.png",
-      "status": "integrated; pending owner visual review",
+      "status": "integrated; original PNG unchanged",
       "facing": "right",
       "technical_checks_passed": true,
       "rights": "unverified; owner supplied PNG, license/likeness/logo rights not independently verified",
@@ -131,7 +133,7 @@
       "mode": "RGBA",
       "bytes": 1924892,
       "sha256": "9db8d276b7c7f908c9dda69d1131238ee9ebde29e7097d018b282e7aaf3f1b43",
-      "approval": "pending owner visual review",
+      "approval": "03A layout accepted by owner on 2026-11-30; commercial rights unverified",
       "source": {
         "kind": "owner-supplied",
         "provided_date": "2026-11-30",
@@ -157,21 +159,22 @@
         "pivot": "center-bottom",
         "position": [
           270,
-          722
+          793
         ],
         "fit_box": [
           480,
-          470
+          541
         ],
         "preserve_aspect_ratio": true,
         "flip_x": false,
-        "tint": "none"
+        "tint": "none",
+        "layout_revision": "03B: uniform scale +15.106 percent from 470px height"
       }
     },
     {
       "id": "ronaldo-chibi",
       "file": "ronaldo-chibi.png",
-      "status": "integrated; pending owner visual review",
+      "status": "integrated; original PNG unchanged",
       "facing": "left",
       "technical_checks_passed": true,
       "rights": "unverified; owner supplied PNG, license/likeness/logo rights not independently verified",
@@ -183,7 +186,7 @@
       "mode": "RGBA",
       "bytes": 1771902,
       "sha256": "a485ca757c506040085efb7a83dc613c7cd35e628d90d2344ee8d86a54ecbd91",
-      "approval": "pending owner visual review",
+      "approval": "03A layout accepted by owner on 2026-11-30; commercial rights unverified",
       "source": {
         "kind": "owner-supplied",
         "provided_date": "2026-11-30",
@@ -209,21 +212,23 @@
         "pivot": "center-bottom",
         "position": [
           810,
-          722
+          793
         ],
         "fit_box": [
           480,
-          470
+          541
         ],
         "preserve_aspect_ratio": true,
         "flip_x": false,
-        "tint": "none"
+        "tint": "none",
+        "layout_revision": "03B: uniform scale +15.106 percent from 470px height"
       }
     }
   ],
   "normalization": "Generated stadium/glass/pedestal/HUD: deterministic crop at alpha>32 bounds plus16px padding and Lanczos resize. Owner-supplied character PNGs are unchanged: no crop, repaint, flip or resample; uniform runtime scale only. Originals and source metadata preserved.",
   "renderer_budget": "40 pooled glass images + 2 world pedestals; fixed stadium/characters/HUD; same two lane cameras at zoom1; no advanced animation added.",
   "implementation_complete": true,
-  "owner_approved": false,
-  "status": "ready for owner visual review; 03B not started"
+  "owner_approved": true,
+  "status": "03A layout accepted; 03B refinements awaiting review",
+  "approval_scope": "03A layout accepted by owner in 03B request; not commercial rights or 03B approval"
 }

@@ -6,8 +6,11 @@ import { useLiveState } from '../live';
 export default function GamePage({ overlay }: { overlay: boolean }) {
   const container = useRef<HTMLDivElement>(null);
   const scene = useRef<PlayScene | null>(null);
-  const appliedGeneration = useRef(-1);
-  const { snapshot, connection, generation } = useLiveState();
+  const { connection, generation } = useLiveState({
+    snapshot: (snapshot, first) => scene.current?.applySnapshot(snapshot, first),
+    presentation: (event) => scene.current?.present(event),
+    disconnect: () => scene.current?.clearEffects(),
+  });
   useEffect(() => {
     if (!container.current) return;
     const play = new PlayScene();
@@ -24,17 +27,14 @@ export default function GamePage({ overlay }: { overlay: boolean }) {
       scene: [play],
     });
     game.canvas.setAttribute('role', 'img');
-    game.canvas.setAttribute('aria-label', 'GOAT Tower Battle — đang tải giao diện 03A, hai tháp độc lập');
-    return () => { scene.current = null; appliedGeneration.current = -1; game.destroy(true); };
+    game.canvas.setAttribute('aria-label', 'GOAT Tower Battle — đang tải giao diện 03B, hai tháp độc lập');
+    return () => { scene.current = null; game.destroy(true); };
   }, []);
 
   useEffect(() => {
-    if (!snapshot || !scene.current) return;
-    scene.current.applySnapshot(snapshot, appliedGeneration.current !== generation);
-    appliedGeneration.current = generation;
     const canvas = container.current?.querySelector('canvas');
     if (canvas) canvas.dataset['generation'] = String(generation);
-  }, [snapshot, generation]);
+  }, [generation]);
 
   const connectionLabel = connection === 'connected' ? 'Đã kết nối server'
     : connection === 'disconnected' ? 'Mất kết nối — đang kết nối lại, dữ liệu có thể cũ' : 'Đang kết nối server';

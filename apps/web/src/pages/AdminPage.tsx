@@ -141,7 +141,7 @@ export function AdminPage() {
   const validQuantity = Number.isInteger(quantity) && quantity >= 1 && quantity <= 1_000_000;
 
   return <main className="admin dashboard">
-    <header className="dashboard-header"><div><h1>Điều khiển trận đấu</h1><p>GOAT Tower Battle · Milestone 02 — Playable · localhost</p></div><nav aria-label="Màn hình game"><a href="/game" target="_blank" rel="noreferrer">Mở game</a><a href="/overlay" target="_blank" rel="noreferrer">Mở overlay</a></nav></header>
+    <header className="dashboard-header"><div><h1>Điều khiển trận đấu</h1><p>GOAT Tower Battle · Milestone 03B — Animation · localhost</p></div><nav aria-label="Màn hình game"><a href="/game" target="_blank" rel="noreferrer">Mở game</a><a href="/overlay" target="_blank" rel="noreferrer">Mở overlay</a></nav></header>
     <div className="connection-strip"><span className={`connection-dot ${online ? 'online' : ''}`} aria-hidden="true" /><strong>{online ? 'Đã đồng bộ server' : connection === 'connecting' ? 'Đang kết nối server…' : 'Mất kết nối · đang thử lại…'}</strong><span>Nguồn: {state?.source === 'mock' ? 'MOCK · thử nghiệm' : state?.source === 'tikfinity' ? 'TikFinity · chưa có connector live' : 'Đang đọc…'}</span><span>Revision {snapshot?.revision ?? '—'}</span></div>
     <div className="feedback" aria-live="polite">{busy ? <p role="status">Đang gửi yêu cầu…</p> : notice && <p role="status">{notice}</p>}{error && <p className="error" role="alert">{error} <button type="button" onClick={() => { setError(''); dirty.current = true; }}>Thử tải dữ liệu lại</button></p>}</div>
     <section className="dashboard-section match-control" aria-labelledby="match-title">

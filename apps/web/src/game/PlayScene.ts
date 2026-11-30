@@ -1,10 +1,11 @@
 import Phaser from 'phaser';
-import type { GameSnapshot, Team } from '@goat/shared';
+import type { GameSnapshot, PresentationEvent, Team } from '@goat/shared';
+import { BattleEffects } from './BattleEffects';
 
-const VIEWPORT_Y = 780;
-const VIEWPORT_HEIGHT = 790;
+const VIEWPORT_Y = 860;
+const VIEWPORT_HEIGHT = 710;
 const MAX_BRICKS = 20;
-const DECK_Y = 540;
+const DECK_Y = 400;
 const GLASS_HEIGHT = 75;
 // Contact landmarks in the textures, excluding transparent bottom padding.
 const GLASS_BOTTOM_PADDING = 5 / 81 * GLASS_HEIGHT;
@@ -16,8 +17,11 @@ const teams = ['messi', 'ronaldo'] as const;
 interface Lane {
   camera: Phaser.Cameras.Scene2D.Camera;
   bricks: Phaser.GameObjects.Image[];
+  drop: Phaser.GameObjects.Image;
+  edges: Phaser.GameObjects.Graphics;
   score: number;
   displayScore: number;
+  lastLanded: number;
   base: number;
   batchUntil: number;
   tween: Phaser.Tweens.Tween | null;
@@ -36,6 +40,7 @@ export class PlayScene extends Phaser.Scene {
   private winTexts: Partial<Record<Team, Phaser.GameObjects.Text>> = {};
   private pedestals: Partial<Record<Team, Phaser.GameObjects.Image>> = {};
   private step = 45;
+  private effects: BattleEffects | null = null;
 
   constructor() { super('play'); }
 
@@ -55,12 +60,21 @@ export class PlayScene extends Phaser.Scene {
         .setDisplaySize(485, PEDESTAL_HEIGHT).setTint(team === 'messi' ? 0x40dfff : 0xff4068);
       this.pedestals[team] = pedestal;
       const bricks = Array.from({ length: MAX_BRICKS }, () => this.add.image(270, 0, 'art-glass')
-        .setDisplaySize(350, GLASS_HEIGHT).setTint(team === 'messi' ? 0x39dcff : 0xff4867).setOrigin(0.5, 1).setVisible(false));
-      this.lanes[team] = { camera, bricks, score: 0, displayScore: 0, base: 0, batchUntil: 0, tween: null, buildTween: null };
-      this.cameras.main.ignore([pedestal, ...bricks]);
+        .setDisplaySize(350, GLASS_HEIGHT).setTint(team === 'messi' ? 0x39dcff : 0xff4867).setAlpha(.72).setOrigin(0.5, 1).setVisible(false));
+      const edges = this.add.graphics();
+      const drop = this.add.image(270, 0, 'art-glass').setDisplaySize(350, GLASS_HEIGHT)
+        .setTint(team === 'messi' ? 0x7defff : 0xff6d91).setOrigin(.5, 1).setVisible(false);
+      this.lanes[team] = { camera, bricks, drop, edges, score: 0, displayScore: 0, lastLanded: 0, base: 0, batchUntil: 0, tween: null, buildTween: null };
+      this.cameras.main.ignore([pedestal, ...bricks, edges, drop]);
     }
-    this.lanes.messi?.camera.ignore([this.pedestals.ronaldo!, ...this.lanes.ronaldo!.bricks]);
-    this.lanes.ronaldo?.camera.ignore([this.pedestals.messi!, ...this.lanes.messi!.bricks]);
+    for (const team of teams) {
+      const other = team === 'messi' ? 'ronaldo' : 'messi'; const lane = this.lanes[other]!;
+      this.lanes[team]!.camera.ignore([this.pedestals[other]!, ...lane.bricks, lane.drop, lane.edges]);
+    }
+    this.effects = new BattleEffects(this, { messi: this.lanes.messi!.camera, ronaldo: this.lanes.ronaldo!.camera }, (team) => {
+      const lane = this.lanes[team]!;
+      return { x: 270, y: FIRST_BRICK_Y - (Math.max(1, Math.floor(lane.displayScore)) - 1 - lane.base) * this.step };
+    });
     this.ready = true;
     const canvas = this.game.canvas;
     canvas.dataset['scene'] = 'play';
@@ -69,6 +83,7 @@ export class PlayScene extends Phaser.Scene {
     canvas.dataset['brickObjectCount'] = String(MAX_BRICKS * 2);
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
       this.ready = false;
+      this.effects?.clear();
       for (const team of teams) {
         this.lanes[team]?.tween?.stop();
         this.lanes[team]?.buildTween?.stop();
@@ -97,14 +112,14 @@ export class PlayScene extends Phaser.Scene {
       const x = 270 + index * 540;
       const wing = team === 'messi' ? 'left-wing' : 'right-wing';
       // Both source PNGs already face inward. Use one uniform scale, never stretch or flip.
-      const character = this.add.image(x, 722, `art-${team}-chibi`).setOrigin(0.5, 1);
-      character.setScale(Math.min(480 / character.width, 470 / character.height));
+      const character = this.add.image(x, 793, `art-${team}-chibi`).setOrigin(0.5, 1);
+      character.setScale(Math.min(480 / character.width, 541 / character.height));
       this.game.canvas.dataset[`${team}Character`] = JSON.stringify({
         x: character.x, y: character.y, width: character.displayWidth, height: character.displayHeight,
         scaleX: character.scaleX, scaleY: character.scaleY, flipX: character.flipX,
       });
-      this.add.image(x, 735, 'art-hud', wing).setDisplaySize(480, 105);
-      this.label(x, 738, team === 'messi' ? 'MESSI' : 'RONALDO', 36).setFontStyle('bold italic');
+      this.add.image(x, 805, 'art-hud', wing).setDisplaySize(480, 105);
+      this.label(x, 808, team === 'messi' ? 'MESSI' : 'RONALDO', 36).setFontStyle('bold italic');
       this.add.image(x, 1640, 'art-hud', wing).setDisplaySize(480, 115);
       this.label(x - 152, 1642, 'BRICKS', 22, '#dceaff').setFontStyle('bold italic');
       this.scoreTexts[team] = this.label(x + 35, 1642, '0', 52, team === 'messi' ? '#5ce8ff' : '#ff6f8b').setFontStyle('bold');
@@ -113,10 +128,26 @@ export class PlayScene extends Phaser.Scene {
     this.targetText = this.label(540, 238, 'TARGET --', 22, '#f3dfb0');
     this.statusText = this.label(540, 1730, 'WAITING FOR SERVER', 24, '#e2edfa');
     this.resultText = this.label(540, 1790, '', 30, '#ffd486');
-    this.label(540, 1870, '03A · CHỜ CHỦ DỰ ÁN NGHIỆM THU', 20, '#f4d49a');
+    this.label(540, 1870, '03B · MOCK / LOCAL PREVIEW', 20, '#f4d49a');
+  }
+  clearEffects() {
+    this.effects?.clear();
+    for (const team of teams) {
+      const lane = this.lanes[team]; if (!lane) continue;
+      lane.tween?.stop(); lane.buildTween?.stop(); lane.tween = lane.buildTween = null;
+      lane.displayScore = lane.score; lane.lastLanded = lane.score; lane.batchUntil = 0;
+      lane.camera.scrollY = -(lane.score - lane.base) * this.step;
+      lane.drop.setVisible(false);
+    }
+  }
+  present(event: PresentationEvent) {
+    if (!this.ready || !this.latest || event.sessionId !== this.latest.sessionId || event.roundId !== this.latest.roundId
+      || event.revision > this.latest.revision) return;
+    this.effects?.present(event);
   }
   applySnapshot(snapshot: GameSnapshot, snap: boolean) {
     const previous = this.latest;
+    if (previous?.sessionId === snapshot.sessionId && previous.revision > snapshot.revision) return;
     this.latest = snapshot;
     if (!this.ready) return;
     const round = snapshot.state.round;
@@ -124,6 +155,8 @@ export class PlayScene extends Phaser.Scene {
     this.step = snapshot.visual.brickStepPx;
     const reset = snap || !previous || previous.sessionId !== snapshot.sessionId
       || previous.roundId !== snapshot.roundId || stepChanged;
+    if (reset) this.clearEffects();
+    this.effects?.configure(snapshot.visual.maxParticles, snapshot.visual.maxBatchMs);
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     for (const team of teams) {
       const lane = this.lanes[team];
@@ -147,6 +180,7 @@ export class PlayScene extends Phaser.Scene {
       if (reset || reducedMotion || (lane.batchUntil > 0 && lane.batchUntil <= now)) {
         lane.camera.scrollY = target;
         lane.displayScore = score;
+        lane.lastLanded = score;
         lane.batchUntil = 0;
       } else {
         // Large batches coalesce into a bounded final segment, never a sprite/event queue.
@@ -183,26 +217,49 @@ export class PlayScene extends Phaser.Scene {
     this.game.canvas.dataset['revision'] = String(snapshot.revision);
     this.game.canvas.dataset['roundId'] = snapshot.roundId ?? '';
     this.game.canvas.dataset['status'] = snapshot.state.status;
-    this.game.canvas.setAttribute('aria-label', `GOAT Tower Battle, 03A chờ nghiệm thu giao diện. ${snapshot.state.source}. ${snapshot.state.status}. Messi ${round?.bricks.messi ?? 0} gạch, ${snapshot.state.wins.messi} trận thắng. Ronaldo ${round?.bricks.ronaldo ?? 0} gạch, ${snapshot.state.wins.ronaldo} trận thắng. Mục tiêu ${round?.targetBricks ?? 'chưa có'}.`);
+    this.game.canvas.setAttribute('aria-label', `GOAT Tower Battle, 03B animation preview. ${snapshot.state.source}. ${snapshot.state.status}. Messi ${round?.bricks.messi ?? 0} gạch, ${snapshot.state.wins.messi} trận thắng. Ronaldo ${round?.bricks.ronaldo ?? 0} gạch, ${snapshot.state.wins.ronaldo} trận thắng. Mục tiêu ${round?.targetBricks ?? 'chưa có'}.`);
     this.update();
   }
 
-  override update() {
+  override update(_time = 0, delta = 0) {
+    void _time;
     if (!this.ready) return;
     for (const team of teams) {
       const lane = this.lanes[team];
       if (!lane) continue;
       const logicalScroll = lane.camera.scrollY - lane.base * this.step;
       const displayScore = Math.floor(lane.displayScore);
+      if (displayScore > lane.lastLanded) this.effects?.land(team);
+      lane.lastLanded = displayScore;
       // Pick only the bricks that intersect this camera; reuse the same twenty images.
       const limit = Math.min(MAX_BRICKS, this.latest?.visual.maxVisibleBricksPerTeam ?? MAX_BRICKS);
       const first = Math.max(1, displayScore - limit + 1, Math.floor((FIRST_BRICK_Y - logicalScroll - VIEWPORT_HEIGHT) / this.step));
+      lane.edges.clear();
       for (const [index, brick] of lane.bricks.entries()) {
         const brickNumber = first + index;
         const visible = index < limit && brickNumber <= displayScore;
         brick.setVisible(visible);
-        if (visible) brick.setPosition(270, FIRST_BRICK_Y - (brickNumber - 1 - lane.base) * this.step);
+        if (visible) {
+          brick.setPosition(270, FIRST_BRICK_Y - (brickNumber - 1 - lane.base) * this.step);
+          // Fine luminous rim and reflected top edge; texture remains the supplied whole glass slab.
+          lane.edges.lineStyle(4, team === 'messi' ? 0x50e5ff : 0xff4e80, .22).strokePoints([
+            { x: 95, y: brick.y - 20 }, { x: 125, y: brick.y - 65 }, { x: 415, y: brick.y - 65 },
+            { x: 445, y: brick.y - 20 }, { x: 440, y: brick.y - 5 }, { x: 100, y: brick.y - 5 },
+          ], true);
+          lane.edges.lineStyle(1.2, 0xc8f8ff, .6).lineBetween(100, brick.y - 19, 440, brick.y - 19);
+          lane.edges.lineStyle(1, 0xffffff, .2).lineBetween(125, brick.y - 60, 260, brick.y - 60);
+        }
       }
+      const falling = lane.buildTween?.isPlaying() === true && lane.displayScore < lane.score;
+      lane.drop.setVisible(falling);
+      if (falling) {
+        const phase = lane.displayScore - displayScore;
+        const destination = FIRST_BRICK_Y - (displayScore - lane.base) * this.step;
+        lane.drop.setPosition(270, destination - 90 * (1 - phase * phase)).setAlpha(Math.min(.85, phase * 2.2));
+      }
+      this.game.canvas.dataset[`${team}Falling`] = String(falling);
+      this.game.canvas.dataset[`${team}DropAlpha`] = String(lane.drop.alpha);
+      this.game.canvas.dataset[`${team}DropY`] = String(lane.drop.y - lane.camera.scrollY + lane.camera.y);
       this.game.canvas.dataset[`${team}Camera`] = String(logicalScroll);
       this.game.canvas.dataset[`${team}Score`] = String(lane.score);
       this.game.canvas.dataset[`${team}DisplayScore`] = String(displayScore);
@@ -217,6 +274,7 @@ export class PlayScene extends Phaser.Scene {
       this.game.canvas.dataset[`${team}BottomBrickContactY`] = first === 1 && displayScore > 0
         ? String(lane.bricks[0]!.y - GLASS_BOTTOM_PADDING - lane.camera.scrollY + lane.camera.y) : '';
     }
+    this.effects?.update(delta);
     this.game.canvas.dataset['objectCount'] = String(this.children.length);
     this.game.canvas.dataset['animating'] = String(teams.some((team) => this.lanes[team]?.tween?.isPlaying() === true
       || this.lanes[team]?.buildTween?.isPlaying() === true));

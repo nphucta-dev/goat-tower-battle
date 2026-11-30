@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import { configImportSchema, giftRuleSchema, normalizedEventSchema, rulePatchSchema, settingsPatchSchema, settingsSchema } from '@goat/shared';
-import type { Defaults, GiftRule, NormalizedEvent, Source } from '@goat/shared';
+import type { Defaults, GiftRule, NormalizedEvent, Source, PresentationEvent } from '@goat/shared';
 import type { GameStore } from '../db/store.ts';
 import { applyGift, createRound, transitionRound } from './round.ts';
 import { CoreError } from './errors.ts';
@@ -21,6 +21,12 @@ export class GameEngine {
   readonly sessionId = randomUUID();
   private readonly defaults: Defaults;
   private readonly clock: () => Date;
+  private readonly presentationListeners = new Set<(event: PresentationEvent) => void>();
+
+  onPresentation(listener: (event: PresentationEvent) => void) {
+    this.presentationListeners.add(listener);
+    return () => { this.presentationListeners.delete(listener); };
+  }
 
   constructor(store: GameStore, defaults: Defaults, { clock = () => new Date() } = {}) {
     this.store = store; this.defaults = structuredClone(defaults); this.clock = clock;
@@ -164,7 +170,7 @@ export class GameEngine {
   }
   ingest(input: unknown): EventResult {
     const event = normalizedEventSchema.parse(input);
-    return this.store.transaction(() => {
+    const result = this.store.transaction<EventResult>(() => {
       const previous = this.store.json('SELECT data FROM event_ledger WHERE source=? AND event_id=?', event.source, event.id) as EventResult | null;
       if (previous) return { ...previous, status: 'duplicate', reason: 'duplicate_id', quantityDelta: 0, brickDelta: 0 };
       const round = this.store.currentRound();
@@ -248,5 +254,21 @@ export class GameEngine {
       this.store.bumpRevision();
       return result;
     });
+    // COMMIT has returned. Rollback, duplicate, ignored and zero-impact gifts cannot emit effects.
+    if (result.status === 'applied' && result.brickDelta !== 0 && result.rule && result.roundId) {
+      const rule = result.rule;
+      const targetTeam = rule.action === 'build' ? rule.team : rule.team === 'messi' ? 'ronaldo' : 'messi';
+      const round = this.store.currentRound()!;
+      const presentation: PresentationEvent = { type: 'game.presentation', sessionId: this.sessionId,
+        revision: this.store.revision(), roundId: result.roundId, eventId: event.id, timestamp: result.receivedAt,
+        source: event.source, actorTeam: rule.team, targetTeam, ruleId: rule.id, action: rule.action,
+        effectKey: rule.effectKey, soundKey: rule.soundKey, quantityDelta: result.quantityDelta,
+        brickDelta: result.brickDelta, beforeBricks: round.bricks[targetTeam] - result.brickDelta,
+        afterBricks: round.bricks[targetTeam], winner: round.winner };
+      for (const listener of this.presentationListeners) {
+        try { listener(presentation); } catch { console.error('Presentation observer failed after commit.'); }
+      }
+    }
+    return result;
   }
 }

@@ -45,7 +45,7 @@ export const defaultsSchema = defaultsObjectSchema.refine((value) => value.initi
 
 export const bootstrapStatusSchema = z.strictObject({
   application: z.literal('goat-tower-battle'),
-  milestone: z.enum(['00', '01', '02']),
+  milestone: z.enum(['00', '01', '02', '03B']),
   status: z.literal('ok'),
   nodeVersion: z.string(),
   sqliteVersion: z.string(),
@@ -142,3 +142,19 @@ export const snapshotSchema = z.strictObject({
 }).refine((value) => value.roundId === value.state.roundId && value.roundId === (value.state.round?.id ?? null)
   && value.sessionId === value.state.sessionId && value.revision === value.state.revision, 'Snapshot identity mismatch');
 export type GameSnapshot = z.infer<typeof snapshotSchema>;
+
+/** Ephemeral, post-commit presentation only; never replayed in a snapshot. */
+export const presentationSchema = z.strictObject({
+  type: z.literal('game.presentation'),
+  sessionId: z.string().min(1).max(128), revision: z.number().int().nonnegative(),
+  roundId: z.string().min(1).max(128), eventId: identitySchema, timestamp: z.iso.datetime(), source: sourceSchema,
+  actorTeam: teamSchema, targetTeam: teamSchema, ruleId: giftRuleSchema.shape.id,
+  action: giftRuleSchema.shape.action, effectKey: giftRuleSchema.shape.effectKey, soundKey: giftRuleSchema.shape.soundKey,
+  quantityDelta: z.number().int().positive().max(1_000_000),
+  brickDelta: z.number().int().min(-1_000_000).max(1_000_000).refine((n) => n !== 0),
+  beforeBricks: z.number().int().min(0).max(1_000_000), afterBricks: z.number().int().min(0).max(1_000_000),
+  winner: teamSchema.nullable(),
+}).refine((v) => v.afterBricks - v.beforeBricks === v.brickDelta
+  && (v.action === 'build' ? v.brickDelta > 0 && v.actorTeam === v.targetTeam : v.brickDelta < 0 && v.actorTeam !== v.targetTeam),
+'Presentation delta/target mismatch');
+export type PresentationEvent = z.infer<typeof presentationSchema>;

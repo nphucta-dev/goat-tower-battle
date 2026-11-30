@@ -1,5 +1,48 @@
 # Trạng thái dự án
 
+## 2026-11-30 — 03A được nghiệm thu bố cục; 03B hoàn thành triển khai và kiểm thử, chờ review animation
+
+Baseline `b079123`, working tree sạch khi bắt đầu. Chủ dự án xác nhận nghiệm thu **bố cục 03A** trong yêu cầu tiếp tục 03B. Đã cập nhật manifest/PLAN theo xác nhận này; **quyền thương mại, likeness/logo và nguồn cấp phép asset vẫn chưa xác minh độc lập**. Các mục phía dưới là lịch sử. Không triển khai 03C/audio hoặc TikFinity, không commit/push.
+
+### Đã triển khai
+
+- Chibi tăng chiều cao470→541px (**15,1%**), cùng scale hai trục, cùng đáy793 và tâm270/810; không cắt/lật/sửa PNG. Nameplate xuống805, camera viewport y860..1570 (mỗi phe540×710), bệ đưa lên để giảm khoảng trống. Hai camera vẫn zoom1, độc lập; nhân vật/nền/HUD cố định. Sáu PNG (kể cả stadium, hai chibi) giữ nguyên SHA256.
+- Kính alpha0,72, thêm contour sáng và đường phản chiếu mặt trên bằng Graphics, giữ texture slab nguyên khối. Bệ/gạch/drop cùng world camera của phe, neo alpha/contact không đổi cơ chế. Regression 0/1/3/10, xây10.003 phá về3 qua rebase có gap landmark tối đa0px trong mẫu, ngưỡng0,5px; đã mở ảnh thật để đối chiếu.
+- Single: một drop image mỗi phe xuất hiện cao90px, alpha tăng và rơi ease-in theo phase build; khớp slot rồi flash90ms +6 spark tối đa220ms (cắt theo deadline batch). Camera nâng theo số gạch snapshot. Combo/super: drop liên tục, gộp tối đa20 bước cuối, badge COMBO/SIÊU XÂY dùng delta thực, super có accent/spark mạnh hơn. Animation không cộng điểm.
+- Break: crack rồi shard văng/rơi/fade, badge ghi rõ phe tấn công→phe chịu tác động và số gạch phá thực. Particle dùng tọa độ viewport của đúng camera, clipped riêng, không bị camera đang hạ kéo ngược lên hoặc rebase làm biến mất. Victory có cúp vector vàng, ray sáng và confetti; ẩn badge đang chồng lên thông báo thắng. Round mới/reset/reconnect/disconnect dọn FX và tween cũ. Không rung/zoom out/parallax hoặc animate background/chibi; không gift bar.
+- Presentation sau SQLite COMMIT: `game.presentation` có actorTeam/targetTeam/ruleId/action/effectKey/soundKey/quantityDelta/brickDelta thực/before-after/eventId/timestamp/source/sessionId/revision/roundId/winner. Server gửi snapshot trước rồi metadata trên cùng WS. Không phát khi rollback/duplicate/ignored hoặc delta0. Luật, migrations, history/dedup, defaults, thống kê mock/live và localhost guards giữ nguyên; không thêm retention policy.
+- Web handler xử lý từng frame trực tiếp, không dựa vào React gộp snapshot. Watermark O(1) bỏ revision đã dùng, session/round cũ, metadata vượt snapshot hoặc trước/đúng reconnect baseline. Không replay lịch sử FX. Backend là nguồn state duy nhất; snapshot reconnect vẫn khôi phục điểm/winner. soundKey chỉ được chuyển metadata, chưa phát audio.
+- Pool tạo sẵn **40 gạch thường trực +2 drop image +120 particle toàn game**. Không queue theo quà, không tạo sprite theo số gạch; batch ≤min(config,2s). Pool đầy bỏ particle phụ, vẫn giữ điểm và badge actual delta. Config particle thấp hơn được tôn trọng; reduced motion không drop/particle.
+
+### File
+
+Mới: `apps/web/src/game/BattleEffects.ts`, `apps/web/src/presentation.ts`, `tests/unit/presentation.test.ts`, `tests/e2e/animation.spec.ts`, `docs/qa/03b-animation/` (ảnh,5 video từng effect, frame trích, report, README).
+
+Sửa: shared presentation schema + health milestone03B; server `core/engine.ts`, `server.ts`; web `PlayScene.ts`, `live.ts`, `pages/GamePage.tsx`, `AdminPage.tsx`; manifest03A; integration sync; các E2E cũ đổi output sang03B để giữ nguyên QA đã nghiệm thu. Hồ sơ STATUS/PLAN/API/ARCHITECTURE/SOURCES/README cập nhật. Không thêm dependency, không đổi package-lock, giữ **Node24.12.0/Phaser3.90.0**. Bitmap asset, `core/round.ts`, DB/migrations và config không đổi.
+
+### Kiểm chứng thực tế cuối
+
+| Lệnh | Kết quả |
+| --- | --- |
+| `node --test tests/unit/presentation.test.ts` | Exit0,3/3; trước triển khai đã RED vì module presentation chưa tồn tại |
+| `npm.cmd run lint` | Exit0 |
+| `npm.cmd run typecheck` | Exit0, strict server/web/shared/tests/tools |
+| `npm.cmd test` | Exit0, **39/39** unit/smoke/integration, không skip |
+| `npm.cmd run test:e2e` | Exit0, build production + **7/7** Edge E2E |
+| SHA256 sáu PNG so manifest | Đều trùng; file gốc không đổi |
+
+E2E03B quay từng single/combo/super/break/victory; 8 build/break liên tiếp tổng delta0 vẫn nhận đủ8 presentation; metadata break ghi đúng actor/target và delta clamp. Burst10.000, hai phe đồng thời, object count không tăng; duplicate không thêm FX, reconnect/client mới chỉ snapshot và không replay. Kiểm single1200ms vẫn có landing sau nhãn1100ms, particle998→1000 không lệch, reduced motion, reset đang FX, cùng regression auto-next/multi-client/CRUD và hai kích thước1080×1920/390×693 không overflow. Vùng header/chibi y0..860 và viewport Ronaldo giữ nguyên pixel khi Messi xây (sau FX settle).
+
+`effect-budgets.json`: mẫu119 khoảng rAF trong burst headless, mean6,945ms/p957,1ms, peak72 particle; **196 scene objects cố định**,40 brick thường trực. Đây là mẫu ngắn chịu browser scheduler/VSync, không đo CPU/GPU, benchmark OBS, cam kết FPS máy phát hoặc soak. Pool cap120 được kiểm riêng bằng source và assertion runtime.
+
+Lỗi phát hiện và sửa: import TS thiếu extension khiến Node unit không load; kiểm fade-in chạy ngay tại phase alpha0; gradient WebGL bake bằng Canvas ra cúp đen (đổi solid gold/highlight); landing frame cuối bị TweenManager hủy tween trước update; guard landing dùng thời gian nhãn ngắn hơn batch; particle lệch khi rebase và chuyển động ngược do camera hạ (đổi sang viewport-local, giữ clip riêng). Review độc lập bản cuối không còn finding P2 trở lên. Flash/spark landing đúng90/220ms, không phụ thuộc nhãn hoặc tween còn sống.
+
+### QA / bước tiếp theo
+
+Xem `docs/qa/03b-animation/README.md`, ảnh overlay1080/mobile, `single-build.webm`, `combo-build.webm`, `super-build.webm`, `break.webm`, `victory.webm`. Clip canvas thực khoảng2,4s/clip, single/camera350ms để quan sát (defaults180/300 không đổi); có frame0,3s trích từ WebM, được ghi rõ có nén. Đã mở ảnh cuối mobile/victory/crack/shards và decode video trong browser. Bộ QA03A/02 giữ nguyên.
+
+**Chờ chủ dự án review animation 03B; không chuyển 03C hoặc TikFinity.** Còn warning SQLite experimental và engine chunk lớn như các mốc trước. Chưa test OBS/TikTok LIVE hoặc stress mạng vật lý; không suy ra quyền thương mại từ nghiệm thu bố cục hay test pass. Kênh presentation best-effort, reconnect bỏ hiệu ứng lịch sử và giữ state chính thức.
+
 ## 2026-11-30 — 03A: tích hợp đủ nhân vật, sửa tiếp xúc gạch–bệ; chờ nghiệm thu giao diện
 
 Tiếp nối HEAD `5411aa0` và hai PNG do chủ dự án cung cấp. **Đã triển khai phần kỹ thuật 03A, chờ chủ dự án nghiệm thu hình ảnh.** Blocker thiếu nhân vật trong báo cáo trước đã được giải quyết bằng asset owner cung cấp. Chưa triển khai 03B hoặc TikFinity; các mục cũ bên dưới là lịch sử.

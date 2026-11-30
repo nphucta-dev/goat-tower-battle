@@ -1,6 +1,6 @@
 # GOAT Tower Battle V1.0
 
-Milestone 02: dashboard quản trị, CRUD/mock, WebSocket và renderer hai camera độc lập. Art vẫn là placeholder có nhãn; chưa có connector thật. Xem [STATUS](docs/STATUS.md), [PLAN](docs/PLAN.md), [API](docs/API.md) và [Database](docs/DATABASE.md).
+Milestone 03B: bố cục 03A đã được chủ dự án nghiệm thu; renderer có xây/combo/siêu xây, phá kính và cúp/confetti. Dashboard CRUD/mock, WebSocket snapshot và presentation sau commit, hai camera độc lập. Chưa triển khai 03C/audio hoặc connector thật; quyền thương mại asset chưa xác minh. Xem [STATUS](docs/STATUS.md), [PLAN](docs/PLAN.md), [API](docs/API.md) và [Database](docs/DATABASE.md).
 
 ## Chạy trên Windows
 
@@ -22,9 +22,9 @@ Mở các địa chỉ sau, cùng dùng một cổng:
 | URL | Nội dung hiện tại |
 | --- | --- |
 | http://127.0.0.1:3001/admin | Dashboard điều khiển, cấu hình, mapping, mock và lịch sử |
-| http://127.0.0.1:3001/game | Phaser 3.90.0, canvas placeholder 1080×1920, điều hướng |
-| http://127.0.0.1:3001/overlay | Canvas placeholder giữ tỷ lệ 9:16, không điều hướng |
-| http://127.0.0.1:3001/api/status | JSON kiểm tra runtime, milestone 02, providerConnected=false |
+| http://127.0.0.1:3001/game | Phaser 3.90.0, canvas 1080×1920, điều hướng |
+| http://127.0.0.1:3001/overlay | Canvas giữ tỷ lệ 9:16, không điều hướng |
+| http://127.0.0.1:3001/api/status | JSON kiểm tra runtime, milestone 03B, providerConnected=false |
 | http://127.0.0.1:3001/api/state | State/round/wins/revision do server quyết định |
 
 Server chỉ bind `127.0.0.1`; không mở cho LAN. `localhost:3001` được chấp nhận trong Host/Origin, nhưng dùng `127.0.0.1` để tránh khác biệt IPv6. Không cấu hình host `0.0.0.0`. Không cần `.env`, tài khoản, cookie TikTok hay token. `/ws` gửi full `game.snapshot`, không nhận lệnh client; handshake cần Origin local, tối đa 32 kết nối và payload 16 KiB. HTTP mutations thiếu Origin và request có Host/Origin ngoài local trả 403. POST/PATCH yêu cầu JSON, tối đa 16 KiB; config import tối đa 1 MiB. API/test examples trong docs/API.md.
@@ -53,7 +53,7 @@ npm.cmd run build
 npm.cmd run test:e2e
 ```
 
-`npm test` chạy cả unit và integration; hai script riêng cho phép chạy theo nhóm. E2E dùng Microsoft Edge đã cài trên Windows, profile tạm của Playwright, không dùng profile cá nhân. Dừng server dev/start trước khi chạy vì E2E tự mở server tại cổng 3001, không tái sử dụng server cũ. `test:e2e` luôn build trước khi kiểm tra, dùng SQLite memory để không đụng DB operator. Ảnh hiện tại lưu tại [docs/qa/02-playable](docs/qa/02-playable); ảnh nghiệm thu mốc 00 được giữ nguyên.
+`npm test` chạy cả unit và integration; hai script riêng cho phép chạy theo nhóm. E2E dùng Microsoft Edge đã cài trên Windows, profile tạm của Playwright, không dùng profile cá nhân. Dừng server dev/start trước khi chạy vì E2E tự mở server tại cổng 3001, không tái sử dụng server cũ. `test:e2e` luôn build trước khi kiểm tra, dùng SQLite memory để không đụng DB operator. Ảnh và video từng hiệu ứng lưu tại [docs/qa/03b-animation](docs/qa/03b-animation/README.md); bộ QA các mốc trước được giữ nguyên.
 
 Để kiểm tra dev thay vì production:
 
