@@ -2,9 +2,17 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import { test, expect } from '@playwright/test';
 test('03C English HUD sizes, exclusive audio, settings, mute and recording', async ({ page, context, request }) => {
   test.setTimeout(120000);
-  const dir = 'docs/qa/03c-final'; await mkdir(dir, { recursive: true });
+  const dir = 'docs/qa/04-tikfinity'; await mkdir(dir, { recursive: true });
+  await page.addInitScript(() => {
+    const Native = window.AudioContext;
+    const target = window as Window & { qaAudioContexts?: AudioContext[] };
+    target.qaAudioContexts = [];
+    window.AudioContext = class extends Native {
+      constructor(options?: AudioContextOptions) { super(options); target.qaAudioContexts!.push(this); }
+    };
+  });
   const api = async (path: string, data: unknown, method = 'POST') => {
-    const r = await request.fetch(`http://127.0.0.1:3001/api${path}`, { method, data, headers: { Origin: 'http://127.0.0.1:3001' } }); expect(r.ok()).toBeTruthy();
+    const r = await request.fetch(`http://127.0.0.1:${process.env['QA_PORT'] ?? '3001'}/api${path}`, { method, data, headers: { Origin: `http://127.0.0.1:${process.env['QA_PORT'] ?? '3001'}` } }); expect(r.ok()).toBeTruthy();
   };
   await api('/round/reset', { confirm: true });
   await api('/settings', { targetBricks: 1000000, initialBricks: 0, autoNext: false, audio: { master: 70, sfx: 70, muted: false, victory: true } }, 'PATCH');
@@ -14,10 +22,19 @@ test('03C English HUD sizes, exclusive audio, settings, mute and recording', asy
   await expect(canvas).toHaveAttribute('data-scene', 'play');
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
   await page.getByRole('button', { name: /ENABLE AUDIO/ }).click();
-  await expect(page.getByRole('button', { name: 'AUDIO ENABLED' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'AUDIO ENABLED' })).toHaveCount(0);
+  await page.evaluate(async () => { await (window as Window & { qaAudioContexts?: AudioContext[] }).qaAudioContexts![0]!.suspend(); });
+  await expect(page.getByRole('button', { name: /ENABLE AUDIO/ })).toBeVisible();
+  await page.getByRole('button', { name: /ENABLE AUDIO/ }).click();
+  await expect(page.getByRole('button', { name: 'AUDIO ENABLED' })).toHaveCount(0);
   const second = await context.newPage(); await second.goto('/game');
   await second.getByRole('button', { name: /ENABLE AUDIO/ }).click();
   await expect(second.getByRole('button', { name: 'AUDIO ACTIVE IN ANOTHER TAB' })).toBeVisible(); await second.close();
+  await api('/settings', { targetBricks: 40 }, 'PATCH'); await api('/round/start', {});
+  for (let i = 0; i < 4; i++) { await api('/mock/event', { ruleId: 'messi_2' }); await page.waitForTimeout(95); }
+  await expect(canvas).toHaveAttribute('data-audio-last-sound', 'victory');
+  await expect(canvas).toHaveAttribute('data-audio-peak-voices', '4');
+  await api('/round/reset', { confirm: true }); await api('/settings', { targetBricks: 1000000 }, 'PATCH');
   for (const score of [0, 1, 999, 10000, 100000, 1000000]) {
     await api('/round/reset', { confirm: true });
     await api('/settings', { initialBricks: Math.min(score, 999999) }, 'PATCH'); await api('/round/start', {});
@@ -26,7 +43,7 @@ test('03C English HUD sizes, exclusive audio, settings, mute and recording', asy
     await expect(canvas).toHaveAttribute('data-animating', 'false');
     await expect(canvas).toHaveAttribute('data-effects-active', 'false');
     if (score === 1000000) await expect(canvas).toHaveAttribute('data-audio-last-sound', 'victory');
-    for (const team of ['messi', 'ronaldo']) expect(Number(await canvas.getAttribute(`data-${team}-score-width`))).toBeLessThanOrEqual(172);
+    for (const team of ['messi', 'ronaldo']) expect(Number(await canvas.getAttribute(`data-${team}-score-width`))).toBeLessThanOrEqual(152);
     expect(await canvas.getAttribute('aria-label')).toContain(score.toLocaleString('en-US'));
     for (const size of [{ width: 1080, height: 1920 }, { width: 390, height: 693 }]) {
       await page.setViewportSize(size); await page.screenshot({ path: `${dir}/hud-${score}-${size.width}.png` });

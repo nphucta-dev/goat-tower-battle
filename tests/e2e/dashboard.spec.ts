@@ -2,7 +2,7 @@ import { mkdir, readFile } from 'node:fs/promises';
 import { expect, test } from '@playwright/test';
 
 test('dashboard controls, dynamic CRUD, import/export, mock and responsive operation', async ({ page, request }) => {
-  const reset = await request.post('http://127.0.0.1:3001/api/round/reset', { headers: { Origin: 'http://127.0.0.1:3001' }, data: { confirm: true } });
+  const reset = await request.post(`http://127.0.0.1:${process.env['QA_PORT'] ?? '3001'}/api/round/reset`, { headers: { Origin: `http://127.0.0.1:${process.env['QA_PORT'] ?? '3001'}` }, data: { confirm: true } });
   expect(reset.ok()).toBeTruthy();
   const errors: string[] = []; page.on('pageerror', (error) => errors.push(error.message));
   page.on('dialog', (dialog) => void dialog.accept());
@@ -52,11 +52,11 @@ test('dashboard controls, dynamic CRUD, import/export, mock and responsive opera
   await expect(page.getByRole('button', { name: 'Combo 1 → 2 → 5 → 5', exact: true })).toBeEnabled();
   await page.getByRole('button', { name: 'Combo 1 → 2 → 5 → 5', exact: true }).click();
   await expect(page.getByTestId('score-messi')).toContainText('13');
-  await mkdir('docs/qa/03c-final', { recursive: true });
-  await page.screenshot({ path: 'docs/qa/03c-final/dashboard-desktop.png', fullPage: true });
+  await mkdir('docs/qa/04-tikfinity', { recursive: true });
+  await page.screenshot({ path: 'docs/qa/04-tikfinity/dashboard-desktop.png', fullPage: true });
   await page.setViewportSize({ width: 390, height: 693 });
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
-  await page.screenshot({ path: 'docs/qa/03c-final/dashboard-mobile.png', fullPage: true });
+  await page.screenshot({ path: 'docs/qa/04-tikfinity/dashboard-mobile.png', fullPage: true });
   await page.getByRole('button', { name: 'Dừng trận', exact: true }).click();
   await expect(page.getByRole('button', { name: 'Reset trận', exact: true })).toBeEnabled();
   await page.getByRole('button', { name: 'Reset trận', exact: true }).click();

@@ -4,8 +4,13 @@
 - [x] 02 Playable (2026-11-30): dashboard CRUD/mock/config, WS snapshot/reconnect/slow-client, hai camera độc lập và renderer bounded placeholder; 35 unit/integration, lint/typecheck/build và production E2E 4/4 đạt. QA screenshot/video tại docs/qa/02-playable; art chính thức/connector thật chưa triển khai.
 - [ ] 03 Visual: separated assets, approved UI, single/combo/break/victory animations, no shake/no animated background/no gift strip; screenshots/video + owner review.
   - [x] 03A: chủ dự án xác nhận nghiệm thu bố cục trong yêu cầu tiếp tục từ `b079123` (2026-11-30). Sáu asset rời; nguồn/quyền thương mại vẫn chưa xác minh độc lập. QA03A giữ nguyên tại docs/qa/03a-visual.
-  - [ ] 03B: đã triển khai single/combo/super, crack/shards, cúp/confetti; metadata sau commit, pool40brick+2drop+120particle, batch≤2s. Lint/typecheck/build,39 unit/integration và7 Edge E2E đạt;5 video effect + ảnh1080/mobile tại docs/qa/03b-animation. **Chờ chủ dự án review animation**, chưa làm03C/audio hoặc TikFinity.
-  - [ ] 03C: đã triển khai English game/overlay + en-US/ARIA/lang, HUD co font và6SFX tự tổng hợp, audio config lưuSQLite/độc quyềntab. Lint/typecheck/build,41 unit/integration và8 Edge E2E đạt; QA tại docs/qa/03c-final. **Chờ owner nghiệm thu nghe/nhìn**, chưa làm04.
-- [ ] 04 TikFinity: provider + fixtures + mapping; test offline/reconnect, record live unknowns.
+  - [ ] 03B: đã triển khai single/combo/super, crack/shards, cúp/confetti; metadata sau commit, pool40brick+2drop+120particle, batch≤2s. Kết quả lúc hoàn thành:39unit/integration và7Edge E2E;5video + ảnh tại docs/qa/03b-animation. Chủ dự án đã yêu cầu tiếp tục03C/04; chưa tự đánh dấu nghiệm thu animation bằng yêu cầu tiếp tục.
+  - [ ] 03C: English/en-US/ARIA/lang, HUD co font,6SFX tự tổng hợp, audio config SQLite/độc quyềntab. QA gốc tại docs/qa/03c-final.04 đã sửa nút overlay sau kích hoạt, tăng đệm HUD và ưu tiên victory trong4voice;44unit/integration +9Edge hồi quy đạt, QA04. Nghiệm thu nghe/nhìn/OBS vẫn cần owner xác nhận, quyền asset chưa được xác minh.
+- [ ] 04 TikFinity — implementation/offline đã kiểm thử (2026-12-01), còn kiểm chứng profile thực tế trước sử dụng.
+  - [x] Provider loopback/validation/bounds/backoff/source isolation; ledger/streak/transaction/post-commit FX/audio hiện có.
+  - [x] Dashboard tiếng Việt connect/disconnect/MOCK-TIKFINITY, socket khác LIVE, counters/time, manual Gift ID catalog/mapping và thống kê per actor team; không auto-map, không giả LIVE.
+  - [x] Fixture WSS memory,44unit/smoke/integration, lint/typecheck/build +9Playwright Edge regression00–03C đạt; ảnh/video/log ở docs/qa/04-tikfinity. Không thêm dependency hoặc đổi Phaser/assets/gameplay/migrations.
+  - [x] README Windows, API/ARCHITECTURE/SOURCES/STATUS cập nhật nguồn/field contract và giới hạn. Giữ115VNĐ/xu, thiếu giá/gap/fixture trả thu nhập null, không tự xóa history/dedup.
+  - [ ] Owner báo Desktop1.7.0; chưa có app/listener/payload sanitized để xác nhận version/schema/streak/coin. Profile legacy-flat-v1 dựa SDKv1.1.9, không chứng nhận1.7.0 tương thích; LIVE luôn unverified. Không yêu cầu phát LIVE/gửi quà thật để test offline.05/06 chưa bắt đầu.
 - [ ] 05 Release: regression, performance/soak, OBS local source, Windows readme; report results.
 - [ ] 06 Live smoke: real authorized LIVE if available, verify connector, audio and display; otherwise mark blocked.

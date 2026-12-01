@@ -29,6 +29,7 @@ export default function GamePage({ overlay }: { overlay: boolean }) {
   useEffect(() => {
     if (!container.current) return;
     audio.current = new GameAudio();
+    audio.current.onStatus = setAudioStatus;
     const play = new PlayScene();
     scene.current = play;
     const game = new Phaser.Game({
@@ -57,12 +58,12 @@ export default function GamePage({ overlay }: { overlay: boolean }) {
 
   return <main className={overlay ? 'game-page overlay-page' : 'game-page'}>
     {!overlay && <nav className="game-nav" aria-label="Navigation"><a href="/admin">Admin</a><a href="/overlay">Overlay</a></nav>}
-    <button style={{ position: 'absolute', zIndex: 4, top: 4, right: 4, fontSize: 11 }} onClick={() => { void audio.current?.enable().then(() => {
+    {(!overlay || audioStatus !== 'AUDIO ENABLED') && <button style={{ position: 'absolute', zIndex: 4, top: 4, right: 4, fontSize: 11 }} onClick={() => { void audio.current?.enable().then(() => {
       setAudioStatus(audio.current!.status);
       const canvas = container.current?.querySelector('canvas');
       const stream = audio.current?.stream;
       if (canvas && stream) (canvas as HTMLCanvasElement & { audioStream?: MediaStream }).audioStream = stream;
-    }); }}>{audioStatus}</button>
+    }); }}>{audioStatus}</button>}
     <div role="status" aria-live="polite" data-connection={connection}
       style={{ position: 'absolute', zIndex: 2, top: 0, left: 0, width: connection === 'connected' ? 1 : '100%',
         height: connection === 'connected' ? 1 : undefined, overflow: 'hidden', clipPath: connection === 'connected' ? 'inset(50%)' : undefined,

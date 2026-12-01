@@ -36,6 +36,7 @@ export class GameAudio {
   played = 0;
   lastSound = '';
   peakVoices = 0;
+  onStatus: ((status: string) => void) | null = null;
   get stream() { return this.capture?.stream; }
   private capture: MediaStreamAudioDestinationNode | null = null;
   status = 'AUDIO BLOCKED — ENABLE AUDIO';
@@ -47,12 +48,19 @@ export class GameAudio {
   async enable() {
     if (this.closed) return false;
     if (location.hostname !== '127.0.0.1') { this.status = 'OPEN 127.0.0.1 TO ENABLE AUDIO'; return false; }
-    if (this.release) return true;
+    if (this.release && this.context?.state === 'running') return true;
     if (!navigator.locks) { this.status = 'AUDIO UNAVAILABLE'; return false; }
     // Resume inside the click handler, before waiting on another asynchronous operation.
     this.context ??= new AudioContext();
+    this.context.onstatechange = () => {
+      if (!this.closed && this.release) {
+        this.status = this.context?.state === 'running' ? 'AUDIO ENABLED' : 'AUDIO BLOCKED — ENABLE AUDIO';
+        this.onStatus?.(this.status);
+      }
+    };
     try { await this.context.resume(); } catch { this.status = 'AUDIO BLOCKED — ENABLE AUDIO'; return false; }
     if (this.context.state !== 'running') return false;
+    if (this.release) { this.status = 'AUDIO ENABLED'; return true; }
     return await new Promise<boolean>((resolve) => {
       void navigator.locks.request('goat-audio-output', { ifAvailable: true }, async (lock) => {
         if (this.closed) { resolve(false); return; }
@@ -75,8 +83,13 @@ export class GameAudio {
   }
   play(key: string) {
     if (!this.release || !this.context || !this.gain || this.context.state !== 'running'
-      || this.settings.muted || !this.settings.master || !this.settings.sfx || this.voices.size >= 4) return;
+      || this.settings.muted || !this.settings.master || !this.settings.sfx) return;
     const buffer = this.buffers.get(key as SoundKey); if (!buffer || (key === 'victory' && !this.settings.victory)) return;
+    if (this.voices.size >= 4) {
+      if (key !== 'victory') return;
+      const oldest = this.voices.values().next().value!;
+      oldest.stop(); oldest.disconnect(); this.voices.delete(oldest);
+    }
     if (key !== 'victory' && this.context.currentTime - this.last < .08) return;
     this.last = this.context.currentTime;
     const source = this.context.createBufferSource(); source.buffer = buffer; source.connect(this.gain);

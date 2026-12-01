@@ -102,7 +102,7 @@ export class GameEngine {
       const before = this.store.settings();
       const next = settingsSchema.parse({ ...before, ...patch, visual: { ...before.visual, ...patch.visual }, audio: { ...before.audio, ...patch.audio } });
       const round = this.store.currentRound();
-      if (next.provider !== before.provider && (round?.status === 'RUNNING' || round?.status === 'PAUSED')) {
+      if (next.provider !== before.provider && (round?.status === 'RUNNING' || round?.status === 'PAUSED' || round?.autoNextAt != null)) {
         throw new CoreError(409, 'Stop the active round before changing provider mode.');
       }
       this.store.writeSettings(next);
@@ -159,7 +159,7 @@ export class GameEngine {
     this.mutate(() => {
       const before = this.store.settings();
       const round = this.store.currentRound();
-      if (config.settings.provider !== before.provider && (round?.status === 'RUNNING' || round?.status === 'PAUSED')) throw new CoreError(409, 'Stop the active round before changing provider mode.');
+      if (config.settings.provider !== before.provider && (round?.status === 'RUNNING' || round?.status === 'PAUSED' || round?.autoNextAt != null)) throw new CoreError(409, 'Stop the active round before changing provider mode.');
       this.store.archiveAllRules();
       for (const rule of config.rules) { this.validateRule(rule); this.store.writeRule(rule); }
       this.store.writeSettings(config.settings);

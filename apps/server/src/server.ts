@@ -10,6 +10,7 @@ import type { ViteDevServer } from 'vite';
 import { GameStore } from './db/store.ts';
 import { GameEngine } from './core/engine.ts';
 import { MockProvider } from './providers/mock.ts';
+import { TikfinityProvider } from './providers/tikfinity.ts';
 import { coreRouter } from './api/core.ts';
 import { sendSnapshot } from './sync.ts';
 
@@ -28,17 +29,20 @@ function trustedRequest(request: IncomingMessage, port: number, requireOrigin = 
 }
 
 export async function startServer({ port = 3001, dev = false, serveWeb = true,
+  fixtureMode = process.env['GOAT_TIKFINITY_FIXTURE'] === '1', tikfinityEndpoint = 'ws://127.0.0.1:21213/',
   databasePath = fileURLToPath(new URL('data/goat-tower-battle.sqlite', projectRoot)) } = {}) {
   if (process.versions.node.split('.')[0] !== '24') throw new Error('Node.js 24 is required.');
   if (!Number.isInteger(port) || port < 0 || port > 65535) throw new Error('Invalid local port.');
+  if ((fixtureMode || tikfinityEndpoint !== 'ws://127.0.0.1:21213/') && databasePath !== ':memory:') throw new Error('Fixture/endpoint overrides require isolated in-memory database.');
   const defaults = defaultsSchema.parse(JSON.parse(await readFile(new URL('config/defaults.json', projectRoot), 'utf8')) as unknown);
   if (serveWeb && !dev) await readFile(new URL('dist/index.html', webRoot));
   const store = new GameStore(databasePath, defaults);
   const engine = new GameEngine(store, defaults);
   const mock = new MockProvider(engine);
+  const provider = new TikfinityProvider(engine, { fixtures: fixtureMode, url: tikfinityEndpoint });
   const sqliteVersion = String(store.db.prepare('SELECT sqlite_version() AS version').get()?.['version']);
   const status = bootstrapStatusSchema.parse({
-    application: 'goat-tower-battle', milestone: '03B', status: 'ok',
+    application: 'goat-tower-battle', milestone: '04', status: 'ok',
     nodeVersion: process.versions.node, sqliteVersion, providerConnected: false,
   });
 
@@ -61,8 +65,8 @@ export async function startServer({ port = 3001, dev = false, serveWeb = true,
     res.once('finish', () => notify());
     next();
   });
-  app.get('/api/status', (_req, res) => { res.setHeader('Cache-Control', 'no-store'); res.json(status); });
-  app.use('/api', coreRouter(engine, mock));
+  app.get('/api/status', (_req, res) => { res.setHeader('Cache-Control', 'no-store'); res.json({ ...status, providerConnected: provider.state().socket === 'connected' }); });
+  app.use('/api', coreRouter(engine, mock, provider));
   app.use('/api', (_req, res) => { res.status(404).json({ error: 'Endpoint not implemented.' }); });
 
   let vite: ViteDevServer | undefined;
@@ -93,11 +97,12 @@ export async function startServer({ port = 3001, dev = false, serveWeb = true,
   const wss = new WebSocketServer({ noServer: true, maxPayload: 16 * 1024, perMessageDeflate: false });
   const snapshot = () => {
     const state = engine.state();
-    return JSON.stringify(snapshotSchema.parse({ type: 'game.snapshot', sessionId: state.sessionId,
+    return JSON.stringify(snapshotSchema.parse({ type: 'game.snapshot', testMode: fixtureMode || state.source === 'mock', sessionId: state.sessionId,
       revision: state.revision, roundId: state.roundId, state, visual: store.settings().visual, audio: store.settings().audio }));
   };
   let publishedRevision = -1;
   notify = () => {
+    provider.syncMode();
     if (publishedRevision === store.revision()) return;
     publishedRevision = store.revision();
     if (!wss.clients.size) return;
@@ -165,6 +170,7 @@ export async function startServer({ port = 3001, dev = false, serveWeb = true,
       if (closing) return closing;
       closing = (async () => {
       unsubscribePresentation();
+      provider.disconnect();
       clearInterval(autoNext);
       clearInterval(heartbeat);
       for (const client of wss.clients) client.terminate();

@@ -1,5 +1,44 @@
 # Trạng thái dự án
 
+## 2026-12-01 — 04 TikFinity: triển khai và kiểm thử offline; chưa xác minh payload/LIVE thật
+
+Baseline `2e6a59e`. Đã thực hiện prompt04 và ba sửa lỗi03C theo yêu cầu. Owner cho biết **TikFinity Desktop1.7.0**; chưa có payload sanitized của phiên bản này hoặc app/listener thật trong môi trường để kiểm chứng. Profile tài liệu không được coi là xác minh tương thích1.7.0. Không yêu cầu LIVE/quà thật, không triển khai05/06, không commit/push. Giữ Phaser3.90.0, assets, luật chơi, SQLite schema và cơ chế localhost hiện có; không cài dependency/đổi lockfile. Các mục cũ bên dưới là lịch sử.
+
+### Đã làm
+
+- `TikfinityProvider` outbound ws://127.0.0.1:21213/, một kết nối/retry timer, backoff250ms..30s, handshake3s, heartbeat20s, max64KiB/100message mỗi giây, không queue quà. Chỉ source TIKFINITY mới connect; mất socket không fallback MOCK. Đổi source qua provider/settings/import đều ngắt nguồn cũ và bị chặn khi RUNNING/PAUSED/chờ auto-next. LIVE luôn unverified, không suy từ socket local hoặc raw connected.
+- Normalize profile legacy-flat-v1 dựa [Event API chính thức](https://tikfinity.zerody.one/de/tiktok/dapi) và [SDK v1.1.9](https://github.com/zerodytrash/TikTok-Live-Connector/blob/v1.1.9/README.md); không khẳng định TikFinity1.7.0 dùng SDK này. Yêu cầu native msgId/userId/Gift ID/time và group/final đáng tin khi streak; thiếu thì reject. Không chế ID, không auto-map hoặc đoán coin. UserId lưu hash, username/giftName optional giới hạn80/120ký tự cho admin, không gửi tới overlay. Không raw payload/secret log.
+- Ingest tái sử dụng SQLite transaction/ledger/streak core. Combo1→2→5→5final, out-of-order, duplicate, nhiều người/hai phe, pause/stop/finish/auto-next và reconnect không cộng trùng. Chỉ sau COMMIT mới presentation/audio. Không thay đổi công thức gameplay hoặc migrations, không xóa history/dedup/audit.
+- Dashboard tiếng Việt thêm nguồn/connect/disconnect, trạng thái socket và LIVE tách biệt, phiên bản tự khai1.7.0, tùy chọn xác nhận giá xu, counters/time/error/retry, catalog Gift ID chưa mapping50mục/trang và gán rule thủ công. Giữ10rule seed/CRUD/sort/restore/import/export động; receipt chưa mapping được lưu cả trước START, không cộng bù sau gán. Lịch sử admin hiển thị tên quà/người gửi nếu có, không lên overlay.
+- Thống kê tổng/per actor team/chưa gán phe trong **phiên backend local**, không giả là room LIVE. Default trustCoins=false vì chưa xác minh diamondCount mỗi quà trên1.7.0. Thiếu giá hoặc coverage có lỗi/khoảng ngắt thì coin/income null; source MOCK không cộng vào thu nhập. Giữ115VNĐ/xu thực nhận có thể chỉnh, không trừ thêm70%, không coi gạch là xu. Audit khoảng ngắt được giữ sau restart, không xóa để làm số liệu đầy đủ.
+- Fixture local có marker/ID/user synthetic, script demo và WSS integration/E2E chạy thật trên loopback. Fixture/endpoint test khác mặc định bắt buộc DB memory; production từ chối fixture:true, fixture thu nhập null và snapshot testMode=true. Không kết nối TikTok hoặc dịch vụ ngoài.
+- 03C: overlay ẩn AUDIO ENABLED khi audio running; chưa cấp quyền/blocked vẫn có nút, suspend context hiện lại để resume. Victory thay một voice cũ khi đủ4, không tăng cap. HUD số neo x274/814, rộng150px thay170px, tăng đệm an toàn; kiểm cả Messi và Ronaldo1,000,000 bằng runtime/screenshot. Không đổi bố cục/chibi/background/camera/bệ.
+
+### File và kiểm thử
+
+Mới: server `providers/tikfinity.ts`, `tikfinity-normalize.ts`; web `pages/ProviderPanel.tsx`; `tests/fixtures/tikfinity.ts`, unit/integration/e2e TikFinity, `scripts/mock-tikfinity.mjs`, `docs/qa/04-tikfinity/`.
+
+Sửa: shared schemas (provider API/metadata optional/testMode/health), server/API/index và guard đổi source của engine; AdminPage/GamePage/audio/PlayScene; Playwright config và E2E hiện có để lưu QA04/cổng tùy chọn. Tài liệu STATUS/PLAN/API/ARCHITECTURE/SOURCES/README. Không sửa PNG, config defaults, package-lock hoặc migrations. Các reference mới ngoài phạm vi được giữ nguyên, không dùng làm runtime.
+
+| Lệnh thực tế | Kết quả |
+| --- | --- |
+| `npm.cmd run lint` | Exit0 |
+| `npm.cmd run typecheck` | Exit0, gồm tests/config strict |
+| `npm.cmd test` | Exit0, **44/44** unit/smoke/integration |
+| `$env:QA_PORT='3019'; npm.cmd run test:e2e` | Exit0, **build production +9/9 Edge E2E**, khoảng1,6phút |
+| Smoke `node scripts/mock-tikfinity.mjs` bằng Node child process/WS client | Exit0, nhận gift marker fixture:true, chỉ dừng helper do test tạo |
+| `git diff --check` | Exit0; Git nhắc chuẩn hóa LF/CRLF trên Windows |
+
+E2E dùng SQLite memory, QA_PORT3019 tránh listener3001 có sẵn; không kill process operator. Báo cáo/log/screenshot/video trong [QA04](qa/04-tikfinity/README.md). Hồi quy00–03C gồm CRUD/config/persistence/rollback, multi-client/reconnect/dedup, hai camera, single/combo/super/break/victory/reset/auto-next, burst10.000, net-zero effects, English/ARIA/HUD sáu cỡ, soundKey/volume/mute/audio lock và cap4. Có video canvas+WebAudio stream, không microphone hoặc TikTok thật. Đã mở ảnh1080×1920 và390×693, kiểm HUD1,000,000/cả Ronaldo và khoảng đệm; không dựa riêng tọa độ lý thuyết.
+
+Sửa trong vòng test/review: locator select mapping; optional qaAudioContexts của test harness làm TypeScript từ chối cast required; catalog trước START bị bỏ receipt ignored; disconnect có chủ đích sau nhận quà chưa đánh dấu gap. Các lỗi đã sửa và chạy lại kiểm tra tương ứng. Review source độc lập read-only sau sửa không còn P1/P2 chắc chắn; không thay thế kiểm thử LIVE.
+
+### Giới hạn / bước tiếp theo trong04
+
+**Chưa xác minh payload TikFinity1.7.0, LIVE session/room, coin mỗi quà hoặc OBS thật.** Khi có mẫu sanitized/version thực, đối chiếu profile/identity/streak/timestamp/diamondCount trước khi sử dụng thực tế; không cần người dùng phát LIVE/gửi quà trong milestone này. Nếu schema khác thì fail closed và bổ sung profile có bằng chứng, không đoán. Catalog/thu nhập scope theo phiên backend; source lifetime stats vẫn bền vững, audit gap làm tổng null tới khi có chính sách coverage được chốt. Chưa có retention được duyệt, không tự xóa DB/dedup/history. SQL tổng hợp lịch sử khi đọc chưa có benchmark/soak dài; không tuyên bố hiệu năng production từ rAF sample ngắn.
+
+Còn warning node:sqlite experimental và Phaser chunk lớn (≈1,214MB minified/325KB gzip); không cài thêm package để che warning. Quyền thương mại/likeness/logo asset vẫn chưa xác minh. Nghiệm thu nghe/nhìn trên thiết bị/OBS còn do chủ dự án quyết định; Web Lock chỉ trong cùng origin/profile. Hướng dẫn Windows/kết nối/fixture ở README; không tự chuyển05/06.
+
 ## 2026-11-30 — 03C Audio/UI: triển khai và kiểm thử; chờ chủ dự án nghiệm thu nghe/nhìn
 
 Baseline `9392aaa`. Game/overlay chuyển sang tiếng Anh, admin giữ tiếng Việt; không tự coi mốc Visual Acceptance là chủ dự án đã duyệt hình/âm thanh. Không triển khai04 TikFinity, không commit/push. Quyền thương mại/likeness/logo của asset hình ảnh vẫn chưa xác minh; không đổi sáu PNG hoặc Phaser3.90.0.

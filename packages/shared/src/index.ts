@@ -48,11 +48,11 @@ export const defaultsSchema = defaultsObjectSchema.refine((value) => value.initi
 
 export const bootstrapStatusSchema = z.strictObject({
   application: z.literal('goat-tower-battle'),
-  milestone: z.enum(['00', '01', '02', '03B']),
+  milestone: z.enum(['00', '01', '02', '03B', '04']),
   status: z.literal('ok'),
   nodeVersion: z.string(),
   sqliteVersion: z.string(),
-  providerConnected: z.literal(false),
+  providerConnected: z.boolean(),
 });
 
 export const bootstrapMessageSchema = z.strictObject({
@@ -88,6 +88,9 @@ const identitySchema = z.string().min(1).max(128).refine((value) => [...value].e
   return code >= 32 && code !== 127;
 }), 'Control characters are not allowed');
 const eventFields = {
+  giftName: z.string().max(120).optional(),
+  username: z.string().max(80).optional(),
+  providerSessionId: z.string().max(80).optional(),
   id: identitySchema,
   timestamp: z.iso.datetime().transform((value) => new Date(value).toISOString()),
   userId: identitySchema,
@@ -135,6 +138,7 @@ export type Round = z.infer<typeof roundSchema>;
 export type Page = z.infer<typeof pageSchema>;
 
 export const snapshotSchema = z.strictObject({
+  testMode: z.boolean().default(false),
   type: z.literal('game.snapshot'),
   sessionId: z.string().min(1), revision: z.number().int().nonnegative(), roundId: z.string().nullable(),
   state: z.strictObject({
@@ -163,3 +167,11 @@ export const presentationSchema = z.strictObject({
   && (v.action === 'build' ? v.brickDelta > 0 && v.actorTeam === v.targetTeam : v.brickDelta < 0 && v.actorTeam !== v.targetTeam),
 'Presentation delta/target mismatch');
 export type PresentationEvent = z.infer<typeof presentationSchema>;
+
+export const providerConnectSchema = z.strictObject({
+  profile: z.literal('legacy-flat-v1'),
+  operatorVersion: z.string().trim().max(80).default(''),
+  trustCoins: z.boolean().default(false),
+}).refine((v) => !v.trustCoins || v.operatorVersion.length > 0, 'Confirm the installed version before trusting unit coins');
+export const providerMapSchema = z.strictObject({ giftId: z.string().regex(/^\d{1,80}$/), ruleId: giftRuleSchema.shape.id });
+export const providerSourceSchema = z.strictObject({ source: sourceSchema });

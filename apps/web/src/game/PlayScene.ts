@@ -163,7 +163,7 @@ export class PlayScene extends Phaser.Scene {
       const score = round?.bricks[team] ?? 0;
       const changed = lane.score !== score;
       lane.score = score;
-      const text = this.scoreTexts[team]!; text.setText(score.toLocaleString('en-US')).setFontSize(52); text.setFontSize(Math.min(52, 52 * 170 / Math.max(1, text.width))); text.setOrigin(0, .5).setX(team === 'messi' ? 278 : 818);
+      const text = this.scoreTexts[team]!; text.setText(score.toLocaleString('en-US')).setFontSize(52); text.setFontSize(Math.min(52, 52 * 150 / Math.max(1, text.width))); text.setOrigin(0, .5).setX(team === 'messi' ? 274 : 814);
       this.game.canvas.dataset[`${team}ScoreWidth`] = String(text.width);
       this.winTexts[team]?.setText(`WINS ${snapshot.state.wins[team].toLocaleString('en-US')}`);
       if (!changed && !reset) continue;
@@ -212,7 +212,7 @@ export class PlayScene extends Phaser.Scene {
       }
     }
     this.targetText.setText(`TARGET ${round?.targetBricks.toLocaleString('en-US') ?? '—'}`);
-    this.statusText.setText(`${snapshot.state.source === 'mock' ? 'TEST MODE • ' : ''}${{ IDLE: 'WAITING TO START', RUNNING: 'BATTLE IN PROGRESS', PAUSED: 'PAUSED', STOPPED: 'STOPPED', FINISHED: 'BATTLE FINISHED' }[snapshot.state.status]}`);
+    this.statusText.setText(`${snapshot.testMode || snapshot.state.source === 'mock' ? 'TEST MODE • ' : ''}${{ IDLE: 'WAITING TO START', RUNNING: 'BATTLE IN PROGRESS', PAUSED: 'PAUSED', STOPPED: 'STOPPED', FINISHED: 'BATTLE FINISHED' }[snapshot.state.status]}`);
     this.resultText.setText(round?.winner ? `${round.winner.toUpperCase()} WINS!` : '');
     this.game.canvas.dataset['revision'] = String(snapshot.revision);
     this.game.canvas.dataset['roundId'] = snapshot.roundId ?? '';

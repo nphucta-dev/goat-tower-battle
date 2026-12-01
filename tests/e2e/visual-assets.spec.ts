@@ -2,7 +2,7 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import { expect, test } from '@playwright/test';
 
 test('bottom glass rests on its own pedestal while building and breaking', async ({ page, request }) => {
-  const base = 'http://127.0.0.1:3001';
+  const base = `http://127.0.0.1:${process.env['QA_PORT'] ?? '3001'}`;
   const api = async (path: string, data: unknown = {}, method = 'POST') => {
     const response = await request.fetch(`${base}/api${path}`, { method, headers: { Origin: base }, data });
     expect(response.ok()).toBeTruthy();
@@ -49,8 +49,8 @@ test('bottom glass rests on its own pedestal while building and breaking', async
   await expect(canvas).toHaveAttribute('data-messi-score', '3');
   await expect(canvas).toHaveAttribute('data-animating', 'false');
   await sample('three bricks after break across rebase');
-  await mkdir('docs/qa/03c-final', { recursive: true });
-  await page.screenshot({ path: 'docs/qa/03c-final/pedestal-after-break-1080x1920.png' });
+  await mkdir('docs/qa/04-tikfinity', { recursive: true });
+  await page.screenshot({ path: 'docs/qa/04-tikfinity/pedestal-after-break-1080x1920.png' });
   for (const initialBricks of [1, 10, 0]) {
     await api('/round/reset', { confirm: true });
     await api('/settings', { initialBricks }, 'PATCH');
@@ -66,13 +66,13 @@ test('bottom glass rests on its own pedestal while building and breaking', async
       await expect(canvas).toHaveAttribute('data-messi-visible-bricks', '0');
       await expect(canvas).toHaveAttribute('data-messi-pedestal-contact-y', '1260');
     }
-    await page.screenshot({ path: `docs/qa/03c-final/pedestal-${initialBricks}-bricks-1080x1920.png` });
+    await page.screenshot({ path: `docs/qa/04-tikfinity/pedestal-${initialBricks}-bricks-1080x1920.png` });
   }
-  await writeFile('docs/qa/03c-final/pedestal-contact.json', JSON.stringify(samples, null, 2));
+  await writeFile('docs/qa/04-tikfinity/pedestal-contact.json', JSON.stringify(samples, null, 2));
 });
 
 test('03A six separate assets; proportional static characters and two portrait screenshots', async ({ page, request }) => {
-  const base = 'http://127.0.0.1:3001';
+  const base = `http://127.0.0.1:${process.env['QA_PORT'] ?? '3001'}`;
   for (const [path, data, method] of [
     ['/round/reset', { confirm: true }, 'POST'],
     ['/settings', { targetBricks: 10000, initialBricks: 3, autoNext: false }, 'PATCH'],
@@ -107,11 +107,11 @@ test('03A six separate assets; proportional static characters and two portrait s
     expect(character.scaleX).toBe(character.scaleY);
     expect(character.flipX).toBe(false);
   }
-  await mkdir('docs/qa/03c-final', { recursive: true });
-  await page.screenshot({ path: 'docs/qa/03c-final/overlay-1080x1920.png' });
+  await mkdir('docs/qa/04-tikfinity', { recursive: true });
+  await page.screenshot({ path: 'docs/qa/04-tikfinity/overlay-1080x1920.png' });
   await page.setViewportSize({ width: 390, height: 693 });
   await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
-  await page.screenshot({ path: 'docs/qa/03c-final/overlay-390x693.png' });
+  await page.screenshot({ path: 'docs/qa/04-tikfinity/overlay-390x693.png' });
   expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThanOrEqual(693);
   await page.setViewportSize({ width: 1080, height: 1920 });
   const header = await page.screenshot({ clip: { x: 0, y: 0, width: 1080, height: 860 } });

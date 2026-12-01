@@ -2,8 +2,9 @@ import { startServer } from './server.ts';
 
 try {
   const server = await startServer({ dev: process.argv.includes('--dev'),
+    ...(process.env['GOAT_PORT'] ? { port: Number(process.env['GOAT_PORT']) } : {}),
     ...(process.env['GOAT_DB_PATH'] ? { databasePath: process.env['GOAT_DB_PATH'] } : {}) });
-  console.log(`GOAT Tower Battle · Core 01 · http://127.0.0.1:${server.address.port}/admin`);
+  console.log(`GOAT Tower Battle · Milestone 04 · http://127.0.0.1:${server.address.port}/admin`);
   let stopping = false;
   const stop = () => {
     if (stopping) return;
