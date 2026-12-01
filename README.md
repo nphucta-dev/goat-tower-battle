@@ -1,5 +1,7 @@
 # GOAT Tower Battle V1.0
 
+03D Visual Polish đã thêm kính thoi pseudo-3D, bệ đồng phẳng và điện/beam/pulse theo kỹ năng; giữ camera/gameplay/TikFinity/audio hiện có. [QA03D](docs/qa/03d-polish/README.md) có ảnh1080/mobile và6video effect. Chờ chủ dự án nghiệm thu visual; không tự xác minh quyền thương mại asset/reference.
+
 Milestone04: provider TikFinity local, mapping Gift ID thủ công, combo/dedup qua Game Core, thống kê tách MOCK và dashboard kết nối. Đã kiểm thử bằng WebSocket fixture offline; **chưa kiểm chứng payload thực tế của TikFinity Desktop1.7.0 hoặc TikTok LIVE**. Số phiên bản1.7.0 do chủ dự án cung cấp. Profile hiện tại chỉ nhận payload flat được tài liệu hóa, không tự đoán cấu trúc phiên bản khác. Xem [QA04](docs/qa/04-tikfinity/README.md).
 
 Game/overlay tiếng Anh, admin tiếng Việt; giữ renderer/asset/camera/gameplay03B và sáu SFX03C. Bố cục03A đã được nghiệm thu; quyền thương mại/likeness/logo của asset chưa xác minh độc lập. Audio phải được kích hoạt bằng **ENABLE AUDIO** trên `/overlay`; nút ẩn sau khi hoạt động và xuất hiện lại khi bị chặn. Chỉ bật một tab/profile/OBS phát audio; Web Lock chỉ chia sẻ trong cùng origin/profile. Dashboard có Master/SFX/Mute, victory, nghe thử và lưu SQLite. Dừng nghe thử admin để nhả quyền. Victory được ưu tiên trong giới hạn4voice. Xem [STATUS](docs/STATUS.md), [PLAN](docs/PLAN.md), [API](docs/API.md) và [Database](docs/DATABASE.md).

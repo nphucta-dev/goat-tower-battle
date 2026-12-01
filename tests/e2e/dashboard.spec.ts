@@ -52,11 +52,11 @@ test('dashboard controls, dynamic CRUD, import/export, mock and responsive opera
   await expect(page.getByRole('button', { name: 'Combo 1 → 2 → 5 → 5', exact: true })).toBeEnabled();
   await page.getByRole('button', { name: 'Combo 1 → 2 → 5 → 5', exact: true }).click();
   await expect(page.getByTestId('score-messi')).toContainText('13');
-  await mkdir('docs/qa/04-tikfinity', { recursive: true });
-  await page.screenshot({ path: 'docs/qa/04-tikfinity/dashboard-desktop.png', fullPage: true });
+  await mkdir('docs/qa/03d-polish', { recursive: true });
+  await page.screenshot({ path: 'docs/qa/03d-polish/dashboard-desktop.png', fullPage: true });
   await page.setViewportSize({ width: 390, height: 693 });
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
-  await page.screenshot({ path: 'docs/qa/04-tikfinity/dashboard-mobile.png', fullPage: true });
+  await page.screenshot({ path: 'docs/qa/03d-polish/dashboard-mobile.png', fullPage: true });
   await page.getByRole('button', { name: 'Dừng trận', exact: true }).click();
   await expect(page.getByRole('button', { name: 'Reset trận', exact: true })).toBeEnabled();
   await page.getByRole('button', { name: 'Reset trận', exact: true }).click();

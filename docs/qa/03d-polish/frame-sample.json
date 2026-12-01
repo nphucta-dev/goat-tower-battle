@@ -1,0 +1,7 @@
+{
+  "mode": "headless Edge WebGL, 390x693, idle after burst",
+  "samples": 89,
+  "meanMs": 16.660674157303383,
+  "p95Ms": 17.200000000000728,
+  "objectCount": "193"
+}

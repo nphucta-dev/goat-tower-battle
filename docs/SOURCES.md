@@ -1,4 +1,14 @@
 # Nguồn tham khảo
+
+## 03D — 2026-12-02
+
+Owner cung cấp tower-angle-reference.png (nội dungSVG, đã đọc/render qua Edge) và tower-effects-reference.mp4 (HEVC19,957s, đã decode bằng FFmpeg). Frame/crop và phân tích ở docs/qa/03d-polish/README.md. Chỉ học hình học và chuyển động, không lấy pixel/nhân vật/UI/màu/layout của video vào runtime; quyền thương mại/phân phối reference chưa xác minh. Không thay đổi sáu PNG03A, đã kiểm hash khớp manifest, kể cả hai chibi.
+
+GlassTextures.ts là source mới tạo texture Canvas2D bằng gradient/refraction/bevel theo projection xác định, không chỉnh bitmap cũ hoặc tải asset ngoài. TowerEnergy.ts vẽ đường điện/beam/ring/pulse/trail trên Graphics pool có sẵn. Manifest assets/03d ghi kích thước, pivot, alpha, lifecycle và quyền chưa xác minh của reference/asset cũ; không tự nhận nghiệm thu thương mại. QA video do canvas.captureStream/MediaRecorder tạo, clip audio dùng WebAudio destination, không microphone.
+
+Skill dùng: router, phaser-core3.90, create-game-assets, performance-optimization (nguồn/hash/Apache-2.0 ghi ở các mục trước), Impeccable local polish/craft-floor (không có binary context cục bộ, dùng tài liệu dự án; không tải binary mới), Superpowers/TDD/systematic-debugging/verification/requesting-code-review như các mục trước. Review độc lập chỉ đọc. Không thêm dependency, đổi engine hoặc phân phối nội dung skill.
+
+## Các nguồn đã ghi ở milestone trước
 - UI/animation: ảnh do người dùng cung cấp và ảnh AI từ cuộc trao đổi; reference only, không phải asset tách lớp. Không suy diễn quyền thương mại hình ảnh cầu thủ/logo.
 - Kiến trúc tham khảo: https://github.com/mashupsolution/tu-tien-online ; không thấy license cấp repo khi phân tích trước đó, không sao chép code hay art.
 - GameDev skills tùy chọn: https://github.com/gamedev-skills/awesome-gamedev-agent-skills ; kiểm tra upstream license, skill content, pinned revision và tương thích Phaser 3 trước khi cài; chỉ chọn skill cần thiết (phaser-core nếu phù hợp, create-game-assets, performance-optimization, audio-design). Không bắt buộc skill để bootstrap. Không dùng skill Phaser 4 cho API Phaser 3.

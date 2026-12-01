@@ -6,7 +6,12 @@
   - [x] 03A: chủ dự án xác nhận nghiệm thu bố cục trong yêu cầu tiếp tục từ `b079123` (2026-11-30). Sáu asset rời; nguồn/quyền thương mại vẫn chưa xác minh độc lập. QA03A giữ nguyên tại docs/qa/03a-visual.
   - [ ] 03B: đã triển khai single/combo/super, crack/shards, cúp/confetti; metadata sau commit, pool40brick+2drop+120particle, batch≤2s. Kết quả lúc hoàn thành:39unit/integration và7Edge E2E;5video + ảnh tại docs/qa/03b-animation. Chủ dự án đã yêu cầu tiếp tục03C/04; chưa tự đánh dấu nghiệm thu animation bằng yêu cầu tiếp tục.
   - [ ] 03C: English/en-US/ARIA/lang, HUD co font,6SFX tự tổng hợp, audio config SQLite/độc quyềntab. QA gốc tại docs/qa/03c-final.04 đã sửa nút overlay sau kích hoạt, tăng đệm HUD và ưu tiên victory trong4voice;44unit/integration +9Edge hồi quy đạt, QA04. Nghiệm thu nghe/nhìn/OBS vẫn cần owner xác nhận, quyền asset chưa được xác minh.
-- [ ] 04 TikFinity — implementation/offline đã kiểm thử (2026-12-01), còn kiểm chứng profile thực tế trước sử dụng.
+  - [ ] 03D Visual Polish Pass (2026-12-02): implementation/QA đạt, **chờ owner nghiệm thu visual**; không tự suy nghiệm thu/quyền thương mại từ test.
+    - [x] Đọc ảnh góc thực chấtSVG bằng Edge và videoHEVC bằng FFmpeg; lưu frame/phân tích ở QA03D, không copy nội dung game reference vào runtime.
+    - [x] Kính thoi/hai mặt đứng cyan/ruby, mặt bệ đồng phẳng; CanvasTexture tái sử dụng, drop/impact/sparkle và điện/nhánh/beam/outline/pulse/ring/trail phân cấp theo effectKey hiện có.
+    - [x] 40brick+2drop+120particle,193objects ổn định;4Graphics lane+1trophy light, cap6bolt/12nhánh/2beam; batch≤2s, reduced motion runtime/cleanup. Backend/database/TikFinity/audio/Phaser3.90.0 và sáu PNG giữ nguyên.
+    - [x] Lint/typecheck,44unit/smoke/integration, production build +10Playwright Edge đạt; contact/rebase/step20/45/80, two cameras/burst10.000/reset/reconnect, screenshot1080/390 và6effect videos ở docs/qa/03d-polish.
+- [ ] 04 TikFinity — implementation/offline đã kiểm thử (2026-12-01), còn kiểm chứng profile thực tế trước sử dụng;03D chỉ hồi quy offline, không sửa provider.
   - [x] Provider loopback/validation/bounds/backoff/source isolation; ledger/streak/transaction/post-commit FX/audio hiện có.
   - [x] Dashboard tiếng Việt connect/disconnect/MOCK-TIKFINITY, socket khác LIVE, counters/time, manual Gift ID catalog/mapping và thống kê per actor team; không auto-map, không giả LIVE.
   - [x] Fixture WSS memory,44unit/smoke/integration, lint/typecheck/build +9Playwright Edge regression00–03C đạt; ảnh/video/log ở docs/qa/04-tikfinity. Không thêm dependency hoặc đổi Phaser/assets/gameplay/migrations.

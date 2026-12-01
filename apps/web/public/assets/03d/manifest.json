@@ -1,0 +1,34 @@
+{
+  "milestone": "03D",
+  "date": "2026-12-02",
+  "approval": "implementation QA; owner visual acceptance pending",
+  "source": "project-authored Canvas2D textures in apps/web/src/game/GlassTextures.ts; no pixels copied from references",
+  "references": ["references/tower-angle-reference.png (SVG content)", "references/tower-effects-reference.mp4 (motion only)", "references/approved-ui.png (GOAT identity)"],
+  "rights": "Reference usage rights and prior character/brand commercial rights remain unverified; no new third-party bitmap imported.",
+  "assets": [
+    {
+      "id": "polish-glass-messi / polish-glass-ronaldo",
+      "format": "runtime RGBA CanvasTexture; linear filtering; no mipmaps",
+      "size": { "width": 358, "height": "148 + brickStepPx + 8 (201 at step45)" },
+      "projection": "350px-wide rhombus,148px depth, two vertical faces height=brickStepPx",
+      "pivot": "center-bottom;4px alpha padding below front-bottom vertex",
+      "material": "translucent cyan/ruby facets, refraction/specular bands, inclusions and luminous inset bevel",
+      "lifecycle": "two keys reused; rebuilt only when brickStepPx changes, old keys removed",
+      "technical_checks_passed": true,
+      "checks": "real Canvas corner alpha=0, face alpha between0 and255; browser step20/45/80 and actual screenshots"
+    },
+    {
+      "id": "polish-pedestal-messi / polish-pedestal-ronaldo",
+      "format": "runtime RGBA CanvasTexture",
+      "size": [448,232],
+      "pivot": "center-bottom; brick contact at pixel(224,162),70px above bottom",
+      "projection": "inset deck vertices(224,14),(399,88),(224,162),(49,88) match brick bottom plane",
+      "material": "dark machined plinth with cyan/ruby luminous perimeter and soft floor glow",
+      "lifecycle": "two keys generated once per game lifetime",
+      "technical_checks_passed": true,
+      "checks": "browser contact/rebase regression, full-plane coordinate review and real screenshots"
+    }
+  ],
+  "preserved": "All six03A PNGs unchanged; old glass/pedestal PNGs retained, runtime tower now uses the03D generated textures. Background, HUD and both character assets/positions unchanged.",
+  "qa": "docs/qa/03d-polish/README.md"
+}

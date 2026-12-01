@@ -4,7 +4,7 @@ import { expect, test } from '@playwright/test';
 test('admin, Phaser game and overlay load locally without browser errors', async ({ page }) => {
   const errors: string[] = [];
   const mode = process.env['QA_DEV'] === '1' ? 'dev' : 'production';
-  const artifacts = 'docs/qa/04-tikfinity';
+  const artifacts = 'docs/qa/03d-polish';
   page.on('pageerror', (error) => errors.push(error.message));
   page.on('console', (message) => {
     if (message.type() === 'error' || message.type() === 'warning') errors.push(message.text());

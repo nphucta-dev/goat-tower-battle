@@ -2,7 +2,7 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import { test, expect } from '@playwright/test';
 test('03C English HUD sizes, exclusive audio, settings, mute and recording', async ({ page, context, request }) => {
   test.setTimeout(120000);
-  const dir = 'docs/qa/04-tikfinity'; await mkdir(dir, { recursive: true });
+  const dir = 'docs/qa/03d-polish'; await mkdir(dir, { recursive: true });
   await page.addInitScript(() => {
     const Native = window.AudioContext;
     const target = window as Window & { qaAudioContexts?: AudioContext[] };

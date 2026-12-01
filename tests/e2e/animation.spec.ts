@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test';
 
 test('03B effects, commit metadata, net-zero bursts, budgets and reconnect without replay', async ({ page, request, context }) => {
   test.setTimeout(120_000);
-  const dir = 'docs/qa/04-tikfinity';
+  const dir = 'docs/qa/03d-polish';
   const base = `http://127.0.0.1:${process.env['QA_PORT'] ?? '3001'}`;
   const api = async (path: string, data: unknown = {}, method = 'POST') => {
     const response = await request.fetch(`${base}/api${path}`, { method, headers: { Origin: base }, data });
@@ -104,6 +104,12 @@ test('03B effects, commit metadata, net-zero bursts, budgets and reconnect witho
   });
   expect(await canvas.getAttribute('data-ronaldo-camera')).toBe(rightCamera);
   expect(await page.screenshot({ clip: { x: 0, y: 0, width: 1080, height: 860 } })).toEqual(header);
+
+  await video('break-small', async () => {
+    await api('/mock/event', { ruleId: 'ronaldo_3' });
+    await expect(canvas).toHaveAttribute('data-last-effect', /break_small/);
+    await page.waitForTimeout(100); await page.screenshot({ path: `${dir}/break-small.png` });
+  });
 
   await start(100);
   await expect(canvas).toHaveAttribute('data-messi-score', '100');

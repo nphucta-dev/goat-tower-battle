@@ -1,16 +1,13 @@
 import Phaser from 'phaser';
 import type { GameSnapshot, PresentationEvent, Team } from '@goat/shared';
 import { BattleEffects } from './BattleEffects';
+import { createGlassTextures, GLASS_DEPTH, GLASS_PADDING, PEDESTAL_HEIGHT, PEDESTAL_DECK_OFFSET } from './GlassTextures';
 
 const VIEWPORT_Y = 860;
 const VIEWPORT_HEIGHT = 710;
 const MAX_BRICKS = 20;
 const DECK_Y = 400;
-const GLASS_HEIGHT = 75;
-// Contact landmarks in the textures, excluding transparent bottom padding.
-const GLASS_BOTTOM_PADDING = 5 / 81 * GLASS_HEIGHT;
-const PEDESTAL_HEIGHT = 165;
-const PEDESTAL_DECK_OFFSET = (140 / 341 - 0.5) * PEDESTAL_HEIGHT;
+const GLASS_BOTTOM_PADDING = GLASS_PADDING;
 const FIRST_BRICK_Y = DECK_Y + GLASS_BOTTOM_PADDING;
 const teams = ['messi', 'ronaldo'] as const;
 
@@ -18,7 +15,6 @@ interface Lane {
   camera: Phaser.Cameras.Scene2D.Camera;
   bricks: Phaser.GameObjects.Image[];
   drop: Phaser.GameObjects.Image;
-  edges: Phaser.GameObjects.Graphics;
   score: number;
   displayScore: number;
   lastLanded: number;
@@ -41,6 +37,7 @@ export class PlayScene extends Phaser.Scene {
   private pedestals: Partial<Record<Team, Phaser.GameObjects.Image>> = {};
   private step = 45;
   private effects: BattleEffects | null = null;
+  private motionMedia: MediaQueryList | null = null;
 
   constructor() { super('play'); }
 
@@ -52,38 +49,53 @@ export class PlayScene extends Phaser.Scene {
 
   create() {
     this.drawFixedStage();
+    createGlassTextures(this, this.step);
     const fixedObjects = [...this.children.list];
     for (const [index, team] of teams.entries()) {
       const camera = this.cameras.add(index * 540, VIEWPORT_Y, 540, VIEWPORT_HEIGHT, false, team);
       camera.setZoom(1).setScroll(0, 0).ignore(fixedObjects);
-      const pedestal = this.add.image(270, DECK_Y - PEDESTAL_DECK_OFFSET, 'art-pedestal')
-        .setDisplaySize(485, PEDESTAL_HEIGHT).setTint(team === 'messi' ? 0x40dfff : 0xff4068);
+      const pedestal = this.add.image(270, DECK_Y - PEDESTAL_DECK_OFFSET, `polish-pedestal-${team}`)
+        .setDisplaySize(448, PEDESTAL_HEIGHT).setOrigin(.5, 1);
       this.pedestals[team] = pedestal;
-      const bricks = Array.from({ length: MAX_BRICKS }, () => this.add.image(270, 0, 'art-glass')
-        .setDisplaySize(350, GLASS_HEIGHT).setTint(team === 'messi' ? 0x39dcff : 0xff4867).setAlpha(.72).setOrigin(0.5, 1).setVisible(false));
-      const edges = this.add.graphics();
-      const drop = this.add.image(270, 0, 'art-glass').setDisplaySize(350, GLASS_HEIGHT)
-        .setTint(team === 'messi' ? 0x7defff : 0xff6d91).setOrigin(.5, 1).setVisible(false);
-      this.lanes[team] = { camera, bricks, drop, edges, score: 0, displayScore: 0, lastLanded: 0, base: 0, batchUntil: 0, tween: null, buildTween: null };
-      this.cameras.main.ignore([pedestal, ...bricks, edges, drop]);
+      const bricks = Array.from({ length: MAX_BRICKS }, () => this.add.image(270, 0, `polish-glass-${team}`)
+        .setOrigin(0.5, 1).setVisible(false));
+      const drop = this.add.image(270, 0, `polish-glass-${team}`).setOrigin(.5, 1).setVisible(false);
+      this.lanes[team] = { camera, bricks, drop, score: 0, displayScore: 0, lastLanded: 0, base: 0, batchUntil: 0, tween: null, buildTween: null };
+      this.cameras.main.ignore([pedestal, ...bricks, drop]);
     }
     for (const team of teams) {
       const other = team === 'messi' ? 'ronaldo' : 'messi'; const lane = this.lanes[other]!;
-      this.lanes[team]!.camera.ignore([this.pedestals[other]!, ...lane.bricks, lane.drop, lane.edges]);
+      this.lanes[team]!.camera.ignore([this.pedestals[other]!, ...lane.bricks, lane.drop]);
     }
     this.effects = new BattleEffects(this, { messi: this.lanes.messi!.camera, ronaldo: this.lanes.ronaldo!.camera }, (team) => {
       const lane = this.lanes[team]!;
-      return { x: 270, y: FIRST_BRICK_Y - (Math.max(1, Math.floor(lane.displayScore)) - 1 - lane.base) * this.step };
+      return { x: 270, y: FIRST_BRICK_Y - (Math.max(1, Math.floor(lane.displayScore)) - 1 - lane.base) * this.step,
+        foundationY: DECK_Y + lane.base * this.step };
     });
+    this.motionMedia = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const motionChanged = () => {
+      this.clearEffects();
+      if (this.latest) this.applySnapshot(this.latest, true);
+    };
+    this.motionMedia.addEventListener('change', motionChanged);
+    const removeMotionListener = () => {
+      this.ready = false;
+      this.motionMedia?.removeEventListener('change', motionChanged);
+    };
+    this.events.once(Phaser.Scenes.Events.DESTROY, removeMotionListener);
     this.ready = true;
     const canvas = this.game.canvas;
     canvas.dataset['scene'] = 'play';
     canvas.dataset['phaserVersion'] = Phaser.VERSION;
     canvas.dataset['renderer'] = this.game.renderer.type === Phaser.WEBGL ? 'webgl' : 'canvas';
     canvas.dataset['brickObjectCount'] = String(MAX_BRICKS * 2);
+    canvas.dataset['glassProjection'] = 'diamond-two-faces';
+    canvas.dataset['glassDepth'] = String(GLASS_DEPTH);
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
       this.ready = false;
       this.effects?.clear();
+      removeMotionListener();
+      this.events.off(Phaser.Scenes.Events.DESTROY, removeMotionListener);
       for (const team of teams) {
         this.lanes[team]?.tween?.stop();
         this.lanes[team]?.buildTween?.stop();
@@ -152,10 +164,17 @@ export class PlayScene extends Phaser.Scene {
     const round = snapshot.state.round;
     const stepChanged = this.step !== snapshot.visual.brickStepPx;
     this.step = snapshot.visual.brickStepPx;
+    if (stepChanged) {
+      createGlassTextures(this, this.step);
+      for (const team of teams) {
+        for (const image of [...this.lanes[team]!.bricks, this.lanes[team]!.drop]) image.setTexture(`polish-glass-${team}`);
+      }
+    }
+    this.game.canvas.dataset['brickFaceHeight'] = String(this.step);
     const reset = snap || !previous || previous.sessionId !== snapshot.sessionId
       || previous.roundId !== snapshot.roundId || stepChanged;
     if (reset) this.clearEffects();
-    this.effects?.configure(snapshot.visual.maxParticles, snapshot.visual.maxBatchMs);
+    this.effects?.configure(snapshot.visual.maxParticles, snapshot.visual.maxBatchMs, this.step);
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     for (const team of teams) {
       const lane = this.lanes[team];
@@ -234,20 +253,12 @@ export class PlayScene extends Phaser.Scene {
       // Pick only the bricks that intersect this camera; reuse the same twenty images.
       const limit = Math.min(MAX_BRICKS, this.latest?.visual.maxVisibleBricksPerTeam ?? MAX_BRICKS);
       const first = Math.max(1, displayScore - limit + 1, Math.floor((FIRST_BRICK_Y - logicalScroll - VIEWPORT_HEIGHT) / this.step));
-      lane.edges.clear();
       for (const [index, brick] of lane.bricks.entries()) {
         const brickNumber = first + index;
         const visible = index < limit && brickNumber <= displayScore;
         brick.setVisible(visible);
         if (visible) {
           brick.setPosition(270, FIRST_BRICK_Y - (brickNumber - 1 - lane.base) * this.step);
-          // Fine luminous rim and reflected top edge; texture remains the supplied whole glass slab.
-          lane.edges.lineStyle(4, team === 'messi' ? 0x50e5ff : 0xff4e80, .22).strokePoints([
-            { x: 95, y: brick.y - 20 }, { x: 125, y: brick.y - 65 }, { x: 415, y: brick.y - 65 },
-            { x: 445, y: brick.y - 20 }, { x: 440, y: brick.y - 5 }, { x: 100, y: brick.y - 5 },
-          ], true);
-          lane.edges.lineStyle(1.2, 0xc8f8ff, .6).lineBetween(100, brick.y - 19, 440, brick.y - 19);
-          lane.edges.lineStyle(1, 0xffffff, .2).lineBetween(125, brick.y - 60, 260, brick.y - 60);
         }
       }
       const falling = lane.buildTween?.isPlaying() === true && lane.displayScore < lane.score;
@@ -255,8 +266,10 @@ export class PlayScene extends Phaser.Scene {
       if (falling) {
         const phase = lane.displayScore - displayScore;
         const destination = FIRST_BRICK_Y - (displayScore - lane.base) * this.step;
-        lane.drop.setPosition(270, destination - 90 * (1 - phase * phase)).setAlpha(Math.min(.85, phase * 2.2));
+        lane.drop.setPosition(270, destination - 200 * (1 - phase * phase)).setAlpha(Math.min(1, phase * 6));
+        this.game.canvas.dataset[`${team}DropGap`] = String(destination - lane.drop.y);
       }
+      this.effects?.setDrop(team, lane.drop.y, falling);
       this.game.canvas.dataset[`${team}Falling`] = String(falling);
       this.game.canvas.dataset[`${team}DropAlpha`] = String(lane.drop.alpha);
       this.game.canvas.dataset[`${team}DropY`] = String(lane.drop.y - lane.camera.scrollY + lane.camera.y);
@@ -267,7 +280,7 @@ export class PlayScene extends Phaser.Scene {
       const pedestal = this.pedestals[team]!;
       // Rebase the foundation with the bricks, so it leaves/returns to the viewport naturally.
       pedestal.y = DECK_Y - PEDESTAL_DECK_OFFSET + lane.base * this.step;
-      const pedestalTop = pedestal.y - pedestal.displayHeight / 2 - lane.camera.scrollY;
+      const pedestalTop = pedestal.y - pedestal.displayHeight - lane.camera.scrollY;
       pedestal.setVisible(pedestalTop < VIEWPORT_HEIGHT && pedestalTop + pedestal.displayHeight > 0);
       this.game.canvas.dataset[`${team}PedestalContactY`] = String(pedestal.y + PEDESTAL_DECK_OFFSET
         - lane.camera.scrollY + lane.camera.y);

@@ -1,5 +1,19 @@
 # Art direction, asset và animation
 
+## 03D — Visual Polish Pass, 2026-12-02
+
+Góc tháp lấy **ảnh tower-angle-reference** làm chuẩn hình học: file mang đuôiPNG nhưng nội dungSVG, đã render thật qua Edge. Mặt trên thoi cân, rộng350px/sâu148px; cạnh xiên74/175≈0,423, hai mặt đứng gặp ở cạnh giữa. Chiều cao mặt đứng bằng brickStepPx (default45, cho phép20..80), lớp kế nâng đúng step. Không thêm engine3D, không xoay/zoom camera. Video HEVC1284×2778/60fps dài19,957s đã đọc bằng FFmpeg, xem frame0/3/6/9/12/15/18s và chuỗi0..1,4s/10fps để phân tích chuyển động. Không sao chép UI/nhân vật/màu/chat từ video.
+
+`GlassTextures.ts` tạo CanvasTexture RGBA riêng từng phe: cyan/ruby, truyền sáng theo từng mặt, dải khúc xạ/phản chiếu, bevel và cạnh phát sáng có tương phản. Một slab nguyên khối, không ghép nhiều viên nhỏ. Texture358×(148+step+8), alpha padding4px, neo center-bottom. Chỉ tạo hai key, thay texture khi step đổi; không rasterize theo frame/quà. Bệ mới là mặt deck thoi đồng phẳng với đáy kính, tối/kim loại viền neon,448×232; mặt tiếp xúc ở pixel224/162 cách đáy70px. Bệ vẫn cùng world camera, rời/quay lại viewport cùng tháp. Các PNG03A gốc giữ nguyên, không sửa hai nhân vật hoặc stadium/HUD. Manifest mới tại assets/03d/manifest.json; art nguồn là code mới, không nhập pixel của reference.
+
+Single drop xuất hiện trên đỉnh với khoảng rơi200px, fade nhanh rồi rơi ease-in vào slot, impact rim/ring/flash và sparkle. Ở default45 có khoảng hở nhìn thấy trước tiếp xúc; viewport vẫn clip riêng mỗi phe. Combo dùng một drop/lane, badgeCOMBO và điện chạy dọc tháp. Super thêm beam có lõi sáng/thân năng lượng,3bolt/lane, burst ring mở rộng và pulse. Sóng năng lượng chạy theo đườngV của các lớp; tia điện đổi hình theo phase≈26Hz, có hai nhánh mỗi bolt; trail đi theo drop. Quà liên tục không reset phase đang sống thành đường đứng yên. Break_small nứt+ít shard, break_large nhiều shard+electric disruption+impact mạnh. Victory giữ cúp/confetti và audio hiện có, không phủ toàn bộ game.
+
+FX chỉ dùng presentation/effectKey/soundKey hiện có sau commit; không sửa audio architecture, backend, DB, mapping hoặc TikFinity. Cùng pool40brick+2drop+120particle; dùng lại2glow Graphics cho energy và2crack Graphics, cộng1trophy light Graphics, không thêm Graphics theo quà/frame. Hard cap toàn game6bolt chính+12nhánh+2beam; particle0 vẫn không làm mất điểm/kỹ năng. Mỗi batch≤2s, không queue sự kiện trình diễn; reset/reconnect/round mới dọn cả lightning/beam/trail. Reduced motion tắt điện/impact/drop/particle, snap camera/brick nhưng giữ badge/HUD và âm thanh theo cài đặt; đổi media giữa batch cũng dọn ngay, listener tháo khi shutdown/destroy.
+
+Giữ layout03A đã duyệt, chibi/stadium/HUD tĩnh, hai camera riêng zoom1, không rung/zoom out/parallax/giftbar. Game/overlay English/en-US, admin tiếng Việt. Thông số HUD hiện tại sau04: x274/814, rộng150px, không đổi trong03D. Bảng thông số03C bên dưới là lịch sử trước sửa04.
+
+QA03D có screenshot1080×1920/390×693, từng hiệu ứng WebM, kiểm contact0/1/3/10 và qua rebase, step20/45/80, reduced motion đổi runtime, burst10.000, reset/reconnect và hồi quy TikFinity offline. Xem docs/qa/03d-polish/README.md và STATUS để biết lệnh/kết quả thực tế. **Chờ owner nghiệm thu visual; không tự xác minh quyền thương mại của reference, nhân vật/logo hoặc PNG cũ.**
+
 ## 03C — giao diện và âm thanh
 
 Game/overlay dùng tiếng Anh, en-US (1,000,000), document lang=en; admin vẫn tiếng Việt/lang=vi. WINS/TARGET/BRICKS/BUILD/COMBO/SUPER BUILD/ATTACK và thông báo thắng/trạng thái đều dịch ở presentation, không đổi enum backend. Bỏ footer milestone/mock preview; nguồn mock luôn hiện TEST MODE.

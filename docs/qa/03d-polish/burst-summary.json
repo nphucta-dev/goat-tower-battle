@@ -1,0 +1,11 @@
+{
+  "samples": 119,
+  "meanMs": 16.6613445378151,
+  "p95Ms": 17,
+  "maxMs": 17.19999999999709,
+  "particles": 72,
+  "objectCount": 193,
+  "normalBricks": 40,
+  "transientDrops": 2,
+  "mode": "production headless Edge WebGL; short rAF sample during simultaneous burst, not OBS/GPU benchmark"
+}

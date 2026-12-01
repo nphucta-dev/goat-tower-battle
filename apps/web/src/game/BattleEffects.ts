@@ -1,9 +1,11 @@
 import Phaser from 'phaser';
 import type { PresentationEvent, Team } from '@goat/shared';
+import { TowerEnergy } from './TowerEnergy';
 
 type Cameras = Record<Team, Phaser.Cameras.Scene2D.Camera>;
 type Particle = { image: Phaser.GameObjects.Image; vx: number; vy: number; spin: number; born: number; end: number };
 type Accent = { glow: Phaser.GameObjects.Graphics; crack: Phaser.GameObjects.Graphics; badge: Phaser.GameObjects.Text;
+  energy: TowerEnergy;
   glowUntil: number; crackUntil: number; badgeUntil: number; batchStart: number; total: number; kind: string };
 const teams = ['messi', 'ronaldo'] as const;
 const colors = { messi: 0x69edff, ronaldo: 0xff557b };
@@ -12,7 +14,7 @@ const colors = { messi: 0x69edff, ronaldo: 0xff557b };
 export class BattleEffects {
   private readonly scene: Phaser.Scene;
   private readonly cameras: Cameras;
-  private readonly anchor: (team: Team) => { x: number; y: number };
+  private readonly anchor: (team: Team) => { x: number; y: number; foundationY: number };
   private readonly particles: Particle[];
   private readonly accents: Record<Team, Accent>;
   private readonly trophy: Phaser.GameObjects.Container;
@@ -24,19 +26,23 @@ export class BattleEffects {
   private builds = 0;
   private breaks = 0;
   private supers = 0;
+  private step = 45;
+  private reduced = false;
 
-  constructor(scene: Phaser.Scene, cameras: Cameras, anchor: (team: Team) => { x: number; y: number }) {
+  constructor(scene: Phaser.Scene, cameras: Cameras, anchor: (team: Team) => { x: number; y: number; foundationY: number }) {
     this.scene = scene; this.cameras = cameras; this.anchor = anchor;
     this.makeTextures();
     const all = scene.cameras.main.id | cameras.messi.id | cameras.ronaldo.id;
     this.accents = Object.fromEntries(teams.map((team, index) => {
       const glow = scene.add.graphics(); const crack = scene.add.graphics();
+      glow.setBlendMode(Phaser.BlendModes.ADD);
       glow.cameraFilter = crack.cameraFilter = all ^ cameras[team].id;
       const badge = scene.add.text(270 + index * 540, 1110, '', { fontFamily: 'Arial, sans-serif', fontSize: '30px',
         fontStyle: 'bold', align: 'center', color: team === 'messi' ? '#98f4ff' : '#ffa3b8',
         stroke: '#071321', strokeThickness: 6 }).setOrigin(0.5).setVisible(false);
       badge.cameraFilter = cameras.messi.id | cameras.ronaldo.id;
-      return [team, { glow, crack, badge, glowUntil: 0, crackUntil: 0, badgeUntil: 0, batchStart: 0, total: 0, kind: '' }];
+      const energy = new TowerEnergy(glow, colors[team], team, cameras[team]);
+      return [team, { glow, crack, badge, energy, glowUntil: 0, crackUntil: 0, badgeUntil: 0, batchStart: 0, total: 0, kind: '' }];
     })) as Record<Team, Accent>;
     this.particles = Array.from({ length: 120 }, () => ({ image: scene.add.image(0, 0, 'fx-shard').setScrollFactor(0).setVisible(false),
       vx: 0, vy: 0, spin: 0, born: 0, end: 0 }));
@@ -52,6 +58,7 @@ export class BattleEffects {
       color: '#ffe5a0', stroke: '#301b05', strokeThickness: 8 }).setOrigin(0.5);
     this.trophy = scene.add.container(540, 1000, [light, cup, title]).setVisible(false);
     this.trophy.cameraFilter = cameras.messi.id | cameras.ronaldo.id;
+    scene.game.canvas.dataset['energyGraphics'] = '2';
   }
 
   private makeTextures() {
@@ -80,8 +87,11 @@ export class BattleEffects {
     g.destroy();
   }
 
-  configure(maxParticles: number, maxBatchMs: number) {
+  configure(maxParticles: number, maxBatchMs: number, step: number) {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    this.reduced = reduced; this.step = step;
+    this.scene.game.canvas.dataset['reducedMotion'] = String(reduced);
+    for (const team of teams) this.accents[team].energy.configure(step, reduced);
     this.particleLimit = reduced ? 0 : Math.min(120, maxParticles);
     this.batchMs = Math.min(2000, maxBatchMs);
     for (let i = this.particleLimit; i < this.particles.length; i++) this.particles[i]!.image.setVisible(false);
@@ -97,6 +107,7 @@ export class BattleEffects {
     if (kind === 'super') this.supers++;
     if (accent.badgeUntil <= now || accent.kind !== kind) { accent.total = 0; accent.batchStart = now; }
     accent.total += Math.abs(event.brickDelta); accent.kind = kind;
+    accent.energy.trigger(kind, event.effectKey === 'break_large', now, accent.batchStart + this.batchMs);
     accent.badgeUntil = Math.min(now + 1100, accent.batchStart + this.batchMs);
     const prefix = kind === 'break' ? `${event.actorTeam.toUpperCase()} → ${event.targetTeam.toUpperCase()}\nATTACK`
       : kind === 'super' ? 'SUPER BUILD' : kind === 'combo' ? 'COMBO' : 'BUILD';
@@ -122,7 +133,7 @@ export class BattleEffects {
     const anchor = team ? this.anchor(team) : { x: 540, y: 780 };
     // Lane-local screen coordinates keep debris falling downward even while that camera descends.
     // The owning camera still clips each shard; rebasing world coordinates cannot displace it.
-    const position = { x: anchor.x, y: anchor.y - (team ? this.cameras[team].scrollY : 0) };
+    const position = { x: anchor.x, y: anchor.y - (team ? this.cameras[team].scrollY + this.step + 74 : 0) };
     const all = this.scene.cameras.main.id | this.cameras.messi.id | this.cameras.ronaldo.id;
     let spawned = 0;
     for (let i = 0; i < this.particleLimit && spawned < count; i++) {
@@ -158,10 +169,13 @@ export class BattleEffects {
     const accent = this.accents[team];
     if (!accent.kind || accent.kind === 'break' || this.scene.time.now > accent.batchStart + this.batchMs) return;
     accent.glowUntil = Math.min(this.scene.time.now + 90, accent.batchStart + this.batchMs);
+    accent.energy.impact(this.scene.time.now);
     this.emit(team, 'fx-spark', 6, 0, 220);
     const data = this.scene.game.canvas.dataset;
     data[`${team}Landings`] = String(Number(data[`${team}Landings`] ?? 0) + 1);
   }
+
+  setDrop(team: Team, y: number, visible: boolean) { this.accents[team].energy.drop(y, visible); }
 
   update(delta: number) {
     const now = this.scene.time.now;
@@ -185,20 +199,16 @@ export class BattleEffects {
     let visible = active > 0;
     for (const team of teams) {
       const a = this.accents[team]; const pos = this.anchor(team);
-      a.glow.clear(); a.crack.clear();
+      a.crack.clear();
       a.badge.setVisible(now < a.badgeUntil);
       this.scene.game.canvas.dataset[`${team}EffectLabel`] = a.badge.visible ? a.badge.text : '';
-      if (now < a.glowUntil) {
-        const alpha = Math.min(1, (a.glowUntil - now) / 180);
-        a.glow.lineStyle(a.kind === 'super' ? 14 : 7, colors[team], .18 * alpha).strokeRoundedRect(93, pos.y - 63, 354, 55, 8);
-        a.glow.lineStyle(2, 0xe8fcff, .95 * alpha).strokeRoundedRect(96, pos.y - 60, 348, 50, 6);
-        visible = true;
-      }
-      if (now < a.crackUntil) {
-        a.crack.lineStyle(3, 0xe9fbff, .95).beginPath().moveTo(160, pos.y - 60)
-          .lineTo(218, pos.y - 38).lineTo(202, pos.y - 20).lineTo(290, pos.y - 49)
-          .lineTo(350, pos.y - 10).strokePath();
-        a.crack.lineStyle(2, 0xffffff, .8).lineBetween(290, pos.y - 49, 325, pos.y - 63);
+      if (a.energy.update(now, pos.y - 4, pos.foundationY)) visible = true;
+      if (now < a.crackUntil && !this.reduced) {
+        const y = pos.y - this.step - 74;
+        a.crack.lineStyle(3, 0xe9fbff, .95).beginPath().moveTo(150, y - 15)
+          .lineTo(218, y + 5).lineTo(202, y + 30).lineTo(290, y + 8)
+          .lineTo(340, y + 53).strokePath();
+        a.crack.lineStyle(2, 0xffffff, .8).lineBetween(290, y + 8, 325, y - 20);
         visible = true;
       }
       visible ||= a.badge.visible;
@@ -206,8 +216,7 @@ export class BattleEffects {
     this.trophy.setVisible(now < this.victoryUntil);
     if (this.trophy.visible) {
       const progress = (now - this.victoryStart) / Math.max(1, this.batchMs);
-      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      this.trophy.setScale(reduced ? 1 : .9 + Math.min(.1, progress * .6));
+      this.trophy.setScale(this.reduced ? 1 : .9 + Math.min(.1, progress * .6));
       this.trophy.setAlpha(Math.min(1, (this.victoryUntil - now) / 200));
       visible = true;
     }
@@ -223,6 +232,7 @@ export class BattleEffects {
     for (const p of this.particles) p.image.setVisible(false);
     for (const a of Object.values(this.accents)) {
       a.glowUntil = a.crackUntil = a.badgeUntil = 0; a.glow.clear(); a.crack.clear(); a.badge.setVisible(false);
+      a.energy.clear();
       a.kind = '';
     }
     this.victoryUntil = 0; this.trophy.setVisible(false);

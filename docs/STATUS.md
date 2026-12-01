@@ -1,5 +1,44 @@
 # Trạng thái dự án
 
+## 2026-12-02 — 03D Visual Polish Pass: triển khai/QA đạt, chờ owner nghiệm thu hình ảnh
+
+Baseline `2b3c5c3`, đã có04. Chỉ làm03D; không sửa backend, database, gameplay, TikFinity hoặc audio architecture. Giữ Phaser3.90.0/Node24.12.0/npm11.6.2, không cài dependency/đổi lockfile. Không commit/push. Sáu PNG03A (gồm hai nhân vật) giữ nguyên SHA256, quyền thương mại/likeness/logo/reference chưa xác minh độc lập.
+
+### Reference và thay đổi
+
+- Đã đọc AGENTS/STATUS/PLAN/ART/PRODUCT/GAMEPLAY, approved-ui, ảnh góc và video. tower-angle-reference.png thực chấtSVG: FFmpeg không decodeSVG, đã đọc source và render bằng Edge để xem. VideoHEVC1284×2778/60fps dài19,956667s đọc được qua FFmpeg; xem frame nhịp3s và15frame đoạn1,5s đầu để phân tích drop/lightning/beam/pulse. Ghi kết quả/command ở QA03D, không suy nội dung từ tên video. Chỉ học góc/hiệu ứng, không copy người/UI/màu/layout video.
+- `GlassTextures.ts`: hai texture kính Canvas2D cyan/ruby, top thoi350×148, hai mặt đứng cao đúng brickStepPx20..80, gradient truyền sáng/refraction/specular/bevel/glow, mỗi slab nguyên khối. Bệ thoi có inset deck đồng phẳng với đáy kính, không chỉ trùng anchor. Hai texture glass được thay theo step, hai pedestal tạo một lần; không tạo texture/sprite theo frame/quà. Sửa hình học vẫn giữ camera riêng zoom1 và score từ server.
+- `TowerEnergy.ts` dùng lại glow Graphics từng lane: tia điện đổi hình≈26Hz/nhánh, beam có lõi và dải di chuyển, neon outline, wave chạy qua đườngV các lớp, burst ring, drop trail và impact flash. Single nhẹ, combo2bolt/lane, super3bolt+beam/ring mạnh, phá nhỏ nứt/shard ít, phá lớn shard nhiều+electric disruption. Giữ trophy/confetti/audio victory. Quà liên tục không reset phase điện đang sống.
+- Drop gap200px, fade/rơi/khớp slot; mặc định45 gạch nằm tốt hơn trong viewport. FX vẫn từ presentation/effectKey/soundKey hiện có; không cộng điểm từ animation. Pool40brick+2drop+120particle,193objects ổn định; dùng4Graphics lane+1trophy light, cap toàn game6bolt chính/12nhánh/2beam. Bỏ2Graphics viền brick phải vẽ lại mỗi frame. Batch≤2s, không queue mới, reset/reconnect/round dọn điện/beam/trail. Reduced motion tắt drop/điện/impact/particle và snap camera; đổi media giữa batch dọn ngay, listener tháo cả shutdown/destroy.
+- Không đổi stage/HUD/chibi/stadium hoặc ngôn ngữ; game/overlay English, admin Việt; không shake/zoom out/parallax/giftbar. AUDIO BLOCKED vẫn hiển thị đúng khi chưa cấp quyền, audio enabled ẩn trên overlay theo04.
+
+### File và kiểm thử thực tế
+
+Mới: `apps/web/src/game/GlassTextures.ts`, `TowerEnergy.ts`, `apps/web/public/assets/03d/manifest.json`, `tests/e2e/polish.spec.ts`, `docs/qa/03d-polish/` (reference frames, screenshot, video, budgets/log/README/plan).
+
+Sửa: PlayScene/BattleEffects; animation E2E thêm demo phá nhỏ, E2E hiện có lưu output sang03D để giữ nguyên QA04/cũ; ART/STATUS/PLAN/SOURCES và README. Không sửa Playwright config, server/shared/config/migrations/audio hoặc PNG hiện có.
+
+| Lệnh | Kết quả |
+| --- | --- |
+| Playwright polish.spec trước implementation | Fail đúng ở thiếu geometry03D (RED) |
+| `npm.cmd run lint` | Exit0 |
+| `npm.cmd run typecheck` | Exit0, strict cả tests/config |
+| `npm.cmd test` | Exit0,44/44 unit/smoke/integration |
+| E2E focused polish/animation/visual-assets | Build +4/4 đạt |
+| `$env:QA_PORT='3019'; npm.cmd run test:e2e` | Exit0, production build +10/10 Edge E2E, khoảng1,8phút |
+| `npm.cmd run build` sau manifest03D | Exit0, build cuối chứa manifest public mới |
+| `git diff --check` | Exit0, nhắc LF/CRLF Windows |
+
+QA dùng DB memory, MOCK/TikFinity fixtureWSS loopback, không chạm DB operator. Bao phủ single/combo/super/phá nhỏ/phá lớn/victory/reset/reconnect/auto-next/hai phe/burst10.000, camera riêng/pixel header tĩnh, duplicate/net-zero effects, reduced motion runtime/maxParticles0. Contact0/1/3/10/rebase và step20/45/80; glass alpha corner0/face bán trong, cache2key qua step change. Hồi quy CRUD/config/persistence/rollback/source/TikFinity offline và audio/HUD1,000,000 không lỗi. Có ảnh1080×1920/390×693 và6video effect, thêm gameplay có trackOpus. Đã mở ảnh stage/mobile/super/contact và sheet video runtime để kiểm nhìn/motion, không chỉ tọa độ/counter.
+
+Lỗi đã sửa trong vòng QA: constructor parameter-property không hợp erasableSyntaxOnly; canh drop trong viewport; phase bị khởi động lại khi nhận quà liên tục; media listener còn sau game destroy. Review độc lập read-only không thấy P1/P2 chắc chắn, đã đối chiếu cả mặt phẳng bệ. QA/log đầy đủ ở [03d-polish](qa/03d-polish/README.md).
+
+### Giới hạn / bước tiếp theo
+
+**Chờ owner nghiệm thu chất liệu kính, góc tháp và nhịp/độ sáng hiệu ứng.** Frame reference có nội dung bên thứ ba, không đưa vào runtime hoặc tự xác nhận quyền thương mại. Video chứng minh chuyển động pixel, không đủ xác định tham số camera3D chính xác; GOAT giữ cơ chế camera đã chốt. Không cần ảnh/video mới từ owner vì đã đọc được hai reference.
+
+Sample119rAF trong burst: mean≈16,66ms/p95≈17,00ms/max≈17,20ms, peak72particles; idle390 sample89frame mean≈16,66ms/p95≈17,20ms. Headless/VSync có thể cap60Hz, không phải CPU/GPU benchmark hoặc soak/OBS/mobile thật; không tuyên bố tăng FPS so baseline. Còn warning node:sqlite experimental, engine chunk≈1,221MB minified/328KB gzip và NO_COLOR/FORCE_COLOR. TikFinity1.7.0/payload/LIVE/OBS thật vẫn chưa được kiểm chứng, regression04 chỉ offline. Không làm milestone khác, không tự mở05/06.
+
 ## 2026-12-01 — 04 TikFinity: triển khai và kiểm thử offline; chưa xác minh payload/LIVE thật
 
 Baseline `2e6a59e`. Đã thực hiện prompt04 và ba sửa lỗi03C theo yêu cầu. Owner cho biết **TikFinity Desktop1.7.0**; chưa có payload sanitized của phiên bản này hoặc app/listener thật trong môi trường để kiểm chứng. Profile tài liệu không được coi là xác minh tương thích1.7.0. Không yêu cầu LIVE/quà thật, không triển khai05/06, không commit/push. Giữ Phaser3.90.0, assets, luật chơi, SQLite schema và cơ chế localhost hiện có; không cài dependency/đổi lockfile. Các mục cũ bên dưới là lịch sử.
