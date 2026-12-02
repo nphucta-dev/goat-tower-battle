@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test';
 
 test('03B effects, commit metadata, net-zero bursts, budgets and reconnect without replay', async ({ page, request, context }) => {
   test.setTimeout(120_000);
-  const dir = 'docs/qa/03d-polish';
+  const dir = 'docs/qa/04-fix';
   const base = `http://127.0.0.1:${process.env['QA_PORT'] ?? '3001'}`;
   const api = async (path: string, data: unknown = {}, method = 'POST') => {
     const response = await request.fetch(`${base}/api${path}`, { method, headers: { Origin: base }, data });
@@ -166,14 +166,25 @@ test('03B effects, commit metadata, net-zero bursts, budgets and reconnect witho
   await expect.poll(() => count('messi-landings')).toBe(landings + 1);
   await settled();
   await start(998);
+  await expect(canvas).toHaveAttribute('data-messi-score', '998');
+  // Sparks live only220ms: observe the contact frame in the browser before sending the gift.
+  // Waiting for tween completion with external polling can miss the entire particle lifetime.
+  const contact = page.waitForFunction(() => {
+    const d = document.querySelector('canvas')!.dataset;
+    const particles = Number(d['messiParticles']);
+    return particles > 0 ? { particles, score: Number(d['messiScore']), minY: Number(d['messiParticleMinY']) } : false;
+  }, undefined, { polling: 'raf' });
   await api('/mock/event', { ruleId: 'messi_1' });
-  await expect(canvas).toHaveAttribute('data-animating', 'false');
-  await expect.poll(() => count('messi-particles'), { intervals: [10, 20] }).toBeGreaterThan(0);
+  const contactHandle = await contact;
+  const firstContact = await contactHandle.jsonValue(); await contactHandle.dispose();
+  if (!firstContact) throw new Error('Missing live particle contact frame');
+  expect(firstContact.score).toBe(999);
   await api('/mock/event', { ruleId: 'messi_1' });
   await expect(canvas).toHaveAttribute('data-messi-score', '1000');
   await expect.poll(() => count('messi-particle-min-y')).toBeGreaterThan(800);
   expect(await count('messi-particle-min-y')).toBeLessThan(2000);
   await settled();
+  await writeFile(`${dir}/particle-rebase-window.json`, JSON.stringify({ method: 'browser rAF before first gift', firstContact, afterScore: await count('messi-score') }, null, 2));
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await api('/mock/event', { ruleId: 'messi_5' });
   await expect(canvas).toHaveAttribute('data-messi-score', '1100');

@@ -49,6 +49,14 @@ export function AdminPage() {
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
   const [busy, setBusy] = useState(false);
+  const [providerBusy, setProviderBusy] = useState(false);
+  const [configuredSource, setConfiguredSource] = useState<Source | null>(null);
+  const [readError, setReadError] = useState('');
+  const configuredRef = useRef<Source | null>(null);
+  const sourceChanged = useCallback((source: Source) => {
+    configuredRef.current = source; setConfiguredSource(source);
+    setSettings((current) => current ? { ...current, provider: source } : current);
+  }, []);
   const dirty = useRef(true);
   const inFlight = useRef(false);
   const editorRef = useRef<HTMLDivElement>(null);
@@ -61,13 +69,18 @@ export function AdminPage() {
     if (inFlight.current) { dirty.current = true; return; }
     inFlight.current = true; dirty.current = false;
     try {
-      const [config, mappings, counters, ledger, history] = await Promise.all([
-        request('/settings', 'GET', undefined, signal), request('/rules', 'GET', undefined, signal), request('/stats', 'GET', undefined, signal),
-        request(`/events?limit=20&offset=${offset}&source=${historySource}`, 'GET', undefined, signal), request(`/rounds?limit=10&source=${historySource}`, 'GET', undefined, signal),
-      ]);
-      if (signal.aborted) return;
-      setSettings(settingsSchema.parse(config)); setRules(giftRuleSchema.array().parse(mappings));
-      setStats(counters as StatsBySource); setEvents(ledger as LedgerRow[]); setRounds(roundSchema.array().parse(history));
+      const reads: [string, (data: unknown) => void][] = [
+        ['/settings', (data) => { const next = settingsSchema.parse(data); setSettings({ ...next, provider: configuredRef.current ?? next.provider }); }],
+        ['/rules', (data) => setRules(giftRuleSchema.array().parse(data))],
+        ['/stats', (data) => setStats(data as StatsBySource)],
+        [`/events?limit=20&offset=${offset}&source=${historySource}`, (data) => setEvents(data as LedgerRow[])],
+        [`/rounds?limit=10&source=${historySource}`, (data) => setRounds(roundSchema.array().parse(data))],
+      ];
+      const results = await Promise.allSettled(reads.map(async ([path, apply]) => {
+        const data = await request(path, 'GET', undefined, signal);
+        if (!signal.aborted) apply(data);
+      }));
+      if (!signal.aborted) setReadError(results.flatMap((r, index) => r.status === 'rejected' ? [`${reads[index]![0]}: ${String(r.reason)}`] : []).join('; '));
     } catch (cause) {
       if (!signal.aborted) setError(cause instanceof Error ? cause.message : 'Không đọc được dữ liệu. Hãy thử tải lại.');
     } finally { inFlight.current = false; }
@@ -138,29 +151,32 @@ export function AdminPage() {
       const link = document.createElement('a'); link.href = url; link.download = 'goat-tower-config.json'; link.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
     }, 'Đã xuất cấu hình JSON.');
   }
-  const disabled = busy || !online;
-  const mockDisabled = disabled || settings?.provider !== 'mock';
+  const disabled = busy || providerBusy || !online;
+  const mockDisabled = disabled || configuredSource !== 'mock' || state?.status !== 'RUNNING' || round?.source !== 'mock';
   const validQuantity = Number.isInteger(quantity) && quantity >= 1 && quantity <= 1_000_000;
 
   return <main className="admin dashboard">
     <AudioPanel />
-    <ProviderPanel />
+    <ProviderPanel onSourceChange={sourceChanged} onBusyChange={setProviderBusy} revision={snapshot?.revision} />
     <header className="dashboard-header"><div><h1>Điều khiển trận đấu</h1><p>GOAT Tower Battle · Milestone 04 — TikFinity · localhost</p></div><nav aria-label="Màn hình game"><a href="/game" target="_blank" rel="noreferrer">Mở game</a><a href="/overlay" target="_blank" rel="noreferrer">Mở overlay</a></nav></header>
-    <div className="connection-strip"><span className={`connection-dot ${online ? 'online' : ''}`} aria-hidden="true" /><strong>{online ? 'Đã đồng bộ server' : connection === 'connecting' ? 'Đang kết nối server…' : 'Mất kết nối · đang thử lại…'}</strong><span>Nguồn: {state?.source === 'mock' ? 'MOCK · thử nghiệm' : state?.source === 'tikfinity' ? 'TikFinity · LIVE chưa xác minh' : 'Đang đọc…'}</span><span>Revision {snapshot?.revision ?? '—'}</span></div>
+    <div className="connection-strip"><span className={`connection-dot ${online ? 'online' : ''}`} aria-hidden="true" /><strong>{online ? 'Đã đồng bộ server' : connection === 'connecting' ? 'Đang kết nối server…' : 'Mất kết nối · đang thử lại…'}</strong><span data-testid="configured-source">Nguồn cấu hình cho trận tiếp theo: {configuredSource?.toUpperCase() ?? 'Đang đọc…'}</span><span>Revision {snapshot?.revision ?? '—'}</span></div>
     <div className="feedback" aria-live="polite">{busy ? <p role="status">Đang gửi yêu cầu…</p> : notice && <p role="status">{notice}</p>}{error && <p className="error" role="alert">{error} <button type="button" onClick={() => { setError(''); dirty.current = true; }}>Thử tải dữ liệu lại</button></p>}</div>
+    {readError && <p className="help" role="status">Một phần dữ liệu chưa cập nhật: {readError}. Dữ liệu đọc thành công vẫn được hiển thị.</p>}
     <section className="dashboard-section match-control" aria-labelledby="match-title">
       <div className="section-heading"><h2 id="match-title">Trận hiện tại</h2><span className="state-label">{state ? statusLabels[state.status] : 'Chưa có snapshot'}</span></div>
+      <p className="help" data-testid="round-source">Nguồn của trận đang hiển thị: {round?.source.toUpperCase() ?? 'Chưa có trận'}. Trận đã dừng/kết thúc giữ nguyên nguồn lịch sử; nguồn cấu hình bên trên áp dụng khi bắt đầu trận mới.</p>
       <div className="scoreboard">{(['messi', 'ronaldo'] as const).map((team) => <div className={`team-score ${team}`} key={team}><h3>{team === 'messi' ? 'Messi' : 'Ronaldo'}</h3><p><strong data-testid={`score-${team}`}>{online ? number(round?.bricks[team] ?? 0) : '—'}</strong><span> / {round ? number(round.targetBricks) : '—'} gạch</span></p><span>{state ? number(state.wins[team]) : '—'} trận thắng · {state?.source ?? '—'}</span></div>)}</div>
       {round?.winner && <p className="winner" role="status">{round.winner === 'messi' ? 'Messi' : 'Ronaldo'} thắng trận! {round.autoNextAt && `Trận tiếp theo theo lịch server: ${date(round.autoNextAt)}`}</p>}
       <div className="button-row"><button className="primary" disabled={disabled || state?.status === 'RUNNING' || state?.status === 'PAUSED'} onClick={() => command('start')}>Bắt đầu trận</button><button disabled={disabled || state?.status !== 'RUNNING'} onClick={() => command('pause')}>Tạm dừng</button><button disabled={disabled || state?.status !== 'PAUSED'} onClick={() => command('resume')}>Tiếp tục</button><button disabled={disabled || !['RUNNING', 'PAUSED', 'FINISHED'].includes(state?.status ?? '')} onClick={() => command('stop')}>Dừng trận</button><button className="danger" disabled={disabled} onClick={() => command('reset')}>Reset trận</button></div>
       <p className="help">Chỉ RUNNING nhận điểm. Quà lúc tạm dừng, dừng hoặc đã có người thắng được ghi lịch sử và bỏ qua, không cộng bù.</p>
     </section>
     <div className="dashboard-columns">
-      <section className="dashboard-section" aria-labelledby="settings-title"><h2 id="settings-title">Cấu hình trận & chuyển động</h2>{settings ? <form key={settingsKey} onSubmit={saveSettings}><fieldset disabled={busy}><legend className="sr-only">Cấu hình trận</legend><div className="form-grid">
+      <section className="dashboard-section" aria-labelledby="settings-title"><h2 id="settings-title">Cấu hình trận & chuyển động</h2>{settings ? <form key={settingsKey} onSubmit={saveSettings}><fieldset disabled={busy || providerBusy}><legend className="sr-only">Cấu hình trận</legend><div className="form-grid">
         <NumericField name="targetBricks" label="Mục tiêu gạch" value={settings.targetBricks} min={1} /><NumericField name="initialBricks" label="Gạch khởi đầu" value={settings.initialBricks} max={999_999} /><NumericField name="celebrationMs" label="Ăn mừng (ms)" value={settings.celebrationMs} max={2_147_483_647} /><NumericField name="revenueVndPerCoin" label="Ước tính ròng (đồng/xu)" value={settings.revenueVndPerCoin} step={0.01} />
         </div><label className="checkbox-label"><input name="autoNext" type="checkbox" defaultChecked={settings.autoNext} />Tự mở trận tiếp sau ăn mừng</label><p className="help">Mục tiêu và gạch khởi đầu dùng cho trận kế tiếp. Ước tính ròng chỉ hiển thị khi có giá trị xu thật; MOCK không có doanh thu.</p><div className="form-grid animation-settings">
         <NumericField name="cameraMs" label="Camera (ms)" value={settings.visual.cameraMs} max={2000} /><NumericField name="singleDropMs" label="Thả một gạch (ms)" value={settings.visual.singleDropMs} max={2000} /><NumericField name="comboStepMs" label="Mỗi bước combo (ms)" value={settings.visual.comboStepMs} min={20} max={500} /><NumericField name="maxBatchMs" label="Tối đa một đợt (ms)" value={settings.visual.maxBatchMs} min={100} max={2000} /></div><button type="submit" className="primary" disabled={!online}>Lưu cấu hình</button></fieldset></form> : <p role="status">Đang đọc cấu hình…</p>}</section>
       <section className="dashboard-section" aria-labelledby="mock-title"><div className="section-heading"><h2 id="mock-title">Thử quà offline</h2><span className="mock-label">MOCK</span></div><p className="help">Dữ liệu thử nghiệm được tách khỏi TikFinity. Mỗi rule có nút thử riêng trong bảng mapping.</p>
+        <p className="help">Nút thử chỉ bật khi nguồn cấu hình là MOCK và trận MOCK đang RUNNING. Chọn MOCK rồi bấm “Bắt đầu trận” để thử; không tự reset điểm hoặc lịch sử.</p>
         <div className="form-grid"><label>Số lượng quà<input type="number" min={1} max={1_000_000} step={1} value={Number.isNaN(quantity) ? '' : quantity} onChange={(event) => setQuantity(event.currentTarget.valueAsNumber)} /></label><label>Rule thứ nhất<select value={mockRule} onChange={(event) => setMockRule(event.target.value)}><option value="">Chọn rule</option>{rules.map((rule) => <option key={rule.id} value={rule.id}>{rule.team} · {rule.label} ({rule.id})</option>)}</select></label><label>Rule thứ hai<select value={secondRule} onChange={(event) => setSecondRule(event.target.value)}><option value="">Chọn rule</option>{rules.map((rule) => <option key={rule.id} value={rule.id}>{rule.team} · {rule.label} ({rule.id})</option>)}</select></label></div>
         <div className="button-row"><button disabled={mockDisabled || !mockRule || !validQuantity} onClick={() => void act(() => sendMock(mockRule), 'Đã gửi quà MOCK. Kiểm tra kết quả trong lịch sử.')}>Gửi quà MOCK</button><button disabled={mockDisabled || !mockRule || !secondRule || !validQuantity} onClick={() => void act(() => Promise.all([sendMock(mockRule), sendMock(secondRule)]), 'Đã gửi đồng thời hai quà MOCK.')}>Gửi đồng thời hai quà</button><button disabled={mockDisabled || !mockRule} onClick={combo}>Combo 1 → 2 → 5 → 5</button></div><p className="help">Số lượng nhân với amount của rule; combo cumulative luôn dùng delta. Score chính thức lấy từ server, không từ hiệu ứng.</p>
         {stats && <div className="stats-list">{(['mock', 'tikfinity'] as const).map((source) => <div key={source}><h3>{source === 'mock' ? 'MOCK · thử nghiệm' : 'TikFinity · nguồn chưa xác minh LIVE'}</h3><p>{number(stats[source].giftQuantity)} quà ghi nhận · {number(stats[source].appliedQuantity)} quà áp dụng</p><p>Xu: {stats[source].coinTotal === null ? 'Chưa có giá trị thật' : number(stats[source].coinTotal)} · Ròng ước tính: {stats[source].estimatedNetVnd == null ? '—' : `${number(stats[source].estimatedNetVnd)} đ`}</p><p>Thắng Messi {number(stats[source].wins.messi)} / Ronaldo {number(stats[source].wins.ronaldo)}</p></div>)}</div>}

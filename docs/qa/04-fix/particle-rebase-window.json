@@ -1,0 +1,9 @@
+{
+  "method": "browser rAF before first gift",
+  "firstContact": {
+    "particles": 6,
+    "score": 999,
+    "minY": 1155
+  },
+  "afterScore": 1000
+}

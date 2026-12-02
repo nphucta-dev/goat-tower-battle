@@ -1,0 +1,99 @@
+
+> goat-tower-battle@1.0.0 test:e2e
+> npm run build && playwright test
+
+
+> goat-tower-battle@1.0.0 build
+> npm run build -w @goat/shared && npm run build -w @goat/server && npm run build -w @goat/web
+
+
+> @goat/shared@1.0.0 build
+> tsc -p tsconfig.json
+
+
+> @goat/server@1.0.0 build
+> tsc -p tsconfig.json
+
+
+> @goat/web@1.0.0 build
+> vite build
+
+vite v8.4.0 building client environment for production...
+transforming...
+✓ 125 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                       0.51 kB │ gzip:   0.32 kB
+dist/assets/index-By-I0F6d.css        9.16 kB │ gzip:   2.80 kB
+dist/assets/index-COHmMb8r.js       352.02 kB │ gzip: 106.98 kB
+dist/assets/GamePage-DtG9QHp8.js  1,220.73 kB │ gzip: 327.53 kB
+
+npm.cmd : [plugin builtin:vite-reporter] 
+At line:3 char:1
++ npm.cmd run test:e2e 2>&1 | Tee-Object -FilePath docs/qa/04-fix/e2e-r ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([plugin builtin:vite-reporter] :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: 
+https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 432ms
+[WebServer] (node:7016) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:7016) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(node:25252) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 13 tests using 1 worker
+
+(node:3428) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x   1 tests\e2e\animation.spec.ts:4:1 › 03B effects, commit metadata, net-zero bursts, budgets and reconnect without replay (33.0s)
+(node:29628) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  2 tests\e2e\bootstrap.spec.ts:4:1 › admin, Phaser game and overlay load locally without browser errors (5.0s)
+  ok  3 tests\e2e\dashboard.spec.ts:4:1 › dashboard controls, dynamic CRUD, import/export, mock and responsive operation (3.8s)
+  ok  4 tests\e2e\final.spec.ts:3:1 › 03C English HUD sizes, exclusive audio, settings, mute and recording (19.0s)
+  ok  5 tests\e2e\playable.spec.ts:4:1 › two camera lanes, multi-client score sync, burst/reset/reconnect and responsive overlay (15.1s)
+  ok  6 tests\e2e\playable.spec.ts:91:1 › capture local placeholder gameplay demo without external video tools (5.9s)
+  ok  7 tests\e2e\polish.spec.ts:4:1 › 03D projected glass, moving energy, bounded pools and reduced motion (4.2s)
+(node:29628) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+  ok  8 tests\e2e\provider-source.spec.ts:9:1 › source response updates dashboard despite failed statistics; SQLite and snapshot agree (2.5s)
+  ok  9 tests\e2e\provider-source.spec.ts:61:1 › source controls serialize clicks, reject stale polls and show409 reasons beside buttons (3.2s)
+  ok 10 tests\e2e\provider-source.spec.ts:131:1 › stopped round keeps its history source while configured source updates across admin (770ms)
+  ok 11 tests\e2e\tikfinity.spec.ts:8:1 › TikFinity dashboard offline socket, manual mapping, counters and source controls (3.1s)
+  ok 12 tests\e2e\visual-assets.spec.ts:4:1 › bottom glass rests on its own pedestal while building and breaking (9.5s)
+  ok 13 tests\e2e\visual-assets.spec.ts:74:1 › 03A six separate assets; proportional static characters and two portrait screenshots (5.6s)
+
+
+  1) tests\e2e\animation.spec.ts:4:1 › 03B effects, commit metadata, net-zero bursts, budgets and reconnect without replay 
+
+    Error: expect(received).toBeGreaterThan(expected)
+
+    Expected: > 0
+    Received:   0
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+      169 |   await api('/mock/event', { ruleId: 'messi_1' });
+      170 |   await expect(canvas).toHaveAttribute('data-animating', 'false');
+    > 171 |   await expect.poll(() => count('messi-particles'), { intervals: [10, 20] }).toBeGreaterThan(0);
+          |                                                                              ^
+      172 |   await api('/mock/event', { ruleId: 'messi_1' });
+      173 |   await expect(canvas).toHaveAttribute('data-messi-score', '1000');
+      174 |   await expect.poll(() => count('messi-particle-min-y')).toBeGreaterThan(800);
+        at D:\goat-tower-battle\tests\e2e\animation.spec.ts:171:78
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\animation-03B-effects-comm-5d234-nd-reconnect-without-replay\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\animation-03B-effects-comm-5d234-nd-reconnect-without-replay\error-context.md
+
+  1 failed
+    tests\e2e\animation.spec.ts:4:1 › 03B effects, commit metadata, net-zero bursts, budgets and reconnect without replay 
+  12 passed (1.9m)

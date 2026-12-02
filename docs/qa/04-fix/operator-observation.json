@@ -1,0 +1,11 @@
+{
+  "readOnly": true,
+  "configured": {
+    "provider": "tikfinity"
+  },
+  "round": {
+    "status": "RUNNING",
+    "source": "tikfinity",
+    "autoNextAt": null
+  }
+}

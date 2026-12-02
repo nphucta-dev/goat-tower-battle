@@ -20,6 +20,13 @@ test('TikFinity dashboard offline socket, manual mapping, counters and source co
     await page.getByRole('button', { name: 'Kết nối TikFinity', exact: true }).click();
     await expect(status).toHaveAttribute('data-socket-state', 'connected'); await expect(status).toContainText('LIVE: chưa xác minh');
     await expect(status).toContainText('FIXTURE OFFLINE');
+    await expect(page.getByRole('button', { name: 'Kết nối TikFinity', exact: true })).toBeDisabled();
+    await page.getByRole('button', { name: 'Chọn MOCK', exact: true }).click();
+    await expect(status).toHaveAttribute('data-socket-state', 'disconnected');
+    await expect(page.getByRole('button', { name: 'Kết nối TikFinity', exact: true })).toBeDisabled();
+    await page.getByRole('button', { name: 'Chọn TIKFINITY', exact: true }).click();
+    await page.getByRole('button', { name: 'Kết nối TikFinity', exact: true }).click();
+    await expect(status).toHaveAttribute('data-socket-state', 'connected');
     const send = (data: unknown) => { for (const client of fixture.clients) client.send(typeof data === 'string' ? data : JSON.stringify(data)); };
     // Start via API inside the same local browser, preserving Origin guards.
     await page.evaluate(async () => { await fetch('/api/round/start', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' }); });
@@ -32,15 +39,15 @@ test('TikFinity dashboard offline socket, manual mapping, counters and source co
     await expect(page.getByTestId('score-messi')).toHaveText('10');
     send(fixtureGift('browser-applied', { giftType: 0, repeatCount: 10 })); send('invalid json');
     await expect(page.getByText(/lỗi 1 \/ trùng 1/)).toBeVisible();
-    await mkdir('docs/qa/03d-polish', { recursive: true });
-    await page.screenshot({ path: 'docs/qa/03d-polish/provider-dashboard.png', fullPage: true });
+    await mkdir('docs/qa/04-fix', { recursive: true });
+    await page.screenshot({ path: 'docs/qa/04-fix/provider-dashboard.png', fullPage: true });
     await page.getByRole('button', { name: 'Ngắt kết nối', exact: true }).click();
     await expect(status).toHaveAttribute('data-socket-state', 'disconnected'); await expect(status).toContainText('TIKFINITY');
     await page.getByRole('button', { name: 'Dừng trận', exact: true }).click();
     await page.getByRole('button', { name: 'Chọn MOCK', exact: true }).click();
     await expect(status).toContainText('MOCK');
     await page.setViewportSize({ width: 390, height: 693 });
-    await page.screenshot({ path: 'docs/qa/03d-polish/provider-mobile.png', fullPage: true });
+    await page.screenshot({ path: 'docs/qa/04-fix/provider-mobile.png', fullPage: true });
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
   } finally {
     if (!page.isClosed()) await page.goto('about:blank').catch(() => {});

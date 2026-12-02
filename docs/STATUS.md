@@ -1,5 +1,40 @@
 # Trạng thái dự án
 
+## 2026-12-02 — 04-fix Dashboard source controls: đã sửa và kiểm thử (baseline9be4f13)
+
+### Nguyên nhân đã kiểm chứng
+
+- Đọc SQLite operator bằng readOnly:true, chỉ provider/status/source/autoNextAt: cấu hìnhTIKFINITY, roundTIKFINITY RUNNING, không auto-next. ChọnMOCK trong trạng thái này phải bị409; chọn lạiTIKFINITY không đổi nguồn. UI cũ thiếu active/loading/success và bỏ error body backend, đặt lỗi cuối panel nên thao tác dễ bị hiểu là không phản hồi. Không đổi nguồn/dừng/reset trên DB operator khi điều tra.
+- Tái hiện browser trên DBQA: chặn hai endpoint thống kê bằng503; POST/api/provider/source vẫn200, GET/provider/settings/state và SQLite/WS cùng xác nhậnTIKFINITY, nhưng ProviderPanel đứng “đang đọc”. Nguyên nhân là bỏ responsePOST, rồi dùng Promise.all buộc status phải chờ toàn bộ stats/catalog/rules. AdminPage cũng ghép config/rules/history với stats và bỏ mọi kết quả khi một API lỗi. **503 là fault injection để tái hiện, không khẳng định operator có lỗi503 thực.** Console không có pageerrorJavaScript; resource503 đúng phép thử được ghi lại.
+- Một roundMOCK đãSTOPPED vẫn khiến connection strip hiệnMOCK sau khi cấu hìnhTIKFINITY. engine.state().source ưu tiên round.source là đúng để giữ nguồn/wins/score lịch sử; frontend đã nhầm trường đó với settings.provider. Hai regression browser FAIL trên bản cũ đúng ở các trường hợp này.
+
+### Đã sửa
+
+ProviderPanel nhận responsePOST backend để cập nhật nguồn/active ngay, có aria-pressed/màu/loading/success và error HTTPstatus+reason cạnh hai nút. Ref khóa thao tác và epoch loại GET cũ sau mutation; polling nguồn/socket riêng với stats/catalog, không yêu cầu reload. Cùng nguồn vẫn gửi xác nhận backend và báo rõ. Guard409 hướng dẫn operator bấm Dừng trận rồi chọn lại, không tự stop/reset. Connect/disconnect enable/disable theo nguồn/socket/pending; giữ LIVE chưa xác minh.
+
+AdminPage tách nguồn cấu hình từ callback provider và nguồn round hiển thị; settings read cũ không ghi đè nguồn vừa xác nhận. Các GET phụ áp dụng riêng bằng allSettled, lỗi stats có thông báo dữ liệu chưa cập nhật. MOCK chỉ bật khi nguồn cấu hìnhMOCK, roundMOCK RUNNING, WS đã đồng bộ và không có thao tác đang gửi. Nguồn/score/wins của round cũ giữ nguyên.
+
+File production sửa: `apps/web/src/pages/ProviderPanel.tsx`, `AdminPage.tsx`, `admin.css`. Mới: `tests/e2e/provider-source.spec.ts` (3case), `tests/integration/provider-source.test.ts` (2case), `docs/qa/04-fix/README.md`/evidence/screenshots/log. E2E hiện có chuyển output sang04-fix, TikFinity E2E bổ sung đổi source khi socket đang nối. Không sửa server/API/engine/provider/backend/schema, game/texture/camera/audio03D, shared/defaults/lockfile hoặc Playwright config. Không xóa DB/history/mapping/stats, không tắt localhost guards, không thêm dependency hoặc commit/push.
+
+### Kiểm thử
+
+| Lệnh | Kết quả thực tế |
+| --- | --- |
+| Source regression trước implementation |2/2 FAIL đúng lỗi source UI/status lịch sử |
+| Source regression sau sửa |3/3 đạt trong suite cuối, gồmFINISHED/auto-next |
+| `npm.cmd run lint` | Exit0 |
+| `npm.cmd run typecheck` | Exit0 |
+| `npm.cmd test` | Exit0,46/46 unit/smoke/integration |
+| Build production trong test:e2e | Exit0 |
+| E2E đầy đủ lần đầu |12/13 đạt; một ca animation cũ bỏ lỡ particle220ms |
+| Animation focused sau đồng bộ rAF |1/1 đạt; bắt được6particle ở score999, sau rebase score1000 |
+| `$env:QA_PORT='3019'; npm.cmd run test:e2e` lần cuối | Exit0, production build +13/13 Edge E2E, khoảng1,7phút |
+| `git diff --check` | Exit0; Git nhắc LF/CRLF Windows |
+
+Đã kiểm API/UI matrix IDLE/RUNNING/PAUSED/STOPPED/FINISHED/no-auto-next/pending-auto-next, hai chiều nguồn/chọn lại, localWSSconnected và listenerđóng/reconnecting, rapid3click→1POST, GET cũ trả sauPOST, stats503, reload/backend restart giữ settings và history/rules/events/stats. Lần E2E đầu source3case đều qua. Test animation trước chờ tween bằng polling ngoài browser rồi tìm sparkle220ms nên có thể lỡ cửa sổ; sửa **chỉ test** sang waiter rAF đặt trước gift, vẫn kiểm particle sống/rebase, không đổi renderer/duration. Giữ log thất bại đầu và frame dữ liệu thật trong QA.
+
+Đã mở ảnh source-selected/guard409-controls: nút active phân biệt rõ và reason/hướng dẫn nằm ngay dưới nút. Review source độc lập read-only không có P1/P2 cụ thể. QA memory/DBtemp mới hoặc fixtureWSS loopback, DBoperator chỉ đọc, không dùng LIVE/gửi quà thật. Warning SQLiteexperimental/chunkPhaser lớn/NO_COLOR-FORCE_COLOR vẫn còn. Không triển khai05/06. Chi tiết/bằng chứng và hướng dẫn thao tác ở [QA04-fix](qa/04-fix/README.md).
+
 ## 2026-12-02 — 03D Visual Polish Pass: triển khai/QA đạt, chờ owner nghiệm thu hình ảnh
 
 Baseline `2b3c5c3`, đã có04. Chỉ làm03D; không sửa backend, database, gameplay, TikFinity hoặc audio architecture. Giữ Phaser3.90.0/Node24.12.0/npm11.6.2, không cài dependency/đổi lockfile. Không commit/push. Sáu PNG03A (gồm hai nhân vật) giữ nguyên SHA256, quyền thương mại/likeness/logo/reference chưa xác minh độc lập.

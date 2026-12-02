@@ -1,0 +1,129 @@
+{
+  "postStatus": 200,
+  "postBody": {
+    "socket": "disconnected",
+    "live": "unverified",
+    "received": 0,
+    "gifts": 0,
+    "errors": 0,
+    "duplicates": 0,
+    "unmapped": 0,
+    "unsupported": 0,
+    "lastEventAt": null,
+    "lastReceivedAt": null,
+    "lastError": "",
+    "reconnects": 0,
+    "retryMs": 0,
+    "source": "tikfinity",
+    "sessionId": "740934a8-e5c9-4560-8f5f-171ed370c1a1",
+    "fixtureMode": false,
+    "profile": "legacy-flat-v1",
+    "operatorVersion": "",
+    "trustCoins": false,
+    "installedVersionVerified": false,
+    "endpoint": "ws://127.0.0.1:21213/"
+  },
+  "errors": [],
+  "reads": {
+    "/provider": {
+      "status": 200,
+      "body": {
+        "socket": "disconnected",
+        "live": "unverified",
+        "received": 0,
+        "gifts": 0,
+        "errors": 0,
+        "duplicates": 0,
+        "unmapped": 0,
+        "unsupported": 0,
+        "lastEventAt": null,
+        "lastReceivedAt": null,
+        "lastError": "",
+        "reconnects": 0,
+        "retryMs": 0,
+        "source": "tikfinity",
+        "sessionId": "740934a8-e5c9-4560-8f5f-171ed370c1a1",
+        "fixtureMode": false,
+        "profile": "legacy-flat-v1",
+        "operatorVersion": "",
+        "trustCoins": false,
+        "installedVersionVerified": false,
+        "endpoint": "ws://127.0.0.1:21213/"
+      }
+    },
+    "/settings": {
+      "status": 200,
+      "body": {
+        "audio": {
+          "master": 70,
+          "sfx": 70,
+          "muted": false,
+          "victory": true
+        },
+        "targetBricks": 10000,
+        "initialBricks": 0,
+        "autoNext": true,
+        "celebrationMs": 5000,
+        "visual": {
+          "brickStepPx": 45,
+          "cameraMs": 300,
+          "singleDropMs": 180,
+          "comboStepMs": 100,
+          "maxBatchMs": 2000,
+          "maxVisibleBricksPerTeam": 20,
+          "maxParticles": 120,
+          "cameraShake": false,
+          "animateBackground": false,
+          "showGiftLegendOnOverlay": false
+        },
+        "provider": "tikfinity",
+        "revenueVndPerCoin": 115,
+        "tikfinityUrl": "ws://127.0.0.1:21213/"
+      }
+    },
+    "/state": {
+      "status": 200,
+      "body": {
+        "sessionId": "feac455a-aa13-4cea-9fba-220ca6980b5b",
+        "revision": 1,
+        "roundId": null,
+        "status": "IDLE",
+        "round": null,
+        "source": "tikfinity",
+        "wins": {
+          "messi": 0,
+          "ronaldo": 0
+        }
+      }
+    }
+  },
+  "sqlite": {
+    "provider": "tikfinity"
+  },
+  "snapshots": [
+    {
+      "sessionId": "feac455a-aa13-4cea-9fba-220ca6980b5b",
+      "revision": 0,
+      "roundId": null,
+      "status": "IDLE",
+      "round": null,
+      "source": "mock",
+      "wins": {
+        "messi": 0,
+        "ronaldo": 0
+      }
+    },
+    {
+      "sessionId": "feac455a-aa13-4cea-9fba-220ca6980b5b",
+      "revision": 1,
+      "roundId": null,
+      "status": "IDLE",
+      "round": null,
+      "source": "tikfinity",
+      "wins": {
+        "messi": 0,
+        "ronaldo": 0
+      }
+    }
+  ]
+}
