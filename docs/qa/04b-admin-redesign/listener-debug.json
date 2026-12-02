@@ -1,0 +1,90 @@
+[
+  {
+    "key": "window:test:false",
+    "handlers": []
+  },
+  {
+    "key": "document:selectionchange:false",
+    "handlers": [
+      "function () { [native code] }"
+    ]
+  },
+  {
+    "key": "window:__playwright_global_listeners_check__:false",
+    "handlers": [
+      "() => seenEvent = true"
+    ]
+  },
+  {
+    "key": "window:mousemove:true",
+    "handlers": [
+      "(event) => {\n      var _a;\n      return (_a = this._hitTargetInterceptor) == null ? void 0 : _a.call(this, event);\n    }"
+    ]
+  },
+  {
+    "key": "window:pointerdown:true",
+    "handlers": [
+      "(event) => {\n      var _a;\n      return (_a = this._hitTargetInterceptor) == null ? void 0 : _a.call(this, event);\n    }"
+    ]
+  },
+  {
+    "key": "window:pointerup:true",
+    "handlers": [
+      "(event) => {\n      var _a;\n      return (_a = this._hitTargetInterceptor) == null ? void 0 : _a.call(this, event);\n    }"
+    ]
+  },
+  {
+    "key": "window:touchstart:true",
+    "handlers": [
+      "(event) => {\n      var _a;\n      return (_a = this._hitTargetInterceptor) == null ? void 0 : _a.call(this, event);\n    }"
+    ]
+  },
+  {
+    "key": "window:touchend:true",
+    "handlers": [
+      "(event) => {\n      var _a;\n      return (_a = this._hitTargetInterceptor) == null ? void 0 : _a.call(this, event);\n    }"
+    ]
+  },
+  {
+    "key": "window:touchcancel:true",
+    "handlers": [
+      "(event) => {\n      var _a;\n      return (_a = this._hitTargetInterceptor) == null ? void 0 : _a.call(this, event);\n    }"
+    ]
+  },
+  {
+    "key": "window:mousedown:true",
+    "handlers": [
+      "(event) => {\n      var _a;\n      return (_a = this._hitTargetInterceptor) == null ? void 0 : _a.call(this, event);\n    }"
+    ]
+  },
+  {
+    "key": "window:mouseup:true",
+    "handlers": [
+      "(event) => {\n      var _a;\n      return (_a = this._hitTargetInterceptor) == null ? void 0 : _a.call(this, event);\n    }"
+    ]
+  },
+  {
+    "key": "window:click:true",
+    "handlers": [
+      "(event) => {\n      var _a;\n      return (_a = this._hitTargetInterceptor) == null ? void 0 : _a.call(this, event);\n    }"
+    ]
+  },
+  {
+    "key": "window:auxclick:true",
+    "handlers": [
+      "(event) => {\n      var _a;\n      return (_a = this._hitTargetInterceptor) == null ? void 0 : _a.call(this, event);\n    }"
+    ]
+  },
+  {
+    "key": "window:dblclick:true",
+    "handlers": [
+      "(event) => {\n      var _a;\n      return (_a = this._hitTargetInterceptor) == null ? void 0 : _a.call(this, event);\n    }"
+    ]
+  },
+  {
+    "key": "window:contextmenu:true",
+    "handlers": [
+      "(event) => {\n      var _a;\n      return (_a = this._hitTargetInterceptor) == null ? void 0 : _a.call(this, event);\n    }"
+    ]
+  }
+]

@@ -1,5 +1,6 @@
 import { mkdir, readFile } from 'node:fs/promises';
 import { expect, test } from '@playwright/test';
+import { adminNav } from './admin-navigation.ts';
 
 test('dashboard controls, dynamic CRUD, import/export, mock and responsive operation', async ({ page, request }) => {
   const reset = await request.post(`http://127.0.0.1:${process.env['QA_PORT'] ?? '3001'}/api/round/reset`, { headers: { Origin: `http://127.0.0.1:${process.env['QA_PORT'] ?? '3001'}` }, data: { confirm: true } });
@@ -9,15 +10,18 @@ test('dashboard controls, dynamic CRUD, import/export, mock and responsive opera
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto('/admin');
   await expect(page.getByRole('button', { name: 'Bắt đầu trận', exact: true })).toBeEnabled();
+  await adminNav(page, 'Cấu hình');
   await page.getByLabel('Mục tiêu gạch', { exact: true }).fill('20000');
   await page.getByLabel('Gạch khởi đầu', { exact: true }).fill('0');
   await page.getByRole('button', { name: 'Lưu cấu hình', exact: true }).click();
+  await adminNav(page, 'Tổng quan');
   await expect(page.getByRole('button', { name: 'Bắt đầu trận', exact: true })).toBeEnabled();
   await page.getByRole('button', { name: 'Bắt đầu trận', exact: true }).click();
   await expect(page.getByRole('button', { name: 'Tạm dừng', exact: true })).toBeEnabled();
   await page.getByRole('button', { name: 'Tạm dừng', exact: true }).click();
   await expect(page.getByRole('button', { name: 'Tiếp tục', exact: true })).toBeEnabled();
   await page.getByRole('button', { name: 'Tiếp tục', exact: true }).click();
+  await adminNav(page, 'Mapping quà');
   await page.getByRole('button', { name: 'Thêm rule', exact: true }).click();
   await page.getByLabel('ID rule', { exact: true }).fill('qa-extra-rule');
   await page.getByLabel('Tên hiển thị', { exact: true }).fill('QA thêm động');
@@ -30,21 +34,26 @@ test('dashboard controls, dynamic CRUD, import/export, mock and responsive opera
   await expect(page.getByRole('button', { name: 'Mock QA thêm động (qa-extra-rule)', exact: true })).toBeEnabled();
   await expect(page.locator('tr[data-rule-id]').first()).toHaveAttribute('data-rule-id', 'qa-extra-rule');
   await page.getByRole('button', { name: 'Mock QA thêm động (qa-extra-rule)', exact: true }).click();
+  await adminNav(page, 'Tổng quan');
   await expect(page.getByTestId('score-messi')).toContainText('7');
+  await adminNav(page, 'Mapping quà');
   await page.getByRole('button', { name: 'Tắt rule qa-extra-rule', exact: true }).click();
   await expect(page.getByRole('button', { name: 'Bật rule qa-extra-rule', exact: true })).toBeEnabled();
   await page.getByRole('button', { name: 'Bật rule qa-extra-rule', exact: true }).click();
   await page.getByRole('button', { name: 'Archive rule qa-extra-rule', exact: true }).click();
   await expect(page.locator('[data-rule-id="qa-extra-rule"]')).toHaveCount(0);
+  await adminNav(page, 'Sao lưu');
   const download = page.waitForEvent('download');
   await page.getByRole('button', { name: 'Xuất JSON', exact: true }).click();
   const file = await download; const path = await file.path();
   expect(path).toBeTruthy();
   await page.getByLabel('Nội dung JSON', { exact: true }).fill(await readFile(path!, 'utf8'));
   await page.getByRole('button', { name: 'Nhập JSON có xác nhận', exact: true }).click();
+  await adminNav(page, 'Mapping quà');
   await expect(page.getByRole('button', { name: 'Khôi phục mặc định', exact: true })).toBeEnabled();
   await page.getByRole('button', { name: 'Khôi phục mặc định', exact: true }).click();
   await expect(page.locator('tr[data-rule-id]')).toHaveCount(10);
+  await adminNav(page, 'Thử nghiệm');
   await page.getByRole('combobox', { name: 'Rule thứ nhất', exact: true }).selectOption('messi_1');
   await page.getByRole('combobox', { name: 'Rule thứ hai', exact: true }).selectOption('ronaldo_1');
   await page.getByRole('button', { name: 'Gửi đồng thời hai quà', exact: true }).click();
@@ -52,11 +61,12 @@ test('dashboard controls, dynamic CRUD, import/export, mock and responsive opera
   await expect(page.getByRole('button', { name: 'Combo 1 → 2 → 5 → 5', exact: true })).toBeEnabled();
   await page.getByRole('button', { name: 'Combo 1 → 2 → 5 → 5', exact: true }).click();
   await expect(page.getByTestId('score-messi')).toContainText('13');
-  await mkdir('docs/qa/04-fix', { recursive: true });
-  await page.screenshot({ path: 'docs/qa/04-fix/dashboard-desktop.png', fullPage: true });
+  await mkdir('docs/qa/04b-admin-redesign', { recursive: true });
+  await page.screenshot({ animations: 'disabled', path: 'docs/qa/04b-admin-redesign/dashboard-desktop.png', fullPage: true });
   await page.setViewportSize({ width: 390, height: 693 });
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
-  await page.screenshot({ path: 'docs/qa/04-fix/dashboard-mobile.png', fullPage: true });
+  await page.screenshot({ animations: 'disabled', path: 'docs/qa/04b-admin-redesign/dashboard-mobile.png', fullPage: true });
+  await adminNav(page, 'Tổng quan');
   await page.getByRole('button', { name: 'Dừng trận', exact: true }).click();
   await expect(page.getByRole('button', { name: 'Reset trận', exact: true })).toBeEnabled();
   await page.getByRole('button', { name: 'Reset trận', exact: true }).click();

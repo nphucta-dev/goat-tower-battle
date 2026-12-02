@@ -1,0 +1,70 @@
+{
+  "height": 5875,
+  "viewport": 900,
+  "navs": [
+    "Mở gameMở overlay"
+  ],
+  "controls": [
+    {
+      "text": "Lưu âm thanh",
+      "width": 124.28125,
+      "height": 42
+    },
+    {
+      "text": "build_single",
+      "width": 110.96875,
+      "height": 42
+    },
+    {
+      "text": "build_combo",
+      "width": 118.1875,
+      "height": 42
+    },
+    {
+      "text": "build_super",
+      "width": 108.671875,
+      "height": 42
+    },
+    {
+      "text": "break_small",
+      "width": 109.78125,
+      "height": 42
+    },
+    {
+      "text": "break_large",
+      "width": 108.53125,
+      "height": 42
+    },
+    {
+      "text": "victory",
+      "width": 76.65625,
+      "height": 42
+    },
+    {
+      "text": "Dừng nghe thử",
+      "width": 134.171875,
+      "height": 42
+    },
+    {
+      "text": "Chọn MOCK",
+      "width": 113.5625,
+      "height": 42
+    },
+    {
+      "text": "Chọn TIKFINITY",
+      "width": 136.671875,
+      "height": 42
+    },
+    {
+      "text": "Kết nối TikFinity",
+      "width": 139.671875,
+      "height": 42
+    },
+    {
+      "text": "Ngắt kết nối",
+      "width": 114.9375,
+      "height": 42
+    }
+  ],
+  "canvases": 0
+}

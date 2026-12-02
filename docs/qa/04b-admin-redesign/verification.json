@@ -1,0 +1,19 @@
+{
+    "date":  "2026-12-02",
+    "baseline":  "70a38f08eeb8b6e97ea03eb170de378cd7708513",
+    "node":  "24.12.0",
+    "npm":  "11.6.2",
+    "phaser":  "3.90.0",
+    "lintExit":  0,
+    "typecheckExit":  0,
+    "unitIntegrationPassed":  46,
+    "unitIntegrationFailed":  0,
+    "buildExit":  0,
+    "playwrightPassed":  16,
+    "playwrightFailed":  0,
+    "qaPort":  3019,
+    "operatorDatabaseUsed":  false,
+    "ownerVisualAcceptance":  "pending",
+    "dependencyChanges":  false,
+    "committedOrPushed":  false
+}

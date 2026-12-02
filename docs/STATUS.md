@@ -1,5 +1,42 @@
 # Trạng thái dự án
 
+## 2026-12-02 — 04B Admin Dashboard Redesign: hoàn tất kỹ thuật, chờ owner nghiệm thu hình ảnh
+
+Baseline `70a38f0` (04-FIX). Đã đọc `docs/ADMIN_DESIGN.md` và mở trực tiếp `references/admin-dashboard-reference.png`; dựng React/CSS thật theo bố cục sidebar/topbar/KPI/battle/provider/activity. Không dùng mockup làm runtime asset hoặc số liệu minh họa làm dữ liệu thật.
+
+### Đã triển khai
+
+- Đủ 10 mục điều hướng tiếng Việt: Tổng quan, Trận đấu, TikFinity, Mapping quà, Thử nghiệm, Lịch sử, Thống kê, Âm thanh, Cấu hình, Sao lưu. Sidebar 248px/icon rail, native mobile drawer, active/focus/Escape/trả focus; topbar 72px desktop có backend/nguồn cấu hình/trạng thái trận/game/overlay.
+- Một controller/dashboard và một controller provider dùng chung giữa các view, một WS. Giữ toàn bộ 04-FIX: ref mutex/epoch, response POST chính thức, loading/success/HTTP reason cạnh nút, polling nguồn độc lập thống kê, configured source khác nguồn round cũ, guard 409 và MOCK. Không tăng polling; bỏ GET/rules trùng ở provider vì root đã cập nhật theo revision.
+- BattleControl/ScoreBoard dùng snapshot, progress clamp; KPI dùng quà/wins thật theo nguồn, không suy tổng trận từ trang lịch sử. Thiếu coin/coverage giữ thiếu dữ liệu, MOCK không có doanh thu thật; tỷ lệ mặc định 115 VNĐ/xu vẫn tùy chỉnh.
+- Mapping có search/5 bộ lọc/dynamic CRUD/archive/restore; editor native đủ field, Gift ID tối đa 128 ký tự như schema. Escape giữ draft, thay draft cần xác nhận. Test Center giữ single/parallel/combo và guard nguồn/trận; lịch sử quà/trận/source phân trang, hỗ trợ keyboard tabs.
+- Audio UI sáu preview/sliders/mute/victory/save, giữ nguyên GameAudio/WebLocks và nhả quyền khi rời view. Settings chia nhóm PATCH để giữ các bản nháp không liên quan; import/export/confirm/giới hạn 1 MiB giữ nguyên.
+- CSS scoped `.admin.dashboard`, token navy/cyan/ruby, SVG local/system font không CDN/dependency mới, controls≥44px, gap12px/row8px, tablescroll nội bộ, reduced motion. Đã sửa lỗi nhãn/ARIA mobile, bảng ép chữ dọc, lệch header team và mất draft qua review/browser thực tế.
+
+### Kiểm thử và QA
+
+| Lệnh/kiểm tra | Kết quả thực tế |
+| --- | --- |
+| Regression RED trước redesign | FAIL đúng vì chưa có nav10mục |
+| `npm.cmd run lint` | Exit0 |
+| `npm.cmd run typecheck` | Exit0 |
+| `npm.cmd test` | Exit0,46/46 unit/smoke/integration |
+| `npm.cmd run build` | Exit0, đã chạy riêng và trong test:e2e |
+| `$env:QA_PORT='3019'; npm.cmd run test:e2e` | Exit0,16/16 (13 regression cũ +3 mới) |
+| 10 view × desktop/mobile |20 ảnh, controls/gap/contrast không lỗi ở phép đo; text contrast thấp nhất đo được5,66:1 |
+| Resource khi điều hướng |1WS,3timer→3timer,1application listener window/document→1; loại riêng13interceptor của Playwright theo bằng chứng |
+| Impeccable detect |Source0finding; rendered desktop/mobile mỗi loại còn3cảnh báo nested-cards thuộc cấu trúc đã chọn |
+
+QA thực tế ở [docs/qa/04b-admin-redesign/README.md](qa/04b-admin-redesign/README.md): ảnh đủ10view desktop1440×900/mobile390×844, overview1920×1080/1366×768/768×1024/390×693, drawer/collapse/editor/active/loading/error/empty/409, JSON nguồn/SQLite/WS, log và video hồi quy game. Đã mở ảnh để đối chiếu reference; manual audit17/20, không thay owner approval.
+
+Một vòng đầu animation cũ lỗi khi WS generation đổi giữa phép thử, sau đó chạy lại toàn bộ đã đạt mà không sửa gameplay hoặc nới assertion. Lỗi ảnh fullPage kích transition trong capture được xác định bằng tọa độ/rAF và sửa tùy chọn chụp `animations:'disabled'` cho admin, có assertion sau capture. Phép đếm listener ban đầu tính thêm handler của Playwright; đã lưu code để phân biệt, không bỏ kiểm tra listener ứng dụng. Chi tiết trong báo cáo QA.
+
+### File và giới hạn
+
+Production sửa `AdminPage.tsx`, `ProviderPanel.tsx`, `AudioPanel.tsx`, `admin.css`; mới `useAdminController.ts`, `useProviderController.ts`, `AdminBattle.tsx`, `AdminMapping.tsx`, `AdminViews.tsx`, `AdminDialog.tsx`, `AdminIcon.tsx` trong `apps/web/src/pages`. Mới `tests/e2e/admin-redesign.spec.ts` và `admin-navigation.ts`; cập nhật navigation/selectors/outputpath của E2E cũ. `docs/PLAN.md` thêm04B, báo cáo/ảnh/log/audit tại QA04B. Tài liệu thiết kế và reference chủ dự án cung cấp giữ nội dung.
+
+Không sửa server/API/shared/config/database/migrations/provider adapter/dedup/audio engine/game/overlay/assets03D/global styles/lockfile/Phaser3.90.0/Playwright config. Không xóa hoặc chỉnh DB operator, không thêm dependency, không commit/push, không triển khai05/06. Còn Vite warning gamechunk và SQLite ExperimentalWarning như baseline. Chỉ thử browser emulation/offline fixture; chưa TikTok LIVE/OBS/touchphysical/screenreader audit đầy đủ. Quyền thương mại asset cũ chưa được xác minh lại. Impeccable báo setup drift, không tự sửa setup ngoài scope. Bước tiếp theo: owner kiểm10mục và nghiệm thu hình ảnh04B trên Windows; cách chạy trong báo cáo QA.
+
 ## 2026-12-02 — 04-fix Dashboard source controls: đã sửa và kiểm thử (baseline9be4f13)
 
 ### Nguyên nhân đã kiểm chứng

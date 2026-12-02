@@ -4,7 +4,7 @@ import { expect, test } from '@playwright/test';
 test('admin, Phaser game and overlay load locally without browser errors', async ({ page }) => {
   const errors: string[] = [];
   const mode = process.env['QA_DEV'] === '1' ? 'dev' : 'production';
-  const artifacts = 'docs/qa/04-fix';
+  const artifacts = 'docs/qa/04b-admin-redesign';
   page.on('pageerror', (error) => errors.push(error.message));
   page.on('console', (message) => {
     if (message.type() === 'error' || message.type() === 'warning') errors.push(message.text());
@@ -19,7 +19,7 @@ test('admin, Phaser game and overlay load locally without browser errors', async
   await mkdir(artifacts, { recursive: true });
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto('/admin');
-  await expect(page.getByRole('heading', { name: 'Điều khiển trận đấu' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Tổng quan', exact: true })).toBeVisible();
   await page.locator('a[href="/game"]').first().focus();
   await expect(page.locator('a[href="/game"]').first()).toBeFocused();
   await page.screenshot({ path: `${artifacts}/${mode}-admin.png`, fullPage: true });

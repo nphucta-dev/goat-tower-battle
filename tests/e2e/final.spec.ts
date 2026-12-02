@@ -1,8 +1,9 @@
 import { mkdir, writeFile } from 'node:fs/promises';
 import { test, expect } from '@playwright/test';
+import { adminNav } from './admin-navigation.ts';
 test('03C English HUD sizes, exclusive audio, settings, mute and recording', async ({ page, context, request }) => {
   test.setTimeout(120000);
-  const dir = 'docs/qa/04-fix'; await mkdir(dir, { recursive: true });
+  const dir = 'docs/qa/04b-admin-redesign'; await mkdir(dir, { recursive: true });
   await page.addInitScript(() => {
     const Native = window.AudioContext;
     const target = window as Window & { qaAudioContexts?: AudioContext[] };
@@ -94,6 +95,7 @@ test('03C English HUD sizes, exclusive audio, settings, mute and recording', asy
   await api('/settings', { audio: { muted: true, master: 70, sfx: 70 } }, 'PATCH');
   expect(await page.locator('body').innerText()).not.toMatch(/[à-ỹ]/);
   await page.goto('/admin'); await expect(page.locator('html')).toHaveAttribute('lang', 'vi');
+  await adminNav(page, 'Âm thanh');
   await expect(page.getByLabel('Tắt tiếng (Mute)', { exact: true })).toBeChecked();
   await api('/settings', { audio: { muted: false } }, 'PATCH');
 });

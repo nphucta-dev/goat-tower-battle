@@ -1,0 +1,56 @@
+[
+  {
+    "phase": "three bricks",
+    "gap": 0,
+    "camera": "-135",
+    "deckY": "1395"
+  },
+  {
+    "phase": "single build in progress",
+    "gap": 0,
+    "camera": "-148.63150666666667",
+    "deckY": "1408.6315066666666"
+  },
+  {
+    "phase": "single build in progress",
+    "gap": 0,
+    "camera": "-158.82716049382717",
+    "deckY": "1418.8271604938273"
+  },
+  {
+    "phase": "single build in progress",
+    "gap": 0,
+    "camera": "-165.5713027160494",
+    "deckY": "1426.5328883950617"
+  },
+  {
+    "phase": "single build in progress",
+    "gap": 0,
+    "camera": "-171.32049382716048",
+    "deckY": "1431.3204938271606"
+  },
+  {
+    "phase": "single build in progress",
+    "gap": 0,
+    "camera": "-175.36102172839506",
+    "deckY": "1435.361021728395"
+  },
+  {
+    "phase": "single build in progress",
+    "gap": 0,
+    "camera": "-177.61639061728397",
+    "deckY": "1437.616390617284"
+  },
+  {
+    "phase": "four bricks",
+    "gap": 0,
+    "camera": "-180",
+    "deckY": "1440"
+  },
+  {
+    "phase": "three bricks after break across rebase",
+    "gap": 0,
+    "camera": "-135",
+    "deckY": "1395"
+  }
+]

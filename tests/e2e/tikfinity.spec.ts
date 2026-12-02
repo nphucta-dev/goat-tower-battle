@@ -4,6 +4,7 @@ import { WebSocketServer } from 'ws';
 import type { AddressInfo } from 'node:net';
 import { startServer } from '../../apps/server/src/server.ts';
 import { fixtureGift } from '../fixtures/tikfinity.ts';
+import { adminNav } from './admin-navigation.ts';
 
 test('TikFinity dashboard offline socket, manual mapping, counters and source controls', async ({ page }) => {
   test.setTimeout(40000);
@@ -31,23 +32,28 @@ test('TikFinity dashboard offline socket, manual mapping, counters and source co
     // Start via API inside the same local browser, preserving Origin guards.
     await page.evaluate(async () => { await fetch('/api/round/start', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' }); });
     send(fixtureGift('browser-unmapped', { giftType: 0 }));
+    await adminNav(page, 'TikFinity');
     await expect(page.getByRole('button', { name: 'Gán Gift ID 99000001', exact: true })).toBeVisible();
     await page.getByRole('combobox', { name: /Rule cho 99000001/ }).selectOption('messi_1');
     await page.getByRole('button', { name: 'Gán Gift ID 99000001', exact: true }).click();
     await expect(page.getByRole('button', { name: 'Gán Gift ID 99000001', exact: true })).toHaveCount(0);
     send(fixtureGift('browser-applied', { giftType: 0, repeatCount: 10 }));
+    await adminNav(page, 'Tổng quan');
     await expect(page.getByTestId('score-messi')).toHaveText('10');
     send(fixtureGift('browser-applied', { giftType: 0, repeatCount: 10 })); send('invalid json');
-    await expect(page.getByText(/lỗi 1 \/ trùng 1/)).toBeVisible();
-    await mkdir('docs/qa/04-fix', { recursive: true });
-    await page.screenshot({ path: 'docs/qa/04-fix/provider-dashboard.png', fullPage: true });
+    await adminNav(page, 'TikFinity');
+    await expect(page.locator('.provider-counters > div').filter({ hasText: 'Lỗi' }).locator('strong')).toHaveText('1');
+    await expect(page.locator('.provider-counters > div').filter({ hasText: 'Trùng lặp' }).locator('strong')).toHaveText('1');
+    await mkdir('docs/qa/04b-admin-redesign', { recursive: true });
+    await page.screenshot({ animations: 'disabled', path: 'docs/qa/04b-admin-redesign/provider-dashboard.png', fullPage: true });
     await page.getByRole('button', { name: 'Ngắt kết nối', exact: true }).click();
     await expect(status).toHaveAttribute('data-socket-state', 'disconnected'); await expect(status).toContainText('TIKFINITY');
+    await adminNav(page, 'Tổng quan');
     await page.getByRole('button', { name: 'Dừng trận', exact: true }).click();
     await page.getByRole('button', { name: 'Chọn MOCK', exact: true }).click();
     await expect(status).toContainText('MOCK');
     await page.setViewportSize({ width: 390, height: 693 });
-    await page.screenshot({ path: 'docs/qa/04-fix/provider-mobile.png', fullPage: true });
+    await page.screenshot({ animations: 'disabled', path: 'docs/qa/04b-admin-redesign/provider-mobile.png', fullPage: true });
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
   } finally {
     if (!page.isClosed()) await page.goto('about:blank').catch(() => {});

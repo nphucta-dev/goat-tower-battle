@@ -17,5 +17,12 @@
   - [x] Fixture WSS memory,44unit/smoke/integration, lint/typecheck/build +9Playwright Edge regression00–03C đạt; ảnh/video/log ở docs/qa/04-tikfinity. Không thêm dependency hoặc đổi Phaser/assets/gameplay/migrations.
   - [x] README Windows, API/ARCHITECTURE/SOURCES/STATUS cập nhật nguồn/field contract và giới hạn. Giữ115VNĐ/xu, thiếu giá/gap/fixture trả thu nhập null, không tự xóa history/dedup.
   - [ ] Owner báo Desktop1.7.0; chưa có app/listener/payload sanitized để xác nhận version/schema/streak/coin. Profile legacy-flat-v1 dựa SDKv1.1.9, không chứng nhận1.7.0 tương thích; LIVE luôn unverified. Không yêu cầu phát LIVE/gửi quà thật để test offline.05/06 chưa bắt đầu.
+- [ ] 04B Admin Dashboard Redesign (2026-12-02, baseline70a38f0): **hoàn tất kỹ thuật/QA; chờ owner nghiệm thu hình ảnh**, không tự suy owner approval.
+  - [x] Đối chiếu ảnh admin reference và ADMIN_DESIGN; React/CSS thật, sidebar248/header72, đủ10view, desktop/mobile drawer/collapse/keyboard/focus, scoped tokens/SVG/systemfont.
+  - [x] Shared controllers/1WS, giữ04-FIX source response/epoch/HTTP409/stats isolation/mock guards; dynamic mapping/editor/draft, test/history/statistics/audio/settings/backup đầy đủ API cũ.
+  - [x] Không đổi backend/SQLite/API/provider/game/Phaser3.90.0/audio engine/03D/lockfile/dependencies; không dùng DB operator hoặc tạo số liệu production giả.
+  - [x] Lint/typecheck/build,46unit/smoke/integration và16Edge E2E (13cũ+3mới) đạt;6viewport,20ảnh10view, trạng thái lỗi/loading/409/empty, resource/contrast/draft/audio ownership. QA: docs/qa/04b-admin-redesign/README.md.
+  - [x] Mở ảnh thật/sửa lỗi visual; Impeccable source0finding, rendered còn3cảnh báo nested-card theo thiết kế; manual audit17/20. Không coi audit thay nghiệm thu hoặc chứng nhận WCAG/LIVE.
+  - [ ] Owner nghiệm thu giao diện04B; không triển khai05/06 từ nhiệm vụ này.
 - [ ] 05 Release: regression, performance/soak, OBS local source, Windows readme; report results.
 - [ ] 06 Live smoke: real authorized LIVE if available, verify connector, audio and display; otherwise mark blocked.

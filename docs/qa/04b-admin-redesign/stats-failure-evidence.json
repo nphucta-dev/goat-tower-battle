@@ -1,0 +1,214 @@
+{
+  "postStatus": 200,
+  "postBody": {
+    "socket": "disconnected",
+    "live": "unverified",
+    "received": 0,
+    "gifts": 0,
+    "errors": 0,
+    "duplicates": 0,
+    "unmapped": 0,
+    "unsupported": 0,
+    "lastEventAt": null,
+    "lastReceivedAt": null,
+    "lastError": "",
+    "reconnects": 0,
+    "retryMs": 0,
+    "source": "tikfinity",
+    "sessionId": "f8f04f93-ca52-4283-afd0-ab11ed33c570",
+    "fixtureMode": false,
+    "profile": "legacy-flat-v1",
+    "operatorVersion": "",
+    "trustCoins": false,
+    "installedVersionVerified": false,
+    "endpoint": "ws://127.0.0.1:21213/"
+  },
+  "errors": [],
+  "consoleMessages": [
+    {
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+    },
+    {
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+    },
+    {
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+    },
+    {
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+    }
+  ],
+  "network": [
+    {
+      "path": "/api/provider",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/settings",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/provider/stats",
+      "method": "GET",
+      "status": 503
+    },
+    {
+      "path": "/api/stats",
+      "method": "GET",
+      "status": 503
+    },
+    {
+      "path": "/api/provider/source",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "path": "/api/provider",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/provider",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/settings",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/state",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/settings",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/stats",
+      "method": "GET",
+      "status": 503
+    },
+    {
+      "path": "/api/provider",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/provider/stats",
+      "method": "GET",
+      "status": 503
+    }
+  ],
+  "reads": {
+    "/provider": {
+      "status": 200,
+      "body": {
+        "socket": "disconnected",
+        "live": "unverified",
+        "received": 0,
+        "gifts": 0,
+        "errors": 0,
+        "duplicates": 0,
+        "unmapped": 0,
+        "unsupported": 0,
+        "lastEventAt": null,
+        "lastReceivedAt": null,
+        "lastError": "",
+        "reconnects": 0,
+        "retryMs": 0,
+        "source": "tikfinity",
+        "sessionId": "f8f04f93-ca52-4283-afd0-ab11ed33c570",
+        "fixtureMode": false,
+        "profile": "legacy-flat-v1",
+        "operatorVersion": "",
+        "trustCoins": false,
+        "installedVersionVerified": false,
+        "endpoint": "ws://127.0.0.1:21213/"
+      }
+    },
+    "/settings": {
+      "status": 200,
+      "body": {
+        "audio": {
+          "master": 70,
+          "sfx": 70,
+          "muted": false,
+          "victory": true
+        },
+        "targetBricks": 10000,
+        "initialBricks": 0,
+        "autoNext": true,
+        "celebrationMs": 5000,
+        "visual": {
+          "brickStepPx": 45,
+          "cameraMs": 300,
+          "singleDropMs": 180,
+          "comboStepMs": 100,
+          "maxBatchMs": 2000,
+          "maxVisibleBricksPerTeam": 20,
+          "maxParticles": 120,
+          "cameraShake": false,
+          "animateBackground": false,
+          "showGiftLegendOnOverlay": false
+        },
+        "provider": "tikfinity",
+        "revenueVndPerCoin": 115,
+        "tikfinityUrl": "ws://127.0.0.1:21213/"
+      }
+    },
+    "/state": {
+      "status": 200,
+      "body": {
+        "sessionId": "51bf034c-5d8c-4373-965d-eb374aad7c18",
+        "revision": 1,
+        "roundId": null,
+        "status": "IDLE",
+        "round": null,
+        "source": "tikfinity",
+        "wins": {
+          "messi": 0,
+          "ronaldo": 0
+        }
+      }
+    }
+  },
+  "sqlite": {
+    "provider": "tikfinity"
+  },
+  "snapshots": [
+    {
+      "sessionId": "51bf034c-5d8c-4373-965d-eb374aad7c18",
+      "revision": 0,
+      "roundId": null,
+      "status": "IDLE",
+      "round": null,
+      "source": "mock",
+      "wins": {
+        "messi": 0,
+        "ronaldo": 0
+      }
+    },
+    {
+      "sessionId": "51bf034c-5d8c-4373-965d-eb374aad7c18",
+      "revision": 1,
+      "roundId": null,
+      "status": "IDLE",
+      "round": null,
+      "source": "tikfinity",
+      "wins": {
+        "messi": 0,
+        "ronaldo": 0
+      }
+    }
+  ]
+}

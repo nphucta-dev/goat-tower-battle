@@ -1,0 +1,35 @@
+[
+  {
+    "antipattern": "nested-cards",
+    "name": "Nested cards",
+    "description": "Cards inside cards create visual noise and excessive depth. Flatten the hierarchy — use spacing, typography, and dividers instead of nesting containers.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "http://127.0.0.1:65515/admin",
+    "line": 0,
+    "snippet": "Card inside card (and 1 more)",
+    "selector": "div.team-score.messi"
+  },
+  {
+    "antipattern": "nested-cards",
+    "name": "Nested cards",
+    "description": "Cards inside cards create visual noise and excessive depth. Flatten the hierarchy — use spacing, typography, and dividers instead of nesting containers.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "http://127.0.0.1:65515/admin",
+    "line": 0,
+    "snippet": "Card inside card",
+    "selector": "section.dashboard-section.provider-panel > p.inline-note"
+  },
+  {
+    "antipattern": "nested-cards",
+    "name": "Nested cards",
+    "description": "Cards inside cards create visual noise and excessive depth. Flatten the hierarchy — use spacing, typography, and dividers instead of nesting containers.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "http://127.0.0.1:65515/admin",
+    "line": 0,
+    "snippet": "Card inside card",
+    "selector": "div.view-stack.overview-view > section.dashboard-section > div.table-scroll"
+  }
+]
