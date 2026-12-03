@@ -6,6 +6,7 @@ import { DatabaseSync } from 'node:sqlite';
 import { expect, test } from '@playwright/test';
 import { startServer } from '../../apps/server/src/server.ts';
 import { adminNav } from './admin-navigation.ts';
+const qaDir = process.env['QA_ARTIFACT_DIR'] ?? 'docs/qa/05a-performance-baseline/regression';
 
 test('source response updates dashboard despite failed statistics; SQLite and snapshot agree', async ({ page }) => {
   const path = join(mkdtempSync(join(tmpdir(), 'goat-source-ui-')), 'state.sqlite');
@@ -39,14 +40,14 @@ test('source response updates dashboard despite failed statistics; SQLite and sn
     const db = new DatabaseSync(path, { readOnly: true });
     evidence['sqlite'] = db.prepare("SELECT json_extract(data,'$.provider') AS provider FROM settings WHERE id=1").get(); db.close();
     await page.waitForTimeout(1200); evidence['snapshots'] = snapshots;
-    await mkdir('docs/qa/04b-admin-redesign', { recursive: true });
-    await writeFile('docs/qa/04b-admin-redesign/stats-failure-evidence.json', JSON.stringify(evidence, null, 2));
-    await page.screenshot({ animations: 'disabled', path: 'docs/qa/04b-admin-redesign/stats-failure.png', fullPage: true });
+    await mkdir(qaDir, { recursive: true });
+    await writeFile(`${qaDir}/stats-failure-evidence.json`, JSON.stringify(evidence, null, 2));
+    await page.screenshot({ animations: 'disabled', path: `${qaDir}/stats-failure.png`, fullPage: true });
     expect(switched.status()).toBe(200);
     await expect(page.getByTestId('provider-state')).toContainText('TIKFINITY');
     await expect(page.locator('.connection-strip')).toContainText('TIKFINITY');
     await expect(page.getByRole('button', { name: 'Chọn TIKFINITY', exact: true })).toHaveAttribute('aria-pressed', 'true');
-    await page.locator('.source-controls').screenshot({ animations: 'disabled', path: 'docs/qa/04b-admin-redesign/source-selected.png' });
+    await page.locator('.source-controls').screenshot({ animations: 'disabled', path: `${qaDir}/source-selected.png` });
     await expect(page.getByRole('button', { name: 'Kết nối TikFinity', exact: true })).toBeEnabled();
     expect(errors).toEqual([]);
     await page.reload(); await expect(page.getByTestId('provider-state')).toContainText('TIKFINITY');
@@ -109,8 +110,8 @@ test('source controls serialize clicks, reject stale polls and show409 reasons b
     await page.getByRole('button', { name: 'Bắt đầu trận', exact: true }).click(); await expectMock(true);
     await live.click(); await expect(feedback).toContainText('HTTP 409'); await expect(feedback).toContainText('Stop the active round');
     await expect(feedback).toContainText('Dừng trận'); await expect(mock).toHaveAttribute('aria-pressed', 'true');
-    await page.screenshot({ animations: 'disabled', path: 'docs/qa/04b-admin-redesign/guard409.png', fullPage: true });
-    await page.locator('.source-controls').screenshot({ path: 'docs/qa/04b-admin-redesign/guard409-controls.png' });
+    await page.screenshot({ animations: 'disabled', path: `${qaDir}/guard409.png`, fullPage: true });
+    await page.locator('.source-controls').screenshot({ path: `${qaDir}/guard409-controls.png` });
     await page.getByRole('button', { name: 'Tạm dừng', exact: true }).click(); await expectMock(false);
     await live.click(); await expect(feedback).toContainText('HTTP 409');
     await page.getByRole('button', { name: 'Dừng trận', exact: true }).click();
@@ -132,7 +133,7 @@ test('source controls serialize clicks, reject stale polls and show409 reasons b
     await page.getByRole('button', { name: 'Dừng trận', exact: true }).click();
     await live.click(); await expect(live).toHaveAttribute('aria-pressed', 'true');
     await page.setViewportSize({ width: 390, height: 693 });
-    await page.screenshot({ animations: 'disabled', path: 'docs/qa/04b-admin-redesign/source-mobile.png', fullPage: true });
+    await page.screenshot({ animations: 'disabled', path: `${qaDir}/source-mobile.png`, fullPage: true });
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
   } finally { releasePost(); releasePoll(); await page.goto('about:blank').catch(() => {}); await app.close(); }
 });
@@ -147,8 +148,8 @@ test('stopped round keeps its history source while configured source updates acr
     await page.goto(base + '/admin');
     await page.getByRole('button', { name: 'Chọn TIKFINITY', exact: true }).click();
     await expect(page.getByTestId('provider-state')).toContainText('TIKFINITY');
-    await mkdir('docs/qa/04b-admin-redesign', { recursive: true });
-    await page.screenshot({ animations: 'disabled', path: 'docs/qa/04b-admin-redesign/stopped-round.png', fullPage: true });
+    await mkdir(qaDir, { recursive: true });
+    await page.screenshot({ animations: 'disabled', path: `${qaDir}/stopped-round.png`, fullPage: true });
     await expect(page.locator('.connection-strip')).toContainText('TIKFINITY');
     await expect(page.getByTestId('round-source')).toContainText('MOCK');
     const state = await (await request.get(base + '/api/state')).json();

@@ -1,0 +1,79 @@
+{
+  "mode": "full",
+  "only": "all",
+  "durationMs": 4612907.3811,
+  "completedAt": "2026-12-02T20:22:41.474Z",
+  "environment": {
+    "status": "measured",
+    "capturedAt": "2026-12-02T19:05:48.564Z",
+    "baseline": "b26bb4f605f7a6b298bdb5aa7cd42f2a9ef37e24",
+    "node": "v24.12.0",
+    "npm": "11.6.2",
+    "platform": "win32",
+    "release": "10.0.26300",
+    "arch": "x64",
+    "cpuModel": "AMD Ryzen 7 7435HS",
+    "logicalProcessors": 16,
+    "memoryBytes": {
+      "total": 16989728768,
+      "availableAtStart": 5565997056
+    },
+    "windows": {
+      "capturedAt": "2026-12-02T19:05:46.7994225Z",
+      "os": {
+        "Caption": "Microsoft Windows 11 Home Single Language",
+        "Version": "10.0.26300",
+        "BuildNumber": "26300",
+        "TotalVisibleMemorySize": 16591532,
+        "FreePhysicalMemory": 5287268
+      },
+      "cpu": {
+        "Name": "AMD Ryzen 7 7435HS                             ",
+        "NumberOfCores": 8,
+        "NumberOfLogicalProcessors": 16
+      },
+      "gpu": {
+        "Name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+        "DriverVersion": "32.0.16.1088",
+        "CurrentHorizontalResolution": 1920,
+        "CurrentVerticalResolution": 1080,
+        "CurrentRefreshRate": 144
+      },
+      "powerPlan": "Turbo",
+      "storage": {
+        "MediaType": "SSD",
+        "BusType": "NVMe"
+      },
+      "apps": [
+        {
+          "Name": "node",
+          "Count": 1
+        },
+        {
+          "Name": "TikFinity",
+          "Count": 7
+        }
+      ]
+    },
+    "conditions": {
+      "build": "Emitted production server/web assets for end-to-end; source-TS Node24 core/database microbenchmarks separately labelled",
+      "databases": "isolated memory and temporary file WAL/FULL",
+      "gpuVram": {
+        "status": "unavailable",
+        "reason": "No reliable per-process VRAM counter collected"
+      },
+      "obs": "not tested",
+      "tikTokLive": "not tested",
+      "powerSettingsChanged": false,
+      "clock": "durations use monotonic clocks; wall time only for metadata"
+    }
+  },
+  "modules": [
+    "backend",
+    "database",
+    "websocket",
+    "renderer"
+  ],
+  "runId": "supervised-session66739-node5892",
+  "provenanceAssignedAfterRun": true
+}

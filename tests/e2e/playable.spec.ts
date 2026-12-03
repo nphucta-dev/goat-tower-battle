@@ -1,5 +1,6 @@
 import { mkdir, writeFile } from 'node:fs/promises';
 import { expect, test } from '@playwright/test';
+const qaDir = process.env['QA_ARTIFACT_DIR'] ?? 'docs/qa/05a-performance-baseline/regression';
 
 test('two camera lanes, multi-client score sync, burst/reset/reconnect and responsive overlay', async ({ page, context, request }) => {
   const base = `http://127.0.0.1:${process.env['QA_PORT'] ?? '3001'}`;
@@ -48,8 +49,8 @@ test('two camera lanes, multi-client score sync, burst/reset/reconnect and respo
     await api('/mock/event', { ruleId: 'messi_1', quantity });
   }
   await expect(canvas).toHaveAttribute('data-messi-score', '11160'); await settled();
-  await mkdir('docs/qa/04b-admin-redesign', { recursive: true });
-  await page.screenshot({ path: 'docs/qa/04b-admin-redesign/burst-1080x1920.png' });
+  await mkdir(qaDir, { recursive: true });
+  await page.screenshot({ path: `${qaDir}/burst-1080x1920.png` });
   expect(Number(await canvas.getAttribute('data-brick-object-count'))).toBeLessThanOrEqual(40);
   const prior = await camera('messi');
   await api('/mock/event', { id: 'left-build', ruleId: 'messi_2' }); await settled();
@@ -71,11 +72,11 @@ test('two camera lanes, multi-client score sync, burst/reset/reconnect and respo
   await expect(canvas).not.toHaveAttribute('data-round-id', round ?? '');
   await expect(canvas).toHaveAttribute('data-messi-score', '0');
   await api('/settings', { autoNext: false }, 'PATCH');
-  await mkdir('docs/qa/04b-admin-redesign', { recursive: true });
-  await page.screenshot({ path: 'docs/qa/04b-admin-redesign/overlay-1080x1920.png' });
+  await mkdir(qaDir, { recursive: true });
+  await page.screenshot({ path: `${qaDir}/overlay-1080x1920.png` });
   await page.setViewportSize({ width: 390, height: 693 });
   await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
-  await page.screenshot({ path: 'docs/qa/04b-admin-redesign/overlay-390x693.png' });
+  await page.screenshot({ path: `${qaDir}/overlay-390x693.png` });
   await page.bringToFront();
   const frames = await page.evaluate(() => new Promise<number[]>((resolve) => {
     const samples: number[] = []; let previous = performance.now();
@@ -83,7 +84,7 @@ test('two camera lanes, multi-client score sync, burst/reset/reconnect and respo
     requestAnimationFrame(frame);
   }));
   frames.sort((a, b) => a - b);
-  await writeFile('docs/qa/04b-admin-redesign/frame-sample.json', JSON.stringify({ mode: 'headless Edge WebGL, 390x693, idle after burst', samples: frames.length,
+  await writeFile(`${qaDir}/frame-sample.json`, JSON.stringify({ mode: 'headless Edge WebGL, 390x693, idle after burst', samples: frames.length,
     meanMs: frames.reduce((a, b) => a + b, 0) / frames.length, p95Ms: frames[Math.floor(frames.length * .95)], objectCount: await canvas.getAttribute('data-object-count') }, null, 2));
   expect(errors).toEqual([]);
 });
@@ -125,6 +126,6 @@ test('capture local placeholder gameplay demo without external video tools', asy
   await api('/mock/event', { ruleId: 'ronaldo_4' });
   const video = await recording;
   expect(video.length).toBeGreaterThan(1000);
-  await mkdir('docs/qa/04b-admin-redesign', { recursive: true });
-  await writeFile('docs/qa/04b-admin-redesign/gameplay-demo.webm', Buffer.from(video, 'base64'));
+  await mkdir(qaDir, { recursive: true });
+  await writeFile(`${qaDir}/gameplay-demo.webm`, Buffer.from(video, 'base64'));
 });

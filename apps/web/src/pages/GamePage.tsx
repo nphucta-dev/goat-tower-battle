@@ -3,6 +3,7 @@ import Phaser from 'phaser';
 import { PlayScene } from '../game/PlayScene';
 import { useLiveState } from '../live';
 import { GameAudio } from '../audio';
+import { benchmarkEnabled, benchmarkPostRender } from '../benchmark';
 
 export default function GamePage({ overlay }: { overlay: boolean }) {
   const container = useRef<HTMLDivElement>(null);
@@ -44,6 +45,14 @@ export default function GamePage({ overlay }: { overlay: boolean }) {
       scene: [play],
     });
     game.canvas.setAttribute('role', 'img');
+    if (benchmarkEnabled) game.events.on(Phaser.Core.Events.POST_RENDER, () => {
+      if (game.canvas.dataset['scene'] !== 'play') return;
+      benchmarkPostRender({ objects: play.children.length,
+        activeObjects: play.children.list.filter((object) => object.active).length,
+        particles: Number(game.canvas.dataset['activeParticles'] ?? 0),
+        tweens: play.tweens.getTweens().length, textures: game.textures.getTextureKeys().length,
+        animating: game.canvas.dataset['animating'] === 'true', effectsActive: game.canvas.dataset['effectsActive'] === 'true' });
+    });
     game.canvas.setAttribute('aria-label', 'GOAT Tower Battle — CONNECTING, two independent towers');
     return () => { scene.current = null; audio.current?.close(); game.destroy(true); };
   }, []);

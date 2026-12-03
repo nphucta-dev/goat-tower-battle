@@ -1,6 +1,7 @@
 import Phaser from 'phaser';
 import type { GameSnapshot, PresentationEvent, Team } from '@goat/shared';
 import { BattleEffects } from './BattleEffects';
+import { benchmarkMark } from '../benchmark';
 import { createGlassTextures, GLASS_DEPTH, GLASS_PADDING, PEDESTAL_HEIGHT, PEDESTAL_DECK_OFFSET } from './GlassTextures';
 
 const VIEWPORT_Y = 860;
@@ -155,6 +156,7 @@ export class PlayScene extends Phaser.Scene {
     if (!this.ready || !this.latest || event.sessionId !== this.latest.sessionId || event.roundId !== this.latest.roundId
       || event.revision > this.latest.revision) return;
     this.effects?.present(event);
+    benchmarkMark(event, 'rendererPresented');
   }
   applySnapshot(snapshot: GameSnapshot, snap: boolean) {
     const previous = this.latest;
@@ -238,6 +240,7 @@ export class PlayScene extends Phaser.Scene {
     this.game.canvas.dataset['status'] = snapshot.state.status;
     this.game.canvas.setAttribute('aria-label', `GOAT Tower Battle. ${this.statusText.text}. Messi ${round?.bricks.messi.toLocaleString('en-US') ?? 0} BRICKS, ${snapshot.state.wins.messi} WINS. Ronaldo ${round?.bricks.ronaldo.toLocaleString('en-US') ?? 0} BRICKS, ${snapshot.state.wins.ronaldo} WINS. TARGET ${round?.targetBricks.toLocaleString('en-US') ?? 'not set'}.`);
     this.update();
+    benchmarkMark(snapshot, 'rendererApplied');
   }
 
   override update(_time = 0, delta = 0) {

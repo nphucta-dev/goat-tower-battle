@@ -1,0 +1,4521 @@
+{
+  "status": "measured",
+  "startedAt": "2026-12-02T18:42:26.419Z",
+  "finishedAt": "2026-12-02T18:42:49.685Z",
+  "full": false,
+  "scope": "Production GameStore migrations, WAL+synchronous FULL; memory control retains synchronous FULL (SQLite memory journal cannot be WAL). QA database only.",
+  "notes": [
+    "No schema/index/migration/durability/polling changes. 1M optional omitted to bound resources.",
+    "Query plans captured from actual GameStore/TikfinityProvider read methods, not independently rewritten SQL. EXPLAIN parameter values are placeholders; plans are not timed.",
+    "Two unmeasured warmup calls per query; full 30/quick 5 query samples per size; full 300/quick 32 measured combo ingest messages. Seed and setup are excluded.",
+    "History deep offset may return no rows because source-filtered history has only half the seeded rows; it measures scanning/skipping at that offset.",
+    "Transaction timing includes nested SQL prepare/execution/COMMIT; component durations overlap. Read queries include actual prepare, JSON parse and validation.",
+    "Each run uses a newly created temporary DB, closed and deleted in finally. No provider connection is started. Disk/WAL size captured before close/checkpoint."
+  ],
+  "unavailable": {
+    "oneMillionEvents": "Not tested: optional; bounded baseline stops at 100k.",
+    "missingIndexes": "No index recommendation inferred from a plan alone; compare measured query scaling and actual scan/temp B-tree evidence."
+  },
+  "runs": [
+    {
+      "size": 1000,
+      "mode": "disk-WAL-FULL",
+      "seed": {
+        "elapsedMs": 15.966599999999971,
+        "cpu": {
+          "user": 31000,
+          "system": 15000
+        },
+        "rows": 1000,
+        "method": "Prepared direct inserts in 10000-row transactions; production schema/JSON EventResult shape. No engine replay; seed excluded from every latency statistic.",
+        "distribution": "50% source mock/50% tikfinity; 80% applied/10% ignored/10% unmapped overall; 100 synthetic users; streak row per 5 messages; audit row per 20 messages; 10 real default rule shapes; synthetic session metadata.",
+        "limitations": "One current synthetic round; historical scores are not replayed. Source and status correlated intentionally. Fixed gift/rule catalog; not representative of every live-room distribution. Seed-only ledger/streak/audit/statistics writes do not model per-event COMMIT cost."
+      },
+      "pragmas": {
+        "journalMode": {
+          "journal_mode": "wal"
+        },
+        "synchronous": {
+          "synchronous": 2
+        },
+        "pageSize": {
+          "page_size": 4096
+        },
+        "pageCount": {
+          "page_count": 223
+        },
+        "walAutocheckpoint": {
+          "wal_autocheckpoint": 1000
+        },
+        "schemaVersion": {
+          "user_version": 2
+        }
+      },
+      "databaseBytes": 4096,
+      "walBytes": 1961152,
+      "memoryDatabaseLogicalBytes": null,
+      "queries": {
+        "historyLatest": {
+          "unit": "ms",
+          "count": 5,
+          "sampledCount": 5,
+          "min": 0.21690000000000964,
+          "max": 0.32960000000002765,
+          "mean": 0.2487600000000157,
+          "p50": 0.23120000000005803,
+          "p95": 0.32960000000002765,
+          "p99": 0.32960000000002765,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "historySource": {
+          "unit": "ms",
+          "count": 5,
+          "sampledCount": 5,
+          "min": 1.0978999999999814,
+          "max": 2.405399999999986,
+          "mean": 1.4830399999999826,
+          "p50": 1.2274999999999636,
+          "p95": 2.405399999999986,
+          "p99": 2.405399999999986,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "historyDeepOffset": {
+          "unit": "ms",
+          "count": 5,
+          "sampledCount": 5,
+          "min": 1.173400000000015,
+          "max": 1.7339000000000055,
+          "mean": 1.3576400000000035,
+          "p50": 1.336999999999989,
+          "p95": 1.7339000000000055,
+          "p99": 1.7339000000000055,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "roundHistory": {
+          "unit": "ms",
+          "count": 5,
+          "sampledCount": 5,
+          "min": 0.09010000000000673,
+          "max": 0.169399999999996,
+          "mean": 0.12296000000001187,
+          "p50": 0.10140000000001237,
+          "p95": 0.169399999999996,
+          "p99": 0.169399999999996,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "auditHistory": {
+          "unit": "ms",
+          "count": 5,
+          "sampledCount": 5,
+          "min": 0.1411000000000513,
+          "max": 0.2836000000000354,
+          "mean": 0.18734000000000606,
+          "p50": 0.1534000000000333,
+          "p95": 0.2836000000000354,
+          "p99": 0.2836000000000354,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "unmapped": {
+          "unit": "ms",
+          "count": 5,
+          "sampledCount": 5,
+          "min": 2.981800000000021,
+          "max": 3.6759000000000697,
+          "mean": 3.235920000000033,
+          "p50": 3.185800000000029,
+          "p95": 3.6759000000000697,
+          "p99": 3.6759000000000697,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "providerStats": {
+          "unit": "ms",
+          "count": 5,
+          "sampledCount": 5,
+          "min": 2.330100000000016,
+          "max": 2.880200000000059,
+          "mean": 2.5162400000000162,
+          "p50": 2.4746000000000095,
+          "p95": 2.880200000000059,
+          "p99": 2.880200000000059,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "rules": {
+          "unit": "ms",
+          "count": 5,
+          "sampledCount": 5,
+          "min": 0.15379999999993288,
+          "max": 2.6657000000000153,
+          "mean": 0.6808799999999792,
+          "p50": 0.18299999999999272,
+          "p95": 2.6657000000000153,
+          "p99": 2.6657000000000153,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "settings": {
+          "unit": "ms",
+          "count": 5,
+          "sampledCount": 5,
+          "min": 0.04470000000003438,
+          "max": 0.11570000000006075,
+          "mean": 0.06861999999999853,
+          "p50": 0.06279999999998154,
+          "p95": 0.11570000000006075,
+          "p99": 0.11570000000006075,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "duplicateLookup": {
+          "unit": "ms",
+          "count": 5,
+          "sampledCount": 5,
+          "min": 0.03170000000000073,
+          "max": 0.05340000000001055,
+          "mean": 0.04392000000001417,
+          "p50": 0.04510000000004766,
+          "p95": 0.05340000000001055,
+          "p99": 0.05340000000001055,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "streakLookup": {
+          "unit": "ms",
+          "count": 5,
+          "sampledCount": 5,
+          "min": 0.03240000000005239,
+          "max": 0.07040000000000646,
+          "mean": 0.04834000000004153,
+          "p50": 0.04100000000005366,
+          "p95": 0.07040000000000646,
+          "p99": 0.07040000000000646,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "prepareOnlyDuplicateLookup": {
+          "unit": "ms",
+          "count": 100,
+          "sampledCount": 100,
+          "min": 0.003400000000056025,
+          "max": 0.05110000000001946,
+          "mean": 0.006269999999998391,
+          "p50": 0.004500000000007276,
+          "p95": 0.014000000000010004,
+          "p99": 0.022399999999947795,
+          "note": "Nearest-rank percentiles; deterministic reservoir bounded to 30000 samples."
+        },
+        "executeOnlyDuplicateLookup": {
+          "unit": "ms",
+          "count": 100,
+          "sampledCount": 100,
+          "min": 0.004199999999968895,
+          "max": 0.05750000000000455,
+          "mean": 0.006025999999995975,
+          "p50": 0.004699999999957072,
+          "p95": 0.008500000000026375,
+          "p99": 0.03919999999993706,
+          "note": "Nearest-rank percentiles; deterministic reservoir bounded to 30000 samples."
+        }
+      },
+      "queryPlans": [
+        {
+          "operation": "historyLatest",
+          "sql": "SELECT data FROM event_ledger ORDER BY sequence DESC LIMIT ? OFFSET ?",
+          "plan": [
+            {
+              "id": 9,
+              "parent": 0,
+              "notused": 216,
+              "detail": "SCAN event_ledger"
+            }
+          ],
+          "fullScans": [
+            "SCAN event_ledger"
+          ],
+          "indexUsage": [],
+          "tempBTree": [],
+          "jsonExtraction": false
+        },
+        {
+          "operation": "historySource",
+          "sql": "SELECT data FROM event_ledger WHERE source=? ORDER BY sequence DESC LIMIT ? OFFSET ?",
+          "plan": [
+            {
+              "id": 10,
+              "parent": 0,
+              "notused": 62,
+              "detail": "SEARCH event_ledger USING INDEX sqlite_autoindex_event_ledger_1 (source=?)"
+            },
+            {
+              "id": 27,
+              "parent": 0,
+              "notused": 0,
+              "detail": "USE TEMP B-TREE FOR ORDER BY"
+            }
+          ],
+          "fullScans": [],
+          "indexUsage": [
+            "SEARCH event_ledger USING INDEX sqlite_autoindex_event_ledger_1 (source=?)"
+          ],
+          "tempBTree": [
+            "USE TEMP B-TREE FOR ORDER BY"
+          ],
+          "jsonExtraction": false
+        },
+        {
+          "operation": "historyDeepOffset",
+          "sql": "SELECT data FROM event_ledger WHERE source=? ORDER BY sequence DESC LIMIT ? OFFSET ?",
+          "plan": [
+            {
+              "id": 10,
+              "parent": 0,
+              "notused": 62,
+              "detail": "SEARCH event_ledger USING INDEX sqlite_autoindex_event_ledger_1 (source=?)"
+            },
+            {
+              "id": 27,
+              "parent": 0,
+              "notused": 0,
+              "detail": "USE TEMP B-TREE FOR ORDER BY"
+            }
+          ],
+          "fullScans": [],
+          "indexUsage": [
+            "SEARCH event_ledger USING INDEX sqlite_autoindex_event_ledger_1 (source=?)"
+          ],
+          "tempBTree": [
+            "USE TEMP B-TREE FOR ORDER BY"
+          ],
+          "jsonExtraction": false
+        },
+        {
+          "operation": "roundHistory",
+          "sql": "SELECT data FROM rounds WHERE source=? ORDER BY rowid DESC LIMIT ? OFFSET ?",
+          "plan": [
+            {
+              "id": 9,
+              "parent": 0,
+              "notused": 216,
+              "detail": "SCAN rounds"
+            }
+          ],
+          "fullScans": [
+            "SCAN rounds"
+          ],
+          "indexUsage": [],
+          "tempBTree": [],
+          "jsonExtraction": false
+        },
+        {
+          "operation": "auditHistory",
+          "sql": "SELECT sequence,timestamp,action,data FROM audit_log ORDER BY sequence DESC LIMIT ? OFFSET ?",
+          "plan": [
+            {
+              "id": 9,
+              "parent": 0,
+              "notused": 216,
+              "detail": "SCAN audit_log"
+            }
+          ],
+          "fullScans": [
+            "SCAN audit_log"
+          ],
+          "indexUsage": [],
+          "tempBTree": [],
+          "jsonExtraction": false
+        },
+        {
+          "operation": "unmapped",
+          "sql": "SELECT json_extract(e.data,'$.event.giftId') AS giftId,\n      MAX(json_extract(e.data,'$.event.giftName')) AS giftName, SUM(json_extract(e.data,'$.quantityDelta')) AS quantity,\n      MAX(json_extract(e.data,'$.receivedAt')) AS lastReceivedAt FROM event_ledger e\n      WHERE e.source='tikfinity' AND e.status NOT IN ('pending','quarantined')\n      AND json_type(e.data,'$.event.giftId')='text'\n      AND NOT EXISTS (SELECT 1 FROM gift_rules r WHERE r.archived=0\n        AND json_extract(r.data,'$.giftId')=json_extract(e.data,'$.event.giftId'))\n      GROUP BY json_extract(e.data,'$.event.giftId') ORDER BY lastReceivedAt DESC LIMIT ? OFFSET ?",
+          "plan": [
+            {
+              "id": 14,
+              "parent": 0,
+              "notused": 62,
+              "detail": "SEARCH e USING INDEX sqlite_autoindex_event_ledger_1 (source=?)"
+            },
+            {
+              "id": 30,
+              "parent": 0,
+              "notused": 0,
+              "detail": "CORRELATED SCALAR SUBQUERY 1"
+            },
+            {
+              "id": 34,
+              "parent": 30,
+              "notused": 216,
+              "detail": "SCAN r"
+            },
+            {
+              "id": 48,
+              "parent": 0,
+              "notused": 0,
+              "detail": "USE TEMP B-TREE FOR GROUP BY"
+            },
+            {
+              "id": 103,
+              "parent": 0,
+              "notused": 0,
+              "detail": "USE TEMP B-TREE FOR ORDER BY"
+            }
+          ],
+          "fullScans": [
+            "SCAN r"
+          ],
+          "indexUsage": [
+            "SEARCH e USING INDEX sqlite_autoindex_event_ledger_1 (source=?)"
+          ],
+          "tempBTree": [
+            "USE TEMP B-TREE FOR GROUP BY",
+            "USE TEMP B-TREE FOR ORDER BY"
+          ],
+          "jsonExtraction": true
+        },
+        {
+          "operation": "providerStats",
+          "sql": "SELECT CASE WHEN json_extract(data,'$.rule.enabled')=1 THEN json_extract(data,'$.rule.team') ELSE NULL END AS team,\n      SUM(json_extract(data,'$.quantityDelta')) AS gifts,\n      SUM(CASE WHEN json_type(data,'$.event.coinValue') IS NULL THEN json_extract(data,'$.quantityDelta') ELSE 0 END) AS missing,\n      SUM(COALESCE(json_extract(data,'$.event.coinValue'),0)*json_extract(data,'$.quantityDelta')) AS coins\n      FROM event_ledger WHERE source='tikfinity' AND status NOT IN ('pending','quarantined')\n      AND json_extract(data,'$.event.providerSessionId')=? GROUP BY team",
+          "plan": [
+            {
+              "id": 7,
+              "parent": 0,
+              "notused": 62,
+              "detail": "SEARCH event_ledger USING INDEX sqlite_autoindex_event_ledger_1 (source=?)"
+            },
+            {
+              "id": 22,
+              "parent": 0,
+              "notused": 0,
+              "detail": "USE TEMP B-TREE FOR GROUP BY"
+            }
+          ],
+          "fullScans": [],
+          "indexUsage": [
+            "SEARCH event_ledger USING INDEX sqlite_autoindex_event_ledger_1 (source=?)"
+          ],
+          "tempBTree": [
+            "USE TEMP B-TREE FOR GROUP BY"
+          ],
+          "jsonExtraction": true
+        },
+        {
+          "operation": "providerStats",
+          "sql": "SELECT 1 FROM audit_log WHERE action='provider.rejected'\n      AND json_extract(data,'$.providerSessionId')=? LIMIT 1",
+          "plan": [
+            {
+              "id": 3,
+              "parent": 0,
+              "notused": 216,
+              "detail": "SCAN audit_log"
+            }
+          ],
+          "fullScans": [
+            "SCAN audit_log"
+          ],
+          "indexUsage": [],
+          "tempBTree": [],
+          "jsonExtraction": true
+        },
+        {
+          "operation": "providerStats",
+          "sql": "SELECT data FROM settings WHERE id=1",
+          "plan": [
+            {
+              "id": 2,
+              "parent": 0,
+              "notused": 33,
+              "detail": "SEARCH settings USING INTEGER PRIMARY KEY (rowid=?)"
+            }
+          ],
+          "fullScans": [],
+          "indexUsage": [],
+          "tempBTree": [],
+          "jsonExtraction": false
+        },
+        {
+          "operation": "rules",
+          "sql": "SELECT data FROM gift_rules WHERE archived=0 ORDER BY json_extract(data,'$.order'),id",
+          "plan": [
+            {
+              "id": 3,
+              "parent": 0,
+              "notused": 216,
+              "detail": "SCAN gift_rules"
+            },
+            {
+              "id": 14,
+              "parent": 0,
+              "notused": 0,
+              "detail": "USE TEMP B-TREE FOR ORDER BY"
+            }
+          ],
+          "fullScans": [
+            "SCAN gift_rules"
+          ],
+          "indexUsage": [],
+          "tempBTree": [
+            "USE TEMP B-TREE FOR ORDER BY"
+          ],
+          "jsonExtraction": true
+        },
+        {
+          "operation": "settings",
+          "sql": "SELECT data FROM settings WHERE id=1",
+          "plan": [
+            {
+              "id": 2,
+              "parent": 0,
+              "notused": 33,
+              "detail": "SEARCH settings USING INTEGER PRIMARY KEY (rowid=?)"
+            }
+          ],
+          "fullScans": [],
+          "indexUsage": [],
+          "tempBTree": [],
+          "jsonExtraction": false
+        },
+        {
+          "operation": "duplicateLookup",
+          "sql": "SELECT data FROM event_ledger WHERE source=? AND event_id=?",
+          "plan": [
+            {
+              "id": 3,
+              "parent": 0,
+              "notused": 39,
+              "detail": "SEARCH event_ledger USING INDEX sqlite_autoindex_event_ledger_1 (source=? AND event_id=?)"
+            }
+          ],
+          "fullScans": [],
+          "indexUsage": [
+            "SEARCH event_ledger USING INDEX sqlite_autoindex_event_ledger_1 (source=? AND event_id=?)"
+          ],
+          "tempBTree": [],
+          "jsonExtraction": false
+        },
+        {
+          "operation": "streakLookup",
+          "sql": "SELECT * FROM streak_state WHERE source=? AND user_id=? AND streak_key=?",
+          "plan": [
+            {
+              "id": 3,
+              "parent": 0,
+              "notused": 39,
+              "detail": "SEARCH streak_state USING INDEX sqlite_autoindex_streak_state_1 (source=? AND user_id=? AND streak_key=?)"
+            }
+          ],
+          "fullScans": [],
+          "indexUsage": [
+            "SEARCH streak_state USING INDEX sqlite_autoindex_streak_state_1 (source=? AND user_id=? AND streak_key=?)"
+          ],
+          "tempBTree": [],
+          "jsonExtraction": false
+        }
+      ],
+      "ingest": {
+        "count": 32,
+        "elapsedMs": 75.43549999999993,
+        "timings": {
+          "statementPrepare": {
+            "unit": "ms",
+            "count": 403,
+            "sampledCount": 403,
+            "min": 0.006899999999973261,
+            "max": 0.13559999999995398,
+            "mean": 0.02425285359801721,
+            "p50": 0.018400000000042382,
+            "p95": 0.05780000000004293,
+            "p99": 0.09739999999999327,
+            "note": "Nearest-rank percentiles; deterministic reservoir bounded to 30000 samples."
+          },
+          "statsRead": {
+            "unit": "ms",
+            "count": 25,
+            "sampledCount": 25,
+            "min": 0.004900000000020555,
+            "max": 0.06700000000000728,
+            "mean": 0.009384000000009109,
+            "p50": 0.006799999999998363,
+            "p95": 0.013799999999946522,
+            "p99": 0.06700000000000728,
+            "note": "Low sample count; tail percentiles are descriptive only."
+          },
+          "metadataQuery": {
+            "unit": "ms",
+            "count": 81,
+            "sampledCount": 81,
+            "min": 0.002399999999965985,
+            "max": 0.02830000000005839,
+            "mean": 0.007095061728389535,
+            "p50": 0.004199999999968895,
+            "p95": 0.016899999999964166,
+            "p99": 0.02830000000005839,
+            "note": "Low sample count; tail percentiles are descriptive only."
+          },
+          "settingsQuery": {
+            "unit": "ms",
+            "count": 32,
+            "sampledCount": 32,
+            "min": 0.0072999999999865395,
+            "max": 0.04469999999992069,
+            "mean": 0.01737187499999493,
+            "p50": 0.012500000000045475,
+            "p95": 0.03560000000004493,
+            "p99": 0.04469999999992069,
+            "note": "Low sample count; tail percentiles are descriptive only."
+          },
+          "begin": {
+            "unit": "ms",
+            "count": 33,
+            "sampledCount": 33,
+            "min": 0.010099999999965803,
+            "max": 0.04369999999994434,
+            "mean": 0.016421212121217235,
+            "p50": 0.015500000000088221,
+            "p95": 0.027000000000043656,
+            "p99": 0.04369999999994434,
+            "note": "Low sample count; tail percentiles are descriptive only."
+          },
+          "dedupLookup": {
+            "unit": "ms",
+            "count": 32,
+            "sampledCount": 32,
+            "min": 0.004400000000032378,
+            "max": 0.011299999999891952,
+            "mean": 0.006371875000006355,
+            "p50": 0.00580000000002201,
+            "p95": 0.009500000000002728,
+            "p99": 0.011299999999891952,
+            "note": "Low sample count; tail percentiles are descriptive only."
+          },
+          "roundRead": {
+            "unit": "ms",
+            "count": 56,
+            "sampledCount": 56,
+            "min": 0.00479999999993197,
+            "max": 0.05960000000004584,
+            "mean": 0.018314285714286678,
+            "p50": 0.010199999999940701,
+            "p95": 0.04210000000000491,
+            "p99": 0.05960000000004584,
+            "note": "Low sample count; tail percentiles are descriptive only."
+          },
+          "giftRuleQuery": {
+            "unit": "ms",
+            "count": 32,
+            "sampledCount": 32,
+            "min": 0.02980000000002292,
+            "max": 0.06330000000002656,
+            "mean": 0.04311562500000221,
+            "p50": 0.04070000000001528,
+            "p95": 0.0626999999999498,
+            "p99": 0.06330000000002656,
+            "note": "Low sample count; tail percentiles are descriptive only."
+          },
+          "streakLookup": {
+            "unit": "ms",
+            "count": 32,
+            "sampledCount": 32,
+            "min": 0.00580000000002201,
+            "max": 0.024499999999989086,
+            "mean": 0.012800000000009248,
+            "p50": 0.01269999999999527,
+            "p95": 0.021500000000060027,
+            "p99": 0.024499999999989086,
+            "note": "Low sample count; tail percentiles are descriptive only."
+          },
+          "streakUpdate": {
+            "unit": "ms",
+            "count": 32,
+            "sampledCount": 32,
+            "min": 0.008800000000064756,
+            "max": 0.032199999999988904,
+            "mean": 0.01265312500001059,
+            "p50": 0.011399999999980537,
+            "p95": 0.01920000000006894,
+            "p99": 0.032199999999988904,
+            "note": "Low sample count; tail percentiles are descriptive only."
+          },
+          "roundUpdate": {
+            "unit": "ms",
+            "count": 24,
+            "sampledCount": 24,
+            "min": 0.028400000000033288,
+            "max": 0.11270000000001801,
+            "mean": 0.05629166666665716,
+            "p50": 0.052900000000022374,
+            "p95": 0.0847999999999729,
+            "p99": 0.11270000000001801,
+            "note": "Low sample count; tail percentiles are descriptive only."
+          },
+          "statsUpdate": {
+            "unit": "ms",
+            "count": 24,
+            "sampledCount": 24,
+            "min": 0.0072000000000116415,
+            "max": 0.0404999999999518,
+            "mean": 0.01035833333335745,
+            "p50": 0.008600000000001273,
+            "p95": 0.012500000000045475,
+            "p99": 0.0404999999999518,
+            "note": "Low sample count; tail percentiles are descriptive only."
+          },
+          "ledgerInsert": {
+            "unit": "ms",
+            "count": 32,
+            "sampledCount": 32,
+            "min": 0.013800000000060209,
+            "max": 0.07190000000002783,
+            "mean": 0.023871874999997544,
+            "p50": 0.020999999999958163,
+            "p95": 0.049999999999954525,
+            "p99": 0.07190000000002783,
+            "note": "Low sample count; tail percentiles are descriptive only."
+          },
+          "commit": {
+            "unit": "ms",
+            "count": 33,
+            "sampledCount": 33,
+            "min": 0.772899999999936,
+            "max": 1.6468000000000984,
+            "mean": 1.180703030303014,
+            "p50": 1.196800000000053,
+            "p95": 1.4869999999999663,
+            "p99": 1.6468000000000984,
+            "note": "Low sample count; tail percentiles are descriptive only."
+          },
+          "transactionIncludingCommit": {
+            "unit": "ms",
+            "count": 33,
+            "sampledCount": 33,
+            "min": 0.8804999999999836,
+            "max": 3.1153000000000475,
+            "mean": 1.8711939393939405,
+            "p50": 1.8093000000000075,
+            "p95": 2.4606999999999744,
+            "p99": 3.1153000000000475,
+            "note": "Low sample count; tail percentiles are descriptive only."
+          },
+          "engineIngest": {
+            "unit": "ms",
+            "count": 32,
+            "sampledCount": 32,
+            "min": 1.3555000000000064,
+            "max": 5.672900000000027,
+            "mean": 2.1878093749999863,
+            "p50": 2.0406999999999016,
+            "p95": 2.8238000000000056,
+            "p99": 5.672900000000027,
+            "note": "Low sample count; tail percentiles are descriptive only."
+          },
+          "auditWrite": {
+            "unit": "ms",
+            "count": 1,
+            "sampledCount": 1,
+            "min": 0.011400000000094224,
+            "max": 0.011400000000094224,
+            "mean": 0.011400000000094224,
+            "p50": 0.011400000000094224,
+            "p95": 0.011400000000094224,
+            "p99": 0.011400000000094224,
+            "note": "Low sample count; tail percentiles are descriptive only."
+          },
+          "auditedTransaction": {
+            "unit": "ms",
+            "count": 1,
+            "sampledCount": 1,
+            "min": 0.9383000000000266,
+            "max": 0.9383000000000266,
+            "mean": 0.9383000000000266,
+            "p50": 0.9383000000000266,
+            "p95": 0.9383000000000266,
+            "p99": 0.9383000000000266,
+            "note": "Low sample count; tail percentiles are descriptive only."
+          }
+        },
+        "cpu": {
+          "userMs": 47,
+          "systemMs": 16
+        },
+        "memory": {
+          "scope": "benchmark Node process, bytes",
+          "start": {
+            "rss": 84852736,
+            "heapTotal": 34095104,
+            "heapUsed": 16571080,
+            "external": 9161080,
+            "arrayBuffers": 27107
+          },
+          "end": {
+            "rss": 87674880,
+            "heapTotal": 34095104,
+            "heapUsed": 21187016,
+            "external": 9161084,
+            "arrayBuffers": 27107
+          }
+        }
+      },
+      "correctness": {
+        "pass": true,
+        "integrity": "ok",
+        "expectedQuantity": 40,
+        "actualQuantity": 40,
+        "expectedBricks": {
+          "messi": 1040,
+          "ronaldo": 1000
+        },
+        "actualBricks": {
+          "messi": 1040,
+          "ronaldo": 1000
+        },
+        "expectedLedger": 1032,
+        "actualLedger": 1032,
+        "expectedRevisionDelta": 32,
+        "actualRevisionDelta": 32
+      }
+    },
+    {
+      "size": 10000,
+      "mode": "disk-WAL-FULL",
+      "seed": {
+        "elapsedMs": 179.46519999999998,
+        "cpu": {
+          "user": 125000,
+          "system": 47000
+        },
+        "rows": 10000,
+        "method": "Prepared direct inserts in 10000-row transactions; production schema/JSON EventResult shape. No engine replay; seed excluded from every latency statistic.",
+        "distribution": "50% source mock/50% tikfinity; 80% applied/10% ignored/10% unmapped overall; 100 synthetic users; streak row per 5 messages; audit row per 20 messages; 10 real default rule shapes; synthetic session metadata.",
+        "limitations": "One current synthetic round; historical scores are not replayed. Source and status correlated intentionally. Fixed gift/rule catalog; not representative of every live-room distribution. Seed-only ledger/streak/audit/statistics writes do not model per-event COMMIT cost."
+      },
+      "pragmas": {
+        "journalMode": {
+          "journal_mode": "wal"
+        },
+        "synchronous": {
+          "synchronous": 2
+        },
+        "pageSize": {
+          "page_size": 4096
+        },
+        "pageCount": {
+          "page_count": 1981
+        },
+        "walAutocheckpoint": {
+          "wal_autocheckpoint": 1000
+        },
+        "schemaVersion": {
+          "user_version": 2
+        }
+      },
+      "databaseBytes": 8089600,
+      "walBytes": 8182352,
+      "memoryDatabaseLogicalBytes": null,
+      "queries": {
+        "historyLatest": {
+          "unit": "ms",
+          "count": 5,
+          "sampledCount": 5,
+          "min": 0.2035000000000764,
+          "max": 0.24400000000014188,
+          "mean": 0.22734000000004925,
+          "p50": 0.22919999999999163,
+          "p95": 0.24400000000014188,
+          "p99": 0.24400000000014188,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "historySource": {
+          "unit": "ms",
+          "count": 5,
+          "sampledCount": 5,
+          "min": 13.38799999999992,
+          "max": 15.314399999999978,
+          "mean": 13.942939999999954,
+          "p50": 13.630899999999883,
+          "p95": 15.314399999999978,
+          "p99": 15.314399999999978,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "historyDeepOffset": {
+          "unit": "ms",
+          "count": 5,
+          "sampledCount": 5,
+          "min": 28.330600000000004,
+          "max": 31.574299999999994,
+          "mean": 30.092719999999964,
+          "p50": 30.246399999999994,
+          "p95": 31.574299999999994,
+          "p99": 31.574299999999994,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "roundHistory": {
+          "unit": "ms",
+          "count": 5,
+          "sampledCount": 5,
+          "min": 0.14049999999997453,
+          "max": 0.22309999999993124,
+          "mean": 0.17568000000001122,
+          "p50": 0.17029999999999745,
+          "p95": 0.22309999999993124,
+          "p99": 0.22309999999993124,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "auditHistory": {
+          "unit": "ms",
+          "count": 5,
+          "sampledCount": 5,
+          "min": 0.17180000000007567,
+          "max": 0.2218000000000302,
+          "mean": 0.18966000000009445,
+          "p50": 0.18050000000016553,
+          "p95": 0.2218000000000302,
+          "p99": 0.2218000000000302,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "unmapped": {
+          "unit": "ms",
+          "count": 5,
+          "sampledCount": 5,
+          "min": 34.037199999999984,
+          "max": 35.46370000000002,
+          "mean": 34.50543999999995,
+          "p50": 34.37030000000004,
+          "p95": 35.46370000000002,
+          "p99": 35.46370000000002,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "providerStats": {
+          "unit": "ms",
+          "count": 5,
+          "sampledCount": 5,
+          "min": 30.528800000000047,
+          "max": 37.95770000000016,
+          "mean": 32.81658000000002,
+          "p50": 31.346700000000055,
+          "p95": 37.95770000000016,
+          "p99": 37.95770000000016,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "rules": {
+          "unit": "ms",
+          "count": 5,
+          "sampledCount": 5,
+          "min": 0.19280000000003383,
+          "max": 0.27710000000001855,
+          "mean": 0.2294199999999819,
+          "p50": 0.2358999999999014,
+          "p95": 0.27710000000001855,
+          "p99": 0.27710000000001855,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "settings": {
+          "unit": "ms",
+          "count": 5,
+          "sampledCount": 5,
+          "min": 0.0464999999999236,
+          "max": 0.14109999999982392,
+          "mean": 0.07967999999991662,
+          "p50": 0.051899999999932334,
+          "p95": 0.14109999999982392,
+          "p99": 0.14109999999982392,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "duplicateLookup": {
+          "unit": "ms",
+          "count": 5,
+          "sampledCount": 5,
+          "min": 0.05960000000004584,
+          "max": 0.1533999999999196,
+          "mean": 0.09162000000001172,
+          "p50": 0.062200000000075306,
+          "p95": 0.1533999999999196,
+          "p99": 0.1533999999999196,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "streakLookup": {
+          "unit": "ms",
+          "count": 5,
+          "sampledCount": 5,
+          "min": 0.06790000000000873,
+          "max": 0.09110000000009677,
+          "mean": 0.07691999999997279,
+          "p50": 0.07129999999983738,
+          "p95": 0.09110000000009677,
+          "p99": 0.09110000000009677,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "prepareOnlyDuplicateLookup": {
+          "unit": "ms",
+          "count": 100,
+          "sampledCount": 100,
+          "min": 0.0031999999998788553,
+          "max": 0.015000000000100044,
+          "mean": 0.0043210000000067335,
+          "p50": 0.0036999999999807187,
+          "p95": 0.00839999999993779,
+          "p99": 0.014400000000023283,
+          "note": "Nearest-rank percentiles; deterministic reservoir bounded to 30000 samples."
+        },
+        "executeOnlyDuplicateLookup": {
+          "unit": "ms",
+          "count": 100,
+          "sampledCount": 100,
+          "min": 0.0039999999999054126,
+          "max": 0.016900000000077853,
+          "mean": 0.004363000000005286,
+          "p50": 0.0041999999998552084,
+          "p95": 0.004699999999957072,
+          "p99": 0.006300000000010186,
+          "note": "Nearest-rank percentiles; deterministic reservoir bounded to 30000 samples."
+        }
+      },
+      "queryPlans": [
+        {
+          "operation": "historyLatest",
+          "sql": "SELECT data FROM event_ledger ORDER BY sequence DESC LIMIT ? OFFSET ?",
+          "plan": [
+            {
+              "id": 9,
+              "parent": 0,
+              "notused": 216,
+              "detail": "SCAN event_ledger"
+            }
+          ],
+          "fullScans": [
+            "SCAN event_ledger"
+          ],
+          "indexUsage": [],
+          "tempBTree": [],
+          "jsonExtraction": false
+        },
+        {
+          "operation": "historySource",
+          "sql": "SELECT data FROM event_ledger WHERE source=? ORDER BY sequence DESC LIMIT ? OFFSET ?",
+          "plan": [
+            {
+              "id": 10,
+              "parent": 0,
+              "notused": 62,
+              "detail": "SEARCH event_ledger USING INDEX sqlite_autoindex_event_ledger_1 (source=?)"
+            },
+            {
+              "id": 27,
+              "parent": 0,
+              "notused": 0,
+              "detail": "USE TEMP B-TREE FOR ORDER BY"
+            }
+          ],
+          "fullScans": [],
+          "indexUsage": [
+            "SEARCH event_ledger USING INDEX sqlite_autoindex_event_ledger_1 (source=?)"
+          ],
+          "tempBTree": [
+            "USE TEMP B-TREE FOR ORDER BY"
+          ],
+          "jsonExtraction": false
+        },
+        {
+          "operation": "historyDeepOffset",
+          "sql": "SELECT data FROM event_ledger WHERE source=? ORDER BY sequence DESC LIMIT ? OFFSET ?",
+          "plan": [
+            {
+              "id": 10,
+              "parent": 0,
+              "notused": 62,
+              "detail": "SEARCH event_ledger USING INDEX sqlite_autoindex_event_ledger_1 (source=?)"
+            },
+            {
+              "id": 27,
+              "parent": 0,
+              "notused": 0,
+              "detail": "USE TEMP B-TREE FOR ORDER BY"
+            }
+          ],
+          "fullScans": [],
+          "indexUsage": [
+            "SEARCH event_ledger USING INDEX sqlite_autoindex_event_ledger_1 (source=?)"
+          ],
+          "tempBTree": [
+            "USE TEMP B-TREE FOR ORDER BY"
+          ],
+          "jsonExtraction": false
+        },
+        {
+          "operation": "roundHistory",
+          "sql": "SELECT data FROM rounds WHERE source=? ORDER BY rowid DESC LIMIT ? OFFSET ?",
+          "plan": [
+            {
+              "id": 9,
+              "parent": 0,
+              "notused": 216,
+              "detail": "SCAN rounds"
+            }
+          ],
+          "fullScans": [
+            "SCAN rounds"
+          ],
+          "indexUsage": [],
+          "tempBTree": [],
+          "jsonExtraction": false
+        },
+        {
+          "operation": "auditHistory",
+          "sql": "SELECT sequence,timestamp,action,data FROM audit_log ORDER BY sequence DESC LIMIT ? OFFSET ?",
+          "plan": [
+            {
+              "id": 9,
+              "parent": 0,
+              "notused": 216,
+              "detail": "SCAN audit_log"
+            }
+          ],
+          "fullScans": [
+            "SCAN audit_log"
+          ],
+          "indexUsage": [],
+          "tempBTree": [],
+          "jsonExtraction": false
+        },
+        {
+          "operation": "unmapped",
+          "sql": "SELECT json_extract(e.data,'$.event.giftId') AS giftId,\n      MAX(json_extract(e.data,'$.event.giftName')) AS giftName, SUM(json_extract(e.data,'$.quantityDelta')) AS quantity,\n      MAX(json_extract(e.data,'$.receivedAt')) AS lastReceivedAt FROM event_ledger e\n      WHERE e.source='tikfinity' AND e.status NOT IN ('pending','quarantined')\n      AND json_type(e.data,'$.event.giftId')='text'\n      AND NOT EXISTS (SELECT 1 FROM gift_rules r WHERE r.archived=0\n        AND json_extract(r.data,'$.giftId')=json_extract(e.data,'$.event.giftId'))\n      GROUP BY json_extract(e.data,'$.event.giftId') ORDER BY lastReceivedAt DESC LIMIT ? OFFSET ?",
+          "plan": [
+            {
+              "id": 14,
+              "parent": 0,
+              "notused": 62,
+              "detail": "SEARCH e USING INDEX sqlite_autoindex_event_ledger_1 (source=?)"
+            },
+            {
+              "id": 30,
+              "parent": 0,
+              "notused": 0,
+              "detail": "CORRELATED SCALAR SUBQUERY 1"
+            },
+            {
+              "id": 34,
+              "parent": 30,
+              "notused": 216,
+              "detail": "SCAN r"
+            },
+            {
+              "id": 48,
+              "parent": 0,
+              "notused": 0,
+              "detail": "USE TEMP B-TREE FOR GROUP BY"
+            },
+            {
+              "id": 103,
+              "parent": 0,
+              "notused": 0,
+              "detail": "USE TEMP B-TREE FOR ORDER BY"
+            }
+          ],
+          "fullScans": [
+            "SCAN r"
+          ],
+          "indexUsage": [
+            "SEARCH e USING INDEX sqlite_autoindex_event_ledger_1 (source=?)"
+          ],
+          "tempBTree": [
+            "USE TEMP B-TREE FOR GROUP BY",
+            "USE TEMP B-TREE FOR ORDER BY"
+          ],
+          "jsonExtraction": true
+        },
+        {
+          "operation": "providerStats",
+          "sql": "SELECT CASE WHEN json_extract(data,'$.rule.enabled')=1 THEN json_extract(data,'$.rule.team') ELSE NULL END AS team,\n      SUM(json_extract(data,'$.quantityDelta')) AS gifts,\n      SUM(CASE WHEN json_type(data,'$.event.coinValue') IS NULL THEN json_extract(data,'$.quantityDelta') ELSE 0 END) AS missing,\n      SUM(COALESCE(json_extract(data,'$.event.coinValue'),0)*json_extract(data,'$.quantityDelta')) AS coins\n      FROM event_ledger WHERE source='tikfinity' AND status NOT IN ('pending','quarantined')\n      AND json_extract(data,'$.event.providerSessionId')=? GROUP BY team",
+          "plan": [
+            {
+              "id": 7,
+              "parent": 0,
+              "notused": 62,
+              "detail": "SEARCH event_ledger USING INDEX sqlite_autoindex_event_ledger_1 (source=?)"
+            },
+            {
+              "id": 22,
+              "parent": 0,
+              "notused": 0,
+              "detail": "USE TEMP B-TREE FOR GROUP BY"
+            }
+          ],
+          "fullScans": [],
+          "indexUsage": [
+            "SEARCH event_ledger USING INDEX sqlite_autoindex_event_ledger_1 (source=?)"
+          ],
+          "tempBTree": [
+            "USE TEMP B-TREE FOR GROUP BY"
+          ],
+          "jsonExtraction": true
+        },
+        {
+          "operation": "providerStats",
+          "sql": "SELECT 1 FROM audit_log WHERE action='provider.rejected'\n      AND json_extract(data,'$.providerSessionId')=? LIMIT 1",
+          "plan": [
+            {
+              "id": 3,
+              "parent": 0,
+              "notused": 216,
+              "detail": "SCAN audit_log"
+            }
+          ],
+          "fullScans": [
+            "SCAN audit_log"
+          ],
+          "indexUsage": [],
+          "tempBTree": [],
+          "jsonExtraction": true
+        },
+        {
+          "operation": "providerStats",
+          "sql": "SELECT data FROM settings WHERE id=1",
+          "plan": [
+            {
+              "id": 2,
+              "parent": 0,
+              "notused": 33,
+              "detail": "SEARCH settings USING INTEGER PRIMARY KEY (rowid=?)"
+            }
+          ],
+          "fullScans": [],
+          "indexUsage": [],
+          "tempBTree": [],
+          "jsonExtraction": false
+        },
+        {
+          "operation": "rules",
+          "sql": "SELECT data FROM gift_rules WHERE archived=0 ORDER BY json_extract(data,'$.order'),id",
+          "plan": [
+            {
+              "id": 3,
+              "parent": 0,
+              "notused": 216,
+              "detail": "SCAN gift_rules"
+            },
+            {
+              "id": 14,
+              "parent": 0,
+              "notused": 0,
+              "detail": "USE TEMP B-TREE FOR ORDER BY"
+            }
+          ],
+          "fullScans": [
+            "SCAN gift_rules"
+          ],
+          "indexUsage": [],
+          "tempBTree": [
+            "USE TEMP B-TREE FOR ORDER BY"
+          ],
+          "jsonExtraction": true
+        },
+        {
+          "operation": "settings",
+          "sql": "SELECT data FROM settings WHERE id=1",
+          "plan": [
+            {
+              "id": 2,
+              "parent": 0,
+              "notused": 33,
+              "detail": "SEARCH settings USING INTEGER PRIMARY KEY (rowid=?)"
+            }
+          ],
+          "fullScans": [],
+          "indexUsage": [],
+          "tempBTree": [],
+          "jsonExtraction": false
+        },
+        {
+          "operation": "duplicateLookup",
+          "sql": "SELECT data FROM event_ledger WHERE source=? AND event_id=?",
+          "plan": [
+            {
+              "id": 3,
+              "parent": 0,
+              "notused": 39,
+              "detail": "SEARCH event_ledger USING INDEX sqlite_autoindex_event_ledger_1 (source=? AND event_id=?)"
+            }
+          ],
+          "fullScans": [],
+          "indexUsage": [
+            "SEARCH event_ledger USING INDEX sqlite_autoindex_event_ledger_1 (source=? AND event_id=?)"
+          ],
+          "tempBTree": [],
+          "jsonExtraction": false
+        },
+        {
+          "operation": "streakLookup",
+          "sql": "SELECT * FROM streak_state WHERE source=? AND user_id=? AND streak_key=?",
+          "plan": [
+            {
+              "id": 3,
+              "parent": 0,
+              "notused": 39,
+              "detail": "SEARCH streak_state USING INDEX sqlite_autoindex_streak_state_1 (source=? AND user_id=? AND streak_key=?)"
+            }
+          ],
+          "fullScans": [],
+          "indexUsage": [
+            "SEARCH streak_state USING INDEX sqlite_autoindex_streak_state_1 (source=? AND user_id=? AND streak_key=?)"
+          ],
+          "tempBTree": [],
+          "jsonExtraction": false
+        }
+      ],
+      "ingest": {
+        "count": 32,
+        "elapsedMs": 56.31860000000006,
+        "timings": {
+          "statementPrepare": {
+            "unit": "ms",
+            "count": 403,
+            "sampledCount": 403,
+            "min": 0.006300000000010186,
+            "max": 0.13959999999997308,
+            "mean": 0.02000347394541181,
+            "p50": 0.015199999999822467,
+            "p95": 0.054500000000189175,
+            "p99": 0.07970000000000255,
+            "note": "Nearest-rank percentiles; deterministic reservoir bounded to 30000 samples."
+          },
+          "statsRead": {
+            "unit": "ms",
+            "count": 25,
+            "sampledCount": 25,
+            "min": 0.004200000000082582,
+            "max": 0.02369999999996253,
+            "mean": 0.00712399999999434,
+            "p50": 0.005899999999883221,
+            "p95": 0.012299999999868305,
+            "p99": 0.02369999999996253,
+            "note": "Low sample count; tail percentiles are descriptive only."
+          },
+          "metadataQuery": {
+            "unit": "ms",
+            "count": 81,
+            "sampledCount": 81,
+            "min": 0.0024000000000796717,
+            "max": 0.03330000000005384,
+            "mean": 0.006291358024692485,
+            "p50": 0.0036000000000058208,
+            "p95": 0.013799999999946522,
+            "p99": 0.03330000000005384,
+            "note": "Low sample count; tail percentiles are descriptive only."
+          },
+          "settingsQuery": {
+            "unit": "ms",
+            "count": 32,
+            "sampledCount": 32,
+            "min": 0.007000000000061846,
+            "max": 0.02250000000003638,
+            "mean": 0.01159062499998953,
+            "p50": 0.010299999999915599,
+            "p95": 0.020799999999780994,
+            "p99": 0.02250000000003638,
+            "note": "Low sample count; tail percentiles are descriptive only."
+          },
+          "begin": {
+            "unit": "ms",
+            "count": 33,
+            "sampledCount": 33,
+            "min": 0.00839999999993779,
+            "max": 0.023899999999912325,
+            "mean": 0.011106060606035691,
+            "p50": 0.010099999999965803,
+            "p95": 0.018700000000080763,
+            "p99": 0.023899999999912325,
+            "note": "Low sample count; tail percentiles are descriptive only."
+          },
+          "dedupLookup": {
+            "unit": "ms",
+            "count": 32,
+            "sampledCount": 32,
+            "min": 0.003400000000056025,
+            "max": 0.010600000000067666,
+            "mean": 0.005171875000002046,
+            "p50": 0.0048000000001593435,
+            "p95": 0.007399999999961437,
+            "p99": 0.010600000000067666,
+            "note": "Low sample count; tail percentiles are descriptive only."
+          },
+          "roundRead": {
+            "unit": "ms",
+            "count": 56,
+            "sampledCount": 56,
+            "min": 0.00430000000005748,
+            "max": 0.039300000000139335,
+            "mean": 0.01469107142857443,
+            "p50": 0.00909999999998945,
+            "p95": 0.036100000000033106,
+            "p99": 0.039300000000139335,
+            "note": "Low sample count; tail percentiles are descriptive only."
+          },
+          "giftRuleQuery": {
+            "unit": "ms",
+            "count": 32,
+            "sampledCount": 32,
+            "min": 0.026399999999966894,
+            "max": 0.055700000000115324,
+            "mean": 0.035768750000009675,
+            "p50": 0.03350000000000364,
+            "p95": 0.05559999999991305,
+            "p99": 0.055700000000115324,
+            "note": "Low sample count; tail percentiles are descriptive only."
+          },
+          "streakLookup": {
+            "unit": "ms",
+            "count": 32,
+            "sampledCount": 32,
+            "min": 0.0036000000000058208,
+            "max": 0.023099999999885767,
+            "mean": 0.011815625000032526,
+            "p50": 0.012399999999843203,
+            "p95": 0.019599999999854845,
+            "p99": 0.023099999999885767,
+            "note": "Low sample count; tail percentiles are descriptive only."
+          },
+          "streakUpdate": {
+            "unit": "ms",
+            "count": 32,
+            "sampledCount": 32,
+            "min": 0.008100000000013097,
+            "max": 0.02010000000018408,
+            "mean": 0.01156874999999502,
+            "p50": 0.010999999999967258,
+            "p95": 0.017500000000154614,
+            "p99": 0.02010000000018408,
+            "note": "Low sample count; tail percentiles are descriptive only."
+          },
+          "roundUpdate": {
+            "unit": "ms",
+            "count": 24,
+            "sampledCount": 24,
+            "min": 0.028400000000146974,
+            "max": 0.10820000000012442,
+            "mean": 0.046816666666671836,
+            "p50": 0.039099999999962165,
+            "p95": 0.08799999999996544,
+            "p99": 0.10820000000012442,
+            "note": "Low sample count; tail percentiles are descriptive only."
+          },
+          "statsUpdate": {
+            "unit": "ms",
+            "count": 24,
+            "sampledCount": 24,
+            "min": 0.006499999999959982,
+            "max": 0.014300000000048385,
+            "mean": 0.008229166666685236,
+            "p50": 0.0072000000000116415,
+            "p95": 0.012400000000070577,
+            "p99": 0.014300000000048385,
+            "note": "Low sample count; tail percentiles are descriptive only."
+          },
+          "ledgerInsert": {
+            "unit": "ms",
+            "count": 32,
+            "sampledCount": 32,
+            "min": 0.012399999999843203,
+            "max": 0.04500000000007276,
+            "mean": 0.022356250000022726,
+            "p50": 0.019300000000157524,
+            "p95": 0.04380000000014661,
+            "p99": 0.04500000000007276,
+            "note": "Low sample count; tail percentiles are descriptive only."
+          },
+          "commit": {
+            "unit": "ms",
+            "count": 33,
+            "sampledCount": 33,
+            "min": 0.7166999999999462,
+            "max": 2.1211000000000695,
+            "mean": 0.905254545454537,
+            "p50": 0.8021000000001095,
+            "p95": 2.1009999999998854,
+            "p99": 2.1211000000000695,
+            "note": "Low sample count; tail percentiles are descriptive only."
+          },
+          "transactionIncludingCommit": {
+            "unit": "ms",
+            "count": 33,
+            "sampledCount": 33,
+            "min": 0.879799999999932,
+            "max": 3.093099999999822,
+            "mean": 1.4717212121211862,
+            "p50": 1.3349000000000615,
+            "p95": 2.7343000000000757,
+            "p99": 3.093099999999822,
+            "note": "Low sample count; tail percentiles are descriptive only."
+          },
+          "engineIngest": {
+            "unit": "ms",
+            "count": 32,
+            "sampledCount": 32,
+            "min": 1.0093999999999141,
+            "max": 3.143199999999979,
+            "mean": 1.6376906249999976,
+            "p50": 1.5284999999998945,
+            "p95": 3.0505000000000564,
+            "p99": 3.143199999999979,
+            "note": "Low sample count; tail percentiles are descriptive only."
+          },
+          "auditWrite": {
+            "unit": "ms",
+            "count": 1,
+            "sampledCount": 1,
+            "min": 0.008800000000064756,
+            "max": 0.008800000000064756,
+            "mean": 0.008800000000064756,
+            "p50": 0.008800000000064756,
+            "p95": 0.008800000000064756,
+            "p99": 0.008800000000064756,
+            "note": "Low sample count; tail percentiles are descriptive only."
+          },
+          "auditedTransaction": {
+            "unit": "ms",
+            "count": 1,
+            "sampledCount": 1,
+            "min": 0.8837000000000899,
+            "max": 0.8837000000000899,
+            "mean": 0.8837000000000899,
+            "p50": 0.8837000000000899,
+            "p95": 0.8837000000000899,
+            "p99": 0.8837000000000899,
+            "note": "Low sample count; tail percentiles are descriptive only."
+          }
+        },
+        "cpu": {
+          "userMs": 0,
+          "systemMs": 16
+        },
+        "memory": {
+          "scope": "benchmark Node process, bytes",
+          "start": {
+            "rss": 96227328,
+            "heapTotal": 34095104,
+            "heapUsed": 22352624,
+            "external": 9161084,
+            "arrayBuffers": 27107
+          },
+          "end": {
+            "rss": 95506432,
+            "heapTotal": 34357248,
+            "heapUsed": 17771056,
+            "external": 9161084,
+            "arrayBuffers": 27107
+          }
+        }
+      },
+      "correctness": {
+        "pass": true,
+        "integrity": "ok",
+        "expectedQuantity": 40,
+        "actualQuantity": 40,
+        "expectedBricks": {
+          "messi": 1040,
+          "ronaldo": 1000
+        },
+        "actualBricks": {
+          "messi": 1040,
+          "ronaldo": 1000
+        },
+        "expectedLedger": 10032,
+        "actualLedger": 10032,
+        "expectedRevisionDelta": 32,
+        "actualRevisionDelta": 32
+      }
+    },
+    {
+      "size": 100000,
+      "mode": "disk-WAL-FULL",
+      "seed": {
+        "elapsedMs": 1686.4923,
+        "cpu": {
+          "user": 781000,
+          "system": 625000
+        },
+        "rows": 100000,
+        "method": "Prepared direct inserts in 10000-row transactions; production schema/JSON EventResult shape. No engine replay; seed excluded from every latency statistic.",
+        "distribution": "50% source mock/50% tikfinity; 80% applied/10% ignored/10% unmapped overall; 100 synthetic users; streak row per 5 messages; audit row per 20 messages; 10 real default rule shapes; synthetic session metadata.",
+        "limitations": "One current synthetic round; historical scores are not replayed. Source and status correlated intentionally. Fixed gift/rule catalog; not representative of every live-room distribution. Seed-only ledger/streak/audit/statistics writes do not model per-event COMMIT cost."
+      },
+      "pragmas": {
+        "journalMode": {
+          "journal_mode": "wal"
+        },
+        "synchronous": {
+          "synchronous": 2
+        },
+        "pageSize": {
+          "page_size": 4096
+        },
+        "pageCount": {
+          "page_count": 19672
+        },
+        "walAutocheckpoint": {
+          "wal_autocheckpoint": 1000
+        },
+        "schemaVersion": {
+          "user_version": 2
+        }
+      },
+      "databaseBytes": 80543744,
+      "walBytes": 8561392,
+      "memoryDatabaseLogicalBytes": null,
+      "queries": {
+        "historyLatest": {
+          "unit": "ms",
+          "count": 5,
+          "sampledCount": 5,
+          "min": 0.18329999999969004,
+          "max": 0.5779999999995198,
+          "mean": 0.32159999999948924,
+          "p50": 0.21819999999934225,
+          "p95": 0.5779999999995198,
+          "p99": 0.5779999999995198,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "historySource": {
+          "unit": "ms",
+          "count": 5,
+          "sampledCount": 5,
+          "min": 131.15819999999985,
+          "max": 175.85539999999855,
+          "mean": 147.09931999999935,
+          "p50": 134.4475999999995,
+          "p95": 175.85539999999855,
+          "p99": 175.85539999999855,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "historyDeepOffset": {
+          "unit": "ms",
+          "count": 5,
+          "sampledCount": 5,
+          "min": 355.3904999999995,
+          "max": 561.0648000000001,
+          "mean": 444.3500200000002,
+          "p50": 433.7505000000001,
+          "p95": 561.0648000000001,
+          "p99": 561.0648000000001,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "roundHistory": {
+          "unit": "ms",
+          "count": 5,
+          "sampledCount": 5,
+          "min": 0.18389999999999418,
+          "max": 0.2474000000001979,
+          "mean": 0.21942000000017287,
+          "p50": 0.22600000000056752,
+          "p95": 0.2474000000001979,
+          "p99": 0.2474000000001979,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "auditHistory": {
+          "unit": "ms",
+          "count": 5,
+          "sampledCount": 5,
+          "min": 0.19290000000000873,
+          "max": 3.7229999999999563,
+          "mean": 0.9153800000000046,
+          "p50": 0.22450000000026193,
+          "p95": 3.7229999999999563,
+          "p99": 3.7229999999999563,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "unmapped": {
+          "unit": "ms",
+          "count": 5,
+          "sampledCount": 5,
+          "min": 335.29669999999896,
+          "max": 426.4347000000016,
+          "mean": 368.7074199999999,
+          "p50": 346.5535,
+          "p95": 426.4347000000016,
+          "p99": 426.4347000000016,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "providerStats": {
+          "unit": "ms",
+          "count": 5,
+          "sampledCount": 5,
+          "min": 283.29249999999956,
+          "max": 437.4457000000002,
+          "mean": 325.37114,
+          "p50": 297.5522000000001,
+          "p95": 437.4457000000002,
+          "p99": 437.4457000000002,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "rules": {
+          "unit": "ms",
+          "count": 5,
+          "sampledCount": 5,
+          "min": 0.12319999999999709,
+          "max": 0.3790000000008149,
+          "mean": 0.19984000000004015,
+          "p50": 0.14840000000003783,
+          "p95": 0.3790000000008149,
+          "p99": 0.3790000000008149,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "settings": {
+          "unit": "ms",
+          "count": 5,
+          "sampledCount": 5,
+          "min": 0.03589999999894644,
+          "max": 0.15279999999984284,
+          "mean": 0.07328000000015891,
+          "p50": 0.03770000000076834,
+          "p95": 0.15279999999984284,
+          "p99": 0.15279999999984284,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "duplicateLookup": {
+          "unit": "ms",
+          "count": 5,
+          "sampledCount": 5,
+          "min": 0.048100000001795706,
+          "max": 0.15309999999954016,
+          "mean": 0.09096000000063213,
+          "p50": 0.09109999999964202,
+          "p95": 0.15309999999954016,
+          "p99": 0.15309999999954016,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "streakLookup": {
+          "unit": "ms",
+          "count": 5,
+          "sampledCount": 5,
+          "min": 0.05739999999968859,
+          "max": 0.15719999999964784,
+          "mean": 0.10714000000043597,
+          "p50": 0.12420000000020082,
+          "p95": 0.15719999999964784,
+          "p99": 0.15719999999964784,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "prepareOnlyDuplicateLookup": {
+          "unit": "ms",
+          "count": 100,
+          "sampledCount": 100,
+          "min": 0.003400000001420267,
+          "max": 0.056600000001708395,
+          "mean": 0.006014999999915744,
+          "p50": 0.004899999999906868,
+          "p95": 0.011000000000422006,
+          "p99": 0.017599999999220017,
+          "note": "Nearest-rank percentiles; deterministic reservoir bounded to 30000 samples."
+        },
+        "executeOnlyDuplicateLookup": {
+          "unit": "ms",
+          "count": 100,
+          "sampledCount": 100,
+          "min": 0.003999999998995918,
+          "max": 0.03889999999955762,
+          "mean": 0.005142000000014377,
+          "p50": 0.004400000001623994,
+          "p95": 0.007400000000416185,
+          "p99": 0.012899999999717693,
+          "note": "Nearest-rank percentiles; deterministic reservoir bounded to 30000 samples."
+        }
+      },
+      "queryPlans": [
+        {
+          "operation": "historyLatest",
+          "sql": "SELECT data FROM event_ledger ORDER BY sequence DESC LIMIT ? OFFSET ?",
+          "plan": [
+            {
+              "id": 9,
+              "parent": 0,
+              "notused": 216,
+              "detail": "SCAN event_ledger"
+            }
+          ],
+          "fullScans": [
+            "SCAN event_ledger"
+          ],
+          "indexUsage": [],
+          "tempBTree": [],
+          "jsonExtraction": false
+        },
+        {
+          "operation": "historySource",
+          "sql": "SELECT data FROM event_ledger WHERE source=? ORDER BY sequence DESC LIMIT ? OFFSET ?",
+          "plan": [
+            {
+              "id": 10,
+              "parent": 0,
+              "notused": 62,
+              "detail": "SEARCH event_ledger USING INDEX sqlite_autoindex_event_ledger_1 (source=?)"
+            },
+            {
+              "id": 27,
+              "parent": 0,
+              "notused": 0,
+              "detail": "USE TEMP B-TREE FOR ORDER BY"
+            }
+          ],
+          "fullScans": [],
+          "indexUsage": [
+            "SEARCH event_ledger USING INDEX sqlite_autoindex_event_ledger_1 (source=?)"
+          ],
+          "tempBTree": [
+            "USE TEMP B-TREE FOR ORDER BY"
+          ],
+          "jsonExtraction": false
+        },
+        {
+          "operation": "historyDeepOffset",
+          "sql": "SELECT data FROM event_ledger WHERE source=? ORDER BY sequence DESC LIMIT ? OFFSET ?",
+          "plan": [
+            {
+              "id": 10,
+              "parent": 0,
+              "notused": 62,
+              "detail": "SEARCH event_ledger USING INDEX sqlite_autoindex_event_ledger_1 (source=?)"
+            },
+            {
+              "id": 27,
+              "parent": 0,
+              "notused": 0,
+              "detail": "USE TEMP B-TREE FOR ORDER BY"
+            }
+          ],
+          "fullScans": [],
+          "indexUsage": [
+            "SEARCH event_ledger USING INDEX sqlite_autoindex_event_ledger_1 (source=?)"
+          ],
+          "tempBTree": [
+            "USE TEMP B-TREE FOR ORDER BY"
+          ],
+          "jsonExtraction": false
+        },
+        {
+          "operation": "roundHistory",
+          "sql": "SELECT data FROM rounds WHERE source=? ORDER BY rowid DESC LIMIT ? OFFSET ?",
+          "plan": [
+            {
+              "id": 9,
+              "parent": 0,
+              "notused": 216,
+              "detail": "SCAN rounds"
+            }
+          ],
+          "fullScans": [
+            "SCAN rounds"
+          ],
+          "indexUsage": [],
+          "tempBTree": [],
+          "jsonExtraction": false
+        },
+        {
+          "operation": "auditHistory",
+          "sql": "SELECT sequence,timestamp,action,data FROM audit_log ORDER BY sequence DESC LIMIT ? OFFSET ?",
+          "plan": [
+            {
+              "id": 9,
+              "parent": 0,
+              "notused": 216,
+              "detail": "SCAN audit_log"
+            }
+          ],
+          "fullScans": [
+            "SCAN audit_log"
+          ],
+          "indexUsage": [],
+          "tempBTree": [],
+          "jsonExtraction": false
+        },
+        {
+          "operation": "unmapped",
+          "sql": "SELECT json_extract(e.data,'$.event.giftId') AS giftId,\n      MAX(json_extract(e.data,'$.event.giftName')) AS giftName, SUM(json_extract(e.data,'$.quantityDelta')) AS quantity,\n      MAX(json_extract(e.data,'$.receivedAt')) AS lastReceivedAt FROM event_ledger e\n      WHERE e.source='tikfinity' AND e.status NOT IN ('pending','quarantined')\n      AND json_type(e.data,'$.event.giftId')='text'\n      AND NOT EXISTS (SELECT 1 FROM gift_rules r WHERE r.archived=0\n        AND json_extract(r.data,'$.giftId')=json_extract(e.data,'$.event.giftId'))\n      GROUP BY json_extract(e.data,'$.event.giftId') ORDER BY lastReceivedAt DESC LIMIT ? OFFSET ?",
+          "plan": [
+            {
+              "id": 14,
+              "parent": 0,
+              "notused": 62,
+              "detail": "SEARCH e USING INDEX sqlite_autoindex_event_ledger_1 (source=?)"
+            },
+            {
+              "id": 30,
+              "parent": 0,
+              "notused": 0,
+              "detail": "CORRELATED SCALAR SUBQUERY 1"
+            },
+            {
+              "id": 34,
+              "parent": 30,
+              "notused": 216,
+              "detail": "SCAN r"
+            },
+            {
+              "id": 48,
+              "parent": 0,
+              "notused": 0,
+              "detail": "USE TEMP B-TREE FOR GROUP BY"
+            },
+            {
+              "id": 103,
+              "parent": 0,
+              "notused": 0,
+              "detail": "USE TEMP B-TREE FOR ORDER BY"
+            }
+          ],
+          "fullScans": [
+            "SCAN r"
+          ],
+          "indexUsage": [
+            "SEARCH e USING INDEX sqlite_autoindex_event_ledger_1 (source=?)"
+          ],
+          "tempBTree": [
+            "USE TEMP B-TREE FOR GROUP BY",
+            "USE TEMP B-TREE FOR ORDER BY"
+          ],
+          "jsonExtraction": true
+        },
+        {
+          "operation": "providerStats",
+          "sql": "SELECT CASE WHEN json_extract(data,'$.rule.enabled')=1 THEN json_extract(data,'$.rule.team') ELSE NULL END AS team,\n      SUM(json_extract(data,'$.quantityDelta')) AS gifts,\n      SUM(CASE WHEN json_type(data,'$.event.coinValue') IS NULL THEN json_extract(data,'$.quantityDelta') ELSE 0 END) AS missing,\n      SUM(COALESCE(json_extract(data,'$.event.coinValue'),0)*json_extract(data,'$.quantityDelta')) AS coins\n      FROM event_ledger WHERE source='tikfinity' AND status NOT IN ('pending','quarantined')\n      AND json_extract(data,'$.event.providerSessionId')=? GROUP BY team",
+          "plan": [
+            {
+              "id": 7,
+              "parent": 0,
+              "notused": 62,
+              "detail": "SEARCH event_ledger USING INDEX sqlite_autoindex_event_ledger_1 (source=?)"
+            },
+            {
+              "id": 22,
+              "parent": 0,
+              "notused": 0,
+              "detail": "USE TEMP B-TREE FOR GROUP BY"
+            }
+          ],
+          "fullScans": [],
+          "indexUsage": [
+            "SEARCH event_ledger USING INDEX sqlite_autoindex_event_ledger_1 (source=?)"
+          ],
+          "tempBTree": [
+            "USE TEMP B-TREE FOR GROUP BY"
+          ],
+          "jsonExtraction": true
+        },
+        {
+          "operation": "providerStats",
+          "sql": "SELECT 1 FROM audit_log WHERE action='provider.rejected'\n      AND json_extract(data,'$.providerSessionId')=? LIMIT 1",
+          "plan": [
+            {
+              "id": 3,
+              "parent": 0,
+              "notused": 216,
+              "detail": "SCAN audit_log"
+            }
+          ],
+          "fullScans": [
+            "SCAN audit_log"
+          ],
+          "indexUsage": [],
+          "tempBTree": [],
+          "jsonExtraction": true
+        },
+        {
+          "operation": "providerStats",
+          "sql": "SELECT data FROM settings WHERE id=1",
+          "plan": [
+            {
+              "id": 2,
+              "parent": 0,
+              "notused": 33,
+              "detail": "SEARCH settings USING INTEGER PRIMARY KEY (rowid=?)"
+            }
+          ],
+          "fullScans": [],
+          "indexUsage": [],
+          "tempBTree": [],
+          "jsonExtraction": false
+        },
+        {
+          "operation": "rules",
+          "sql": "SELECT data FROM gift_rules WHERE archived=0 ORDER BY json_extract(data,'$.order'),id",
+          "plan": [
+            {
+              "id": 3,
+              "parent": 0,
+              "notused": 216,
+              "detail": "SCAN gift_rules"
+            },
+            {
+              "id": 14,
+              "parent": 0,
+              "notused": 0,
+              "detail": "USE TEMP B-TREE FOR ORDER BY"
+            }
+          ],
+          "fullScans": [
+            "SCAN gift_rules"
+          ],
+          "indexUsage": [],
+          "tempBTree": [
+            "USE TEMP B-TREE FOR ORDER BY"
+          ],
+          "jsonExtraction": true
+        },
+        {
+          "operation": "settings",
+          "sql": "SELECT data FROM settings WHERE id=1",
+          "plan": [
+            {
+              "id": 2,
+              "parent": 0,
+              "notused": 33,
+              "detail": "SEARCH settings USING INTEGER PRIMARY KEY (rowid=?)"
+            }
+          ],
+          "fullScans": [],
+          "indexUsage": [],
+          "tempBTree": [],
+          "jsonExtraction": false
+        },
+        {
+          "operation": "duplicateLookup",
+          "sql": "SELECT data FROM event_ledger WHERE source=? AND event_id=?",
+          "plan": [
+            {
+              "id": 3,
+              "parent": 0,
+              "notused": 39,
+              "detail": "SEARCH event_ledger USING INDEX sqlite_autoindex_event_ledger_1 (source=? AND event_id=?)"
+            }
+          ],
+          "fullScans": [],
+          "indexUsage": [
+            "SEARCH event_ledger USING INDEX sqlite_autoindex_event_ledger_1 (source=? AND event_id=?)"
+          ],
+          "tempBTree": [],
+          "jsonExtraction": false
+        },
+        {
+          "operation": "streakLookup",
+          "sql": "SELECT * FROM streak_state WHERE source=? AND user_id=? AND streak_key=?",
+          "plan": [
+            {
+              "id": 3,
+              "parent": 0,
+              "notused": 39,
+              "detail": "SEARCH streak_state USING INDEX sqlite_autoindex_streak_state_1 (source=? AND user_id=? AND streak_key=?)"
+            }
+          ],
+          "fullScans": [],
+          "indexUsage": [
+            "SEARCH streak_state USING INDEX sqlite_autoindex_streak_state_1 (source=? AND user_id=? AND streak_key=?)"
+          ],
+          "tempBTree": [],
+          "jsonExtraction": false
+        }
+      ],
+      "ingest": {
+        "count": 32,
+        "elapsedMs": 52.348799999999756,
+        "timings": {
+          "statementPrepare": {
+            "unit": "ms",
+            "count": 403,
+            "sampledCount": 403,
+            "min": 0.005700000001525041,
+            "max": 0.13770000000113214,
+            "mean": 0.018234739454092683,
+            "p50": 0.013700000001335866,
+            "p95": 0.04869999999937136,
+            "p99": 0.07070000000021537,
+            "note": "Nearest-rank percentiles; deterministic reservoir bounded to 30000 samples."
+          },
+          "statsRead": {
+            "unit": "ms",
+            "count": 25,
+            "sampledCount": 25,
+            "min": 0.0042000000012194505,
+            "max": 0.03689999999915017,
+            "mean": 0.007260000000023865,
+            "p50": 0.005800000000817818,
+            "p95": 0.011200000000826549,
+            "p99": 0.03689999999915017,
+            "note": "Low sample count; tail percentiles are descriptive only."
+          },
+          "metadataQuery": {
+            "unit": "ms",
+            "count": 81,
+            "sampledCount": 81,
+            "min": 0.002300000000104774,
+            "max": 0.01779999999962456,
+            "mean": 0.005396296296331221,
+            "p50": 0.0033999999996012775,
+            "p95": 0.011699999999109423,
+            "p99": 0.01779999999962456,
+            "note": "Low sample count; tail percentiles are descriptive only."
+          },
+          "settingsQuery": {
+            "unit": "ms",
+            "count": 32,
+            "sampledCount": 32,
+            "min": 0.006199999999807915,
+            "max": 0.0305000000007567,
+            "mean": 0.011521875000084947,
+            "p50": 0.008600000001024455,
+            "p95": 0.024900000000343425,
+            "p99": 0.0305000000007567,
+            "note": "Low sample count; tail percentiles are descriptive only."
+          },
+          "begin": {
+            "unit": "ms",
+            "count": 33,
+            "sampledCount": 33,
+            "min": 0.007999999999810825,
+            "max": 0.01869999999871652,
+            "mean": 0.01088484848498245,
+            "p50": 0.009900000000925502,
+            "p95": 0.01720000000022992,
+            "p99": 0.01869999999871652,
+            "note": "Low sample count; tail percentiles are descriptive only."
+          },
+          "dedupLookup": {
+            "unit": "ms",
+            "count": 32,
+            "sampledCount": 32,
+            "min": 0.0033000000003085006,
+            "max": 0.009000000000014552,
+            "mean": 0.005034374999979718,
+            "p50": 0.004599999998390558,
+            "p95": 0.007600000000820728,
+            "p99": 0.009000000000014552,
+            "note": "Low sample count; tail percentiles are descriptive only."
+          },
+          "roundRead": {
+            "unit": "ms",
+            "count": 56,
+            "sampledCount": 56,
+            "min": 0.003999999998995918,
+            "max": 0.046399999999266583,
+            "mean": 0.013724999999859782,
+            "p50": 0.008399999998800922,
+            "p95": 0.03600000000005821,
+            "p99": 0.046399999999266583,
+            "note": "Low sample count; tail percentiles are descriptive only."
+          },
+          "giftRuleQuery": {
+            "unit": "ms",
+            "count": 32,
+            "sampledCount": 32,
+            "min": 0.024000000001251465,
+            "max": 0.06099999999969441,
+            "mean": 0.034987500000113414,
+            "p50": 0.03269999999974971,
+            "p95": 0.05320000000028813,
+            "p99": 0.06099999999969441,
+            "note": "Low sample count; tail percentiles are descriptive only."
+          },
+          "streakLookup": {
+            "unit": "ms",
+            "count": 32,
+            "sampledCount": 32,
+            "min": 0.003500000000713044,
+            "max": 0.03449999999975262,
+            "mean": 0.012087500000006912,
+            "p50": 0.010600000001431908,
+            "p95": 0.028200000000651926,
+            "p99": 0.03449999999975262,
+            "note": "Low sample count; tail percentiles are descriptive only."
+          },
+          "streakUpdate": {
+            "unit": "ms",
+            "count": 32,
+            "sampledCount": 32,
+            "min": 0.007400000000416185,
+            "max": 0.027700000000550062,
+            "mean": 0.011528125000097589,
+            "p50": 0.010399999999208376,
+            "p95": 0.021600000000034925,
+            "p99": 0.027700000000550062,
+            "note": "Low sample count; tail percentiles are descriptive only."
+          },
+          "roundUpdate": {
+            "unit": "ms",
+            "count": 24,
+            "sampledCount": 24,
+            "min": 0.026200000000244472,
+            "max": 0.09699999999975262,
+            "mean": 0.04470000000022386,
+            "p50": 0.03200000000106229,
+            "p95": 0.09000000000014552,
+            "p99": 0.09699999999975262,
+            "note": "Low sample count; tail percentiles are descriptive only."
+          },
+          "statsUpdate": {
+            "unit": "ms",
+            "count": 24,
+            "sampledCount": 24,
+            "min": 0.006099999998696148,
+            "max": 0.010299999999915599,
+            "mean": 0.007199999999860059,
+            "p50": 0.006799999999202555,
+            "p95": 0.010199999998803833,
+            "p99": 0.010299999999915599,
+            "note": "Low sample count; tail percentiles are descriptive only."
+          },
+          "ledgerInsert": {
+            "unit": "ms",
+            "count": 32,
+            "sampledCount": 32,
+            "min": 0.01300000000082946,
+            "max": 0.0650999999998021,
+            "mean": 0.022312500000225555,
+            "p50": 0.01780000000144355,
+            "p95": 0.04919999999947322,
+            "p99": 0.0650999999998021,
+            "note": "Low sample count; tail percentiles are descriptive only."
+          },
+          "commit": {
+            "unit": "ms",
+            "count": 33,
+            "sampledCount": 33,
+            "min": 0.7019999999993161,
+            "max": 2.175699999999779,
+            "mean": 0.8383636363635036,
+            "p50": 0.7901999999994587,
+            "p95": 0.9252999999989697,
+            "p99": 2.175699999999779,
+            "note": "Low sample count; tail percentiles are descriptive only."
+          },
+          "transactionIncludingCommit": {
+            "unit": "ms",
+            "count": 33,
+            "sampledCount": 33,
+            "min": 0.8369000000002416,
+            "max": 2.999499999999898,
+            "mean": 1.3661515151515315,
+            "p50": 1.2656999999999243,
+            "p95": 2.628899999999703,
+            "p99": 2.999499999999898,
+            "note": "Low sample count; tail percentiles are descriptive only."
+          },
+          "engineIngest": {
+            "unit": "ms",
+            "count": 32,
+            "sampledCount": 32,
+            "min": 1.0046000000002095,
+            "max": 3.2229000000006636,
+            "mean": 1.5285718750004094,
+            "p50": 1.3874000000014348,
+            "p95": 2.799200000001292,
+            "p99": 3.2229000000006636,
+            "note": "Low sample count; tail percentiles are descriptive only."
+          },
+          "auditWrite": {
+            "unit": "ms",
+            "count": 1,
+            "sampledCount": 1,
+            "min": 0.010299999999915599,
+            "max": 0.010299999999915599,
+            "mean": 0.010299999999915599,
+            "p50": 0.010299999999915599,
+            "p95": 0.010299999999915599,
+            "p99": 0.010299999999915599,
+            "note": "Low sample count; tail percentiles are descriptive only."
+          },
+          "auditedTransaction": {
+            "unit": "ms",
+            "count": 1,
+            "sampledCount": 1,
+            "min": 0.8403999999991356,
+            "max": 0.8403999999991356,
+            "mean": 0.8403999999991356,
+            "p50": 0.8403999999991356,
+            "p95": 0.8403999999991356,
+            "p99": 0.8403999999991356,
+            "note": "Low sample count; tail percentiles are descriptive only."
+          }
+        },
+        "cpu": {
+          "userMs": 47,
+          "systemMs": 0
+        },
+        "memory": {
+          "scope": "benchmark Node process, bytes",
+          "start": {
+            "rss": 78045184,
+            "heapTotal": 17842176,
+            "heapUsed": 15815728,
+            "external": 9161084,
+            "arrayBuffers": 27107
+          },
+          "end": {
+            "rss": 80220160,
+            "heapTotal": 20987904,
+            "heapUsed": 16023344,
+            "external": 9161084,
+            "arrayBuffers": 27107
+          }
+        }
+      },
+      "correctness": {
+        "pass": true,
+        "integrity": "ok",
+        "expectedQuantity": 40,
+        "actualQuantity": 40,
+        "expectedBricks": {
+          "messi": 1040,
+          "ronaldo": 1000
+        },
+        "actualBricks": {
+          "messi": 1040,
+          "ronaldo": 1000
+        },
+        "expectedLedger": 100032,
+        "actualLedger": 100032,
+        "expectedRevisionDelta": 32,
+        "actualRevisionDelta": 32
+      }
+    },
+    {
+      "size": 1000,
+      "mode": "memory-control",
+      "seed": {
+        "elapsedMs": 8.270800000000236,
+        "cpu": {
+          "user": 16000,
+          "system": 0
+        },
+        "rows": 1000,
+        "method": "Prepared direct inserts in 10000-row transactions; production schema/JSON EventResult shape. No engine replay; seed excluded from every latency statistic.",
+        "distribution": "50% source mock/50% tikfinity; 80% applied/10% ignored/10% unmapped overall; 100 synthetic users; streak row per 5 messages; audit row per 20 messages; 10 real default rule shapes; synthetic session metadata.",
+        "limitations": "One current synthetic round; historical scores are not replayed. Source and status correlated intentionally. Fixed gift/rule catalog; not representative of every live-room distribution. Seed-only ledger/streak/audit/statistics writes do not model per-event COMMIT cost."
+      },
+      "pragmas": {
+        "journalMode": {
+          "journal_mode": "memory"
+        },
+        "synchronous": {
+          "synchronous": 2
+        },
+        "pageSize": {
+          "page_size": 4096
+        },
+        "pageCount": {
+          "page_count": 223
+        },
+        "walAutocheckpoint": {
+          "wal_autocheckpoint": 1000
+        },
+        "schemaVersion": {
+          "user_version": 2
+        }
+      },
+      "databaseBytes": null,
+      "walBytes": null,
+      "memoryDatabaseLogicalBytes": 913408,
+      "queries": {
+        "historyLatest": {
+          "unit": "ms",
+          "count": 5,
+          "sampledCount": 5,
+          "min": 0.17070000000057917,
+          "max": 0.3106000000007043,
+          "mean": 0.21238000000012108,
+          "p50": 0.1934000000001106,
+          "p95": 0.3106000000007043,
+          "p99": 0.3106000000007043,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "historySource": {
+          "unit": "ms",
+          "count": 5,
+          "sampledCount": 5,
+          "min": 0.9467999999997119,
+          "max": 1.0865000000012515,
+          "mean": 1.0179000000003726,
+          "p50": 1.0200999999997293,
+          "p95": 1.0865000000012515,
+          "p99": 1.0865000000012515,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "historyDeepOffset": {
+          "unit": "ms",
+          "count": 5,
+          "sampledCount": 5,
+          "min": 0.8212000000003172,
+          "max": 0.944099999998798,
+          "mean": 0.8965799999998125,
+          "p50": 0.9125000000003638,
+          "p95": 0.944099999998798,
+          "p99": 0.944099999998798,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "roundHistory": {
+          "unit": "ms",
+          "count": 5,
+          "sampledCount": 5,
+          "min": 0.055399999999281135,
+          "max": 0.07390000000123109,
+          "mean": 0.06364000000030501,
+          "p50": 0.061100000000806176,
+          "p95": 0.07390000000123109,
+          "p99": 0.07390000000123109,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "auditHistory": {
+          "unit": "ms",
+          "count": 5,
+          "sampledCount": 5,
+          "min": 0.11490000000048894,
+          "max": 0.1275999999998021,
+          "mean": 0.12164000000011584,
+          "p50": 0.11970000000110304,
+          "p95": 0.1275999999998021,
+          "p99": 0.1275999999998021,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "unmapped": {
+          "unit": "ms",
+          "count": 5,
+          "sampledCount": 5,
+          "min": 2.5144000000000233,
+          "max": 2.8760999999994965,
+          "mean": 2.7629400000001625,
+          "p50": 2.7827000000015687,
+          "p95": 2.8760999999994965,
+          "p99": 2.8760999999994965,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "providerStats": {
+          "unit": "ms",
+          "count": 5,
+          "sampledCount": 5,
+          "min": 1.5938999999998487,
+          "max": 1.87539999999899,
+          "mean": 1.7800800000000891,
+          "p50": 1.837600000000748,
+          "p95": 1.87539999999899,
+          "p99": 1.87539999999899,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "rules": {
+          "unit": "ms",
+          "count": 5,
+          "sampledCount": 5,
+          "min": 0.09200000000055297,
+          "max": 0.11529999999947904,
+          "mean": 0.10210000000042782,
+          "p50": 0.09799999999995634,
+          "p95": 0.11529999999947904,
+          "p99": 0.11529999999947904,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "settings": {
+          "unit": "ms",
+          "count": 5,
+          "sampledCount": 5,
+          "min": 0.023100000000340515,
+          "max": 0.035499999999956344,
+          "mean": 0.027820000000065192,
+          "p50": 0.028199999998832936,
+          "p95": 0.035499999999956344,
+          "p99": 0.035499999999956344,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "duplicateLookup": {
+          "unit": "ms",
+          "count": 5,
+          "sampledCount": 5,
+          "min": 0.016799999999420834,
+          "max": 0.02659999999923457,
+          "mean": 0.022119999999267746,
+          "p50": 0.024099999998725252,
+          "p95": 0.02659999999923457,
+          "p99": 0.02659999999923457,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "streakLookup": {
+          "unit": "ms",
+          "count": 5,
+          "sampledCount": 5,
+          "min": 0.020899999999528518,
+          "max": 0.027999999998428393,
+          "mean": 0.023919999999634456,
+          "p50": 0.023199999999633292,
+          "p95": 0.027999999998428393,
+          "p99": 0.027999999998428393,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "prepareOnlyDuplicateLookup": {
+          "unit": "ms",
+          "count": 100,
+          "sampledCount": 100,
+          "min": 0.0031999999991967343,
+          "max": 0.035499999999956344,
+          "mean": 0.0045570000000225265,
+          "p50": 0.003899999999703141,
+          "p95": 0.006100000000515138,
+          "p99": 0.01510000000052969,
+          "note": "Nearest-rank percentiles; deterministic reservoir bounded to 30000 samples."
+        },
+        "executeOnlyDuplicateLookup": {
+          "unit": "ms",
+          "count": 100,
+          "sampledCount": 100,
+          "min": 0.0015000000003055902,
+          "max": 0.010199999998803833,
+          "mean": 0.0018390000000181317,
+          "p50": 0.0017000000007101335,
+          "p95": 0.0021999999989930075,
+          "p99": 0.0027000000009138603,
+          "note": "Nearest-rank percentiles; deterministic reservoir bounded to 30000 samples."
+        }
+      },
+      "queryPlans": [
+        {
+          "operation": "historyLatest",
+          "sql": "SELECT data FROM event_ledger ORDER BY sequence DESC LIMIT ? OFFSET ?",
+          "plan": [
+            {
+              "id": 9,
+              "parent": 0,
+              "notused": 216,
+              "detail": "SCAN event_ledger"
+            }
+          ],
+          "fullScans": [
+            "SCAN event_ledger"
+          ],
+          "indexUsage": [],
+          "tempBTree": [],
+          "jsonExtraction": false
+        },
+        {
+          "operation": "historySource",
+          "sql": "SELECT data FROM event_ledger WHERE source=? ORDER BY sequence DESC LIMIT ? OFFSET ?",
+          "plan": [
+            {
+              "id": 10,
+              "parent": 0,
+              "notused": 62,
+              "detail": "SEARCH event_ledger USING INDEX sqlite_autoindex_event_ledger_1 (source=?)"
+            },
+            {
+              "id": 27,
+              "parent": 0,
+              "notused": 0,
+              "detail": "USE TEMP B-TREE FOR ORDER BY"
+            }
+          ],
+          "fullScans": [],
+          "indexUsage": [
+            "SEARCH event_ledger USING INDEX sqlite_autoindex_event_ledger_1 (source=?)"
+          ],
+          "tempBTree": [
+            "USE TEMP B-TREE FOR ORDER BY"
+          ],
+          "jsonExtraction": false
+        },
+        {
+          "operation": "historyDeepOffset",
+          "sql": "SELECT data FROM event_ledger WHERE source=? ORDER BY sequence DESC LIMIT ? OFFSET ?",
+          "plan": [
+            {
+              "id": 10,
+              "parent": 0,
+              "notused": 62,
+              "detail": "SEARCH event_ledger USING INDEX sqlite_autoindex_event_ledger_1 (source=?)"
+            },
+            {
+              "id": 27,
+              "parent": 0,
+              "notused": 0,
+              "detail": "USE TEMP B-TREE FOR ORDER BY"
+            }
+          ],
+          "fullScans": [],
+          "indexUsage": [
+            "SEARCH event_ledger USING INDEX sqlite_autoindex_event_ledger_1 (source=?)"
+          ],
+          "tempBTree": [
+            "USE TEMP B-TREE FOR ORDER BY"
+          ],
+          "jsonExtraction": false
+        },
+        {
+          "operation": "roundHistory",
+          "sql": "SELECT data FROM rounds WHERE source=? ORDER BY rowid DESC LIMIT ? OFFSET ?",
+          "plan": [
+            {
+              "id": 9,
+              "parent": 0,
+              "notused": 216,
+              "detail": "SCAN rounds"
+            }
+          ],
+          "fullScans": [
+            "SCAN rounds"
+          ],
+          "indexUsage": [],
+          "tempBTree": [],
+          "jsonExtraction": false
+        },
+        {
+          "operation": "auditHistory",
+          "sql": "SELECT sequence,timestamp,action,data FROM audit_log ORDER BY sequence DESC LIMIT ? OFFSET ?",
+          "plan": [
+            {
+              "id": 9,
+              "parent": 0,
+              "notused": 216,
+              "detail": "SCAN audit_log"
+            }
+          ],
+          "fullScans": [
+            "SCAN audit_log"
+          ],
+          "indexUsage": [],
+          "tempBTree": [],
+          "jsonExtraction": false
+        },
+        {
+          "operation": "unmapped",
+          "sql": "SELECT json_extract(e.data,'$.event.giftId') AS giftId,\n      MAX(json_extract(e.data,'$.event.giftName')) AS giftName, SUM(json_extract(e.data,'$.quantityDelta')) AS quantity,\n      MAX(json_extract(e.data,'$.receivedAt')) AS lastReceivedAt FROM event_ledger e\n      WHERE e.source='tikfinity' AND e.status NOT IN ('pending','quarantined')\n      AND json_type(e.data,'$.event.giftId')='text'\n      AND NOT EXISTS (SELECT 1 FROM gift_rules r WHERE r.archived=0\n        AND json_extract(r.data,'$.giftId')=json_extract(e.data,'$.event.giftId'))\n      GROUP BY json_extract(e.data,'$.event.giftId') ORDER BY lastReceivedAt DESC LIMIT ? OFFSET ?",
+          "plan": [
+            {
+              "id": 14,
+              "parent": 0,
+              "notused": 62,
+              "detail": "SEARCH e USING INDEX sqlite_autoindex_event_ledger_1 (source=?)"
+            },
+            {
+              "id": 30,
+              "parent": 0,
+              "notused": 0,
+              "detail": "CORRELATED SCALAR SUBQUERY 1"
+            },
+            {
+              "id": 34,
+              "parent": 30,
+              "notused": 216,
+              "detail": "SCAN r"
+            },
+            {
+              "id": 48,
+              "parent": 0,
+              "notused": 0,
+              "detail": "USE TEMP B-TREE FOR GROUP BY"
+            },
+            {
+              "id": 103,
+              "parent": 0,
+              "notused": 0,
+              "detail": "USE TEMP B-TREE FOR ORDER BY"
+            }
+          ],
+          "fullScans": [
+            "SCAN r"
+          ],
+          "indexUsage": [
+            "SEARCH e USING INDEX sqlite_autoindex_event_ledger_1 (source=?)"
+          ],
+          "tempBTree": [
+            "USE TEMP B-TREE FOR GROUP BY",
+            "USE TEMP B-TREE FOR ORDER BY"
+          ],
+          "jsonExtraction": true
+        },
+        {
+          "operation": "providerStats",
+          "sql": "SELECT CASE WHEN json_extract(data,'$.rule.enabled')=1 THEN json_extract(data,'$.rule.team') ELSE NULL END AS team,\n      SUM(json_extract(data,'$.quantityDelta')) AS gifts,\n      SUM(CASE WHEN json_type(data,'$.event.coinValue') IS NULL THEN json_extract(data,'$.quantityDelta') ELSE 0 END) AS missing,\n      SUM(COALESCE(json_extract(data,'$.event.coinValue'),0)*json_extract(data,'$.quantityDelta')) AS coins\n      FROM event_ledger WHERE source='tikfinity' AND status NOT IN ('pending','quarantined')\n      AND json_extract(data,'$.event.providerSessionId')=? GROUP BY team",
+          "plan": [
+            {
+              "id": 7,
+              "parent": 0,
+              "notused": 62,
+              "detail": "SEARCH event_ledger USING INDEX sqlite_autoindex_event_ledger_1 (source=?)"
+            },
+            {
+              "id": 22,
+              "parent": 0,
+              "notused": 0,
+              "detail": "USE TEMP B-TREE FOR GROUP BY"
+            }
+          ],
+          "fullScans": [],
+          "indexUsage": [
+            "SEARCH event_ledger USING INDEX sqlite_autoindex_event_ledger_1 (source=?)"
+          ],
+          "tempBTree": [
+            "USE TEMP B-TREE FOR GROUP BY"
+          ],
+          "jsonExtraction": true
+        },
+        {
+          "operation": "providerStats",
+          "sql": "SELECT 1 FROM audit_log WHERE action='provider.rejected'\n      AND json_extract(data,'$.providerSessionId')=? LIMIT 1",
+          "plan": [
+            {
+              "id": 3,
+              "parent": 0,
+              "notused": 216,
+              "detail": "SCAN audit_log"
+            }
+          ],
+          "fullScans": [
+            "SCAN audit_log"
+          ],
+          "indexUsage": [],
+          "tempBTree": [],
+          "jsonExtraction": true
+        },
+        {
+          "operation": "providerStats",
+          "sql": "SELECT data FROM settings WHERE id=1",
+          "plan": [
+            {
+              "id": 2,
+              "parent": 0,
+              "notused": 33,
+              "detail": "SEARCH settings USING INTEGER PRIMARY KEY (rowid=?)"
+            }
+          ],
+          "fullScans": [],
+          "indexUsage": [],
+          "tempBTree": [],
+          "jsonExtraction": false
+        },
+        {
+          "operation": "rules",
+          "sql": "SELECT data FROM gift_rules WHERE archived=0 ORDER BY json_extract(data,'$.order'),id",
+          "plan": [
+            {
+              "id": 3,
+              "parent": 0,
+              "notused": 216,
+              "detail": "SCAN gift_rules"
+            },
+            {
+              "id": 14,
+              "parent": 0,
+              "notused": 0,
+              "detail": "USE TEMP B-TREE FOR ORDER BY"
+            }
+          ],
+          "fullScans": [
+            "SCAN gift_rules"
+          ],
+          "indexUsage": [],
+          "tempBTree": [
+            "USE TEMP B-TREE FOR ORDER BY"
+          ],
+          "jsonExtraction": true
+        },
+        {
+          "operation": "settings",
+          "sql": "SELECT data FROM settings WHERE id=1",
+          "plan": [
+            {
+              "id": 2,
+              "parent": 0,
+              "notused": 33,
+              "detail": "SEARCH settings USING INTEGER PRIMARY KEY (rowid=?)"
+            }
+          ],
+          "fullScans": [],
+          "indexUsage": [],
+          "tempBTree": [],
+          "jsonExtraction": false
+        },
+        {
+          "operation": "duplicateLookup",
+          "sql": "SELECT data FROM event_ledger WHERE source=? AND event_id=?",
+          "plan": [
+            {
+              "id": 3,
+              "parent": 0,
+              "notused": 39,
+              "detail": "SEARCH event_ledger USING INDEX sqlite_autoindex_event_ledger_1 (source=? AND event_id=?)"
+            }
+          ],
+          "fullScans": [],
+          "indexUsage": [
+            "SEARCH event_ledger USING INDEX sqlite_autoindex_event_ledger_1 (source=? AND event_id=?)"
+          ],
+          "tempBTree": [],
+          "jsonExtraction": false
+        },
+        {
+          "operation": "streakLookup",
+          "sql": "SELECT * FROM streak_state WHERE source=? AND user_id=? AND streak_key=?",
+          "plan": [
+            {
+              "id": 3,
+              "parent": 0,
+              "notused": 39,
+              "detail": "SEARCH streak_state USING INDEX sqlite_autoindex_streak_state_1 (source=? AND user_id=? AND streak_key=?)"
+            }
+          ],
+          "fullScans": [],
+          "indexUsage": [
+            "SEARCH streak_state USING INDEX sqlite_autoindex_streak_state_1 (source=? AND user_id=? AND streak_key=?)"
+          ],
+          "tempBTree": [],
+          "jsonExtraction": false
+        }
+      ],
+      "ingest": {
+        "count": 32,
+        "elapsedMs": 15.812299999999595,
+        "timings": {
+          "statementPrepare": {
+            "unit": "ms",
+            "count": 403,
+            "sampledCount": 403,
+            "min": 0.004300000000512227,
+            "max": 0.07310000000143191,
+            "mean": 0.01282307692307233,
+            "p50": 0.009700000000520959,
+            "p95": 0.03769999999894935,
+            "p99": 0.05559999999968568,
+            "note": "Nearest-rank percentiles; deterministic reservoir bounded to 30000 samples."
+          },
+          "statsRead": {
+            "unit": "ms",
+            "count": 25,
+            "sampledCount": 25,
+            "min": 0.0037999999985913746,
+            "max": 0.011400000001231092,
+            "mean": 0.0050159999997413255,
+            "p50": 0.004499999999097781,
+            "p95": 0.006699999999909778,
+            "p99": 0.011400000001231092,
+            "note": "Low sample count; tail percentiles are descriptive only."
+          },
+          "metadataQuery": {
+            "unit": "ms",
+            "count": 81,
+            "sampledCount": 81,
+            "min": 0.002200000000811997,
+            "max": 0.03349999999954889,
+            "mean": 0.003791358024781077,
+            "p50": 0.002800000000206637,
+            "p95": 0.006600000000617001,
+            "p99": 0.03349999999954889,
+            "note": "Low sample count; tail percentiles are descriptive only."
+          },
+          "settingsQuery": {
+            "unit": "ms",
+            "count": 32,
+            "sampledCount": 32,
+            "min": 0.0020999999997002305,
+            "max": 0.006400000000212458,
+            "mean": 0.002912499999808915,
+            "p50": 0.00240000000121654,
+            "p95": 0.004600000000209548,
+            "p99": 0.006400000000212458,
+            "note": "Low sample count; tail percentiles are descriptive only."
+          },
+          "begin": {
+            "unit": "ms",
+            "count": 33,
+            "sampledCount": 33,
+            "min": 0.0017000000007101335,
+            "max": 0.010800000000017462,
+            "mean": 0.003521212121389302,
+            "p50": 0.0029000000013184035,
+            "p95": 0.007899999998699059,
+            "p99": 0.010800000000017462,
+            "note": "Low sample count; tail percentiles are descriptive only."
+          },
+          "dedupLookup": {
+            "unit": "ms",
+            "count": 32,
+            "sampledCount": 32,
+            "min": 0.0024999999986903276,
+            "max": 0.006600000000617001,
+            "mean": 0.0030906249999702595,
+            "p50": 0.002800000000206637,
+            "p95": 0.004300000000512227,
+            "p99": 0.006600000000617001,
+            "note": "Low sample count; tail percentiles are descriptive only."
+          },
+          "roundRead": {
+            "unit": "ms",
+            "count": 56,
+            "sampledCount": 56,
+            "min": 0.003500000000713044,
+            "max": 0.011900000001332955,
+            "mean": 0.004560714285811888,
+            "p50": 0.004399999999805004,
+            "p95": 0.005800000000817818,
+            "p99": 0.011900000001332955,
+            "note": "Low sample count; tail percentiles are descriptive only."
+          },
+          "giftRuleQuery": {
+            "unit": "ms",
+            "count": 32,
+            "sampledCount": 32,
+            "min": 0.020099999999729334,
+            "max": 0.054500000000189175,
+            "mean": 0.024874999999894953,
+            "p50": 0.022299999998722342,
+            "p95": 0.031500000000960426,
+            "p99": 0.054500000000189175,
+            "note": "Low sample count; tail percentiles are descriptive only."
+          },
+          "streakLookup": {
+            "unit": "ms",
+            "count": 32,
+            "sampledCount": 32,
+            "min": 0.002599999999802094,
+            "max": 0.010099999999511056,
+            "mean": 0.006793749999815191,
+            "p50": 0.007100000000718865,
+            "p95": 0.009799999999813735,
+            "p99": 0.010099999999511056,
+            "note": "Low sample count; tail percentiles are descriptive only."
+          },
+          "streakUpdate": {
+            "unit": "ms",
+            "count": 32,
+            "sampledCount": 32,
+            "min": 0.007400000000416185,
+            "max": 0.02419999999983702,
+            "mean": 0.010790625000140608,
+            "p50": 0.008600000001024455,
+            "p95": 0.023999999999432475,
+            "p99": 0.02419999999983702,
+            "note": "Low sample count; tail percentiles are descriptive only."
+          },
+          "roundUpdate": {
+            "unit": "ms",
+            "count": 24,
+            "sampledCount": 24,
+            "min": 0.023400000000037835,
+            "max": 0.08109999999942374,
+            "mean": 0.032833333333352734,
+            "p50": 0.02870000000075379,
+            "p95": 0.05489999999917927,
+            "p99": 0.08109999999942374,
+            "note": "Low sample count; tail percentiles are descriptive only."
+          },
+          "statsUpdate": {
+            "unit": "ms",
+            "count": 24,
+            "sampledCount": 24,
+            "min": 0.006000000001222361,
+            "max": 0.008700000000317232,
+            "mean": 0.006920833333500316,
+            "p50": 0.006699999999909778,
+            "p95": 0.008499999999912689,
+            "p99": 0.008700000000317232,
+            "note": "Low sample count; tail percentiles are descriptive only."
+          },
+          "ledgerInsert": {
+            "unit": "ms",
+            "count": 32,
+            "sampledCount": 32,
+            "min": 0.011300000000119326,
+            "max": 0.03570000000036089,
+            "mean": 0.01749375000008513,
+            "p50": 0.013800000000628643,
+            "p95": 0.03390000000035798,
+            "p99": 0.03570000000036089,
+            "note": "Low sample count; tail percentiles are descriptive only."
+          },
+          "commit": {
+            "unit": "ms",
+            "count": 33,
+            "sampledCount": 33,
+            "min": 0.0019000000011146767,
+            "max": 0.0039000000015221303,
+            "mean": 0.0032727272726774436,
+            "p50": 0.003299999998489511,
+            "p95": 0.003800000000410364,
+            "p99": 0.0039000000015221303,
+            "note": "Low sample count; tail percentiles are descriptive only."
+          },
+          "transactionIncludingCommit": {
+            "unit": "ms",
+            "count": 33,
+            "sampledCount": 33,
+            "min": 0.035499999999956344,
+            "max": 0.6035000000010768,
+            "mean": 0.3657999999998014,
+            "p50": 0.37449999999989814,
+            "p95": 0.5627999999996973,
+            "p99": 0.6035000000010768,
+            "note": "Low sample count; tail percentiles are descriptive only."
+          },
+          "engineIngest": {
+            "unit": "ms",
+            "count": 32,
+            "sampledCount": 32,
+            "min": 0.23669999999947322,
+            "max": 0.6969000000008236,
+            "mean": 0.4317624999999339,
+            "p50": 0.4351999999998952,
+            "p95": 0.6669999999994616,
+            "p99": 0.6969000000008236,
+            "note": "Low sample count; tail percentiles are descriptive only."
+          },
+          "auditWrite": {
+            "unit": "ms",
+            "count": 1,
+            "sampledCount": 1,
+            "min": 0.006199999999807915,
+            "max": 0.006199999999807915,
+            "mean": 0.006199999999807915,
+            "p50": 0.006199999999807915,
+            "p95": 0.006199999999807915,
+            "p99": 0.006199999999807915,
+            "note": "Low sample count; tail percentiles are descriptive only."
+          },
+          "auditedTransaction": {
+            "unit": "ms",
+            "count": 1,
+            "sampledCount": 1,
+            "min": 0.03780000000006112,
+            "max": 0.03780000000006112,
+            "mean": 0.03780000000006112,
+            "p50": 0.03780000000006112,
+            "p95": 0.03780000000006112,
+            "p99": 0.03780000000006112,
+            "note": "Low sample count; tail percentiles are descriptive only."
+          }
+        },
+        "cpu": {
+          "userMs": 16,
+          "systemMs": 0
+        },
+        "memory": {
+          "scope": "benchmark Node process, bytes",
+          "start": {
+            "rss": 81231872,
+            "heapTotal": 20987904,
+            "heapUsed": 17008048,
+            "external": 9161084,
+            "arrayBuffers": 27107
+          },
+          "end": {
+            "rss": 80134144,
+            "heapTotal": 20987904,
+            "heapUsed": 16165504,
+            "external": 9161084,
+            "arrayBuffers": 27107
+          }
+        }
+      },
+      "correctness": {
+        "pass": true,
+        "integrity": "ok",
+        "expectedQuantity": 40,
+        "actualQuantity": 40,
+        "expectedBricks": {
+          "messi": 1040,
+          "ronaldo": 1000
+        },
+        "actualBricks": {
+          "messi": 1040,
+          "ronaldo": 1000
+        },
+        "expectedLedger": 1032,
+        "actualLedger": 1032,
+        "expectedRevisionDelta": 32,
+        "actualRevisionDelta": 32
+      }
+    },
+    {
+      "size": 10000,
+      "mode": "memory-control",
+      "seed": {
+        "elapsedMs": 72.99670000000151,
+        "cpu": {
+          "user": 62000,
+          "system": 16000
+        },
+        "rows": 10000,
+        "method": "Prepared direct inserts in 10000-row transactions; production schema/JSON EventResult shape. No engine replay; seed excluded from every latency statistic.",
+        "distribution": "50% source mock/50% tikfinity; 80% applied/10% ignored/10% unmapped overall; 100 synthetic users; streak row per 5 messages; audit row per 20 messages; 10 real default rule shapes; synthetic session metadata.",
+        "limitations": "One current synthetic round; historical scores are not replayed. Source and status correlated intentionally. Fixed gift/rule catalog; not representative of every live-room distribution. Seed-only ledger/streak/audit/statistics writes do not model per-event COMMIT cost."
+      },
+      "pragmas": {
+        "journalMode": {
+          "journal_mode": "memory"
+        },
+        "synchronous": {
+          "synchronous": 2
+        },
+        "pageSize": {
+          "page_size": 4096
+        },
+        "pageCount": {
+          "page_count": 1981
+        },
+        "walAutocheckpoint": {
+          "wal_autocheckpoint": 1000
+        },
+        "schemaVersion": {
+          "user_version": 2
+        }
+      },
+      "databaseBytes": null,
+      "walBytes": null,
+      "memoryDatabaseLogicalBytes": 8114176,
+      "queries": {
+        "historyLatest": {
+          "unit": "ms",
+          "count": 5,
+          "sampledCount": 5,
+          "min": 0.17780000000129803,
+          "max": 0.24059999999917636,
+          "mean": 0.20126000000018393,
+          "p50": 0.19419999999990978,
+          "p95": 0.24059999999917636,
+          "p99": 0.24059999999917636,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "historySource": {
+          "unit": "ms",
+          "count": 5,
+          "sampledCount": 5,
+          "min": 8.125099999999293,
+          "max": 9.270300000000134,
+          "mean": 8.696979999999531,
+          "p50": 8.82589999999982,
+          "p95": 9.270300000000134,
+          "p99": 9.270300000000134,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "historyDeepOffset": {
+          "unit": "ms",
+          "count": 5,
+          "sampledCount": 5,
+          "min": 22.643299999999726,
+          "max": 25.273199999999633,
+          "mean": 24.125620000000346,
+          "p50": 24.400900000000547,
+          "p95": 25.273199999999633,
+          "p99": 25.273199999999633,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "roundHistory": {
+          "unit": "ms",
+          "count": 5,
+          "sampledCount": 5,
+          "min": 0.12919999999940046,
+          "max": 0.140400000000227,
+          "mean": 0.1359599999999773,
+          "p50": 0.1364000000012311,
+          "p95": 0.140400000000227,
+          "p99": 0.140400000000227,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "auditHistory": {
+          "unit": "ms",
+          "count": 5,
+          "sampledCount": 5,
+          "min": 0.13190000000031432,
+          "max": 0.14429999999993015,
+          "mean": 0.13896000000022468,
+          "p50": 0.1400000000012369,
+          "p95": 0.14429999999993015,
+          "p99": 0.14429999999993015,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "unmapped": {
+          "unit": "ms",
+          "count": 5,
+          "sampledCount": 5,
+          "min": 26.814399999999296,
+          "max": 28.825600000000122,
+          "mean": 28.208199999999852,
+          "p50": 28.479999999999563,
+          "p95": 28.825600000000122,
+          "p99": 28.825600000000122,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "providerStats": {
+          "unit": "ms",
+          "count": 5,
+          "sampledCount": 5,
+          "min": 24.627999999998792,
+          "max": 25.617200000000594,
+          "mean": 25.08132000000005,
+          "p50": 25.04740000000129,
+          "p95": 25.617200000000594,
+          "p99": 25.617200000000594,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "rules": {
+          "unit": "ms",
+          "count": 5,
+          "sampledCount": 5,
+          "min": 0.10920000000078289,
+          "max": 0.1514999999999418,
+          "mean": 0.1285200000002078,
+          "p50": 0.12509999999929278,
+          "p95": 0.1514999999999418,
+          "p99": 0.1514999999999418,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "settings": {
+          "unit": "ms",
+          "count": 5,
+          "sampledCount": 5,
+          "min": 0.026499999999941792,
+          "max": 0.04189999999834981,
+          "mean": 0.03355999999985215,
+          "p50": 0.030700000001161243,
+          "p95": 0.04189999999834981,
+          "p99": 0.04189999999834981,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "duplicateLookup": {
+          "unit": "ms",
+          "count": 5,
+          "sampledCount": 5,
+          "min": 0.027900000000954606,
+          "max": 0.03510000000096625,
+          "mean": 0.030420000000231085,
+          "p50": 0.029500000000552973,
+          "p95": 0.03510000000096625,
+          "p99": 0.03510000000096625,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "streakLookup": {
+          "unit": "ms",
+          "count": 5,
+          "sampledCount": 5,
+          "min": 0.025900000000547152,
+          "max": 0.03260000000045693,
+          "mean": 0.028520000000207803,
+          "p50": 0.027899999999135616,
+          "p95": 0.03260000000045693,
+          "p99": 0.03260000000045693,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "prepareOnlyDuplicateLookup": {
+          "unit": "ms",
+          "count": 100,
+          "sampledCount": 100,
+          "min": 0.0033999999996012775,
+          "max": 0.019500000000334694,
+          "mean": 0.004703999999983353,
+          "p50": 0.004300000000512227,
+          "p95": 0.006900000000314321,
+          "p99": 0.012499999998908606,
+          "note": "Nearest-rank percentiles; deterministic reservoir bounded to 30000 samples."
+        },
+        "executeOnlyDuplicateLookup": {
+          "unit": "ms",
+          "count": 100,
+          "sampledCount": 100,
+          "min": 0.0015999999995983671,
+          "max": 0.014699999999720603,
+          "mean": 0.0018919999999889114,
+          "p50": 0.0017000000007101335,
+          "p95": 0.0020999999997002305,
+          "p99": 0.0031000000017229468,
+          "note": "Nearest-rank percentiles; deterministic reservoir bounded to 30000 samples."
+        }
+      },
+      "queryPlans": [
+        {
+          "operation": "historyLatest",
+          "sql": "SELECT data FROM event_ledger ORDER BY sequence DESC LIMIT ? OFFSET ?",
+          "plan": [
+            {
+              "id": 9,
+              "parent": 0,
+              "notused": 216,
+              "detail": "SCAN event_ledger"
+            }
+          ],
+          "fullScans": [
+            "SCAN event_ledger"
+          ],
+          "indexUsage": [],
+          "tempBTree": [],
+          "jsonExtraction": false
+        },
+        {
+          "operation": "historySource",
+          "sql": "SELECT data FROM event_ledger WHERE source=? ORDER BY sequence DESC LIMIT ? OFFSET ?",
+          "plan": [
+            {
+              "id": 10,
+              "parent": 0,
+              "notused": 62,
+              "detail": "SEARCH event_ledger USING INDEX sqlite_autoindex_event_ledger_1 (source=?)"
+            },
+            {
+              "id": 27,
+              "parent": 0,
+              "notused": 0,
+              "detail": "USE TEMP B-TREE FOR ORDER BY"
+            }
+          ],
+          "fullScans": [],
+          "indexUsage": [
+            "SEARCH event_ledger USING INDEX sqlite_autoindex_event_ledger_1 (source=?)"
+          ],
+          "tempBTree": [
+            "USE TEMP B-TREE FOR ORDER BY"
+          ],
+          "jsonExtraction": false
+        },
+        {
+          "operation": "historyDeepOffset",
+          "sql": "SELECT data FROM event_ledger WHERE source=? ORDER BY sequence DESC LIMIT ? OFFSET ?",
+          "plan": [
+            {
+              "id": 10,
+              "parent": 0,
+              "notused": 62,
+              "detail": "SEARCH event_ledger USING INDEX sqlite_autoindex_event_ledger_1 (source=?)"
+            },
+            {
+              "id": 27,
+              "parent": 0,
+              "notused": 0,
+              "detail": "USE TEMP B-TREE FOR ORDER BY"
+            }
+          ],
+          "fullScans": [],
+          "indexUsage": [
+            "SEARCH event_ledger USING INDEX sqlite_autoindex_event_ledger_1 (source=?)"
+          ],
+          "tempBTree": [
+            "USE TEMP B-TREE FOR ORDER BY"
+          ],
+          "jsonExtraction": false
+        },
+        {
+          "operation": "roundHistory",
+          "sql": "SELECT data FROM rounds WHERE source=? ORDER BY rowid DESC LIMIT ? OFFSET ?",
+          "plan": [
+            {
+              "id": 9,
+              "parent": 0,
+              "notused": 216,
+              "detail": "SCAN rounds"
+            }
+          ],
+          "fullScans": [
+            "SCAN rounds"
+          ],
+          "indexUsage": [],
+          "tempBTree": [],
+          "jsonExtraction": false
+        },
+        {
+          "operation": "auditHistory",
+          "sql": "SELECT sequence,timestamp,action,data FROM audit_log ORDER BY sequence DESC LIMIT ? OFFSET ?",
+          "plan": [
+            {
+              "id": 9,
+              "parent": 0,
+              "notused": 216,
+              "detail": "SCAN audit_log"
+            }
+          ],
+          "fullScans": [
+            "SCAN audit_log"
+          ],
+          "indexUsage": [],
+          "tempBTree": [],
+          "jsonExtraction": false
+        },
+        {
+          "operation": "unmapped",
+          "sql": "SELECT json_extract(e.data,'$.event.giftId') AS giftId,\n      MAX(json_extract(e.data,'$.event.giftName')) AS giftName, SUM(json_extract(e.data,'$.quantityDelta')) AS quantity,\n      MAX(json_extract(e.data,'$.receivedAt')) AS lastReceivedAt FROM event_ledger e\n      WHERE e.source='tikfinity' AND e.status NOT IN ('pending','quarantined')\n      AND json_type(e.data,'$.event.giftId')='text'\n      AND NOT EXISTS (SELECT 1 FROM gift_rules r WHERE r.archived=0\n        AND json_extract(r.data,'$.giftId')=json_extract(e.data,'$.event.giftId'))\n      GROUP BY json_extract(e.data,'$.event.giftId') ORDER BY lastReceivedAt DESC LIMIT ? OFFSET ?",
+          "plan": [
+            {
+              "id": 14,
+              "parent": 0,
+              "notused": 62,
+              "detail": "SEARCH e USING INDEX sqlite_autoindex_event_ledger_1 (source=?)"
+            },
+            {
+              "id": 30,
+              "parent": 0,
+              "notused": 0,
+              "detail": "CORRELATED SCALAR SUBQUERY 1"
+            },
+            {
+              "id": 34,
+              "parent": 30,
+              "notused": 216,
+              "detail": "SCAN r"
+            },
+            {
+              "id": 48,
+              "parent": 0,
+              "notused": 0,
+              "detail": "USE TEMP B-TREE FOR GROUP BY"
+            },
+            {
+              "id": 103,
+              "parent": 0,
+              "notused": 0,
+              "detail": "USE TEMP B-TREE FOR ORDER BY"
+            }
+          ],
+          "fullScans": [
+            "SCAN r"
+          ],
+          "indexUsage": [
+            "SEARCH e USING INDEX sqlite_autoindex_event_ledger_1 (source=?)"
+          ],
+          "tempBTree": [
+            "USE TEMP B-TREE FOR GROUP BY",
+            "USE TEMP B-TREE FOR ORDER BY"
+          ],
+          "jsonExtraction": true
+        },
+        {
+          "operation": "providerStats",
+          "sql": "SELECT CASE WHEN json_extract(data,'$.rule.enabled')=1 THEN json_extract(data,'$.rule.team') ELSE NULL END AS team,\n      SUM(json_extract(data,'$.quantityDelta')) AS gifts,\n      SUM(CASE WHEN json_type(data,'$.event.coinValue') IS NULL THEN json_extract(data,'$.quantityDelta') ELSE 0 END) AS missing,\n      SUM(COALESCE(json_extract(data,'$.event.coinValue'),0)*json_extract(data,'$.quantityDelta')) AS coins\n      FROM event_ledger WHERE source='tikfinity' AND status NOT IN ('pending','quarantined')\n      AND json_extract(data,'$.event.providerSessionId')=? GROUP BY team",
+          "plan": [
+            {
+              "id": 7,
+              "parent": 0,
+              "notused": 62,
+              "detail": "SEARCH event_ledger USING INDEX sqlite_autoindex_event_ledger_1 (source=?)"
+            },
+            {
+              "id": 22,
+              "parent": 0,
+              "notused": 0,
+              "detail": "USE TEMP B-TREE FOR GROUP BY"
+            }
+          ],
+          "fullScans": [],
+          "indexUsage": [
+            "SEARCH event_ledger USING INDEX sqlite_autoindex_event_ledger_1 (source=?)"
+          ],
+          "tempBTree": [
+            "USE TEMP B-TREE FOR GROUP BY"
+          ],
+          "jsonExtraction": true
+        },
+        {
+          "operation": "providerStats",
+          "sql": "SELECT 1 FROM audit_log WHERE action='provider.rejected'\n      AND json_extract(data,'$.providerSessionId')=? LIMIT 1",
+          "plan": [
+            {
+              "id": 3,
+              "parent": 0,
+              "notused": 216,
+              "detail": "SCAN audit_log"
+            }
+          ],
+          "fullScans": [
+            "SCAN audit_log"
+          ],
+          "indexUsage": [],
+          "tempBTree": [],
+          "jsonExtraction": true
+        },
+        {
+          "operation": "providerStats",
+          "sql": "SELECT data FROM settings WHERE id=1",
+          "plan": [
+            {
+              "id": 2,
+              "parent": 0,
+              "notused": 33,
+              "detail": "SEARCH settings USING INTEGER PRIMARY KEY (rowid=?)"
+            }
+          ],
+          "fullScans": [],
+          "indexUsage": [],
+          "tempBTree": [],
+          "jsonExtraction": false
+        },
+        {
+          "operation": "rules",
+          "sql": "SELECT data FROM gift_rules WHERE archived=0 ORDER BY json_extract(data,'$.order'),id",
+          "plan": [
+            {
+              "id": 3,
+              "parent": 0,
+              "notused": 216,
+              "detail": "SCAN gift_rules"
+            },
+            {
+              "id": 14,
+              "parent": 0,
+              "notused": 0,
+              "detail": "USE TEMP B-TREE FOR ORDER BY"
+            }
+          ],
+          "fullScans": [
+            "SCAN gift_rules"
+          ],
+          "indexUsage": [],
+          "tempBTree": [
+            "USE TEMP B-TREE FOR ORDER BY"
+          ],
+          "jsonExtraction": true
+        },
+        {
+          "operation": "settings",
+          "sql": "SELECT data FROM settings WHERE id=1",
+          "plan": [
+            {
+              "id": 2,
+              "parent": 0,
+              "notused": 33,
+              "detail": "SEARCH settings USING INTEGER PRIMARY KEY (rowid=?)"
+            }
+          ],
+          "fullScans": [],
+          "indexUsage": [],
+          "tempBTree": [],
+          "jsonExtraction": false
+        },
+        {
+          "operation": "duplicateLookup",
+          "sql": "SELECT data FROM event_ledger WHERE source=? AND event_id=?",
+          "plan": [
+            {
+              "id": 3,
+              "parent": 0,
+              "notused": 39,
+              "detail": "SEARCH event_ledger USING INDEX sqlite_autoindex_event_ledger_1 (source=? AND event_id=?)"
+            }
+          ],
+          "fullScans": [],
+          "indexUsage": [
+            "SEARCH event_ledger USING INDEX sqlite_autoindex_event_ledger_1 (source=? AND event_id=?)"
+          ],
+          "tempBTree": [],
+          "jsonExtraction": false
+        },
+        {
+          "operation": "streakLookup",
+          "sql": "SELECT * FROM streak_state WHERE source=? AND user_id=? AND streak_key=?",
+          "plan": [
+            {
+              "id": 3,
+              "parent": 0,
+              "notused": 39,
+              "detail": "SEARCH streak_state USING INDEX sqlite_autoindex_streak_state_1 (source=? AND user_id=? AND streak_key=?)"
+            }
+          ],
+          "fullScans": [],
+          "indexUsage": [
+            "SEARCH streak_state USING INDEX sqlite_autoindex_streak_state_1 (source=? AND user_id=? AND streak_key=?)"
+          ],
+          "tempBTree": [],
+          "jsonExtraction": false
+        }
+      ],
+      "ingest": {
+        "count": 32,
+        "elapsedMs": 16.119199999999182,
+        "timings": {
+          "statementPrepare": {
+            "unit": "ms",
+            "count": 403,
+            "sampledCount": 403,
+            "min": 0.004300000000512227,
+            "max": 0.05700000000069849,
+            "mean": 0.012737468982581157,
+            "p50": 0.009700000000520959,
+            "p95": 0.039399999999659485,
+            "p99": 0.05040000000008149,
+            "note": "Nearest-rank percentiles; deterministic reservoir bounded to 30000 samples."
+          },
+          "statsRead": {
+            "unit": "ms",
+            "count": 25,
+            "sampledCount": 25,
+            "min": 0.003800000000410364,
+            "max": 0.012800000000424916,
+            "mean": 0.005207999999984167,
+            "p50": 0.004800000000614091,
+            "p95": 0.008900000000721775,
+            "p99": 0.012800000000424916,
+            "note": "Low sample count; tail percentiles are descriptive only."
+          },
+          "metadataQuery": {
+            "unit": "ms",
+            "count": 81,
+            "sampledCount": 81,
+            "min": 0.002300000000104774,
+            "max": 0.016100000000733417,
+            "mean": 0.003471604938264742,
+            "p50": 0.002800000000206637,
+            "p95": 0.004800000000614091,
+            "p99": 0.016100000000733417,
+            "note": "Low sample count; tail percentiles are descriptive only."
+          },
+          "settingsQuery": {
+            "unit": "ms",
+            "count": 32,
+            "sampledCount": 32,
+            "min": 0.0020000000004074536,
+            "max": 0.0072999999993044185,
+            "mean": 0.003153124999926149,
+            "p50": 0.002599999999802094,
+            "p95": 0.006900000000314321,
+            "p99": 0.0072999999993044185,
+            "note": "Low sample count; tail percentiles are descriptive only."
+          },
+          "begin": {
+            "unit": "ms",
+            "count": 33,
+            "sampledCount": 33,
+            "min": 0.0017000000007101335,
+            "max": 0.006999999999607098,
+            "mean": 0.0033636363638255384,
+            "p50": 0.0030999999999039574,
+            "p95": 0.0059000000001105946,
+            "p99": 0.006999999999607098,
+            "note": "Low sample count; tail percentiles are descriptive only."
+          },
+          "dedupLookup": {
+            "unit": "ms",
+            "count": 32,
+            "sampledCount": 32,
+            "min": 0.002599999999802094,
+            "max": 0.010000000000218279,
+            "mean": 0.0033593750001159606,
+            "p50": 0.0029000000013184035,
+            "p95": 0.005100000000311411,
+            "p99": 0.010000000000218279,
+            "note": "Low sample count; tail percentiles are descriptive only."
+          },
+          "roundRead": {
+            "unit": "ms",
+            "count": 56,
+            "sampledCount": 56,
+            "min": 0.0034999999988940544,
+            "max": 0.010800000000017462,
+            "mean": 0.004651785714291431,
+            "p50": 0.004399999999805004,
+            "p95": 0.0072000000000116415,
+            "p99": 0.010800000000017462,
+            "note": "Low sample count; tail percentiles are descriptive only."
+          },
+          "giftRuleQuery": {
+            "unit": "ms",
+            "count": 32,
+            "sampledCount": 32,
+            "min": 0.022100000000136788,
+            "max": 0.03889999999955762,
+            "mean": 0.026868750000176078,
+            "p50": 0.024999999999636202,
+            "p95": 0.034900000000561704,
+            "p99": 0.03889999999955762,
+            "note": "Low sample count; tail percentiles are descriptive only."
+          },
+          "streakLookup": {
+            "unit": "ms",
+            "count": 32,
+            "sampledCount": 32,
+            "min": 0.0031999999991967343,
+            "max": 0.016700000000128057,
+            "mean": 0.007765624999933607,
+            "p50": 0.007599999999001739,
+            "p95": 0.01599999999962165,
+            "p99": 0.016700000000128057,
+            "note": "Low sample count; tail percentiles are descriptive only."
+          },
+          "streakUpdate": {
+            "unit": "ms",
+            "count": 32,
+            "sampledCount": 32,
+            "min": 0.007700000000113505,
+            "max": 0.03269999999974971,
+            "mean": 0.010628124999982447,
+            "p50": 0.009000000000014552,
+            "p95": 0.016499999999723514,
+            "p99": 0.03269999999974971,
+            "note": "Low sample count; tail percentiles are descriptive only."
+          },
+          "roundUpdate": {
+            "unit": "ms",
+            "count": 24,
+            "sampledCount": 24,
+            "min": 0.022599999998419662,
+            "max": 0.06350000000020373,
+            "mean": 0.03366666666678005,
+            "p50": 0.02900000000045111,
+            "p95": 0.05950000000120781,
+            "p99": 0.06350000000020373,
+            "note": "Low sample count; tail percentiles are descriptive only."
+          },
+          "statsUpdate": {
+            "unit": "ms",
+            "count": 24,
+            "sampledCount": 24,
+            "min": 0.006100000000515138,
+            "max": 0.009299999999711872,
+            "mean": 0.007258333333311384,
+            "p50": 0.007100000000718865,
+            "p95": 0.009299999999711872,
+            "p99": 0.009299999999711872,
+            "note": "Low sample count; tail percentiles are descriptive only."
+          },
+          "ledgerInsert": {
+            "unit": "ms",
+            "count": 32,
+            "sampledCount": 32,
+            "min": 0.01209999999991851,
+            "max": 0.035200000000259024,
+            "mean": 0.016724999999894408,
+            "p50": 0.014599999998608837,
+            "p95": 0.03449999999975262,
+            "p99": 0.035200000000259024,
+            "note": "Low sample count; tail percentiles are descriptive only."
+          },
+          "commit": {
+            "unit": "ms",
+            "count": 33,
+            "sampledCount": 33,
+            "min": 0.00210000000151922,
+            "max": 0.014300000000730506,
+            "mean": 0.0038484848486625583,
+            "p50": 0.0033000000003085006,
+            "p95": 0.005600000000413274,
+            "p99": 0.014300000000730506,
+            "note": "Low sample count; tail percentiles are descriptive only."
+          },
+          "transactionIncludingCommit": {
+            "unit": "ms",
+            "count": 33,
+            "sampledCount": 33,
+            "min": 0.04169999999976426,
+            "max": 1.1003000000000611,
+            "mean": 0.3919636363637189,
+            "p50": 0.3780000000006112,
+            "p95": 0.6672000000016851,
+            "p99": 1.1003000000000611,
+            "note": "Low sample count; tail percentiles are descriptive only."
+          },
+          "engineIngest": {
+            "unit": "ms",
+            "count": 32,
+            "sampledCount": 32,
+            "min": 0.2352999999984604,
+            "max": 1.1712999999999738,
+            "mean": 0.4572312499999498,
+            "p50": 0.43359999999847787,
+            "p95": 0.7762999999995372,
+            "p99": 1.1712999999999738,
+            "note": "Low sample count; tail percentiles are descriptive only."
+          },
+          "auditWrite": {
+            "unit": "ms",
+            "count": 1,
+            "sampledCount": 1,
+            "min": 0.006499999999505235,
+            "max": 0.006499999999505235,
+            "mean": 0.006499999999505235,
+            "p50": 0.006499999999505235,
+            "p95": 0.006499999999505235,
+            "p99": 0.006499999999505235,
+            "note": "Low sample count; tail percentiles are descriptive only."
+          },
+          "auditedTransaction": {
+            "unit": "ms",
+            "count": 1,
+            "sampledCount": 1,
+            "min": 0.044200000000273576,
+            "max": 0.044200000000273576,
+            "mean": 0.044200000000273576,
+            "p50": 0.044200000000273576,
+            "p95": 0.044200000000273576,
+            "p99": 0.044200000000273576,
+            "note": "Low sample count; tail percentiles are descriptive only."
+          }
+        },
+        "cpu": {
+          "userMs": 15,
+          "systemMs": 0
+        },
+        "memory": {
+          "scope": "benchmark Node process, bytes",
+          "start": {
+            "rss": 89681920,
+            "heapTotal": 20987904,
+            "heapUsed": 17454624,
+            "external": 9161084,
+            "arrayBuffers": 27107
+          },
+          "end": {
+            "rss": 90505216,
+            "heapTotal": 21512192,
+            "heapUsed": 16580264,
+            "external": 9161084,
+            "arrayBuffers": 27107
+          }
+        }
+      },
+      "correctness": {
+        "pass": true,
+        "integrity": "ok",
+        "expectedQuantity": 40,
+        "actualQuantity": 40,
+        "expectedBricks": {
+          "messi": 1040,
+          "ronaldo": 1000
+        },
+        "actualBricks": {
+          "messi": 1040,
+          "ronaldo": 1000
+        },
+        "expectedLedger": 10032,
+        "actualLedger": 10032,
+        "expectedRevisionDelta": 32,
+        "actualRevisionDelta": 32
+      }
+    },
+    {
+      "size": 100000,
+      "mode": "memory-control",
+      "seed": {
+        "elapsedMs": 856.0815000000002,
+        "cpu": {
+          "user": 797000,
+          "system": 78000
+        },
+        "rows": 100000,
+        "method": "Prepared direct inserts in 10000-row transactions; production schema/JSON EventResult shape. No engine replay; seed excluded from every latency statistic.",
+        "distribution": "50% source mock/50% tikfinity; 80% applied/10% ignored/10% unmapped overall; 100 synthetic users; streak row per 5 messages; audit row per 20 messages; 10 real default rule shapes; synthetic session metadata.",
+        "limitations": "One current synthetic round; historical scores are not replayed. Source and status correlated intentionally. Fixed gift/rule catalog; not representative of every live-room distribution. Seed-only ledger/streak/audit/statistics writes do not model per-event COMMIT cost."
+      },
+      "pragmas": {
+        "journalMode": {
+          "journal_mode": "memory"
+        },
+        "synchronous": {
+          "synchronous": 2
+        },
+        "pageSize": {
+          "page_size": 4096
+        },
+        "pageCount": {
+          "page_count": 19672
+        },
+        "walAutocheckpoint": {
+          "wal_autocheckpoint": 1000
+        },
+        "schemaVersion": {
+          "user_version": 2
+        }
+      },
+      "databaseBytes": null,
+      "walBytes": null,
+      "memoryDatabaseLogicalBytes": 80576512,
+      "queries": {
+        "historyLatest": {
+          "unit": "ms",
+          "count": 5,
+          "sampledCount": 5,
+          "min": 0.18249999999898137,
+          "max": 0.18990000000121654,
+          "mean": 0.18539999999993598,
+          "p50": 0.18440000000191503,
+          "p95": 0.18990000000121654,
+          "p99": 0.18990000000121654,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "historySource": {
+          "unit": "ms",
+          "count": 5,
+          "sampledCount": 5,
+          "min": 79.7451000000001,
+          "max": 97.82649999999921,
+          "mean": 85.01475999999965,
+          "p50": 81.41419999999925,
+          "p95": 97.82649999999921,
+          "p99": 97.82649999999921,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "historyDeepOffset": {
+          "unit": "ms",
+          "count": 5,
+          "sampledCount": 5,
+          "min": 280.96180000000095,
+          "max": 333.9994999999981,
+          "mean": 307.1593599999993,
+          "p50": 304.41029999999955,
+          "p95": 333.9994999999981,
+          "p99": 333.9994999999981,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "roundHistory": {
+          "unit": "ms",
+          "count": 5,
+          "sampledCount": 5,
+          "min": 0.12329999999928987,
+          "max": 0.32630000000062864,
+          "mean": 0.19547999999995228,
+          "p50": 0.17950000000200816,
+          "p95": 0.32630000000062864,
+          "p99": 0.32630000000062864,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "auditHistory": {
+          "unit": "ms",
+          "count": 5,
+          "sampledCount": 5,
+          "min": 0.13910000000032596,
+          "max": 0.31490000000121654,
+          "mean": 0.1886400000010326,
+          "p50": 0.16510000000198488,
+          "p95": 0.31490000000121654,
+          "p99": 0.31490000000121654,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "unmapped": {
+          "unit": "ms",
+          "count": 5,
+          "sampledCount": 5,
+          "min": 279.8721000000005,
+          "max": 326.4326000000001,
+          "mean": 296.2163800000002,
+          "p50": 291.41779999999926,
+          "p95": 326.4326000000001,
+          "p99": 326.4326000000001,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "providerStats": {
+          "unit": "ms",
+          "count": 5,
+          "sampledCount": 5,
+          "min": 241.47489999999743,
+          "max": 287.84790000000066,
+          "mean": 254.60383999999976,
+          "p50": 243.22879999999714,
+          "p95": 287.84790000000066,
+          "p99": 287.84790000000066,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "rules": {
+          "unit": "ms",
+          "count": 5,
+          "sampledCount": 5,
+          "min": 0.11270000000149594,
+          "max": 0.1555000000007567,
+          "mean": 0.1269800000001851,
+          "p50": 0.1242999999994936,
+          "p95": 0.1555000000007567,
+          "p99": 0.1555000000007567,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "settings": {
+          "unit": "ms",
+          "count": 5,
+          "sampledCount": 5,
+          "min": 0.023300000000745058,
+          "max": 0.359599999999773,
+          "mean": 0.0930000000000291,
+          "p50": 0.025799999999435386,
+          "p95": 0.359599999999773,
+          "p99": 0.359599999999773,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "duplicateLookup": {
+          "unit": "ms",
+          "count": 5,
+          "sampledCount": 5,
+          "min": 0.025799999999435386,
+          "max": 0.0478000000002794,
+          "mean": 0.03283999999985099,
+          "p50": 0.027299999997921987,
+          "p95": 0.0478000000002794,
+          "p99": 0.0478000000002794,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "streakLookup": {
+          "unit": "ms",
+          "count": 5,
+          "sampledCount": 5,
+          "min": 0.023499999999330612,
+          "max": 0.03779999999824213,
+          "mean": 0.030860000000393482,
+          "p50": 0.03190000000176951,
+          "p95": 0.03779999999824213,
+          "p99": 0.03779999999824213,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "prepareOnlyDuplicateLookup": {
+          "unit": "ms",
+          "count": 100,
+          "sampledCount": 100,
+          "min": 0.003099999998084968,
+          "max": 0.04809999999997672,
+          "mean": 0.005782999999973981,
+          "p50": 0.004899999999906868,
+          "p95": 0.008699999998498242,
+          "p99": 0.020699999997304985,
+          "note": "Nearest-rank percentiles; deterministic reservoir bounded to 30000 samples."
+        },
+        "executeOnlyDuplicateLookup": {
+          "unit": "ms",
+          "count": 100,
+          "sampledCount": 100,
+          "min": 0.0015999999995983671,
+          "max": 0.017299999999522697,
+          "mean": 0.002232999999760068,
+          "p50": 0.001799999998183921,
+          "p95": 0.002899999999499414,
+          "p99": 0.01599999999962165,
+          "note": "Nearest-rank percentiles; deterministic reservoir bounded to 30000 samples."
+        }
+      },
+      "queryPlans": [
+        {
+          "operation": "historyLatest",
+          "sql": "SELECT data FROM event_ledger ORDER BY sequence DESC LIMIT ? OFFSET ?",
+          "plan": [
+            {
+              "id": 9,
+              "parent": 0,
+              "notused": 216,
+              "detail": "SCAN event_ledger"
+            }
+          ],
+          "fullScans": [
+            "SCAN event_ledger"
+          ],
+          "indexUsage": [],
+          "tempBTree": [],
+          "jsonExtraction": false
+        },
+        {
+          "operation": "historySource",
+          "sql": "SELECT data FROM event_ledger WHERE source=? ORDER BY sequence DESC LIMIT ? OFFSET ?",
+          "plan": [
+            {
+              "id": 10,
+              "parent": 0,
+              "notused": 62,
+              "detail": "SEARCH event_ledger USING INDEX sqlite_autoindex_event_ledger_1 (source=?)"
+            },
+            {
+              "id": 27,
+              "parent": 0,
+              "notused": 0,
+              "detail": "USE TEMP B-TREE FOR ORDER BY"
+            }
+          ],
+          "fullScans": [],
+          "indexUsage": [
+            "SEARCH event_ledger USING INDEX sqlite_autoindex_event_ledger_1 (source=?)"
+          ],
+          "tempBTree": [
+            "USE TEMP B-TREE FOR ORDER BY"
+          ],
+          "jsonExtraction": false
+        },
+        {
+          "operation": "historyDeepOffset",
+          "sql": "SELECT data FROM event_ledger WHERE source=? ORDER BY sequence DESC LIMIT ? OFFSET ?",
+          "plan": [
+            {
+              "id": 10,
+              "parent": 0,
+              "notused": 62,
+              "detail": "SEARCH event_ledger USING INDEX sqlite_autoindex_event_ledger_1 (source=?)"
+            },
+            {
+              "id": 27,
+              "parent": 0,
+              "notused": 0,
+              "detail": "USE TEMP B-TREE FOR ORDER BY"
+            }
+          ],
+          "fullScans": [],
+          "indexUsage": [
+            "SEARCH event_ledger USING INDEX sqlite_autoindex_event_ledger_1 (source=?)"
+          ],
+          "tempBTree": [
+            "USE TEMP B-TREE FOR ORDER BY"
+          ],
+          "jsonExtraction": false
+        },
+        {
+          "operation": "roundHistory",
+          "sql": "SELECT data FROM rounds WHERE source=? ORDER BY rowid DESC LIMIT ? OFFSET ?",
+          "plan": [
+            {
+              "id": 9,
+              "parent": 0,
+              "notused": 216,
+              "detail": "SCAN rounds"
+            }
+          ],
+          "fullScans": [
+            "SCAN rounds"
+          ],
+          "indexUsage": [],
+          "tempBTree": [],
+          "jsonExtraction": false
+        },
+        {
+          "operation": "auditHistory",
+          "sql": "SELECT sequence,timestamp,action,data FROM audit_log ORDER BY sequence DESC LIMIT ? OFFSET ?",
+          "plan": [
+            {
+              "id": 9,
+              "parent": 0,
+              "notused": 216,
+              "detail": "SCAN audit_log"
+            }
+          ],
+          "fullScans": [
+            "SCAN audit_log"
+          ],
+          "indexUsage": [],
+          "tempBTree": [],
+          "jsonExtraction": false
+        },
+        {
+          "operation": "unmapped",
+          "sql": "SELECT json_extract(e.data,'$.event.giftId') AS giftId,\n      MAX(json_extract(e.data,'$.event.giftName')) AS giftName, SUM(json_extract(e.data,'$.quantityDelta')) AS quantity,\n      MAX(json_extract(e.data,'$.receivedAt')) AS lastReceivedAt FROM event_ledger e\n      WHERE e.source='tikfinity' AND e.status NOT IN ('pending','quarantined')\n      AND json_type(e.data,'$.event.giftId')='text'\n      AND NOT EXISTS (SELECT 1 FROM gift_rules r WHERE r.archived=0\n        AND json_extract(r.data,'$.giftId')=json_extract(e.data,'$.event.giftId'))\n      GROUP BY json_extract(e.data,'$.event.giftId') ORDER BY lastReceivedAt DESC LIMIT ? OFFSET ?",
+          "plan": [
+            {
+              "id": 14,
+              "parent": 0,
+              "notused": 62,
+              "detail": "SEARCH e USING INDEX sqlite_autoindex_event_ledger_1 (source=?)"
+            },
+            {
+              "id": 30,
+              "parent": 0,
+              "notused": 0,
+              "detail": "CORRELATED SCALAR SUBQUERY 1"
+            },
+            {
+              "id": 34,
+              "parent": 30,
+              "notused": 216,
+              "detail": "SCAN r"
+            },
+            {
+              "id": 48,
+              "parent": 0,
+              "notused": 0,
+              "detail": "USE TEMP B-TREE FOR GROUP BY"
+            },
+            {
+              "id": 103,
+              "parent": 0,
+              "notused": 0,
+              "detail": "USE TEMP B-TREE FOR ORDER BY"
+            }
+          ],
+          "fullScans": [
+            "SCAN r"
+          ],
+          "indexUsage": [
+            "SEARCH e USING INDEX sqlite_autoindex_event_ledger_1 (source=?)"
+          ],
+          "tempBTree": [
+            "USE TEMP B-TREE FOR GROUP BY",
+            "USE TEMP B-TREE FOR ORDER BY"
+          ],
+          "jsonExtraction": true
+        },
+        {
+          "operation": "providerStats",
+          "sql": "SELECT CASE WHEN json_extract(data,'$.rule.enabled')=1 THEN json_extract(data,'$.rule.team') ELSE NULL END AS team,\n      SUM(json_extract(data,'$.quantityDelta')) AS gifts,\n      SUM(CASE WHEN json_type(data,'$.event.coinValue') IS NULL THEN json_extract(data,'$.quantityDelta') ELSE 0 END) AS missing,\n      SUM(COALESCE(json_extract(data,'$.event.coinValue'),0)*json_extract(data,'$.quantityDelta')) AS coins\n      FROM event_ledger WHERE source='tikfinity' AND status NOT IN ('pending','quarantined')\n      AND json_extract(data,'$.event.providerSessionId')=? GROUP BY team",
+          "plan": [
+            {
+              "id": 7,
+              "parent": 0,
+              "notused": 62,
+              "detail": "SEARCH event_ledger USING INDEX sqlite_autoindex_event_ledger_1 (source=?)"
+            },
+            {
+              "id": 22,
+              "parent": 0,
+              "notused": 0,
+              "detail": "USE TEMP B-TREE FOR GROUP BY"
+            }
+          ],
+          "fullScans": [],
+          "indexUsage": [
+            "SEARCH event_ledger USING INDEX sqlite_autoindex_event_ledger_1 (source=?)"
+          ],
+          "tempBTree": [
+            "USE TEMP B-TREE FOR GROUP BY"
+          ],
+          "jsonExtraction": true
+        },
+        {
+          "operation": "providerStats",
+          "sql": "SELECT 1 FROM audit_log WHERE action='provider.rejected'\n      AND json_extract(data,'$.providerSessionId')=? LIMIT 1",
+          "plan": [
+            {
+              "id": 3,
+              "parent": 0,
+              "notused": 216,
+              "detail": "SCAN audit_log"
+            }
+          ],
+          "fullScans": [
+            "SCAN audit_log"
+          ],
+          "indexUsage": [],
+          "tempBTree": [],
+          "jsonExtraction": true
+        },
+        {
+          "operation": "providerStats",
+          "sql": "SELECT data FROM settings WHERE id=1",
+          "plan": [
+            {
+              "id": 2,
+              "parent": 0,
+              "notused": 33,
+              "detail": "SEARCH settings USING INTEGER PRIMARY KEY (rowid=?)"
+            }
+          ],
+          "fullScans": [],
+          "indexUsage": [],
+          "tempBTree": [],
+          "jsonExtraction": false
+        },
+        {
+          "operation": "rules",
+          "sql": "SELECT data FROM gift_rules WHERE archived=0 ORDER BY json_extract(data,'$.order'),id",
+          "plan": [
+            {
+              "id": 3,
+              "parent": 0,
+              "notused": 216,
+              "detail": "SCAN gift_rules"
+            },
+            {
+              "id": 14,
+              "parent": 0,
+              "notused": 0,
+              "detail": "USE TEMP B-TREE FOR ORDER BY"
+            }
+          ],
+          "fullScans": [
+            "SCAN gift_rules"
+          ],
+          "indexUsage": [],
+          "tempBTree": [
+            "USE TEMP B-TREE FOR ORDER BY"
+          ],
+          "jsonExtraction": true
+        },
+        {
+          "operation": "settings",
+          "sql": "SELECT data FROM settings WHERE id=1",
+          "plan": [
+            {
+              "id": 2,
+              "parent": 0,
+              "notused": 33,
+              "detail": "SEARCH settings USING INTEGER PRIMARY KEY (rowid=?)"
+            }
+          ],
+          "fullScans": [],
+          "indexUsage": [],
+          "tempBTree": [],
+          "jsonExtraction": false
+        },
+        {
+          "operation": "duplicateLookup",
+          "sql": "SELECT data FROM event_ledger WHERE source=? AND event_id=?",
+          "plan": [
+            {
+              "id": 3,
+              "parent": 0,
+              "notused": 39,
+              "detail": "SEARCH event_ledger USING INDEX sqlite_autoindex_event_ledger_1 (source=? AND event_id=?)"
+            }
+          ],
+          "fullScans": [],
+          "indexUsage": [
+            "SEARCH event_ledger USING INDEX sqlite_autoindex_event_ledger_1 (source=? AND event_id=?)"
+          ],
+          "tempBTree": [],
+          "jsonExtraction": false
+        },
+        {
+          "operation": "streakLookup",
+          "sql": "SELECT * FROM streak_state WHERE source=? AND user_id=? AND streak_key=?",
+          "plan": [
+            {
+              "id": 3,
+              "parent": 0,
+              "notused": 39,
+              "detail": "SEARCH streak_state USING INDEX sqlite_autoindex_streak_state_1 (source=? AND user_id=? AND streak_key=?)"
+            }
+          ],
+          "fullScans": [],
+          "indexUsage": [
+            "SEARCH streak_state USING INDEX sqlite_autoindex_streak_state_1 (source=? AND user_id=? AND streak_key=?)"
+          ],
+          "tempBTree": [],
+          "jsonExtraction": false
+        }
+      ],
+      "ingest": {
+        "count": 32,
+        "elapsedMs": 16.219900000000052,
+        "timings": {
+          "statementPrepare": {
+            "unit": "ms",
+            "count": 403,
+            "sampledCount": 403,
+            "min": 0.004499999999097781,
+            "max": 0.15639999999984866,
+            "mean": 0.012895781637798656,
+            "p50": 0.009799999999813735,
+            "p95": 0.03900000000066939,
+            "p99": 0.04869999999937136,
+            "note": "Nearest-rank percentiles; deterministic reservoir bounded to 30000 samples."
+          },
+          "statsRead": {
+            "unit": "ms",
+            "count": 25,
+            "sampledCount": 25,
+            "min": 0.0038000000022293534,
+            "max": 0.007499999999708962,
+            "mean": 0.0047880000002624,
+            "p50": 0.004700000001321314,
+            "p95": 0.006600000000617001,
+            "p99": 0.007499999999708962,
+            "note": "Low sample count; tail percentiles are descriptive only."
+          },
+          "metadataQuery": {
+            "unit": "ms",
+            "count": 81,
+            "sampledCount": 81,
+            "min": 0.0021999999989930075,
+            "max": 0.006000000001222361,
+            "mean": 0.003020987654357062,
+            "p50": 0.0028000000020256266,
+            "p95": 0.004299999996874249,
+            "p99": 0.006000000001222361,
+            "note": "Low sample count; tail percentiles are descriptive only."
+          },
+          "settingsQuery": {
+            "unit": "ms",
+            "count": 32,
+            "sampledCount": 32,
+            "min": 0.0021999999989930075,
+            "max": 0.008700000002136221,
+            "mean": 0.003150000000232467,
+            "p50": 0.002599999999802094,
+            "p95": 0.004600000000209548,
+            "p99": 0.008700000002136221,
+            "note": "Low sample count; tail percentiles are descriptive only."
+          },
+          "begin": {
+            "unit": "ms",
+            "count": 33,
+            "sampledCount": 33,
+            "min": 0.0015999999995983671,
+            "max": 0.006900000000314321,
+            "mean": 0.0035545454548176194,
+            "p50": 0.003400000001420267,
+            "p95": 0.0067000000017287675,
+            "p99": 0.006900000000314321,
+            "note": "Low sample count; tail percentiles are descriptive only."
+          },
+          "dedupLookup": {
+            "unit": "ms",
+            "count": 32,
+            "sampledCount": 32,
+            "min": 0.002799999998387648,
+            "max": 0.0054000000018277206,
+            "mean": 0.0033187500000622094,
+            "p50": 0.0031999999991967343,
+            "p95": 0.0039000000033411197,
+            "p99": 0.0054000000018277206,
+            "note": "Low sample count; tail percentiles are descriptive only."
+          },
+          "roundRead": {
+            "unit": "ms",
+            "count": 56,
+            "sampledCount": 56,
+            "min": 0.0036999999974796083,
+            "max": 0.012600000001839362,
+            "mean": 0.0048607142855741714,
+            "p50": 0.004400000001623994,
+            "p95": 0.007000000001426088,
+            "p99": 0.012600000001839362,
+            "note": "Low sample count; tail percentiles are descriptive only."
+          },
+          "giftRuleQuery": {
+            "unit": "ms",
+            "count": 32,
+            "sampledCount": 32,
+            "min": 0.02179999999862048,
+            "max": 0.03169999999954598,
+            "mean": 0.024728124999910506,
+            "p50": 0.0239000000001397,
+            "p95": 0.03080000000045402,
+            "p99": 0.03169999999954598,
+            "note": "Low sample count; tail percentiles are descriptive only."
+          },
+          "streakLookup": {
+            "unit": "ms",
+            "count": 32,
+            "sampledCount": 32,
+            "min": 0.0033000000003085006,
+            "max": 0.014300000002549496,
+            "mean": 0.008340625000755608,
+            "p50": 0.008300000001327135,
+            "p95": 0.012000000002444722,
+            "p99": 0.014300000002549496,
+            "note": "Low sample count; tail percentiles are descriptive only."
+          },
+          "streakUpdate": {
+            "unit": "ms",
+            "count": 32,
+            "sampledCount": 32,
+            "min": 0.008200000000215368,
+            "max": 0.01690000000235159,
+            "mean": 0.010078125000291038,
+            "p50": 0.009900000000925502,
+            "p95": 0.013500000000931323,
+            "p99": 0.01690000000235159,
+            "note": "Low sample count; tail percentiles are descriptive only."
+          },
+          "roundUpdate": {
+            "unit": "ms",
+            "count": 24,
+            "sampledCount": 24,
+            "min": 0.024399999998422572,
+            "max": 0.055700000000797445,
+            "mean": 0.029408333333625098,
+            "p50": 0.02750000000014552,
+            "p95": 0.035199999998440035,
+            "p99": 0.055700000000797445,
+            "note": "Low sample count; tail percentiles are descriptive only."
+          },
+          "statsUpdate": {
+            "unit": "ms",
+            "count": 24,
+            "sampledCount": 24,
+            "min": 0.006199999999807915,
+            "max": 0.011399999999412103,
+            "mean": 0.0074124999999488255,
+            "p50": 0.006999999997788109,
+            "p95": 0.009300000001530861,
+            "p99": 0.011399999999412103,
+            "note": "Low sample count; tail percentiles are descriptive only."
+          },
+          "ledgerInsert": {
+            "unit": "ms",
+            "count": 32,
+            "sampledCount": 32,
+            "min": 0.01239999999961583,
+            "max": 0.03080000000045402,
+            "mean": 0.01836875000060445,
+            "p50": 0.017299999999522697,
+            "p95": 0.03020000000105938,
+            "p99": 0.03080000000045402,
+            "note": "Low sample count; tail percentiles are descriptive only."
+          },
+          "commit": {
+            "unit": "ms",
+            "count": 33,
+            "sampledCount": 33,
+            "min": 0.0020000000004074536,
+            "max": 0.29099999999743886,
+            "mean": 0.01247575757544396,
+            "p50": 0.0033000000003085006,
+            "p95": 0.016400000000430737,
+            "p99": 0.29099999999743886,
+            "note": "Low sample count; tail percentiles are descriptive only."
+          },
+          "transactionIncludingCommit": {
+            "unit": "ms",
+            "count": 33,
+            "sampledCount": 33,
+            "min": 0.034299999999348074,
+            "max": 0.7926000000006752,
+            "mean": 0.3944818181815649,
+            "p50": 0.3835999999973865,
+            "p95": 0.6862999999975727,
+            "p99": 0.7926000000006752,
+            "note": "Low sample count; tail percentiles are descriptive only."
+          },
+          "engineIngest": {
+            "unit": "ms",
+            "count": 32,
+            "sampledCount": 32,
+            "min": 0.24580000000059954,
+            "max": 0.8701000000000931,
+            "mean": 0.46223124999994525,
+            "p50": 0.4459999999999127,
+            "p95": 0.7769999999982247,
+            "p99": 0.8701000000000931,
+            "note": "Low sample count; tail percentiles are descriptive only."
+          },
+          "auditWrite": {
+            "unit": "ms",
+            "count": 1,
+            "sampledCount": 1,
+            "min": 0.0059000000001105946,
+            "max": 0.0059000000001105946,
+            "mean": 0.0059000000001105946,
+            "p50": 0.0059000000001105946,
+            "p95": 0.0059000000001105946,
+            "p99": 0.0059000000001105946,
+            "note": "Low sample count; tail percentiles are descriptive only."
+          },
+          "auditedTransaction": {
+            "unit": "ms",
+            "count": 1,
+            "sampledCount": 1,
+            "min": 0.03689999999915017,
+            "max": 0.03689999999915017,
+            "mean": 0.03689999999915017,
+            "p50": 0.03689999999915017,
+            "p95": 0.03689999999915017,
+            "p99": 0.03689999999915017,
+            "note": "Low sample count; tail percentiles are descriptive only."
+          }
+        },
+        "cpu": {
+          "userMs": 15,
+          "systemMs": 0
+        },
+        "memory": {
+          "scope": "benchmark Node process, bytes",
+          "start": {
+            "rss": 182849536,
+            "heapTotal": 21774336,
+            "heapUsed": 19252880,
+            "external": 9161084,
+            "arrayBuffers": 27107
+          },
+          "end": {
+            "rss": 182915072,
+            "heapTotal": 21774336,
+            "heapUsed": 19380840,
+            "external": 9161084,
+            "arrayBuffers": 27107
+          }
+        }
+      },
+      "correctness": {
+        "pass": true,
+        "integrity": "ok",
+        "expectedQuantity": 40,
+        "actualQuantity": 40,
+        "expectedBricks": {
+          "messi": 1040,
+          "ronaldo": 1000
+        },
+        "actualBricks": {
+          "messi": 1040,
+          "ronaldo": 1000
+        },
+        "expectedLedger": 100032,
+        "actualLedger": 100032,
+        "expectedRevisionDelta": 32,
+        "actualRevisionDelta": 32
+      }
+    }
+  ]
+}

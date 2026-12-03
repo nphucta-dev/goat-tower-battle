@@ -1,0 +1,41 @@
+﻿{
+    "os":  {
+               "Caption":  "Microsoft Windows 11 Home Single Language",
+               "Version":  "10.0.26300",
+               "BuildNumber":  "26300",
+               "TotalVisibleMemorySize":  16591532,
+               "FreePhysicalMemory":  3708444
+           },
+    "cpu":  {
+                "Name":  "AMD Ryzen 7 7435HS                             ",
+                "NumberOfCores":  8,
+                "NumberOfLogicalProcessors":  16
+            },
+    "gpu":  {
+                "Name":  "NVIDIA GeForce RTX 4050 Laptop GPU",
+                "DriverVersion":  "32.0.16.1088",
+                "DriverDate":  "\/Date(1784678400000)\/",
+                "CurrentHorizontalResolution":  1920,
+                "CurrentVerticalResolution":  1080,
+                "CurrentRefreshRate":  144
+            },
+    "powerPlan":  "Power Scheme GUID: 6fecc5ae-f350-48a5-b669-b472cb895ccf  (Turbo)",
+    "storage":  {
+                    "MediaType":  "SSD",
+                    "BusType":  "NVMe"
+                },
+    "apps":  [
+                 {
+                     "Name":  "msedge",
+                     "Count":  17
+                 },
+                 {
+                     "Name":  "node",
+                     "Count":  3
+                 },
+                 {
+                     "Name":  "TikFinity",
+                     "Count":  7
+                 }
+             ]
+}

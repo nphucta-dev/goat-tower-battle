@@ -1,5 +1,6 @@
 import { mkdir, writeFile } from 'node:fs/promises';
 import { expect, test } from '@playwright/test';
+const qaDir = process.env['QA_ARTIFACT_DIR'] ?? 'docs/qa/05a-performance-baseline/regression';
 
 test('bottom glass rests on its own pedestal while building and breaking', async ({ page, request }) => {
   const base = `http://127.0.0.1:${process.env['QA_PORT'] ?? '3001'}`;
@@ -49,8 +50,8 @@ test('bottom glass rests on its own pedestal while building and breaking', async
   await expect(canvas).toHaveAttribute('data-messi-score', '3');
   await expect(canvas).toHaveAttribute('data-animating', 'false');
   await sample('three bricks after break across rebase');
-  await mkdir('docs/qa/04b-admin-redesign', { recursive: true });
-  await page.screenshot({ path: 'docs/qa/04b-admin-redesign/pedestal-after-break-1080x1920.png' });
+  await mkdir(qaDir, { recursive: true });
+  await page.screenshot({ path: `${qaDir}/pedestal-after-break-1080x1920.png` });
   for (const initialBricks of [1, 10, 0]) {
     await api('/round/reset', { confirm: true });
     await api('/settings', { initialBricks }, 'PATCH');
@@ -68,7 +69,7 @@ test('bottom glass rests on its own pedestal while building and breaking', async
     }
     await page.screenshot({ path: `docs/qa/04b-admin-redesign/pedestal-${initialBricks}-bricks-1080x1920.png` });
   }
-  await writeFile('docs/qa/04b-admin-redesign/pedestal-contact.json', JSON.stringify(samples, null, 2));
+  await writeFile(`${qaDir}/pedestal-contact.json`, JSON.stringify(samples, null, 2));
 });
 
 test('03A six separate assets; proportional static characters and two portrait screenshots', async ({ page, request }) => {
@@ -107,11 +108,11 @@ test('03A six separate assets; proportional static characters and two portrait s
     expect(character.scaleX).toBe(character.scaleY);
     expect(character.flipX).toBe(false);
   }
-  await mkdir('docs/qa/04b-admin-redesign', { recursive: true });
-  await page.screenshot({ path: 'docs/qa/04b-admin-redesign/overlay-1080x1920.png' });
+  await mkdir(qaDir, { recursive: true });
+  await page.screenshot({ path: `${qaDir}/overlay-1080x1920.png` });
   await page.setViewportSize({ width: 390, height: 693 });
   await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
-  await page.screenshot({ path: 'docs/qa/04b-admin-redesign/overlay-390x693.png' });
+  await page.screenshot({ path: `${qaDir}/overlay-390x693.png` });
   expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThanOrEqual(693);
   await page.setViewportSize({ width: 1080, height: 1920 });
   const header = await page.screenshot({ clip: { x: 0, y: 0, width: 1080, height: 860 } });

@@ -1,0 +1,5449 @@
+{
+  "scope": "Node/harness CPU and memory, CDP per-target heap/task metrics; not total application RAM or per-game GPU",
+  "backend": [
+    {
+      "mode": "disk-WAL-FULL",
+      "rate": 0,
+      "repetition": 1,
+      "cpu": {
+        "userMs": 0,
+        "systemMs": 0,
+        "percentOfOneCore": 0
+      },
+      "memory": {
+        "scope": "benchmark Node process; includes generator/instrumentation; bytes; peak sampled after each message",
+        "start": {
+          "rss": 90296320,
+          "heapTotal": 24875008,
+          "heapUsed": 20997448,
+          "external": 9497685,
+          "arrayBuffers": 185727
+        },
+        "end": {
+          "rss": 90329088,
+          "heapTotal": 24875008,
+          "heapUsed": 21077408,
+          "external": 9528090,
+          "arrayBuffers": 185727
+        },
+        "peak": {
+          "rss": 90296320,
+          "heapTotal": 24875008,
+          "heapUsed": 20997448,
+          "external": 9497685,
+          "arrayBuffers": 185727
+        }
+      },
+      "eventLoopDelay": {
+        "unit": "ms",
+        "count": 66,
+        "min": 0.006144,
+        "max": 16.269311,
+        "mean": 15.203145696969697,
+        "p50": 15.433727,
+        "p95": 16.064511,
+        "p99": 16.089087
+      },
+      "eventLoopUtilization": {
+        "idle": 1001.3498,
+        "active": 2.347699997913878,
+        "utilization": 0.0023390513555316796
+      }
+    },
+    {
+      "mode": "disk-WAL-FULL",
+      "rate": 1,
+      "repetition": 1,
+      "cpu": {
+        "userMs": 0,
+        "systemMs": 0,
+        "percentOfOneCore": 0
+      },
+      "memory": {
+        "scope": "benchmark Node process; includes generator/instrumentation; bytes; peak sampled after each message",
+        "start": {
+          "rss": 90669056,
+          "heapTotal": 24875008,
+          "heapUsed": 21395584,
+          "external": 9528090,
+          "arrayBuffers": 185727
+        },
+        "end": {
+          "rss": 90685440,
+          "heapTotal": 24875008,
+          "heapUsed": 21547624,
+          "external": 9528090,
+          "arrayBuffers": 185727
+        },
+        "peak": {
+          "rss": 90685440,
+          "heapUsed": 21503440,
+          "heapTotal": 24875008,
+          "external": 9528090,
+          "arrayBuffers": 185727
+        }
+      },
+      "eventLoopDelay": {
+        "unit": "ms",
+        "count": 65,
+        "min": 9.91232,
+        "max": 16.588799,
+        "mean": 15.485211569230769,
+        "p50": 15.507455,
+        "p95": 16.318463,
+        "p99": 16.359423
+      },
+      "eventLoopUtilization": {
+        "idle": 1004.0281999999997,
+        "active": 4.514300000446383,
+        "utilization": 0.004476063230299552
+      }
+    },
+    {
+      "mode": "disk-WAL-FULL",
+      "rate": 10,
+      "repetition": 1,
+      "cpu": {
+        "userMs": 31,
+        "systemMs": 15,
+        "percentOfOneCore": 4.561480577265293
+      },
+      "memory": {
+        "scope": "benchmark Node process; includes generator/instrumentation; bytes; peak sampled after each message",
+        "start": {
+          "rss": 89206784,
+          "heapTotal": 21512192,
+          "heapUsed": 19686136,
+          "external": 9528090,
+          "arrayBuffers": 27111
+        },
+        "end": {
+          "rss": 89702400,
+          "heapTotal": 22560768,
+          "heapUsed": 19922232,
+          "external": 9369474,
+          "arrayBuffers": 27111
+        },
+        "peak": {
+          "rss": 89587712,
+          "heapUsed": 20483944,
+          "heapTotal": 22560768,
+          "external": 9528090,
+          "arrayBuffers": 27111
+        }
+      },
+      "eventLoopDelay": {
+        "unit": "ms",
+        "count": 75,
+        "min": 0.007168,
+        "max": 16.613375,
+        "mean": 13.419717973333332,
+        "p50": 15.441919,
+        "p95": 16.162815,
+        "p99": 16.556031
+      },
+      "eventLoopUtilization": {
+        "idle": 984.5316999999995,
+        "active": 24.007199999112345,
+        "utilization": 0.023803940531330506
+      }
+    },
+    {
+      "mode": "disk-WAL-FULL",
+      "rate": 25,
+      "repetition": 1,
+      "cpu": {
+        "userMs": 0,
+        "systemMs": 0,
+        "percentOfOneCore": 0
+      },
+      "memory": {
+        "scope": "benchmark Node process; includes generator/instrumentation; bytes; peak sampled after each message",
+        "start": {
+          "rss": 90148864,
+          "heapTotal": 22560768,
+          "heapUsed": 20477672,
+          "external": 9369474,
+          "arrayBuffers": 27111
+        },
+        "end": {
+          "rss": 89567232,
+          "heapTotal": 22560768,
+          "heapUsed": 20210744,
+          "external": 9369474,
+          "arrayBuffers": 27111
+        },
+        "peak": {
+          "rss": 90148864,
+          "heapUsed": 20737552,
+          "heapTotal": 22560768,
+          "external": 9369474,
+          "arrayBuffers": 27111
+        }
+      },
+      "eventLoopDelay": {
+        "unit": "ms",
+        "count": 86,
+        "min": 1.936384,
+        "max": 16.769023,
+        "mean": 11.725359627906975,
+        "p50": 14.163967,
+        "p95": 16.056319,
+        "p99": 16.490495
+      },
+      "eventLoopUtilization": {
+        "idle": 954.2294999999995,
+        "active": 55.92870000320545,
+        "utilization": 0.055366278275054345
+      }
+    },
+    {
+      "mode": "disk-WAL-FULL",
+      "rate": 50,
+      "repetition": 1,
+      "cpu": {
+        "userMs": 63,
+        "systemMs": 31,
+        "percentOfOneCore": 9.371494724496484
+      },
+      "memory": {
+        "scope": "benchmark Node process; includes generator/instrumentation; bytes; peak sampled after each message",
+        "start": {
+          "rss": 90271744,
+          "heapTotal": 22560768,
+          "heapUsed": 19994688,
+          "external": 9369474,
+          "arrayBuffers": 27111
+        },
+        "end": {
+          "rss": 90390528,
+          "heapTotal": 22822912,
+          "heapUsed": 20391792,
+          "external": 9369474,
+          "arrayBuffers": 27111
+        },
+        "peak": {
+          "rss": 90394624,
+          "heapUsed": 20897888,
+          "heapTotal": 22822912,
+          "external": 9369474,
+          "arrayBuffers": 27111
+        }
+      },
+      "eventLoopDelay": {
+        "unit": "ms",
+        "count": 109,
+        "min": 0.26368,
+        "max": 18.153471,
+        "mean": 9.186304,
+        "p50": 12.926975,
+        "p95": 15.892479,
+        "p99": 17.563647
+      },
+      "eventLoopUtilization": {
+        "idle": 901.1353999999992,
+        "active": 102.04120000175317,
+        "utilization": 0.10171808234120984
+      }
+    },
+    {
+      "mode": "disk-WAL-FULL",
+      "rate": 95,
+      "repetition": 1,
+      "cpu": {
+        "userMs": 62,
+        "systemMs": 16,
+        "percentOfOneCore": 7.7303143086333765
+      },
+      "memory": {
+        "scope": "benchmark Node process; includes generator/instrumentation; bytes; peak sampled after each message",
+        "start": {
+          "rss": 90599424,
+          "heapTotal": 22822912,
+          "heapUsed": 20394344,
+          "external": 9369474,
+          "arrayBuffers": 27111
+        },
+        "end": {
+          "rss": 91176960,
+          "heapTotal": 23347200,
+          "heapUsed": 20915640,
+          "external": 9369474,
+          "arrayBuffers": 27111
+        },
+        "peak": {
+          "rss": 91172864,
+          "heapUsed": 21148808,
+          "heapTotal": 23347200,
+          "external": 9369474,
+          "arrayBuffers": 27111
+        }
+      },
+      "eventLoopDelay": {
+        "unit": "ms",
+        "count": 115,
+        "min": 0.305664,
+        "max": 22.085631,
+        "mean": 8.75743944347826,
+        "p50": 11.206655,
+        "p95": 16.769023,
+        "p99": 17.563647
+      },
+      "eventLoopUtilization": {
+        "idle": 829.348,
+        "active": 179.7176999982912,
+        "utilization": 0.17810307098794018
+      }
+    },
+    {
+      "mode": "disk-WAL-FULL",
+      "rate": 125,
+      "repetition": 1,
+      "cpu": {
+        "userMs": 0,
+        "systemMs": 0,
+        "percentOfOneCore": 0
+      },
+      "memory": {
+        "scope": "benchmark Node process; includes generator/instrumentation; bytes; peak sampled after each message",
+        "start": {
+          "rss": 91766784,
+          "heapTotal": 23347200,
+          "heapUsed": 20814320,
+          "external": 9369474,
+          "arrayBuffers": 27111
+        },
+        "end": {
+          "rss": 90914816,
+          "heapTotal": 25706496,
+          "heapUsed": 20784976,
+          "external": 9369474,
+          "arrayBuffers": 27111
+        },
+        "peak": {
+          "rss": 92680192,
+          "heapUsed": 22174328,
+          "heapTotal": 25706496,
+          "external": 9369474,
+          "arrayBuffers": 27111
+        }
+      },
+      "eventLoopDelay": {
+        "unit": "ms",
+        "count": 117,
+        "min": 0.009728,
+        "max": 19.955711,
+        "mean": 8.598236991452993,
+        "p50": 11.083775,
+        "p95": 16.744447,
+        "p99": 19.955711
+      },
+      "eventLoopUtilization": {
+        "idle": 800.8011000000006,
+        "active": 206.7511000007289,
+        "utilization": 0.20520137815249595
+      }
+    },
+    {
+      "mode": "memory-control",
+      "rate": 0,
+      "repetition": 1,
+      "cpu": {
+        "userMs": 0,
+        "systemMs": 0,
+        "percentOfOneCore": 0
+      },
+      "memory": {
+        "scope": "benchmark Node process; includes generator/instrumentation; bytes; peak sampled after each message",
+        "start": {
+          "rss": 92188672,
+          "heapTotal": 25993216,
+          "heapUsed": 21263088,
+          "external": 9369474,
+          "arrayBuffers": 27111
+        },
+        "end": {
+          "rss": 92188672,
+          "heapTotal": 25993216,
+          "heapUsed": 21278312,
+          "external": 9369474,
+          "arrayBuffers": 27111
+        },
+        "peak": {
+          "rss": 92188672,
+          "heapTotal": 25993216,
+          "heapUsed": 21263088,
+          "external": 9369474,
+          "arrayBuffers": 27111
+        }
+      },
+      "eventLoopDelay": {
+        "unit": "ms",
+        "count": 66,
+        "min": 0.009728,
+        "max": 16.695295,
+        "mean": 15.319253333333334,
+        "p50": 15.556607,
+        "p95": 16.228351,
+        "p99": 16.482303
+      },
+      "eventLoopUtilization": {
+        "idle": 1008.5457999999999,
+        "active": 2.624699999076256,
+        "utilization": 0.002595704679951259
+      }
+    },
+    {
+      "mode": "memory-control",
+      "rate": 1,
+      "repetition": 1,
+      "cpu": {
+        "userMs": 0,
+        "systemMs": 0,
+        "percentOfOneCore": 0
+      },
+      "memory": {
+        "scope": "benchmark Node process; includes generator/instrumentation; bytes; peak sampled after each message",
+        "start": {
+          "rss": 92917760,
+          "heapTotal": 26288128,
+          "heapUsed": 21822600,
+          "external": 9369474,
+          "arrayBuffers": 27111
+        },
+        "end": {
+          "rss": 92930048,
+          "heapTotal": 26288128,
+          "heapUsed": 21971960,
+          "external": 9369474,
+          "arrayBuffers": 27111
+        },
+        "peak": {
+          "rss": 92925952,
+          "heapUsed": 21927136,
+          "heapTotal": 26288128,
+          "external": 9369474,
+          "arrayBuffers": 27111
+        }
+      },
+      "eventLoopDelay": {
+        "unit": "ms",
+        "count": 65,
+        "min": 14.00832,
+        "max": 16.629759,
+        "mean": 15.58212923076923,
+        "p50": 15.572991,
+        "p95": 16.326655,
+        "p99": 16.523263
+      },
+      "eventLoopUtilization": {
+        "idle": 1010.3130999999994,
+        "active": 3.3608999987191055,
+        "utilization": 0.003315562990392724
+      }
+    },
+    {
+      "mode": "memory-control",
+      "rate": 10,
+      "repetition": 1,
+      "cpu": {
+        "userMs": 0,
+        "systemMs": 0,
+        "percentOfOneCore": 0
+      },
+      "memory": {
+        "scope": "benchmark Node process; includes generator/instrumentation; bytes; peak sampled after each message",
+        "start": {
+          "rss": 93650944,
+          "heapTotal": 26632192,
+          "heapUsed": 22558032,
+          "external": 9369474,
+          "arrayBuffers": 27111
+        },
+        "end": {
+          "rss": 93786112,
+          "heapTotal": 26632192,
+          "heapUsed": 23407384,
+          "external": 9369474,
+          "arrayBuffers": 27111
+        },
+        "peak": {
+          "rss": 93782016,
+          "heapUsed": 23331704,
+          "heapTotal": 26632192,
+          "external": 9369474,
+          "arrayBuffers": 27111
+        }
+      },
+      "eventLoopDelay": {
+        "unit": "ms",
+        "count": 73,
+        "min": 0.018432,
+        "max": 16.523263,
+        "mean": 13.815492383561645,
+        "p50": 15.466495,
+        "p95": 15.990783,
+        "p99": 16.121855
+      },
+      "eventLoopUtilization": {
+        "idle": 997.4576000000015,
+        "active": 12.122200002275349,
+        "utilization": 0.012007173679829975
+      }
+    },
+    {
+      "mode": "memory-control",
+      "rate": 25,
+      "repetition": 1,
+      "cpu": {
+        "userMs": 31,
+        "systemMs": 0,
+        "percentOfOneCore": 3.0994969516447592
+      },
+      "memory": {
+        "scope": "benchmark Node process; includes generator/instrumentation; bytes; peak sampled after each message",
+        "start": {
+          "rss": 91504640,
+          "heapTotal": 22822912,
+          "heapUsed": 21016160,
+          "external": 9369474,
+          "arrayBuffers": 27111
+        },
+        "end": {
+          "rss": 91791360,
+          "heapTotal": 23871488,
+          "heapUsed": 21535512,
+          "external": 9369474,
+          "arrayBuffers": 27111
+        },
+        "peak": {
+          "rss": 91791360,
+          "heapUsed": 21809712,
+          "heapTotal": 23871488,
+          "external": 9369474,
+          "arrayBuffers": 27111
+        }
+      },
+      "eventLoopDelay": {
+        "unit": "ms",
+        "count": 85,
+        "min": 0.503808,
+        "max": 16.908287,
+        "mean": 11.756730729411764,
+        "p50": 15.097855,
+        "p95": 16.261119,
+        "p99": 16.523263
+      },
+      "eventLoopUtilization": {
+        "idle": 972.3606,
+        "active": 27.8498000002146,
+        "utilization": 0.027843941634888646
+      }
+    },
+    {
+      "mode": "memory-control",
+      "rate": 50,
+      "repetition": 1,
+      "cpu": {
+        "userMs": 94,
+        "systemMs": 32,
+        "percentOfOneCore": 12.495978476768022
+      },
+      "memory": {
+        "scope": "benchmark Node process; includes generator/instrumentation; bytes; peak sampled after each message",
+        "start": {
+          "rss": 92663808,
+          "heapTotal": 23871488,
+          "heapUsed": 21184584,
+          "external": 9369474,
+          "arrayBuffers": 27111
+        },
+        "end": {
+          "rss": 92889088,
+          "heapTotal": 23871488,
+          "heapUsed": 21926072,
+          "external": 9369474,
+          "arrayBuffers": 27111
+        },
+        "peak": {
+          "rss": 92889088,
+          "heapUsed": 21927120,
+          "heapTotal": 23871488,
+          "external": 9369474,
+          "arrayBuffers": 27111
+        }
+      },
+      "eventLoopDelay": {
+        "unit": "ms",
+        "count": 109,
+        "min": 0.00768,
+        "max": 16.457727,
+        "mean": 9.244794128440367,
+        "p50": 14.204927,
+        "p95": 15.949823,
+        "p99": 16.154623
+      },
+      "eventLoopUtilization": {
+        "idle": 955.9962000000014,
+        "active": 52.37300000240066,
+        "utilization": 0.051938317832670715
+      }
+    },
+    {
+      "mode": "memory-control",
+      "rate": 95,
+      "repetition": 1,
+      "cpu": {
+        "userMs": 0,
+        "systemMs": 0,
+        "percentOfOneCore": 0
+      },
+      "memory": {
+        "scope": "benchmark Node process; includes generator/instrumentation; bytes; peak sampled after each message",
+        "start": {
+          "rss": 93261824,
+          "heapTotal": 23871488,
+          "heapUsed": 21533288,
+          "external": 9369474,
+          "arrayBuffers": 27111
+        },
+        "end": {
+          "rss": 93274112,
+          "heapTotal": 24133632,
+          "heapUsed": 21401712,
+          "external": 9369474,
+          "arrayBuffers": 27111
+        },
+        "peak": {
+          "rss": 93274112,
+          "heapUsed": 22143680,
+          "heapTotal": 24133632,
+          "external": 9369474,
+          "arrayBuffers": 27111
+        }
+      },
+      "eventLoopDelay": {
+        "unit": "ms",
+        "count": 119,
+        "min": 0.549888,
+        "max": 17.137663,
+        "mean": 8.50383811764706,
+        "p50": 13.557759,
+        "p95": 15.843327,
+        "p99": 16.441343
+      },
+      "eventLoopUtilization": {
+        "idle": 932.0734999999986,
+        "active": 80.64110000053188,
+        "utilization": 0.07962865352241355
+      }
+    },
+    {
+      "mode": "memory-control",
+      "rate": 125,
+      "repetition": 1,
+      "cpu": {
+        "userMs": 31,
+        "systemMs": 0,
+        "percentOfOneCore": 3.08063420917089
+      },
+      "memory": {
+        "scope": "benchmark Node process; includes generator/instrumentation; bytes; peak sampled after each message",
+        "start": {
+          "rss": 94367744,
+          "heapTotal": 24920064,
+          "heapUsed": 22566408,
+          "external": 9369474,
+          "arrayBuffers": 27111
+        },
+        "end": {
+          "rss": 93388800,
+          "heapTotal": 27017216,
+          "heapUsed": 22442200,
+          "external": 9369474,
+          "arrayBuffers": 27111
+        },
+        "peak": {
+          "rss": 94470144,
+          "heapUsed": 22773408,
+          "heapTotal": 24920064,
+          "external": 9369474,
+          "arrayBuffers": 27111
+        }
+      },
+      "eventLoopDelay": {
+        "unit": "ms",
+        "count": 113,
+        "min": 0.400384,
+        "max": 17.580031,
+        "mean": 8.896840495575221,
+        "p50": 13.434879,
+        "p95": 15.613951,
+        "p99": 16.113663
+      },
+      "eventLoopUtilization": {
+        "idle": 907.4948000000004,
+        "active": 98.84660000119766,
+        "utilization": 0.09822372407721672
+      }
+    }
+  ],
+  "renderer": [
+    {
+      "route": "/overlay",
+      "viewportWidth": 1080,
+      "scenario": "A",
+      "resources": {
+        "scope": "Chromium target CDP; task time is main-thread busy time, heap is JavaScript heap only",
+        "jsHeapUsedBytesBefore": 9498884,
+        "jsHeapUsedBytesAfter": 8977628,
+        "jsHeapTotalBytesAfter": 18227200,
+        "domNodesAfter": 74,
+        "taskDurationSeconds": 0.087872,
+        "mainThreadBusyFraction": 0.09649039680511759,
+        "scriptDurationSeconds": 0.057482000000000005,
+        "layoutDurationSeconds": 0,
+        "cpuPercent": {
+          "available": false,
+          "reason": "CDP task duration is not OS process CPU; browser processes may be shared"
+        },
+        "totalBrowserRam": {
+          "available": false,
+          "reason": "Target JS heap excludes native allocations and other browser processes"
+        }
+      },
+      "nodeServerAndHarnessCpuMicroseconds": {
+        "user": 78000,
+        "system": 16000
+      },
+      "nodeServerAndHarnessMemory": {
+        "rss": 125788160,
+        "heapTotal": 57122816,
+        "heapUsed": 53534768,
+        "external": 11117738,
+        "arrayBuffers": 107817
+      },
+      "nodeServerAndHarnessEventLoop": {
+        "idle": 883.8990000000049,
+        "active": 26.91120000203955,
+        "utilization": 0.02954644118168543,
+        "delayMeanMs": 30.60238628571429,
+        "delayMaxMs": 32.210943
+      }
+    },
+    {
+      "route": "/overlay",
+      "viewportWidth": 1080,
+      "scenario": "B",
+      "resources": {
+        "scope": "Chromium target CDP; task time is main-thread busy time, heap is JavaScript heap only",
+        "jsHeapUsedBytesBefore": 11525636,
+        "jsHeapUsedBytesAfter": 11641908,
+        "jsHeapTotalBytesAfter": 19537920,
+        "domNodesAfter": 135,
+        "taskDurationSeconds": 0.11829900000000002,
+        "mainThreadBusyFraction": 0.13033065707037275,
+        "scriptDurationSeconds": 0.083815,
+        "layoutDurationSeconds": 0,
+        "cpuPercent": {
+          "available": false,
+          "reason": "CDP task duration is not OS process CPU; browser processes may be shared"
+        },
+        "totalBrowserRam": {
+          "available": false,
+          "reason": "Target JS heap excludes native allocations and other browser processes"
+        }
+      },
+      "nodeServerAndHarnessCpuMicroseconds": {
+        "user": 0,
+        "system": 16000
+      },
+      "nodeServerAndHarnessMemory": {
+        "rss": 137895936,
+        "heapTotal": 68902912,
+        "heapUsed": 59058136,
+        "external": 14120380,
+        "arrayBuffers": 3110459
+      },
+      "nodeServerAndHarnessEventLoop": {
+        "idle": 895.3072000000029,
+        "active": 12.59439999951428,
+        "utilization": 0.013871987888908862,
+        "delayMeanMs": 30.92187428571429,
+        "delayMaxMs": 31.588351
+      }
+    },
+    {
+      "route": "/overlay",
+      "viewportWidth": 1080,
+      "scenario": "C",
+      "resources": {
+        "scope": "Chromium target CDP; task time is main-thread busy time, heap is JavaScript heap only",
+        "jsHeapUsedBytesBefore": 12668496,
+        "jsHeapUsedBytesAfter": 10369168,
+        "jsHeapTotalBytesAfter": 19800064,
+        "domNodesAfter": 146,
+        "taskDurationSeconds": 0.12777100000000002,
+        "mainThreadBusyFraction": 0.14046682729839444,
+        "scriptDurationSeconds": 0.09164299999999997,
+        "layoutDurationSeconds": 0,
+        "cpuPercent": {
+          "available": false,
+          "reason": "CDP task duration is not OS process CPU; browser processes may be shared"
+        },
+        "totalBrowserRam": {
+          "available": false,
+          "reason": "Target JS heap excludes native allocations and other browser processes"
+        }
+      },
+      "nodeServerAndHarnessCpuMicroseconds": {
+        "user": 16000,
+        "system": 0
+      },
+      "nodeServerAndHarnessMemory": {
+        "rss": 145174528,
+        "heapTotal": 77291520,
+        "heapUsed": 60491584,
+        "external": 14162337,
+        "arrayBuffers": 3152416
+      },
+      "nodeServerAndHarnessEventLoop": {
+        "idle": 897.9762000000046,
+        "active": 11.921799998177448,
+        "utilization": 0.013102347733703413,
+        "delayMeanMs": 31.113216,
+        "delayMaxMs": 32.161791
+      }
+    },
+    {
+      "route": "/overlay",
+      "viewportWidth": 1080,
+      "scenario": "D",
+      "resources": {
+        "scope": "Chromium target CDP; task time is main-thread busy time, heap is JavaScript heap only",
+        "jsHeapUsedBytesBefore": 11398616,
+        "jsHeapUsedBytesAfter": 12020276,
+        "jsHeapTotalBytesAfter": 19800064,
+        "domNodesAfter": 146,
+        "taskDurationSeconds": 0.12829000000000002,
+        "mainThreadBusyFraction": 0.1411018660004115,
+        "scriptDurationSeconds": 0.09305999999999998,
+        "layoutDurationSeconds": 0,
+        "cpuPercent": {
+          "available": false,
+          "reason": "CDP task duration is not OS process CPU; browser processes may be shared"
+        },
+        "totalBrowserRam": {
+          "available": false,
+          "reason": "Target JS heap excludes native allocations and other browser processes"
+        }
+      },
+      "nodeServerAndHarnessCpuMicroseconds": {
+        "user": 0,
+        "system": 0
+      },
+      "nodeServerAndHarnessMemory": {
+        "rss": 148824064,
+        "heapTotal": 77291520,
+        "heapUsed": 59155464,
+        "external": 14125840,
+        "arrayBuffers": 3115919
+      },
+      "nodeServerAndHarnessEventLoop": {
+        "idle": 897.508600000001,
+        "active": 11.902399998449255,
+        "utilization": 0.013088031702354093,
+        "delayMeanMs": 30.572826482758618,
+        "delayMaxMs": 32.374783
+      }
+    },
+    {
+      "route": "/overlay",
+      "viewportWidth": 1080,
+      "scenario": "E",
+      "resources": {
+        "scope": "Chromium target CDP; task time is main-thread busy time, heap is JavaScript heap only",
+        "jsHeapUsedBytesBefore": 12922808,
+        "jsHeapUsedBytesAfter": 11479244,
+        "jsHeapTotalBytesAfter": 19800064,
+        "domNodesAfter": 146,
+        "taskDurationSeconds": 0.10034500000000002,
+        "mainThreadBusyFraction": 0.1103167760874507,
+        "scriptDurationSeconds": 0.06719999999999993,
+        "layoutDurationSeconds": 0,
+        "cpuPercent": {
+          "available": false,
+          "reason": "CDP task duration is not OS process CPU; browser processes may be shared"
+        },
+        "totalBrowserRam": {
+          "available": false,
+          "reason": "Target JS heap excludes native allocations and other browser processes"
+        }
+      },
+      "nodeServerAndHarnessCpuMicroseconds": {
+        "user": 0,
+        "system": 0
+      },
+      "nodeServerAndHarnessMemory": {
+        "rss": 145403904,
+        "heapTotal": 73637888,
+        "heapUsed": 54727680,
+        "external": 14099725,
+        "arrayBuffers": 3089804
+      },
+      "nodeServerAndHarnessEventLoop": {
+        "idle": 899.1221000000005,
+        "active": 10.669899999433255,
+        "utilization": 0.011727845484945895,
+        "delayMeanMs": 31.02368914285714,
+        "delayMaxMs": 31.932415
+      }
+    },
+    {
+      "route": "/overlay",
+      "viewportWidth": 1080,
+      "scenario": "F",
+      "resources": {
+        "scope": "Chromium target CDP; task time is main-thread busy time, heap is JavaScript heap only",
+        "jsHeapUsedBytesBefore": 12172376,
+        "jsHeapUsedBytesAfter": 12312424,
+        "jsHeapTotalBytesAfter": 20062208,
+        "domNodesAfter": 147,
+        "taskDurationSeconds": 0.10356300000000007,
+        "mainThreadBusyFraction": 0.11356857299014829,
+        "scriptDurationSeconds": 0.07116600000000006,
+        "layoutDurationSeconds": 0,
+        "cpuPercent": {
+          "available": false,
+          "reason": "CDP task duration is not OS process CPU; browser processes may be shared"
+        },
+        "totalBrowserRam": {
+          "available": false,
+          "reason": "Target JS heap excludes native allocations and other browser processes"
+        }
+      },
+      "nodeServerAndHarnessCpuMicroseconds": {
+        "user": 16000,
+        "system": 0
+      },
+      "nodeServerAndHarnessMemory": {
+        "rss": 145661952,
+        "heapTotal": 73637888,
+        "heapUsed": 58628936,
+        "external": 14212305,
+        "arrayBuffers": 3202384
+      },
+      "nodeServerAndHarnessEventLoop": {
+        "idle": 903.2347999999984,
+        "active": 8.77520000164077,
+        "utilization": 0.009621824323883508,
+        "delayMeanMs": 31.073426285714287,
+        "delayMaxMs": 32.243711
+      }
+    },
+    {
+      "route": "/overlay",
+      "viewportWidth": 1080,
+      "scenario": "G",
+      "resources": {
+        "scope": "Chromium target CDP; task time is main-thread busy time, heap is JavaScript heap only",
+        "jsHeapUsedBytesBefore": 13008728,
+        "jsHeapUsedBytesAfter": 12086020,
+        "jsHeapTotalBytesAfter": 20848640,
+        "domNodesAfter": 147,
+        "taskDurationSeconds": 0.12820399999999998,
+        "mainThreadBusyFraction": 0.1408722776622437,
+        "scriptDurationSeconds": 0.09288600000000002,
+        "layoutDurationSeconds": 0,
+        "cpuPercent": {
+          "available": false,
+          "reason": "CDP task duration is not OS process CPU; browser processes may be shared"
+        },
+        "totalBrowserRam": {
+          "available": false,
+          "reason": "Target JS heap excludes native allocations and other browser processes"
+        }
+      },
+      "nodeServerAndHarnessCpuMicroseconds": {
+        "user": 0,
+        "system": 0
+      },
+      "nodeServerAndHarnessMemory": {
+        "rss": 147623936,
+        "heapTotal": 73900032,
+        "heapUsed": 56215480,
+        "external": 14169133,
+        "arrayBuffers": 3159212
+      },
+      "nodeServerAndHarnessEventLoop": {
+        "idle": 900.828800000003,
+        "active": 9.354800001034164,
+        "utilization": 0.010277926344776487,
+        "delayMeanMs": 30.99501714285714,
+        "delayMaxMs": 32.407551
+      }
+    },
+    {
+      "route": "/overlay",
+      "viewportWidth": 1080,
+      "scenario": "H",
+      "resources": {
+        "scope": "Chromium target CDP; task time is main-thread busy time, heap is JavaScript heap only",
+        "jsHeapUsedBytesBefore": 12881512,
+        "jsHeapUsedBytesAfter": 14641608,
+        "jsHeapTotalBytesAfter": 20848640,
+        "domNodesAfter": 148,
+        "taskDurationSeconds": 0.14271900000000004,
+        "mainThreadBusyFraction": 0.15634263464599762,
+        "scriptDurationSeconds": 0.10544000000000009,
+        "layoutDurationSeconds": 0,
+        "cpuPercent": {
+          "available": false,
+          "reason": "CDP task duration is not OS process CPU; browser processes may be shared"
+        },
+        "totalBrowserRam": {
+          "available": false,
+          "reason": "Target JS heap excludes native allocations and other browser processes"
+        }
+      },
+      "nodeServerAndHarnessCpuMicroseconds": {
+        "user": 16000,
+        "system": 0
+      },
+      "nodeServerAndHarnessMemory": {
+        "rss": 148209664,
+        "heapTotal": 73900032,
+        "heapUsed": 60225376,
+        "external": 14231276,
+        "arrayBuffers": 3221355
+      },
+      "nodeServerAndHarnessEventLoop": {
+        "idle": 899.239999999998,
+        "active": 13.822900003047835,
+        "utilization": 0.015139044640847551,
+        "delayMeanMs": 31.083958857142857,
+        "delayMaxMs": 32.260095
+      }
+    },
+    {
+      "route": "/overlay",
+      "viewportWidth": 1080,
+      "scenario": "I",
+      "resources": {
+        "scope": "Chromium target CDP; task time is main-thread busy time, heap is JavaScript heap only",
+        "jsHeapUsedBytesBefore": 12490600,
+        "jsHeapUsedBytesAfter": 14262932,
+        "jsHeapTotalBytesAfter": 20848640,
+        "domNodesAfter": 150,
+        "taskDurationSeconds": 0.10808200000000001,
+        "mainThreadBusyFraction": 0.11818891308343829,
+        "scriptDurationSeconds": 0.07517299999999993,
+        "layoutDurationSeconds": 0,
+        "cpuPercent": {
+          "available": false,
+          "reason": "CDP task duration is not OS process CPU; browser processes may be shared"
+        },
+        "totalBrowserRam": {
+          "available": false,
+          "reason": "Target JS heap excludes native allocations and other browser processes"
+        }
+      },
+      "nodeServerAndHarnessCpuMicroseconds": {
+        "user": 0,
+        "system": 0
+      },
+      "nodeServerAndHarnessMemory": {
+        "rss": 148541440,
+        "heapTotal": 74424320,
+        "heapUsed": 58217672,
+        "external": 14248078,
+        "arrayBuffers": 3238157
+      },
+      "nodeServerAndHarnessEventLoop": {
+        "idle": 901.1806999999972,
+        "active": 13.424400002142647,
+        "utilization": 0.014677810130417204,
+        "delayMeanMs": 31.175826285714287,
+        "delayMaxMs": 32.129023
+      }
+    },
+    {
+      "route": "/overlay",
+      "viewportWidth": 1080,
+      "scenario": "J",
+      "resources": {
+        "scope": "Chromium target CDP; task time is main-thread busy time, heap is JavaScript heap only",
+        "jsHeapUsedBytesBefore": 11832104,
+        "jsHeapUsedBytesAfter": 14434072,
+        "jsHeapTotalBytesAfter": 21110784,
+        "domNodesAfter": 150,
+        "taskDurationSeconds": 0.15135199999999993,
+        "mainThreadBusyFraction": 0.16605393373663388,
+        "scriptDurationSeconds": 0.11279300000000003,
+        "layoutDurationSeconds": 0,
+        "cpuPercent": {
+          "available": false,
+          "reason": "CDP task duration is not OS process CPU; browser processes may be shared"
+        },
+        "totalBrowserRam": {
+          "available": false,
+          "reason": "Target JS heap excludes native allocations and other browser processes"
+        }
+      },
+      "nodeServerAndHarnessCpuMicroseconds": {
+        "user": 16000,
+        "system": 0
+      },
+      "nodeServerAndHarnessMemory": {
+        "rss": 148168704,
+        "heapTotal": 74948608,
+        "heapUsed": 58085720,
+        "external": 14198339,
+        "arrayBuffers": 3188418
+      },
+      "nodeServerAndHarnessEventLoop": {
+        "idle": 874.6051999999981,
+        "active": 37.03820000227279,
+        "utilization": 0.04062794728967546,
+        "delayMeanMs": 29.448545103448275,
+        "delayMaxMs": 32.653311
+      }
+    },
+    {
+      "route": "/overlay",
+      "viewportWidth": 1080,
+      "scenario": "K",
+      "resources": {
+        "scope": "Chromium target CDP; task time is main-thread busy time, heap is JavaScript heap only",
+        "jsHeapUsedBytesBefore": 12263884,
+        "jsHeapUsedBytesAfter": 14543380,
+        "jsHeapTotalBytesAfter": 21372928,
+        "domNodesAfter": 150,
+        "taskDurationSeconds": 0.11900500000000003,
+        "mainThreadBusyFraction": 0.1303874601896698,
+        "scriptDurationSeconds": 0.08375999999999983,
+        "layoutDurationSeconds": 0,
+        "cpuPercent": {
+          "available": false,
+          "reason": "CDP task duration is not OS process CPU; browser processes may be shared"
+        },
+        "totalBrowserRam": {
+          "available": false,
+          "reason": "Target JS heap excludes native allocations and other browser processes"
+        }
+      },
+      "nodeServerAndHarnessCpuMicroseconds": {
+        "user": 0,
+        "system": 15000
+      },
+      "nodeServerAndHarnessMemory": {
+        "rss": 150032384,
+        "heapTotal": 75210752,
+        "heapUsed": 56870880,
+        "external": 14160814,
+        "arrayBuffers": 3150893
+      },
+      "nodeServerAndHarnessEventLoop": {
+        "idle": 902.6209000000017,
+        "active": 10.273199999217468,
+        "utilization": 0.011253441115706909,
+        "delayMeanMs": 31.05236114285714,
+        "delayMaxMs": 32.210943
+      }
+    },
+    {
+      "route": "/overlay",
+      "viewportWidth": 1080,
+      "scenario": "L",
+      "resources": {
+        "scope": "Chromium target CDP; task time is main-thread busy time, heap is JavaScript heap only",
+        "jsHeapUsedBytesBefore": 12261160,
+        "jsHeapUsedBytesAfter": 12219160,
+        "jsHeapTotalBytesAfter": 21372928,
+        "domNodesAfter": 150,
+        "taskDurationSeconds": 0.10897500000000004,
+        "mainThreadBusyFraction": 0.1202566357716447,
+        "scriptDurationSeconds": 0.07593899999999998,
+        "layoutDurationSeconds": 0,
+        "cpuPercent": {
+          "available": false,
+          "reason": "CDP task duration is not OS process CPU; browser processes may be shared"
+        },
+        "totalBrowserRam": {
+          "available": false,
+          "reason": "Target JS heap excludes native allocations and other browser processes"
+        }
+      },
+      "nodeServerAndHarnessCpuMicroseconds": {
+        "user": 0,
+        "system": 0
+      },
+      "nodeServerAndHarnessMemory": {
+        "rss": 150700032,
+        "heapTotal": 75366400,
+        "heapUsed": 60616680,
+        "external": 14307209,
+        "arrayBuffers": 3297288
+      },
+      "nodeServerAndHarnessEventLoop": {
+        "idle": 897.1065000000017,
+        "active": 9.265300001708965,
+        "utilization": 0.010222405420922714,
+        "delayMeanMs": 30.920118857142857,
+        "delayMaxMs": 32.636927
+      }
+    },
+    {
+      "route": "/overlay",
+      "viewportWidth": 1080,
+      "scenario": "M",
+      "resources": {
+        "scope": "Chromium target CDP; task time is main-thread busy time, heap is JavaScript heap only",
+        "jsHeapUsedBytesBefore": 13203300,
+        "jsHeapUsedBytesAfter": 12926412,
+        "jsHeapTotalBytesAfter": 21635072,
+        "domNodesAfter": 150,
+        "taskDurationSeconds": 0.10133400000000004,
+        "mainThreadBusyFraction": 0.11106089048620564,
+        "scriptDurationSeconds": 0.06123900000000004,
+        "layoutDurationSeconds": 0,
+        "cpuPercent": {
+          "available": false,
+          "reason": "CDP task duration is not OS process CPU; browser processes may be shared"
+        },
+        "totalBrowserRam": {
+          "available": false,
+          "reason": "Target JS heap excludes native allocations and other browser processes"
+        }
+      },
+      "nodeServerAndHarnessCpuMicroseconds": {
+        "user": 47000,
+        "system": 0
+      },
+      "nodeServerAndHarnessMemory": {
+        "rss": 148303872,
+        "heapTotal": 75472896,
+        "heapUsed": 55899456,
+        "external": 14101090,
+        "arrayBuffers": 3093190
+      },
+      "nodeServerAndHarnessEventLoop": {
+        "idle": 894.797900000005,
+        "active": 17.932000002474524,
+        "utilization": 0.019646556996134136,
+        "delayMeanMs": 31.102683428571428,
+        "delayMaxMs": 32.473087
+      }
+    },
+    {
+      "route": "/overlay",
+      "viewportWidth": 1080,
+      "scenario": "N",
+      "resources": {
+        "scope": "Chromium target CDP; task time is main-thread busy time, heap is JavaScript heap only",
+        "jsHeapUsedBytesBefore": 13561580,
+        "jsHeapUsedBytesAfter": 13487396,
+        "jsHeapTotalBytesAfter": 21897216,
+        "domNodesAfter": 150,
+        "taskDurationSeconds": 0.09440999999999988,
+        "mainThreadBusyFraction": 0.10330909729559004,
+        "scriptDurationSeconds": 0.05666199999999999,
+        "layoutDurationSeconds": 0.000593,
+        "cpuPercent": {
+          "available": false,
+          "reason": "CDP task duration is not OS process CPU; browser processes may be shared"
+        },
+        "totalBrowserRam": {
+          "available": false,
+          "reason": "Target JS heap excludes native allocations and other browser processes"
+        }
+      },
+      "nodeServerAndHarnessCpuMicroseconds": {
+        "user": 47000,
+        "system": 0
+      },
+      "nodeServerAndHarnessMemory": {
+        "rss": 149811200,
+        "heapTotal": 91648000,
+        "heapUsed": 55545144,
+        "external": 14269482,
+        "arrayBuffers": 3261582
+      },
+      "nodeServerAndHarnessEventLoop": {
+        "idle": 893.3629000000001,
+        "active": 20.79539999744884,
+        "utilization": 0.022748138913694566,
+        "delayMeanMs": 30.847561142857142,
+        "delayMaxMs": 32.145407
+      }
+    },
+    {
+      "route": "/overlay",
+      "viewportWidth": 1080,
+      "scenario": "O",
+      "resources": {
+        "scope": "Chromium target CDP; task time is main-thread busy time, heap is JavaScript heap only",
+        "jsHeapUsedBytesBefore": 14135016,
+        "jsHeapUsedBytesAfter": 14806320,
+        "jsHeapTotalBytesAfter": 21897216,
+        "domNodesAfter": 150,
+        "taskDurationSeconds": 0.533293,
+        "mainThreadBusyFraction": 0.10429955271665448,
+        "scriptDurationSeconds": 0.35486299999999993,
+        "layoutDurationSeconds": 0,
+        "cpuPercent": {
+          "available": false,
+          "reason": "CDP task duration is not OS process CPU; browser processes may be shared"
+        },
+        "totalBrowserRam": {
+          "available": false,
+          "reason": "Target JS heap excludes native allocations and other browser processes"
+        }
+      },
+      "nodeServerAndHarnessCpuMicroseconds": {
+        "user": 94000,
+        "system": 0
+      },
+      "nodeServerAndHarnessMemory": {
+        "rss": 155033600,
+        "heapTotal": 91463680,
+        "heapUsed": 54538488,
+        "external": 14151928,
+        "arrayBuffers": 3144028
+      },
+      "nodeServerAndHarnessEventLoop": {
+        "idle": 5076.6682,
+        "active": 36.6123000022053,
+        "utilization": 0.00716023695594042,
+        "delayMeanMs": 31.11929717791411,
+        "delayMaxMs": 32.718847
+      }
+    },
+    {
+      "route": "/overlay",
+      "viewportWidth": 1080,
+      "scenario": "P",
+      "resources": {
+        "scope": "Chromium target CDP; task time is main-thread busy time, heap is JavaScript heap only",
+        "jsHeapUsedBytesBefore": 10230364,
+        "jsHeapUsedBytesAfter": 10040388,
+        "jsHeapTotalBytesAfter": 21897216,
+        "domNodesAfter": 150,
+        "taskDurationSeconds": 0.09337000000000018,
+        "mainThreadBusyFraction": 0.10228992714266517,
+        "scriptDurationSeconds": 0.05806599999999995,
+        "layoutDurationSeconds": 0,
+        "cpuPercent": {
+          "available": false,
+          "reason": "CDP task duration is not OS process CPU; browser processes may be shared"
+        },
+        "totalBrowserRam": {
+          "available": false,
+          "reason": "Target JS heap excludes native allocations and other browser processes"
+        }
+      },
+      "nodeServerAndHarnessCpuMicroseconds": {
+        "user": 0,
+        "system": 16000
+      },
+      "nodeServerAndHarnessMemory": {
+        "rss": 166703104,
+        "heapTotal": 91676672,
+        "heapUsed": 60012480,
+        "external": 14353816,
+        "arrayBuffers": 3345916
+      },
+      "nodeServerAndHarnessEventLoop": {
+        "idle": 903.5283999999956,
+        "active": 9.496800001899828,
+        "utilization": 0.01040146537234691,
+        "delayMeanMs": 31.105024,
+        "delayMaxMs": 32.129023
+      }
+    },
+    {
+      "route": "/overlay",
+      "viewportWidth": 390,
+      "scenario": "A",
+      "resources": {
+        "scope": "Chromium target CDP; task time is main-thread busy time, heap is JavaScript heap only",
+        "jsHeapUsedBytesBefore": 9985396,
+        "jsHeapUsedBytesAfter": 10122508,
+        "jsHeapTotalBytesAfter": 19013632,
+        "domNodesAfter": 74,
+        "taskDurationSeconds": 0.087197,
+        "mainThreadBusyFraction": 0.09597463892977488,
+        "scriptDurationSeconds": 0.054661,
+        "layoutDurationSeconds": 0,
+        "cpuPercent": {
+          "available": false,
+          "reason": "CDP task duration is not OS process CPU; browser processes may be shared"
+        },
+        "totalBrowserRam": {
+          "available": false,
+          "reason": "Target JS heap excludes native allocations and other browser processes"
+        }
+      },
+      "nodeServerAndHarnessCpuMicroseconds": {
+        "user": 0,
+        "system": 0
+      },
+      "nodeServerAndHarnessMemory": {
+        "rss": 164245504,
+        "heapTotal": 91881472,
+        "heapUsed": 54704968,
+        "external": 11319825,
+        "arrayBuffers": 314925
+      },
+      "nodeServerAndHarnessEventLoop": {
+        "idle": 903.4456000000064,
+        "active": 5.268799997138558,
+        "utilization": 0.005798081330234353,
+        "delayMeanMs": 30.977462857142857,
+        "delayMaxMs": 32.325631
+      }
+    },
+    {
+      "route": "/overlay",
+      "viewportWidth": 390,
+      "scenario": "B",
+      "resources": {
+        "scope": "Chromium target CDP; task time is main-thread busy time, heap is JavaScript heap only",
+        "jsHeapUsedBytesBefore": 11190584,
+        "jsHeapUsedBytesAfter": 11251952,
+        "jsHeapTotalBytesAfter": 19537920,
+        "domNodesAfter": 135,
+        "taskDurationSeconds": 0.10753100000000002,
+        "mainThreadBusyFraction": 0.11836665008543738,
+        "scriptDurationSeconds": 0.075779,
+        "layoutDurationSeconds": 0,
+        "cpuPercent": {
+          "available": false,
+          "reason": "CDP task duration is not OS process CPU; browser processes may be shared"
+        },
+        "totalBrowserRam": {
+          "available": false,
+          "reason": "Target JS heap excludes native allocations and other browser processes"
+        }
+      },
+      "nodeServerAndHarnessCpuMicroseconds": {
+        "user": 31000,
+        "system": 0
+      },
+      "nodeServerAndHarnessMemory": {
+        "rss": 167759872,
+        "heapTotal": 93392896,
+        "heapUsed": 67662304,
+        "external": 13307408,
+        "arrayBuffers": 2302508
+      },
+      "nodeServerAndHarnessEventLoop": {
+        "idle": 899.2152999999962,
+        "active": 9.409700000003795,
+        "utilization": 0.010355977438441376,
+        "delayMeanMs": 30.96400457142857,
+        "delayMaxMs": 31.932415
+      }
+    },
+    {
+      "route": "/overlay",
+      "viewportWidth": 390,
+      "scenario": "C",
+      "resources": {
+        "scope": "Chromium target CDP; task time is main-thread busy time, heap is JavaScript heap only",
+        "jsHeapUsedBytesBefore": 12072476,
+        "jsHeapUsedBytesAfter": 13166168,
+        "jsHeapTotalBytesAfter": 19537920,
+        "domNodesAfter": 146,
+        "taskDurationSeconds": 0.12327900000000003,
+        "mainThreadBusyFraction": 0.13542774940170402,
+        "scriptDurationSeconds": 0.08748700000000001,
+        "layoutDurationSeconds": 0,
+        "cpuPercent": {
+          "available": false,
+          "reason": "CDP task duration is not OS process CPU; browser processes may be shared"
+        },
+        "totalBrowserRam": {
+          "available": false,
+          "reason": "Target JS heap excludes native allocations and other browser processes"
+        }
+      },
+      "nodeServerAndHarnessCpuMicroseconds": {
+        "user": 0,
+        "system": 0
+      },
+      "nodeServerAndHarnessMemory": {
+        "rss": 164159488,
+        "heapTotal": 91451392,
+        "heapUsed": 61138552,
+        "external": 11984311,
+        "arrayBuffers": 979411
+      },
+      "nodeServerAndHarnessEventLoop": {
+        "idle": 899.2393000000011,
+        "active": 11.20130000032077,
+        "utilization": 0.01230316398490666,
+        "delayMeanMs": 31.006134857142857,
+        "delayMaxMs": 31.997951
+      }
+    },
+    {
+      "route": "/overlay",
+      "viewportWidth": 390,
+      "scenario": "D",
+      "resources": {
+        "scope": "Chromium target CDP; task time is main-thread busy time, heap is JavaScript heap only",
+        "jsHeapUsedBytesBefore": 10820356,
+        "jsHeapUsedBytesAfter": 13380744,
+        "jsHeapTotalBytesAfter": 20062208,
+        "domNodesAfter": 146,
+        "taskDurationSeconds": 0.12192299999999995,
+        "mainThreadBusyFraction": 0.13360918040806352,
+        "scriptDurationSeconds": 0.087256,
+        "layoutDurationSeconds": 0,
+        "cpuPercent": {
+          "available": false,
+          "reason": "CDP task duration is not OS process CPU; browser processes may be shared"
+        },
+        "totalBrowserRam": {
+          "available": false,
+          "reason": "Target JS heap excludes native allocations and other browser processes"
+        }
+      },
+      "nodeServerAndHarnessCpuMicroseconds": {
+        "user": 31000,
+        "system": 0
+      },
+      "nodeServerAndHarnessMemory": {
+        "rss": 164196352,
+        "heapTotal": 91463680,
+        "heapUsed": 56800096,
+        "external": 11991548,
+        "arrayBuffers": 986648
+      },
+      "nodeServerAndHarnessEventLoop": {
+        "idle": 904.0625999999902,
+        "active": 8.57799999958661,
+        "utilization": 0.00939909971087259,
+        "delayMeanMs": 31.08864,
+        "delayMaxMs": 32.604159
+      }
+    },
+    {
+      "route": "/overlay",
+      "viewportWidth": 390,
+      "scenario": "E",
+      "resources": {
+        "scope": "Chromium target CDP; task time is main-thread busy time, heap is JavaScript heap only",
+        "jsHeapUsedBytesBefore": 13123304,
+        "jsHeapUsedBytesAfter": 11460796,
+        "jsHeapTotalBytesAfter": 20062208,
+        "domNodesAfter": 146,
+        "taskDurationSeconds": 0.09910999999999992,
+        "mainThreadBusyFraction": 0.10989266864771301,
+        "scriptDurationSeconds": 0.06555,
+        "layoutDurationSeconds": 0,
+        "cpuPercent": {
+          "available": false,
+          "reason": "CDP task duration is not OS process CPU; browser processes may be shared"
+        },
+        "totalBrowserRam": {
+          "available": false,
+          "reason": "Target JS heap excludes native allocations and other browser processes"
+        }
+      },
+      "nodeServerAndHarnessCpuMicroseconds": {
+        "user": 93000,
+        "system": 0
+      },
+      "nodeServerAndHarnessMemory": {
+        "rss": 167206912,
+        "heapTotal": 92778496,
+        "heapUsed": 56717864,
+        "external": 13730289,
+        "arrayBuffers": 2725389
+      },
+      "nodeServerAndHarnessEventLoop": {
+        "idle": 890.8436999999976,
+        "active": 11.167000002315035,
+        "utilization": 0.012380119218415484,
+        "delayMeanMs": 31.25482057142857,
+        "delayMaxMs": 33.193983
+      }
+    },
+    {
+      "route": "/overlay",
+      "viewportWidth": 390,
+      "scenario": "F",
+      "resources": {
+        "scope": "Chromium target CDP; task time is main-thread busy time, heap is JavaScript heap only",
+        "jsHeapUsedBytesBefore": 12257124,
+        "jsHeapUsedBytesAfter": 12710652,
+        "jsHeapTotalBytesAfter": 20324352,
+        "domNodesAfter": 147,
+        "taskDurationSeconds": 0.10332699999999995,
+        "mainThreadBusyFraction": 0.11346037281703565,
+        "scriptDurationSeconds": 0.07089699999999999,
+        "layoutDurationSeconds": 0,
+        "cpuPercent": {
+          "available": false,
+          "reason": "CDP task duration is not OS process CPU; browser processes may be shared"
+        },
+        "totalBrowserRam": {
+          "available": false,
+          "reason": "Target JS heap excludes native allocations and other browser processes"
+        }
+      },
+      "nodeServerAndHarnessCpuMicroseconds": {
+        "user": 0,
+        "system": 0
+      },
+      "nodeServerAndHarnessMemory": {
+        "rss": 163913728,
+        "heapTotal": 91201536,
+        "heapUsed": 53597888,
+        "external": 12261326,
+        "arrayBuffers": 1256426
+      },
+      "nodeServerAndHarnessEventLoop": {
+        "idle": 900.7424000000028,
+        "active": 10.088200000915094,
+        "utilization": 0.011075824638417865,
+        "delayMeanMs": 31.077522285714288,
+        "delayMaxMs": 31.571967
+      }
+    },
+    {
+      "route": "/overlay",
+      "viewportWidth": 390,
+      "scenario": "G",
+      "resources": {
+        "scope": "Chromium target CDP; task time is main-thread busy time, heap is JavaScript heap only",
+        "jsHeapUsedBytesBefore": 13411088,
+        "jsHeapUsedBytesAfter": 12372592,
+        "jsHeapTotalBytesAfter": 20324352,
+        "domNodesAfter": 147,
+        "taskDurationSeconds": 0.12352699999999994,
+        "mainThreadBusyFraction": 0.13689378865226848,
+        "scriptDurationSeconds": 0.09002600000000005,
+        "layoutDurationSeconds": 0,
+        "cpuPercent": {
+          "available": false,
+          "reason": "CDP task duration is not OS process CPU; browser processes may be shared"
+        },
+        "totalBrowserRam": {
+          "available": false,
+          "reason": "Target JS heap excludes native allocations and other browser processes"
+        }
+      },
+      "nodeServerAndHarnessCpuMicroseconds": {
+        "user": 0,
+        "system": 0
+      },
+      "nodeServerAndHarnessMemory": {
+        "rss": 165588992,
+        "heapTotal": 91504640,
+        "heapUsed": 65335984,
+        "external": 12532747,
+        "arrayBuffers": 1527847
+      },
+      "nodeServerAndHarnessEventLoop": {
+        "idle": 893.0896000000066,
+        "active": 9.373299997823779,
+        "utilization": 0.010386354938077026,
+        "delayMeanMs": 30.749842285714287,
+        "delayMaxMs": 31.948799
+      }
+    },
+    {
+      "route": "/overlay",
+      "viewportWidth": 390,
+      "scenario": "H",
+      "resources": {
+        "scope": "Chromium target CDP; task time is main-thread busy time, heap is JavaScript heap only",
+        "jsHeapUsedBytesBefore": 13237444,
+        "jsHeapUsedBytesAfter": 13218868,
+        "jsHeapTotalBytesAfter": 20586496,
+        "domNodesAfter": 148,
+        "taskDurationSeconds": 0.13510699999999998,
+        "mainThreadBusyFraction": 0.14820755485890943,
+        "scriptDurationSeconds": 0.09933700000000001,
+        "layoutDurationSeconds": 0,
+        "cpuPercent": {
+          "available": false,
+          "reason": "CDP task duration is not OS process CPU; browser processes may be shared"
+        },
+        "totalBrowserRam": {
+          "available": false,
+          "reason": "Target JS heap excludes native allocations and other browser processes"
+        }
+      },
+      "nodeServerAndHarnessCpuMicroseconds": {
+        "user": 0,
+        "system": 0
+      },
+      "nodeServerAndHarnessMemory": {
+        "rss": 165769216,
+        "heapTotal": 91516928,
+        "heapUsed": 61165104,
+        "external": 12516112,
+        "arrayBuffers": 1511212
+      },
+      "nodeServerAndHarnessEventLoop": {
+        "idle": 900.613200000007,
+        "active": 11.103700002204278,
+        "utilization": 0.012178890182004245,
+        "delayMeanMs": 31.01725257142857,
+        "delayMaxMs": 32.079871
+      }
+    },
+    {
+      "route": "/overlay",
+      "viewportWidth": 390,
+      "scenario": "I",
+      "resources": {
+        "scope": "Chromium target CDP; task time is main-thread busy time, heap is JavaScript heap only",
+        "jsHeapUsedBytesBefore": 14504876,
+        "jsHeapUsedBytesAfter": 13115640,
+        "jsHeapTotalBytesAfter": 20586496,
+        "domNodesAfter": 150,
+        "taskDurationSeconds": 0.10667300000000002,
+        "mainThreadBusyFraction": 0.11682928520165008,
+        "scriptDurationSeconds": 0.07295200000000002,
+        "layoutDurationSeconds": 0,
+        "cpuPercent": {
+          "available": false,
+          "reason": "CDP task duration is not OS process CPU; browser processes may be shared"
+        },
+        "totalBrowserRam": {
+          "available": false,
+          "reason": "Target JS heap excludes native allocations and other browser processes"
+        }
+      },
+      "nodeServerAndHarnessCpuMicroseconds": {
+        "user": 0,
+        "system": 0
+      },
+      "nodeServerAndHarnessMemory": {
+        "rss": 165842944,
+        "heapTotal": 91533312,
+        "heapUsed": 57246592,
+        "external": 12516435,
+        "arrayBuffers": 1511535
+      },
+      "nodeServerAndHarnessEventLoop": {
+        "idle": 899.931700000001,
+        "active": 13.254600002037478,
+        "utilization": 0.014514672418988206,
+        "delayMeanMs": 31.10560914285714,
+        "delayMaxMs": 32.309247
+      }
+    },
+    {
+      "route": "/overlay",
+      "viewportWidth": 390,
+      "scenario": "J",
+      "resources": {
+        "scope": "Chromium target CDP; task time is main-thread busy time, heap is JavaScript heap only",
+        "jsHeapUsedBytesBefore": 13939476,
+        "jsHeapUsedBytesAfter": 13158264,
+        "jsHeapTotalBytesAfter": 21110784,
+        "domNodesAfter": 150,
+        "taskDurationSeconds": 0.15207400000000004,
+        "mainThreadBusyFraction": 0.16687380405863358,
+        "scriptDurationSeconds": 0.11222899999999991,
+        "layoutDurationSeconds": 0,
+        "cpuPercent": {
+          "available": false,
+          "reason": "CDP task duration is not OS process CPU; browser processes may be shared"
+        },
+        "totalBrowserRam": {
+          "available": false,
+          "reason": "Target JS heap excludes native allocations and other browser processes"
+        }
+      },
+      "nodeServerAndHarnessCpuMicroseconds": {
+        "user": 15000,
+        "system": 0
+      },
+      "nodeServerAndHarnessMemory": {
+        "rss": 163786752,
+        "heapTotal": 91201536,
+        "heapUsed": 57278928,
+        "external": 12331733,
+        "arrayBuffers": 1326833
+      },
+      "nodeServerAndHarnessEventLoop": {
+        "idle": 878.877800000002,
+        "active": 32.595499998788,
+        "utilization": 0.035761332777198486,
+        "delayMeanMs": 29.99825655172414,
+        "delayMaxMs": 32.522239
+      }
+    },
+    {
+      "route": "/overlay",
+      "viewportWidth": 390,
+      "scenario": "K",
+      "resources": {
+        "scope": "Chromium target CDP; task time is main-thread busy time, heap is JavaScript heap only",
+        "jsHeapUsedBytesBefore": 14477344,
+        "jsHeapUsedBytesAfter": 13680352,
+        "jsHeapTotalBytesAfter": 21110784,
+        "domNodesAfter": 150,
+        "taskDurationSeconds": 0.1220079999999999,
+        "mainThreadBusyFraction": 0.1339071500412449,
+        "scriptDurationSeconds": 0.08556799999999998,
+        "layoutDurationSeconds": 0,
+        "cpuPercent": {
+          "available": false,
+          "reason": "CDP task duration is not OS process CPU; browser processes may be shared"
+        },
+        "totalBrowserRam": {
+          "available": false,
+          "reason": "Target JS heap excludes native allocations and other browser processes"
+        }
+      },
+      "nodeServerAndHarnessCpuMicroseconds": {
+        "user": 15000,
+        "system": 0
+      },
+      "nodeServerAndHarnessMemory": {
+        "rss": 165486592,
+        "heapTotal": 91828224,
+        "heapUsed": 56845816,
+        "external": 12480184,
+        "arrayBuffers": 1475284
+      },
+      "nodeServerAndHarnessEventLoop": {
+        "idle": 899.9370999999956,
+        "active": 11.31080000170914,
+        "utilization": 0.012412429155324232,
+        "delayMeanMs": 30.998528,
+        "delayMaxMs": 31.948799
+      }
+    },
+    {
+      "route": "/overlay",
+      "viewportWidth": 390,
+      "scenario": "L",
+      "resources": {
+        "scope": "Chromium target CDP; task time is main-thread busy time, heap is JavaScript heap only",
+        "jsHeapUsedBytesBefore": 14714412,
+        "jsHeapUsedBytesAfter": 15252432,
+        "jsHeapTotalBytesAfter": 21110784,
+        "domNodesAfter": 150,
+        "taskDurationSeconds": 0.14159300000000008,
+        "mainThreadBusyFraction": 0.15607821316002643,
+        "scriptDurationSeconds": 0.09677700000000011,
+        "layoutDurationSeconds": 0,
+        "cpuPercent": {
+          "available": false,
+          "reason": "CDP task duration is not OS process CPU; browser processes may be shared"
+        },
+        "totalBrowserRam": {
+          "available": false,
+          "reason": "Target JS heap excludes native allocations and other browser processes"
+        }
+      },
+      "nodeServerAndHarnessCpuMicroseconds": {
+        "user": 16000,
+        "system": 0
+      },
+      "nodeServerAndHarnessMemory": {
+        "rss": 165523456,
+        "heapTotal": 91463680,
+        "heapUsed": 55188672,
+        "external": 12264705,
+        "arrayBuffers": 1259805
+      },
+      "nodeServerAndHarnessEventLoop": {
+        "idle": 894.0877000000037,
+        "active": 13.210300000413554,
+        "utilization": 0.014560045321831944,
+        "delayMeanMs": 30.923629714285713,
+        "delayMaxMs": 32.210943
+      }
+    },
+    {
+      "route": "/overlay",
+      "viewportWidth": 390,
+      "scenario": "M",
+      "resources": {
+        "scope": "Chromium target CDP; task time is main-thread busy time, heap is JavaScript heap only",
+        "jsHeapUsedBytesBefore": 14321044,
+        "jsHeapUsedBytesAfter": 14036552,
+        "jsHeapTotalBytesAfter": 21372928,
+        "domNodesAfter": 150,
+        "taskDurationSeconds": 0.10129100000000002,
+        "mainThreadBusyFraction": 0.11130251668230233,
+        "scriptDurationSeconds": 0.06018699999999999,
+        "layoutDurationSeconds": 0,
+        "cpuPercent": {
+          "available": false,
+          "reason": "CDP task duration is not OS process CPU; browser processes may be shared"
+        },
+        "totalBrowserRam": {
+          "available": false,
+          "reason": "Target JS heap excludes native allocations and other browser processes"
+        }
+      },
+      "nodeServerAndHarnessCpuMicroseconds": {
+        "user": 0,
+        "system": 0
+      },
+      "nodeServerAndHarnessMemory": {
+        "rss": 168067072,
+        "heapTotal": 93151232,
+        "heapUsed": 69003976,
+        "external": 14380287,
+        "arrayBuffers": 3375387
+      },
+      "nodeServerAndHarnessEventLoop": {
+        "idle": 893.2394000000058,
+        "active": 17.012299998968956,
+        "utilization": 0.01868966572541212,
+        "delayMeanMs": 31.074011428571428,
+        "delayMaxMs": 31.768575
+      }
+    },
+    {
+      "route": "/overlay",
+      "viewportWidth": 390,
+      "scenario": "N",
+      "resources": {
+        "scope": "Chromium target CDP; task time is main-thread busy time, heap is JavaScript heap only",
+        "jsHeapUsedBytesBefore": 14707552,
+        "jsHeapUsedBytesAfter": 14611716,
+        "jsHeapTotalBytesAfter": 21372928,
+        "domNodesAfter": 150,
+        "taskDurationSeconds": 0.09253400000000012,
+        "mainThreadBusyFraction": 0.10176859418148125,
+        "scriptDurationSeconds": 0.055122000000000115,
+        "layoutDurationSeconds": 0.0007610000000000001,
+        "cpuPercent": {
+          "available": false,
+          "reason": "CDP task duration is not OS process CPU; browser processes may be shared"
+        },
+        "totalBrowserRam": {
+          "available": false,
+          "reason": "Target JS heap excludes native allocations and other browser processes"
+        }
+      },
+      "nodeServerAndHarnessCpuMicroseconds": {
+        "user": 0,
+        "system": 16000
+      },
+      "nodeServerAndHarnessMemory": {
+        "rss": 166764544,
+        "heapTotal": 92131328,
+        "heapUsed": 64131800,
+        "external": 13063766,
+        "arrayBuffers": 2058866
+      },
+      "nodeServerAndHarnessEventLoop": {
+        "idle": 889.5760999999911,
+        "active": 19.860499999675085,
+        "utilization": 0.02183824578830715,
+        "delayMeanMs": 30.13893296551724,
+        "delayMaxMs": 32.342015
+      }
+    },
+    {
+      "route": "/overlay",
+      "viewportWidth": 390,
+      "scenario": "O",
+      "resources": {
+        "scope": "Chromium target CDP; task time is main-thread busy time, heap is JavaScript heap only",
+        "jsHeapUsedBytesBefore": 15262936,
+        "jsHeapUsedBytesAfter": 12589228,
+        "jsHeapTotalBytesAfter": 21897216,
+        "domNodesAfter": 150,
+        "taskDurationSeconds": 0.557938,
+        "mainThreadBusyFraction": 0.11021588832301585,
+        "scriptDurationSeconds": 0.368997,
+        "layoutDurationSeconds": 0,
+        "cpuPercent": {
+          "available": false,
+          "reason": "CDP task duration is not OS process CPU; browser processes may be shared"
+        },
+        "totalBrowserRam": {
+          "available": false,
+          "reason": "Target JS heap excludes native allocations and other browser processes"
+        }
+      },
+      "nodeServerAndHarnessCpuMicroseconds": {
+        "user": 16000,
+        "system": 15000
+      },
+      "nodeServerAndHarnessMemory": {
+        "rss": 165797888,
+        "heapTotal": 92409856,
+        "heapUsed": 60167512,
+        "external": 13052550,
+        "arrayBuffers": 2047650
+      },
+      "nodeServerAndHarnessEventLoop": {
+        "idle": 5019.215400000001,
+        "active": 43.159000001018285,
+        "utilization": 0.008525446083365465,
+        "delayMeanMs": 31.170458236024846,
+        "delayMaxMs": 32.669695
+      }
+    },
+    {
+      "route": "/overlay",
+      "viewportWidth": 390,
+      "scenario": "P",
+      "resources": {
+        "scope": "Chromium target CDP; task time is main-thread busy time, heap is JavaScript heap only",
+        "jsHeapUsedBytesBefore": 13363144,
+        "jsHeapUsedBytesAfter": 13216108,
+        "jsHeapTotalBytesAfter": 21897216,
+        "domNodesAfter": 150,
+        "taskDurationSeconds": 0.08659300000000014,
+        "mainThreadBusyFraction": 0.09504355014819678,
+        "scriptDurationSeconds": 0.054200000000000026,
+        "layoutDurationSeconds": 0,
+        "cpuPercent": {
+          "available": false,
+          "reason": "CDP task duration is not OS process CPU; browser processes may be shared"
+        },
+        "totalBrowserRam": {
+          "available": false,
+          "reason": "Target JS heap excludes native allocations and other browser processes"
+        }
+      },
+      "nodeServerAndHarnessCpuMicroseconds": {
+        "user": 0,
+        "system": 0
+      },
+      "nodeServerAndHarnessMemory": {
+        "rss": 170516480,
+        "heapTotal": 126763008,
+        "heapUsed": 55867024,
+        "external": 11922792,
+        "arrayBuffers": 917892
+      },
+      "nodeServerAndHarnessEventLoop": {
+        "idle": 900.4498999999923,
+        "active": 10.825799999191076,
+        "utilization": 0.011879829561131474,
+        "delayMeanMs": 31.065234285714286,
+        "delayMaxMs": 32.243711
+      }
+    },
+    {
+      "route": "/game",
+      "viewportWidth": 1080,
+      "scenario": "A",
+      "resources": {
+        "scope": "Chromium target CDP; task time is main-thread busy time, heap is JavaScript heap only",
+        "jsHeapUsedBytesBefore": 9797824,
+        "jsHeapUsedBytesAfter": 9905676,
+        "jsHeapTotalBytesAfter": 19275776,
+        "domNodesAfter": 79,
+        "taskDurationSeconds": 0.096758,
+        "mainThreadBusyFraction": 0.10665453863242516,
+        "scriptDurationSeconds": 0.05959600000000001,
+        "layoutDurationSeconds": 0,
+        "cpuPercent": {
+          "available": false,
+          "reason": "CDP task duration is not OS process CPU; browser processes may be shared"
+        },
+        "totalBrowserRam": {
+          "available": false,
+          "reason": "Target JS heap excludes native allocations and other browser processes"
+        }
+      },
+      "nodeServerAndHarnessCpuMicroseconds": {
+        "user": 0,
+        "system": 0
+      },
+      "nodeServerAndHarnessMemory": {
+        "rss": 184926208,
+        "heapTotal": 129847296,
+        "heapUsed": 74811224,
+        "external": 22630932,
+        "arrayBuffers": 11626032
+      },
+      "nodeServerAndHarnessEventLoop": {
+        "idle": 901.4820999999938,
+        "active": 5.831100000679726,
+        "utilization": 0.006426777435482474,
+        "delayMeanMs": 31.001453714285713,
+        "delayMaxMs": 34.635775
+      }
+    },
+    {
+      "route": "/game",
+      "viewportWidth": 1080,
+      "scenario": "B",
+      "resources": {
+        "scope": "Chromium target CDP; task time is main-thread busy time, heap is JavaScript heap only",
+        "jsHeapUsedBytesBefore": 12208456,
+        "jsHeapUsedBytesAfter": 12200828,
+        "jsHeapTotalBytesAfter": 20062208,
+        "domNodesAfter": 140,
+        "taskDurationSeconds": 0.10680799999999999,
+        "mainThreadBusyFraction": 0.11676722873631754,
+        "scriptDurationSeconds": 0.07452199999999999,
+        "layoutDurationSeconds": 0,
+        "cpuPercent": {
+          "available": false,
+          "reason": "CDP task duration is not OS process CPU; browser processes may be shared"
+        },
+        "totalBrowserRam": {
+          "available": false,
+          "reason": "Target JS heap excludes native allocations and other browser processes"
+        }
+      },
+      "nodeServerAndHarnessCpuMicroseconds": {
+        "user": 0,
+        "system": 0
+      },
+      "nodeServerAndHarnessMemory": {
+        "rss": 197668864,
+        "heapTotal": 133857280,
+        "heapUsed": 64187520,
+        "external": 22145498,
+        "arrayBuffers": 11140598
+      },
+      "nodeServerAndHarnessEventLoop": {
+        "idle": 906.147100000002,
+        "active": 8.721199998341035,
+        "utilization": 0.009532738207627078,
+        "delayMeanMs": 31.175826285714287,
+        "delayMaxMs": 33.128447
+      }
+    },
+    {
+      "route": "/game",
+      "viewportWidth": 1080,
+      "scenario": "C",
+      "resources": {
+        "scope": "Chromium target CDP; task time is main-thread busy time, heap is JavaScript heap only",
+        "jsHeapUsedBytesBefore": 9952268,
+        "jsHeapUsedBytesAfter": 11308840,
+        "jsHeapTotalBytesAfter": 20062208,
+        "domNodesAfter": 151,
+        "taskDurationSeconds": 0.11265900000000001,
+        "mainThreadBusyFraction": 0.12381048672921398,
+        "scriptDurationSeconds": 0.08090199999999997,
+        "layoutDurationSeconds": 0,
+        "cpuPercent": {
+          "available": false,
+          "reason": "CDP task duration is not OS process CPU; browser processes may be shared"
+        },
+        "totalBrowserRam": {
+          "available": false,
+          "reason": "Target JS heap excludes native allocations and other browser processes"
+        }
+      },
+      "nodeServerAndHarnessCpuMicroseconds": {
+        "user": 15000,
+        "system": 0
+      },
+      "nodeServerAndHarnessMemory": {
+        "rss": 198615040,
+        "heapTotal": 134328320,
+        "heapUsed": 75996392,
+        "external": 22501671,
+        "arrayBuffers": 11496771
+      },
+      "nodeServerAndHarnessEventLoop": {
+        "idle": 901.3392000000022,
+        "active": 8.730699998603086,
+        "utilization": 0.00959343892003951,
+        "delayMeanMs": 31.007305142857142,
+        "delayMaxMs": 32.194559
+      }
+    },
+    {
+      "route": "/game",
+      "viewportWidth": 1080,
+      "scenario": "D",
+      "resources": {
+        "scope": "Chromium target CDP; task time is main-thread busy time, heap is JavaScript heap only",
+        "jsHeapUsedBytesBefore": 12371080,
+        "jsHeapUsedBytesAfter": 13209228,
+        "jsHeapTotalBytesAfter": 20062208,
+        "domNodesAfter": 151,
+        "taskDurationSeconds": 0.11204600000000003,
+        "mainThreadBusyFraction": 0.12281877899854463,
+        "scriptDurationSeconds": 0.08041700000000002,
+        "layoutDurationSeconds": 0,
+        "cpuPercent": {
+          "available": false,
+          "reason": "CDP task duration is not OS process CPU; browser processes may be shared"
+        },
+        "totalBrowserRam": {
+          "available": false,
+          "reason": "Target JS heap excludes native allocations and other browser processes"
+        }
+      },
+      "nodeServerAndHarnessCpuMicroseconds": {
+        "user": 15000,
+        "system": 0
+      },
+      "nodeServerAndHarnessMemory": {
+        "rss": 204722176,
+        "heapTotal": 135077888,
+        "heapUsed": 87722600,
+        "external": 22864024,
+        "arrayBuffers": 11859124
+      },
+      "nodeServerAndHarnessEventLoop": {
+        "idle": 903.3787000000011,
+        "active": 9.063399999635294,
+        "utilization": 0.009933123427381207,
+        "delayMeanMs": 31.030125714285713,
+        "delayMaxMs": 32.079871
+      }
+    },
+    {
+      "route": "/game",
+      "viewportWidth": 1080,
+      "scenario": "E",
+      "resources": {
+        "scope": "Chromium target CDP; task time is main-thread busy time, heap is JavaScript heap only",
+        "jsHeapUsedBytesBefore": 13092968,
+        "jsHeapUsedBytesAfter": 11607184,
+        "jsHeapTotalBytesAfter": 20062208,
+        "domNodesAfter": 151,
+        "taskDurationSeconds": 0.09390999999999994,
+        "mainThreadBusyFraction": 0.10346549358031326,
+        "scriptDurationSeconds": 0.062095999999999985,
+        "layoutDurationSeconds": 0,
+        "cpuPercent": {
+          "available": false,
+          "reason": "CDP task duration is not OS process CPU; browser processes may be shared"
+        },
+        "totalBrowserRam": {
+          "available": false,
+          "reason": "Target JS heap excludes native allocations and other browser processes"
+        }
+      },
+      "nodeServerAndHarnessCpuMicroseconds": {
+        "user": 16000,
+        "system": 0
+      },
+      "nodeServerAndHarnessMemory": {
+        "rss": 209547264,
+        "heapTotal": 134250496,
+        "heapUsed": 69892768,
+        "external": 24986102,
+        "arrayBuffers": 13981202
+      },
+      "nodeServerAndHarnessEventLoop": {
+        "idle": 895.9964999999938,
+        "active": 11.797499999767751,
+        "utilization": 0.012995789793467296,
+        "delayMeanMs": 30.96810057142857,
+        "delayMaxMs": 32.243711
+      }
+    },
+    {
+      "route": "/game",
+      "viewportWidth": 1080,
+      "scenario": "F",
+      "resources": {
+        "scope": "Chromium target CDP; task time is main-thread busy time, heap is JavaScript heap only",
+        "jsHeapUsedBytesBefore": 12302056,
+        "jsHeapUsedBytesAfter": 12564424,
+        "jsHeapTotalBytesAfter": 20324352,
+        "domNodesAfter": 152,
+        "taskDurationSeconds": 0.08693299999999993,
+        "mainThreadBusyFraction": 0.09507994401928155,
+        "scriptDurationSeconds": 0.05901000000000001,
+        "layoutDurationSeconds": 0,
+        "cpuPercent": {
+          "available": false,
+          "reason": "CDP task duration is not OS process CPU; browser processes may be shared"
+        },
+        "totalBrowserRam": {
+          "available": false,
+          "reason": "Target JS heap excludes native allocations and other browser processes"
+        }
+      },
+      "nodeServerAndHarnessCpuMicroseconds": {
+        "user": 0,
+        "system": 0
+      },
+      "nodeServerAndHarnessMemory": {
+        "rss": 210395136,
+        "heapTotal": 134762496,
+        "heapUsed": 81631216,
+        "external": 25370195,
+        "arrayBuffers": 14365295
+      },
+      "nodeServerAndHarnessEventLoop": {
+        "idle": 905.1239999999962,
+        "active": 9.28690000048664,
+        "utilization": 0.010156156275566855,
+        "delayMeanMs": 31.11555657142857,
+        "delayMaxMs": 32.079871
+      }
+    },
+    {
+      "route": "/game",
+      "viewportWidth": 1080,
+      "scenario": "G",
+      "resources": {
+        "scope": "Chromium target CDP; task time is main-thread busy time, heap is JavaScript heap only",
+        "jsHeapUsedBytesBefore": 13298424,
+        "jsHeapUsedBytesAfter": 12218052,
+        "jsHeapTotalBytesAfter": 20324352,
+        "domNodesAfter": 152,
+        "taskDurationSeconds": 0.10670299999999999,
+        "mainThreadBusyFraction": 0.11854296461730936,
+        "scriptDurationSeconds": 0.07704,
+        "layoutDurationSeconds": 0,
+        "cpuPercent": {
+          "available": false,
+          "reason": "CDP task duration is not OS process CPU; browser processes may be shared"
+        },
+        "totalBrowserRam": {
+          "available": false,
+          "reason": "Target JS heap excludes native allocations and other browser processes"
+        }
+      },
+      "nodeServerAndHarnessCpuMicroseconds": {
+        "user": 0,
+        "system": 0
+      },
+      "nodeServerAndHarnessMemory": {
+        "rss": 192217088,
+        "heapTotal": 126590976,
+        "heapUsed": 54873704,
+        "external": 14143983,
+        "arrayBuffers": 3139083
+      },
+      "nodeServerAndHarnessEventLoop": {
+        "idle": 890.7237999999925,
+        "active": 9.513300001432071,
+        "utilization": 0.010567549372734159,
+        "delayMeanMs": 31.224978285714286,
+        "delayMaxMs": 32.325631
+      }
+    },
+    {
+      "route": "/game",
+      "viewportWidth": 1080,
+      "scenario": "H",
+      "resources": {
+        "scope": "Chromium target CDP; task time is main-thread busy time, heap is JavaScript heap only",
+        "jsHeapUsedBytesBefore": 13030404,
+        "jsHeapUsedBytesAfter": 11436940,
+        "jsHeapTotalBytesAfter": 20848640,
+        "domNodesAfter": 153,
+        "taskDurationSeconds": 0.117807,
+        "mainThreadBusyFraction": 0.12933659429554184,
+        "scriptDurationSeconds": 0.08726800000000001,
+        "layoutDurationSeconds": 0,
+        "cpuPercent": {
+          "available": false,
+          "reason": "CDP task duration is not OS process CPU; browser processes may be shared"
+        },
+        "totalBrowserRam": {
+          "available": false,
+          "reason": "Target JS heap excludes native allocations and other browser processes"
+        }
+      },
+      "nodeServerAndHarnessCpuMicroseconds": {
+        "user": 16000,
+        "system": 16000
+      },
+      "nodeServerAndHarnessMemory": {
+        "rss": 194281472,
+        "heapTotal": 127393792,
+        "heapUsed": 66902368,
+        "external": 14544741,
+        "arrayBuffers": 3539841
+      },
+      "nodeServerAndHarnessEventLoop": {
+        "idle": 897.6345999999903,
+        "active": 13.410499999765307,
+        "utilization": 0.01471990793844224,
+        "delayMeanMs": 31.078692571428572,
+        "delayMaxMs": 31.768575
+      }
+    },
+    {
+      "route": "/game",
+      "viewportWidth": 1080,
+      "scenario": "I",
+      "resources": {
+        "scope": "Chromium target CDP; task time is main-thread busy time, heap is JavaScript heap only",
+        "jsHeapUsedBytesBefore": 12511928,
+        "jsHeapUsedBytesAfter": 14359080,
+        "jsHeapTotalBytesAfter": 20848640,
+        "domNodesAfter": 155,
+        "taskDurationSeconds": 0.10555899999999996,
+        "mainThreadBusyFraction": 0.1160416069606259,
+        "scriptDurationSeconds": 0.072214,
+        "layoutDurationSeconds": 0,
+        "cpuPercent": {
+          "available": false,
+          "reason": "CDP task duration is not OS process CPU; browser processes may be shared"
+        },
+        "totalBrowserRam": {
+          "available": false,
+          "reason": "Target JS heap excludes native allocations and other browser processes"
+        }
+      },
+      "nodeServerAndHarnessCpuMicroseconds": {
+        "user": 0,
+        "system": 0
+      },
+      "nodeServerAndHarnessMemory": {
+        "rss": 195727360,
+        "heapTotal": 127946752,
+        "heapUsed": 79088152,
+        "external": 14947215,
+        "arrayBuffers": 3942315
+      },
+      "nodeServerAndHarnessEventLoop": {
+        "idle": 896.1693000000087,
+        "active": 13.733300001535099,
+        "utilization": 0.015093153928246604,
+        "delayMeanMs": 31.007890285714286,
+        "delayMaxMs": 32.047103
+      }
+    },
+    {
+      "route": "/game",
+      "viewportWidth": 1080,
+      "scenario": "J",
+      "resources": {
+        "scope": "Chromium target CDP; task time is main-thread busy time, heap is JavaScript heap only",
+        "jsHeapUsedBytesBefore": 12039712,
+        "jsHeapUsedBytesAfter": 13806320,
+        "jsHeapTotalBytesAfter": 21110784,
+        "domNodesAfter": 155,
+        "taskDurationSeconds": 0.12712899999999983,
+        "mainThreadBusyFraction": 0.1412543031901412,
+        "scriptDurationSeconds": 0.095445,
+        "layoutDurationSeconds": 0,
+        "cpuPercent": {
+          "available": false,
+          "reason": "CDP task duration is not OS process CPU; browser processes may be shared"
+        },
+        "totalBrowserRam": {
+          "available": false,
+          "reason": "Target JS heap excludes native allocations and other browser processes"
+        }
+      },
+      "nodeServerAndHarnessCpuMicroseconds": {
+        "user": 0,
+        "system": 0
+      },
+      "nodeServerAndHarnessMemory": {
+        "rss": 194457600,
+        "heapTotal": 127422464,
+        "heapUsed": 63473400,
+        "external": 14542671,
+        "arrayBuffers": 3537771
+      },
+      "nodeServerAndHarnessEventLoop": {
+        "idle": 868.9678000000131,
+        "active": 31.206699999718694,
+        "utilization": 0.03466738948918015,
+        "delayMeanMs": 29.607865379310343,
+        "delayMaxMs": 32.636927
+      }
+    },
+    {
+      "route": "/game",
+      "viewportWidth": 1080,
+      "scenario": "K",
+      "resources": {
+        "scope": "Chromium target CDP; task time is main-thread busy time, heap is JavaScript heap only",
+        "jsHeapUsedBytesBefore": 14898324,
+        "jsHeapUsedBytesAfter": 13829512,
+        "jsHeapTotalBytesAfter": 21110784,
+        "domNodesAfter": 155,
+        "taskDurationSeconds": 0.10177600000000009,
+        "mainThreadBusyFraction": 0.11154389925802266,
+        "scriptDurationSeconds": 0.07143100000000002,
+        "layoutDurationSeconds": 0,
+        "cpuPercent": {
+          "available": false,
+          "reason": "CDP task duration is not OS process CPU; browser processes may be shared"
+        },
+        "totalBrowserRam": {
+          "available": false,
+          "reason": "Target JS heap excludes native allocations and other browser processes"
+        }
+      },
+      "nodeServerAndHarnessCpuMicroseconds": {
+        "user": 0,
+        "system": 0
+      },
+      "nodeServerAndHarnessMemory": {
+        "rss": 195530752,
+        "heapTotal": 128012288,
+        "heapUsed": 75892816,
+        "external": 14964827,
+        "arrayBuffers": 3959927
+      },
+      "nodeServerAndHarnessEventLoop": {
+        "idle": 903.7466999999888,
+        "active": 8.81509999933769,
+        "utilization": 0.009659729345830821,
+        "delayMeanMs": 31.14013257142857,
+        "delayMaxMs": 32.866303
+      }
+    },
+    {
+      "route": "/game",
+      "viewportWidth": 1080,
+      "scenario": "L",
+      "resources": {
+        "scope": "Chromium target CDP; task time is main-thread busy time, heap is JavaScript heap only",
+        "jsHeapUsedBytesBefore": 14832860,
+        "jsHeapUsedBytesAfter": 12013276,
+        "jsHeapTotalBytesAfter": 21110784,
+        "domNodesAfter": 155,
+        "taskDurationSeconds": 0.09916800000000014,
+        "mainThreadBusyFraction": 0.10850352383706667,
+        "scriptDurationSeconds": 0.0693999999999999,
+        "layoutDurationSeconds": 0,
+        "cpuPercent": {
+          "available": false,
+          "reason": "CDP task duration is not OS process CPU; browser processes may be shared"
+        },
+        "totalBrowserRam": {
+          "available": false,
+          "reason": "Target JS heap excludes native allocations and other browser processes"
+        }
+      },
+      "nodeServerAndHarnessCpuMicroseconds": {
+        "user": 0,
+        "system": 0
+      },
+      "nodeServerAndHarnessMemory": {
+        "rss": 194756608,
+        "heapTotal": 127455232,
+        "heapUsed": 58134320,
+        "external": 14519730,
+        "arrayBuffers": 3514830
+      },
+      "nodeServerAndHarnessEventLoop": {
+        "idle": 905.3269,
+        "active": 8.790200000381446,
+        "utilization": 0.009616054661243925,
+        "delayMeanMs": 31.156516571428572,
+        "delayMaxMs": 32.555007
+      }
+    },
+    {
+      "route": "/game",
+      "viewportWidth": 1080,
+      "scenario": "M",
+      "resources": {
+        "scope": "Chromium target CDP; task time is main-thread busy time, heap is JavaScript heap only",
+        "jsHeapUsedBytesBefore": 12476092,
+        "jsHeapUsedBytesAfter": 12178724,
+        "jsHeapTotalBytesAfter": 21110784,
+        "domNodesAfter": 155,
+        "taskDurationSeconds": 0.07614700000000019,
+        "mainThreadBusyFraction": 0.08335008062782397,
+        "scriptDurationSeconds": 0.046294999999999975,
+        "layoutDurationSeconds": 0,
+        "cpuPercent": {
+          "available": false,
+          "reason": "CDP task duration is not OS process CPU; browser processes may be shared"
+        },
+        "totalBrowserRam": {
+          "available": false,
+          "reason": "Target JS heap excludes native allocations and other browser processes"
+        }
+      },
+      "nodeServerAndHarnessCpuMicroseconds": {
+        "user": 16000,
+        "system": 0
+      },
+      "nodeServerAndHarnessMemory": {
+        "rss": 211914752,
+        "heapTotal": 135213056,
+        "heapUsed": 78049592,
+        "external": 24781752,
+        "arrayBuffers": 13776852
+      },
+      "nodeServerAndHarnessEventLoop": {
+        "idle": 900.0944000000018,
+        "active": 13.601399998937268,
+        "utilization": 0.014886136062957783,
+        "delayMeanMs": 31.079862857142857,
+        "delayMaxMs": 32.669695
+      }
+    },
+    {
+      "route": "/game",
+      "viewportWidth": 1080,
+      "scenario": "N",
+      "resources": {
+        "scope": "Chromium target CDP; task time is main-thread busy time, heap is JavaScript heap only",
+        "jsHeapUsedBytesBefore": 12825748,
+        "jsHeapUsedBytesAfter": 12267720,
+        "jsHeapTotalBytesAfter": 21110784,
+        "domNodesAfter": 155,
+        "taskDurationSeconds": 0.11048199999999997,
+        "mainThreadBusyFraction": 0.12270643195302698,
+        "scriptDurationSeconds": 0.06565399999999988,
+        "layoutDurationSeconds": 0.000491,
+        "cpuPercent": {
+          "available": false,
+          "reason": "CDP task duration is not OS process CPU; browser processes may be shared"
+        },
+        "totalBrowserRam": {
+          "available": false,
+          "reason": "Target JS heap excludes native allocations and other browser processes"
+        }
+      },
+      "nodeServerAndHarnessCpuMicroseconds": {
+        "user": 31000,
+        "system": 0
+      },
+      "nodeServerAndHarnessMemory": {
+        "rss": 199249920,
+        "heapTotal": 130424832,
+        "heapUsed": 59748304,
+        "external": 16816707,
+        "arrayBuffers": 5811807
+      },
+      "nodeServerAndHarnessEventLoop": {
+        "idle": 872.1426000000065,
+        "active": 28.47370000173396,
+        "utilization": 0.03161579465270497,
+        "delayMeanMs": 31.460498285714287,
+        "delayMaxMs": 35.520511
+      }
+    },
+    {
+      "route": "/game",
+      "viewportWidth": 1080,
+      "scenario": "O",
+      "resources": {
+        "scope": "Chromium target CDP; task time is main-thread busy time, heap is JavaScript heap only",
+        "jsHeapUsedBytesBefore": 12938564,
+        "jsHeapUsedBytesAfter": 10474992,
+        "jsHeapTotalBytesAfter": 21110784,
+        "domNodesAfter": 155,
+        "taskDurationSeconds": 0.5982690000000002,
+        "mainThreadBusyFraction": 0.11938718215706318,
+        "scriptDurationSeconds": 0.386514,
+        "layoutDurationSeconds": 0,
+        "cpuPercent": {
+          "available": false,
+          "reason": "CDP task duration is not OS process CPU; browser processes may be shared"
+        },
+        "totalBrowserRam": {
+          "available": false,
+          "reason": "Target JS heap excludes native allocations and other browser processes"
+        }
+      },
+      "nodeServerAndHarnessCpuMicroseconds": {
+        "user": 78000,
+        "system": 0
+      },
+      "nodeServerAndHarnessMemory": {
+        "rss": 201441280,
+        "heapTotal": 131067904,
+        "heapUsed": 72428056,
+        "external": 17268913,
+        "arrayBuffers": 6264013
+      },
+      "nodeServerAndHarnessEventLoop": {
+        "idle": 4966.0864,
+        "active": 45.230800001329044,
+        "utilization": 0.009025730800141138,
+        "delayMeanMs": 31.109785600000002,
+        "delayMaxMs": 40.534015
+      }
+    },
+    {
+      "route": "/game",
+      "viewportWidth": 1080,
+      "scenario": "P",
+      "resources": {
+        "scope": "Chromium target CDP; task time is main-thread busy time, heap is JavaScript heap only",
+        "jsHeapUsedBytesBefore": 11237320,
+        "jsHeapUsedBytesAfter": 11065532,
+        "jsHeapTotalBytesAfter": 21110784,
+        "domNodesAfter": 155,
+        "taskDurationSeconds": 0.08216500000000027,
+        "mainThreadBusyFraction": 0.09143346394673955,
+        "scriptDurationSeconds": 0.05131000000000019,
+        "layoutDurationSeconds": 0,
+        "cpuPercent": {
+          "available": false,
+          "reason": "CDP task duration is not OS process CPU; browser processes may be shared"
+        },
+        "totalBrowserRam": {
+          "available": false,
+          "reason": "Target JS heap excludes native allocations and other browser processes"
+        }
+      },
+      "nodeServerAndHarnessCpuMicroseconds": {
+        "user": 16000,
+        "system": 0
+      },
+      "nodeServerAndHarnessMemory": {
+        "rss": 206692352,
+        "heapTotal": 137207808,
+        "heapUsed": 69843936,
+        "external": 14226346,
+        "arrayBuffers": 3221446
+      },
+      "nodeServerAndHarnessEventLoop": {
+        "idle": 888.848399999988,
+        "active": 9.954500001418637,
+        "utilization": 0.011075286919304619,
+        "delayMeanMs": 31.15300571428571,
+        "delayMaxMs": 32.292863
+      }
+    },
+    {
+      "route": "/game",
+      "viewportWidth": 390,
+      "scenario": "A",
+      "resources": {
+        "scope": "Chromium target CDP; task time is main-thread busy time, heap is JavaScript heap only",
+        "jsHeapUsedBytesBefore": 10027592,
+        "jsHeapUsedBytesAfter": 10175484,
+        "jsHeapTotalBytesAfter": 18489344,
+        "domNodesAfter": 79,
+        "taskDurationSeconds": 0.09559200000000001,
+        "mainThreadBusyFraction": 0.10483214650706757,
+        "scriptDurationSeconds": 0.061359,
+        "layoutDurationSeconds": 0,
+        "cpuPercent": {
+          "available": false,
+          "reason": "CDP task duration is not OS process CPU; browser processes may be shared"
+        },
+        "totalBrowserRam": {
+          "available": false,
+          "reason": "Target JS heap excludes native allocations and other browser processes"
+        }
+      },
+      "nodeServerAndHarnessCpuMicroseconds": {
+        "user": 0,
+        "system": 0
+      },
+      "nodeServerAndHarnessMemory": {
+        "rss": 214843392,
+        "heapTotal": 129523712,
+        "heapUsed": 59728384,
+        "external": 22393994,
+        "arrayBuffers": 11389094
+      },
+      "nodeServerAndHarnessEventLoop": {
+        "idle": 907.2244999999966,
+        "active": 4.761499997708597,
+        "utilization": 0.005221023127241623,
+        "delayMeanMs": 30.564352,
+        "delayMaxMs": 32.505855
+      }
+    },
+    {
+      "route": "/game",
+      "viewportWidth": 390,
+      "scenario": "B",
+      "resources": {
+        "scope": "Chromium target CDP; task time is main-thread busy time, heap is JavaScript heap only",
+        "jsHeapUsedBytesBefore": 11202764,
+        "jsHeapUsedBytesAfter": 11215736,
+        "jsHeapTotalBytesAfter": 19537920,
+        "domNodesAfter": 140,
+        "taskDurationSeconds": 0.10948399999999997,
+        "mainThreadBusyFraction": 0.11992529588634486,
+        "scriptDurationSeconds": 0.07847199999999999,
+        "layoutDurationSeconds": 0,
+        "cpuPercent": {
+          "available": false,
+          "reason": "CDP task duration is not OS process CPU; browser processes may be shared"
+        },
+        "totalBrowserRam": {
+          "available": false,
+          "reason": "Target JS heap excludes native allocations and other browser processes"
+        }
+      },
+      "nodeServerAndHarnessCpuMicroseconds": {
+        "user": 0,
+        "system": 0
+      },
+      "nodeServerAndHarnessMemory": {
+        "rss": 218791936,
+        "heapTotal": 131342336,
+        "heapUsed": 72886232,
+        "external": 24410299,
+        "arrayBuffers": 13405399
+      },
+      "nodeServerAndHarnessEventLoop": {
+        "idle": 904.4081999999908,
+        "active": 8.663300003347103,
+        "utilization": 0.009488085000260585,
+        "delayMeanMs": 31.054116571428573,
+        "delayMaxMs": 32.112639
+      }
+    },
+    {
+      "route": "/game",
+      "viewportWidth": 390,
+      "scenario": "C",
+      "resources": {
+        "scope": "Chromium target CDP; task time is main-thread busy time, heap is JavaScript heap only",
+        "jsHeapUsedBytesBefore": 12176076,
+        "jsHeapUsedBytesAfter": 13321520,
+        "jsHeapTotalBytesAfter": 19537920,
+        "domNodesAfter": 151,
+        "taskDurationSeconds": 0.10973,
+        "mainThreadBusyFraction": 0.12018997749436311,
+        "scriptDurationSeconds": 0.07894899999999996,
+        "layoutDurationSeconds": 0,
+        "cpuPercent": {
+          "available": false,
+          "reason": "CDP task duration is not OS process CPU; browser processes may be shared"
+        },
+        "totalBrowserRam": {
+          "available": false,
+          "reason": "Target JS heap excludes native allocations and other browser processes"
+        }
+      },
+      "nodeServerAndHarnessCpuMicroseconds": {
+        "user": 31000,
+        "system": 0
+      },
+      "nodeServerAndHarnessMemory": {
+        "rss": 206000128,
+        "heapTotal": 128733184,
+        "heapUsed": 55544536,
+        "external": 14214335,
+        "arrayBuffers": 3209435
+      },
+      "nodeServerAndHarnessEventLoop": {
+        "idle": 904.6533999999956,
+        "active": 8.478799998949398,
+        "utilization": 0.00928540248494051,
+        "delayMeanMs": 31.077522285714288,
+        "delayMaxMs": 31.965183
+      }
+    },
+    {
+      "route": "/game",
+      "viewportWidth": 390,
+      "scenario": "D",
+      "resources": {
+        "scope": "Chromium target CDP; task time is main-thread busy time, heap is JavaScript heap only",
+        "jsHeapUsedBytesBefore": 11027988,
+        "jsHeapUsedBytesAfter": 13550092,
+        "jsHeapTotalBytesAfter": 20062208,
+        "domNodesAfter": 151,
+        "taskDurationSeconds": 0.11286199999999996,
+        "mainThreadBusyFraction": 0.1255311287435398,
+        "scriptDurationSeconds": 0.082345,
+        "layoutDurationSeconds": 0,
+        "cpuPercent": {
+          "available": false,
+          "reason": "CDP task duration is not OS process CPU; browser processes may be shared"
+        },
+        "totalBrowserRam": {
+          "available": false,
+          "reason": "Target JS heap excludes native allocations and other browser processes"
+        }
+      },
+      "nodeServerAndHarnessCpuMicroseconds": {
+        "user": 16000,
+        "system": 0
+      },
+      "nodeServerAndHarnessMemory": {
+        "rss": 208310272,
+        "heapTotal": 129441792,
+        "heapUsed": 67500520,
+        "external": 14688347,
+        "arrayBuffers": 3683447
+      },
+      "nodeServerAndHarnessEventLoop": {
+        "idle": 890.8358999999909,
+        "active": 8.407999997332809,
+        "utilization": 0.009350077323135393,
+        "delayMeanMs": 31.21210514285714,
+        "delayMaxMs": 32.473087
+      }
+    },
+    {
+      "route": "/game",
+      "viewportWidth": 390,
+      "scenario": "E",
+      "resources": {
+        "scope": "Chromium target CDP; task time is main-thread busy time, heap is JavaScript heap only",
+        "jsHeapUsedBytesBefore": 12997500,
+        "jsHeapUsedBytesAfter": 11591152,
+        "jsHeapTotalBytesAfter": 20062208,
+        "domNodesAfter": 151,
+        "taskDurationSeconds": 0.08759400000000006,
+        "mainThreadBusyFraction": 0.09625845451080643,
+        "scriptDurationSeconds": 0.059538000000000035,
+        "layoutDurationSeconds": 0,
+        "cpuPercent": {
+          "available": false,
+          "reason": "CDP task duration is not OS process CPU; browser processes may be shared"
+        },
+        "totalBrowserRam": {
+          "available": false,
+          "reason": "Target JS heap excludes native allocations and other browser processes"
+        }
+      },
+      "nodeServerAndHarnessCpuMicroseconds": {
+        "user": 16000,
+        "system": 0
+      },
+      "nodeServerAndHarnessMemory": {
+        "rss": 212275200,
+        "heapTotal": 131317760,
+        "heapUsed": 80714912,
+        "external": 16747422,
+        "arrayBuffers": 5742522
+      },
+      "nodeServerAndHarnessEventLoop": {
+        "idle": 901.8012000000017,
+        "active": 8.348199999527424,
+        "utilization": 0.00917234027680702,
+        "delayMeanMs": 31.02778514285714,
+        "delayMaxMs": 31.621119
+      }
+    },
+    {
+      "route": "/game",
+      "viewportWidth": 390,
+      "scenario": "F",
+      "resources": {
+        "scope": "Chromium target CDP; task time is main-thread busy time, heap is JavaScript heap only",
+        "jsHeapUsedBytesBefore": 12282776,
+        "jsHeapUsedBytesAfter": 12363620,
+        "jsHeapTotalBytesAfter": 20062208,
+        "domNodesAfter": 152,
+        "taskDurationSeconds": 0.09624300000000008,
+        "mainThreadBusyFraction": 0.10602167604205116,
+        "scriptDurationSeconds": 0.06532899999999997,
+        "layoutDurationSeconds": 0,
+        "cpuPercent": {
+          "available": false,
+          "reason": "CDP task duration is not OS process CPU; browser processes may be shared"
+        },
+        "totalBrowserRam": {
+          "available": false,
+          "reason": "Target JS heap excludes native allocations and other browser processes"
+        }
+      },
+      "nodeServerAndHarnessCpuMicroseconds": {
+        "user": 0,
+        "system": 0
+      },
+      "nodeServerAndHarnessMemory": {
+        "rss": 207716352,
+        "heapTotal": 129466368,
+        "heapUsed": 62892776,
+        "external": 14656202,
+        "arrayBuffers": 3651302
+      },
+      "nodeServerAndHarnessEventLoop": {
+        "idle": 899.3301999999967,
+        "active": 8.618100000283448,
+        "utilization": 0.009491840009261308,
+        "delayMeanMs": 30.938258285714287,
+        "delayMaxMs": 32.817151
+      }
+    },
+    {
+      "route": "/game",
+      "viewportWidth": 390,
+      "scenario": "G",
+      "resources": {
+        "scope": "Chromium target CDP; task time is main-thread busy time, heap is JavaScript heap only",
+        "jsHeapUsedBytesBefore": 13095392,
+        "jsHeapUsedBytesAfter": 11983652,
+        "jsHeapTotalBytesAfter": 20324352,
+        "domNodesAfter": 152,
+        "taskDurationSeconds": 0.11922100000000002,
+        "mainThreadBusyFraction": 0.13250281741171735,
+        "scriptDurationSeconds": 0.08660100000000004,
+        "layoutDurationSeconds": 0,
+        "cpuPercent": {
+          "available": false,
+          "reason": "CDP task duration is not OS process CPU; browser processes may be shared"
+        },
+        "totalBrowserRam": {
+          "available": false,
+          "reason": "Target JS heap excludes native allocations and other browser processes"
+        }
+      },
+      "nodeServerAndHarnessCpuMicroseconds": {
+        "user": 0,
+        "system": 0
+      },
+      "nodeServerAndHarnessMemory": {
+        "rss": 208871424,
+        "heapTotal": 130215936,
+        "heapUsed": 74917560,
+        "external": 15158878,
+        "arrayBuffers": 4153978
+      },
+      "nodeServerAndHarnessEventLoop": {
+        "idle": 890.1101000000053,
+        "active": 9.755000000048312,
+        "utilization": 0.01084051376150462,
+        "delayMeanMs": 31.220882285714286,
+        "delayMaxMs": 32.161791
+      }
+    },
+    {
+      "route": "/game",
+      "viewportWidth": 390,
+      "scenario": "H",
+      "resources": {
+        "scope": "Chromium target CDP; task time is main-thread busy time, heap is JavaScript heap only",
+        "jsHeapUsedBytesBefore": 12938220,
+        "jsHeapUsedBytesAfter": 12983408,
+        "jsHeapTotalBytesAfter": 20586496,
+        "domNodesAfter": 153,
+        "taskDurationSeconds": 0.13072000000000006,
+        "mainThreadBusyFraction": 0.14311455010333837,
+        "scriptDurationSeconds": 0.09654200000000002,
+        "layoutDurationSeconds": 0,
+        "cpuPercent": {
+          "available": false,
+          "reason": "CDP task duration is not OS process CPU; browser processes may be shared"
+        },
+        "totalBrowserRam": {
+          "available": false,
+          "reason": "Target JS heap excludes native allocations and other browser processes"
+        }
+      },
+      "nodeServerAndHarnessCpuMicroseconds": {
+        "user": 46000,
+        "system": 0
+      },
+      "nodeServerAndHarnessMemory": {
+        "rss": 205922304,
+        "heapTotal": 193675264,
+        "heapUsed": 56418112,
+        "external": 12020675,
+        "arrayBuffers": 1015775
+      },
+      "nodeServerAndHarnessEventLoop": {
+        "idle": 903.0932999999932,
+        "active": 10.476199999291566,
+        "utilization": 0.011467326787179048,
+        "delayMeanMs": 31.114386285714286,
+        "delayMaxMs": 32.620543
+      }
+    },
+    {
+      "route": "/game",
+      "viewportWidth": 390,
+      "scenario": "I",
+      "resources": {
+        "scope": "Chromium target CDP; task time is main-thread busy time, heap is JavaScript heap only",
+        "jsHeapUsedBytesBefore": 14057280,
+        "jsHeapUsedBytesAfter": 12478428,
+        "jsHeapTotalBytesAfter": 20848640,
+        "domNodesAfter": 155,
+        "taskDurationSeconds": 0.10548699999999989,
+        "mainThreadBusyFraction": 0.11625183890645013,
+        "scriptDurationSeconds": 0.07204699999999997,
+        "layoutDurationSeconds": 0,
+        "cpuPercent": {
+          "available": false,
+          "reason": "CDP task duration is not OS process CPU; browser processes may be shared"
+        },
+        "totalBrowserRam": {
+          "available": false,
+          "reason": "Target JS heap excludes native allocations and other browser processes"
+        }
+      },
+      "nodeServerAndHarnessCpuMicroseconds": {
+        "user": 0,
+        "system": 0
+      },
+      "nodeServerAndHarnessMemory": {
+        "rss": 207519744,
+        "heapTotal": 194453504,
+        "heapUsed": 68842912,
+        "external": 12533825,
+        "arrayBuffers": 1528925
+      },
+      "nodeServerAndHarnessEventLoop": {
+        "idle": 896.3046000000031,
+        "active": 11.26180000268505,
+        "utilization": 0.012408789045795099,
+        "delayMeanMs": 30.932992,
+        "delayMaxMs": 32.587775
+      }
+    },
+    {
+      "route": "/game",
+      "viewportWidth": 390,
+      "scenario": "J",
+      "resources": {
+        "scope": "Chromium target CDP; task time is main-thread busy time, heap is JavaScript heap only",
+        "jsHeapUsedBytesBefore": 13362736,
+        "jsHeapUsedBytesAfter": 12281392,
+        "jsHeapTotalBytesAfter": 21110784,
+        "domNodesAfter": 155,
+        "taskDurationSeconds": 0.152733,
+        "mainThreadBusyFraction": 0.16753520440801978,
+        "scriptDurationSeconds": 0.11238499999999996,
+        "layoutDurationSeconds": 0,
+        "cpuPercent": {
+          "available": false,
+          "reason": "CDP task duration is not OS process CPU; browser processes may be shared"
+        },
+        "totalBrowserRam": {
+          "available": false,
+          "reason": "Target JS heap excludes native allocations and other browser processes"
+        }
+      },
+      "nodeServerAndHarnessCpuMicroseconds": {
+        "user": 93000,
+        "system": 0
+      },
+      "nodeServerAndHarnessMemory": {
+        "rss": 209043456,
+        "heapTotal": 195244032,
+        "heapUsed": 82609872,
+        "external": 13098787,
+        "arrayBuffers": 2093887
+      },
+      "nodeServerAndHarnessEventLoop": {
+        "idle": 878.148000000001,
+        "active": 33.670300001322175,
+        "utilization": 0.03692654556425695,
+        "delayMeanMs": 28.968004266666664,
+        "delayMaxMs": 31.653887
+      }
+    },
+    {
+      "route": "/game",
+      "viewportWidth": 390,
+      "scenario": "K",
+      "resources": {
+        "scope": "Chromium target CDP; task time is main-thread busy time, heap is JavaScript heap only",
+        "jsHeapUsedBytesBefore": 13595776,
+        "jsHeapUsedBytesAfter": 12108148,
+        "jsHeapTotalBytesAfter": 21110784,
+        "domNodesAfter": 155,
+        "taskDurationSeconds": 0.12132100000000001,
+        "mainThreadBusyFraction": 0.13362204503263905,
+        "scriptDurationSeconds": 0.08496700000000013,
+        "layoutDurationSeconds": 0,
+        "cpuPercent": {
+          "available": false,
+          "reason": "CDP task duration is not OS process CPU; browser processes may be shared"
+        },
+        "totalBrowserRam": {
+          "available": false,
+          "reason": "Target JS heap excludes native allocations and other browser processes"
+        }
+      },
+      "nodeServerAndHarnessCpuMicroseconds": {
+        "user": 16000,
+        "system": 0
+      },
+      "nodeServerAndHarnessMemory": {
+        "rss": 220082176,
+        "heapTotal": 196055040,
+        "heapUsed": 95342280,
+        "external": 13641626,
+        "arrayBuffers": 2636726
+      },
+      "nodeServerAndHarnessEventLoop": {
+        "idle": 897.8269,
+        "active": 10.276399997746921,
+        "utilization": 0.011316333723016332,
+        "delayMeanMs": 30.95581257142857,
+        "delayMaxMs": 32.112639
+      }
+    },
+    {
+      "route": "/game",
+      "viewportWidth": 390,
+      "scenario": "L",
+      "resources": {
+        "scope": "Chromium target CDP; task time is main-thread busy time, heap is JavaScript heap only",
+        "jsHeapUsedBytesBefore": 13070740,
+        "jsHeapUsedBytesAfter": 13651864,
+        "jsHeapTotalBytesAfter": 21110784,
+        "domNodesAfter": 155,
+        "taskDurationSeconds": 0.106603,
+        "mainThreadBusyFraction": 0.11672712910697668,
+        "scriptDurationSeconds": 0.0733839999999999,
+        "layoutDurationSeconds": 0,
+        "cpuPercent": {
+          "available": false,
+          "reason": "CDP task duration is not OS process CPU; browser processes may be shared"
+        },
+        "totalBrowserRam": {
+          "available": false,
+          "reason": "Target JS heap excludes native allocations and other browser processes"
+        }
+      },
+      "nodeServerAndHarnessCpuMicroseconds": {
+        "user": 16000,
+        "system": 31000
+      },
+      "nodeServerAndHarnessMemory": {
+        "rss": 233758720,
+        "heapTotal": 197140480,
+        "heapUsed": 107426456,
+        "external": 14174253,
+        "arrayBuffers": 3169353
+      },
+      "nodeServerAndHarnessEventLoop": {
+        "idle": 903.9613000000099,
+        "active": 9.536399998309207,
+        "utilization": 0.010439435149455499,
+        "delayMeanMs": 31.107364571428572,
+        "delayMaxMs": 32.686079
+      }
+    },
+    {
+      "route": "/game",
+      "viewportWidth": 390,
+      "scenario": "M",
+      "resources": {
+        "scope": "Chromium target CDP; task time is main-thread busy time, heap is JavaScript heap only",
+        "jsHeapUsedBytesBefore": 12431876,
+        "jsHeapUsedBytesAfter": 15339320,
+        "jsHeapTotalBytesAfter": 21110784,
+        "domNodesAfter": 155,
+        "taskDurationSeconds": 0.0815030000000001,
+        "mainThreadBusyFraction": 0.09044711635243625,
+        "scriptDurationSeconds": 0.05039199999999999,
+        "layoutDurationSeconds": 0,
+        "cpuPercent": {
+          "available": false,
+          "reason": "CDP task duration is not OS process CPU; browser processes may be shared"
+        },
+        "totalBrowserRam": {
+          "available": false,
+          "reason": "Target JS heap excludes native allocations and other browser processes"
+        }
+      },
+      "nodeServerAndHarnessCpuMicroseconds": {
+        "user": 15000,
+        "system": 0
+      },
+      "nodeServerAndHarnessMemory": {
+        "rss": 233529344,
+        "heapTotal": 195162112,
+        "heapUsed": 65012912,
+        "external": 13722703,
+        "arrayBuffers": 2717803
+      },
+      "nodeServerAndHarnessEventLoop": {
+        "idle": 888.0047999999952,
+        "active": 13.193300000624731,
+        "utilization": 0.014639733484364488,
+        "delayMeanMs": 31.186944,
+        "delayMaxMs": 32.096255
+      }
+    },
+    {
+      "route": "/game",
+      "viewportWidth": 390,
+      "scenario": "N",
+      "resources": {
+        "scope": "Chromium target CDP; task time is main-thread busy time, heap is JavaScript heap only",
+        "jsHeapUsedBytesBefore": 12693776,
+        "jsHeapUsedBytesAfter": 12238948,
+        "jsHeapTotalBytesAfter": 21372928,
+        "domNodesAfter": 155,
+        "taskDurationSeconds": 0.09002399999999988,
+        "mainThreadBusyFraction": 0.09885036923946437,
+        "scriptDurationSeconds": 0.05439000000000016,
+        "layoutDurationSeconds": 0.000612,
+        "cpuPercent": {
+          "available": false,
+          "reason": "CDP task duration is not OS process CPU; browser processes may be shared"
+        },
+        "totalBrowserRam": {
+          "available": false,
+          "reason": "Target JS heap excludes native allocations and other browser processes"
+        }
+      },
+      "nodeServerAndHarnessCpuMicroseconds": {
+        "user": 47000,
+        "system": 0
+      },
+      "nodeServerAndHarnessMemory": {
+        "rss": 235442176,
+        "heapTotal": 196014080,
+        "heapUsed": 77970488,
+        "external": 14296984,
+        "arrayBuffers": 3292084
+      },
+      "nodeServerAndHarnessEventLoop": {
+        "idle": 893.4876999999979,
+        "active": 17.41030000190949,
+        "utilization": 0.019113336511742296,
+        "delayMeanMs": 30.19486455172414,
+        "delayMaxMs": 32.047103
+      }
+    },
+    {
+      "route": "/game",
+      "viewportWidth": 390,
+      "scenario": "O",
+      "resources": {
+        "scope": "Chromium target CDP; task time is main-thread busy time, heap is JavaScript heap only",
+        "jsHeapUsedBytesBefore": 12877584,
+        "jsHeapUsedBytesAfter": 11451464,
+        "jsHeapTotalBytesAfter": 21372928,
+        "domNodesAfter": 155,
+        "taskDurationSeconds": 0.6083990000000001,
+        "mainThreadBusyFraction": 0.11904638678261999,
+        "scriptDurationSeconds": 0.386069,
+        "layoutDurationSeconds": 0,
+        "cpuPercent": {
+          "available": false,
+          "reason": "CDP task duration is not OS process CPU; browser processes may be shared"
+        },
+        "totalBrowserRam": {
+          "available": false,
+          "reason": "Target JS heap excludes native allocations and other browser processes"
+        }
+      },
+      "nodeServerAndHarnessCpuMicroseconds": {
+        "user": 62000,
+        "system": 0
+      },
+      "nodeServerAndHarnessMemory": {
+        "rss": 236961792,
+        "heapTotal": 196878336,
+        "heapUsed": 91028296,
+        "external": 14861338,
+        "arrayBuffers": 3856438
+      },
+      "nodeServerAndHarnessEventLoop": {
+        "idle": 5069.277999999991,
+        "active": 41.47560000134399,
+        "utilization": 0.008115358956325572,
+        "delayMeanMs": 31.09386679754601,
+        "delayMaxMs": 33.030143
+      }
+    },
+    {
+      "route": "/game",
+      "viewportWidth": 390,
+      "scenario": "P",
+      "resources": {
+        "scope": "Chromium target CDP; task time is main-thread busy time, heap is JavaScript heap only",
+        "jsHeapUsedBytesBefore": 12231532,
+        "jsHeapUsedBytesAfter": 12137744,
+        "jsHeapTotalBytesAfter": 21372928,
+        "domNodesAfter": 155,
+        "taskDurationSeconds": 0.1144700000000003,
+        "mainThreadBusyFraction": 0.12622582789731093,
+        "scriptDurationSeconds": 0.07264300000000001,
+        "layoutDurationSeconds": 0,
+        "cpuPercent": {
+          "available": false,
+          "reason": "CDP task duration is not OS process CPU; browser processes may be shared"
+        },
+        "totalBrowserRam": {
+          "available": false,
+          "reason": "Target JS heap excludes native allocations and other browser processes"
+        }
+      },
+      "nodeServerAndHarnessCpuMicroseconds": {
+        "user": 16000,
+        "system": 0
+      },
+      "nodeServerAndHarnessMemory": {
+        "rss": 246669312,
+        "heapTotal": 194580480,
+        "heapUsed": 83839848,
+        "external": 12598160,
+        "arrayBuffers": 1593260
+      },
+      "nodeServerAndHarnessEventLoop": {
+        "idle": 893.4818000000087,
+        "active": 13.58870000130264,
+        "utilization": 0.014980864223103933,
+        "delayMeanMs": 31.058797714285713,
+        "delayMaxMs": 32.194559
+      }
+    }
+  ],
+  "dashboard": [
+    {
+      "condition": "overlay-only",
+      "warmupMs": 150,
+      "requestedMeasurementMs": 900,
+      "elapsedMs": 934.756000000023,
+      "fixtureMessages": 20,
+      "navigationCount": 0,
+      "overlay": {
+        "frameTimeMs": {
+          "samples": 134,
+          "mean": 6.944776119414105,
+          "p50": 7,
+          "p95": 7.600000001490116,
+          "p99": 8,
+          "max": 8.300000000745058
+        },
+        "activeEffectFrameTimeMs": {
+          "samples": 134,
+          "mean": 6.944776119414105,
+          "p50": 7,
+          "p95": 7.600000001490116,
+          "p99": 8,
+          "max": 8.300000000745058
+        },
+        "averageFps": 143.9931227162964,
+        "framesOver16_67ms": 0,
+        "framesOver33_33ms": 0,
+        "longFramesOver50ms": 0,
+        "peakObjects": 193,
+        "peakActiveObjects": 193,
+        "peakParticles": 120,
+        "peakTweens": 4,
+        "peakTextureKeys": 31,
+        "browserLatencyMs": {
+          "presentationReceiveToGate": {
+            "samples": 20,
+            "mean": 0.11499999966472388,
+            "p50": 0.09999999776482582,
+            "p95": 0.19999999925494194,
+            "p99": 0.8999999985098839,
+            "max": 0.8999999985098839
+          },
+          "gateToRendererPresentation": {
+            "samples": 20,
+            "mean": 0.6200000002980233,
+            "p50": 0.4000000022351742,
+            "p95": 1,
+            "p99": 2.5,
+            "max": 2.5
+          },
+          "presentationReceiveToFirstPhaserPostRender": {
+            "samples": 20,
+            "mean": 3.7,
+            "p50": 3.2999999970197678,
+            "p95": 6.599999997764826,
+            "p99": 7.599999997764826,
+            "max": 7.599999997764826
+          },
+          "snapshotReceiveToRendererApply": {
+            "samples": 20,
+            "mean": 1.1299999997019767,
+            "p50": 1,
+            "p95": 1.6000000014901161,
+            "p99": 1.699999999254942,
+            "max": 1.699999999254942
+          },
+          "rendererApplyToFirstPhaserPostRender": {
+            "samples": 20,
+            "mean": 2.930000000074506,
+            "p50": 2.5,
+            "p95": 4.800000000745058,
+            "p99": 5,
+            "max": 5
+          },
+          "presentationReceiveToAudioScheduled": {
+            "samples": 0,
+            "mean": null,
+            "p50": null,
+            "p95": null,
+            "p99": null,
+            "max": null
+          }
+        },
+        "correlation": {
+          "totalRevisions": 20,
+          "presentationsReceived": 20,
+          "gateAccepted": 20,
+          "gateRejected": 0,
+          "presentationsMissingPostRender": 0,
+          "audioSchedules": 0,
+          "examples": [
+            {
+              "sessionId": "92f09d0f-6b3c-4562-8f46-6887c402dbb8",
+              "revision": 300,
+              "stages": {
+                "snapshotReceived": 878.4000000022352,
+                "rendererApplied": 880,
+                "firstSnapshotPostRender": 881.1999999992549,
+                "presentationReceived": 881.9000000022352,
+                "gateAccepted": 882.8000000007451,
+                "rendererPresented": 885.3000000007451,
+                "firstPresentationPostRender": 889.5
+              },
+              "eventId": "renderer-05a-97"
+            },
+            {
+              "sessionId": "92f09d0f-6b3c-4562-8f46-6887c402dbb8",
+              "revision": 301,
+              "stages": {
+                "snapshotReceived": 919.6999999992549,
+                "rendererApplied": 921,
+                "presentationReceived": 921.3000000007451,
+                "gateAccepted": 921.4000000022352,
+                "rendererPresented": 922.4000000022352,
+                "firstSnapshotPostRender": 923.4000000022352,
+                "firstPresentationPostRender": 923.4000000022352
+              },
+              "eventId": "renderer-05a-98"
+            },
+            {
+              "sessionId": "92f09d0f-6b3c-4562-8f46-6887c402dbb8",
+              "revision": 302,
+              "stages": {
+                "snapshotReceived": 968.4000000022352,
+                "rendererApplied": 969.8000000007451,
+                "presentationReceived": 970.5,
+                "gateAccepted": 970.6999999992549,
+                "rendererPresented": 971.6999999992549,
+                "firstSnapshotPostRender": 972.8000000007451,
+                "firstPresentationPostRender": 972.8000000007451
+              },
+              "eventId": "renderer-05a-99"
+            },
+            {
+              "sessionId": "92f09d0f-6b3c-4562-8f46-6887c402dbb8",
+              "revision": 303,
+              "stages": {
+                "snapshotReceived": 1016.6000000014901,
+                "rendererApplied": 1017.6000000014901,
+                "presentationReceived": 1018,
+                "gateAccepted": 1018.1000000014901,
+                "rendererPresented": 1018.4000000022352,
+                "firstSnapshotPostRender": 1020.1000000014901,
+                "firstPresentationPostRender": 1020.1000000014901
+              },
+              "eventId": "renderer-05a-100"
+            },
+            {
+              "sessionId": "92f09d0f-6b3c-4562-8f46-6887c402dbb8",
+              "revision": 304,
+              "stages": {
+                "snapshotReceived": 1063.1000000014901,
+                "rendererApplied": 1064.5,
+                "presentationReceived": 1064.6000000014901,
+                "gateAccepted": 1064.800000000745,
+                "rendererPresented": 1065.199999999255,
+                "firstSnapshotPostRender": 1069,
+                "firstPresentationPostRender": 1069
+              },
+              "eventId": "renderer-05a-101"
+            },
+            {
+              "sessionId": "92f09d0f-6b3c-4562-8f46-6887c402dbb8",
+              "revision": 305,
+              "stages": {
+                "snapshotReceived": 1108.300000000745,
+                "rendererApplied": 1109.1000000014901,
+                "firstSnapshotPostRender": 1110.4000000022352,
+                "presentationReceived": 1111,
+                "gateAccepted": 1111.1000000014901,
+                "rendererPresented": 1111.6000000014901,
+                "firstPresentationPostRender": 1117.4000000022352
+              },
+              "eventId": "renderer-05a-102"
+            },
+            {
+              "sessionId": "92f09d0f-6b3c-4562-8f46-6887c402dbb8",
+              "revision": 306,
+              "stages": {
+                "snapshotReceived": 1156.6000000014901,
+                "rendererApplied": 1158.300000000745,
+                "firstSnapshotPostRender": 1159.5,
+                "presentationReceived": 1159.9000000022352,
+                "gateAccepted": 1160,
+                "rendererPresented": 1160.699999999255,
+                "firstPresentationPostRender": 1166.5
+              },
+              "eventId": "renderer-05a-103"
+            },
+            {
+              "sessionId": "92f09d0f-6b3c-4562-8f46-6887c402dbb8",
+              "revision": 307,
+              "stages": {
+                "snapshotReceived": 1202.9000000022352,
+                "rendererApplied": 1204,
+                "presentationReceived": 1204.4000000022352,
+                "gateAccepted": 1204.5,
+                "rendererPresented": 1204.699999999255,
+                "firstSnapshotPostRender": 1207.699999999255,
+                "firstPresentationPostRender": 1207.699999999255
+              },
+              "eventId": "renderer-05a-104"
+            },
+            {
+              "sessionId": "92f09d0f-6b3c-4562-8f46-6887c402dbb8",
+              "revision": 308,
+              "stages": {
+                "snapshotReceived": 1250.699999999255,
+                "rendererApplied": 1252.300000000745,
+                "presentationReceived": 1252.699999999255,
+                "gateAccepted": 1252.800000000745,
+                "rendererPresented": 1253.5,
+                "firstSnapshotPostRender": 1256.6000000014901,
+                "firstPresentationPostRender": 1256.6000000014901
+              },
+              "eventId": "renderer-05a-105"
+            },
+            {
+              "sessionId": "92f09d0f-6b3c-4562-8f46-6887c402dbb8",
+              "revision": 309,
+              "stages": {
+                "snapshotReceived": 1299.300000000745,
+                "rendererApplied": 1300.300000000745,
+                "presentationReceived": 1300.699999999255,
+                "gateAccepted": 1300.699999999255,
+                "rendererPresented": 1301.1000000014901,
+                "firstSnapshotPostRender": 1305.1000000014901,
+                "firstPresentationPostRender": 1305.1000000014901
+              },
+              "eventId": "renderer-05a-106"
+            },
+            {
+              "sessionId": "92f09d0f-6b3c-4562-8f46-6887c402dbb8",
+              "revision": 310,
+              "stages": {
+                "snapshotReceived": 1343.800000000745,
+                "rendererApplied": 1345.1000000014901,
+                "presentationReceived": 1345.5,
+                "gateAccepted": 1345.5,
+                "rendererPresented": 1346.5,
+                "firstSnapshotPostRender": 1347.5,
+                "firstPresentationPostRender": 1347.5
+              },
+              "eventId": "renderer-05a-107"
+            },
+            {
+              "sessionId": "92f09d0f-6b3c-4562-8f46-6887c402dbb8",
+              "revision": 311,
+              "stages": {
+                "snapshotReceived": 1390.800000000745,
+                "rendererApplied": 1391.699999999255,
+                "presentationReceived": 1392,
+                "gateAccepted": 1392.1000000014901,
+                "rendererPresented": 1392.4000000022352,
+                "firstSnapshotPostRender": 1395.199999999255,
+                "firstPresentationPostRender": 1395.199999999255
+              },
+              "eventId": "renderer-05a-108"
+            }
+          ],
+          "droppedMarks": 0,
+          "droppedFrames": 0
+        },
+        "network": {
+          "rest": {},
+          "wsOpened": 0,
+          "wsClosed": 0,
+          "wsActiveAtEnd": 1,
+          "wsFramesReceived": 40,
+          "wsPayloadBytesReceived": 26557,
+          "failedRequests": 0
+        },
+        "resources": {
+          "scope": "Chromium target CDP; task time is main-thread busy time, heap is JavaScript heap only",
+          "jsHeapUsedBytesBefore": 9102032,
+          "jsHeapUsedBytesAfter": 10688308,
+          "jsHeapTotalBytesAfter": 17633280,
+          "domNodesAfter": 69,
+          "taskDurationSeconds": 0.247724,
+          "mainThreadBusyFraction": 0.26501461343922256,
+          "scriptDurationSeconds": 0.197259,
+          "layoutDurationSeconds": 0,
+          "cpuPercent": {
+            "available": false,
+            "reason": "CDP task duration is not OS process CPU; browser processes may be shared"
+          },
+          "totalBrowserRam": {
+            "available": false,
+            "reason": "Target JS heap excludes native allocations and other browser processes"
+          }
+        }
+      },
+      "admin": null,
+      "nodeServerAndHarnessCpuMicroseconds": {
+        "user": 110000,
+        "system": 32000
+      },
+      "nodeServerAndHarnessMemory": {
+        "rss": 247611392,
+        "heapTotal": 193961984,
+        "heapUsed": 69789496,
+        "external": 14680377,
+        "arrayBuffers": 3675477
+      },
+      "nodeServerAndHarnessEventLoop": {
+        "idle": 851.6534999999858,
+        "active": 102.22589999999036,
+        "utilization": 0.1071685791725798,
+        "delayMeanMs": 24.538582486486487,
+        "delayMaxMs": 31.670271
+      }
+    },
+    {
+      "condition": "overview",
+      "warmupMs": 150,
+      "requestedMeasurementMs": 900,
+      "elapsedMs": 922.7367000000086,
+      "fixtureMessages": 20,
+      "navigationCount": 0,
+      "overlay": {
+        "frameTimeMs": {
+          "samples": 128,
+          "mean": 6.920312500005821,
+          "p50": 6.900000002235174,
+          "p95": 7.800000000745058,
+          "p99": 10,
+          "max": 10.899999998509884
+        },
+        "activeEffectFrameTimeMs": {
+          "samples": 128,
+          "mean": 6.920312500005821,
+          "p50": 6.900000002235174,
+          "p95": 7.800000000745058,
+          "p99": 10,
+          "max": 10.899999998509884
+        },
+        "averageFps": 144.50214495359262,
+        "framesOver16_67ms": 0,
+        "framesOver33_33ms": 0,
+        "longFramesOver50ms": 0,
+        "peakObjects": 193,
+        "peakActiveObjects": 193,
+        "peakParticles": 120,
+        "peakTweens": 4,
+        "peakTextureKeys": 31,
+        "browserLatencyMs": {
+          "presentationReceiveToGate": {
+            "samples": 20,
+            "mean": 0.15500000007450582,
+            "p50": 0.10000000149011612,
+            "p95": 0.30000000074505806,
+            "p99": 0.8999999985098839,
+            "max": 0.8999999985098839
+          },
+          "gateToRendererPresentation": {
+            "samples": 20,
+            "mean": 0.509999999590218,
+            "p50": 0.3999999985098839,
+            "p95": 0.6999999992549419,
+            "p99": 2.300000000745058,
+            "max": 2.300000000745058
+          },
+          "presentationReceiveToFirstPhaserPostRender": {
+            "samples": 20,
+            "mean": 4.1000000005587935,
+            "p50": 2.400000002235174,
+            "p95": 5,
+            "p99": 29.300000000745058,
+            "max": 29.300000000745058
+          },
+          "snapshotReceiveToRendererApply": {
+            "samples": 20,
+            "mean": 1.2050000002607704,
+            "p50": 1.1000000014901161,
+            "p95": 2,
+            "p99": 2,
+            "max": 2
+          },
+          "rendererApplyToFirstPhaserPostRender": {
+            "samples": 20,
+            "mean": 4.305000000260771,
+            "p50": 2.600000001490116,
+            "p95": 5.099999997764826,
+            "p99": 29.5,
+            "max": 29.5
+          },
+          "presentationReceiveToAudioScheduled": {
+            "samples": 0,
+            "mean": null,
+            "p50": null,
+            "p95": null,
+            "p99": null,
+            "max": null
+          }
+        },
+        "correlation": {
+          "totalRevisions": 20,
+          "presentationsReceived": 20,
+          "gateAccepted": 20,
+          "gateRejected": 0,
+          "presentationsMissingPostRender": 0,
+          "audioSchedules": 0,
+          "examples": [
+            {
+              "sessionId": "92f09d0f-6b3c-4562-8f46-6887c402dbb8",
+              "revision": 323,
+              "stages": {
+                "snapshotReceived": 1432.199999999255,
+                "rendererApplied": 1434.199999999255,
+                "presentationReceived": 1434.3999999985099,
+                "gateAccepted": 1435.2999999970198,
+                "rendererPresented": 1437.5999999977648,
+                "firstSnapshotPostRender": 1463.699999999255,
+                "firstPresentationPostRender": 1463.699999999255
+              },
+              "eventId": "renderer-05a-117"
+            },
+            {
+              "sessionId": "92f09d0f-6b3c-4562-8f46-6887c402dbb8",
+              "revision": 324,
+              "stages": {
+                "snapshotReceived": 1471.7999999970198,
+                "rendererApplied": 1473.0999999977648,
+                "presentationReceived": 1473.2999999970198,
+                "gateAccepted": 1473.5999999977648,
+                "rendererPresented": 1474.2999999970198,
+                "firstSnapshotPostRender": 1475.5,
+                "firstPresentationPostRender": 1475.5
+              },
+              "eventId": "renderer-05a-118"
+            },
+            {
+              "sessionId": "92f09d0f-6b3c-4562-8f46-6887c402dbb8",
+              "revision": 325,
+              "stages": {
+                "snapshotReceived": 1519.2999999970198,
+                "rendererApplied": 1520.5,
+                "presentationReceived": 1520.699999999255,
+                "gateAccepted": 1520.7999999970198,
+                "rendererPresented": 1521.199999999255,
+                "firstSnapshotPostRender": 1523.699999999255,
+                "firstPresentationPostRender": 1523.699999999255
+              },
+              "eventId": "renderer-05a-119"
+            },
+            {
+              "sessionId": "92f09d0f-6b3c-4562-8f46-6887c402dbb8",
+              "revision": 326,
+              "stages": {
+                "snapshotReceived": 1564.5999999977648,
+                "rendererApplied": 1565.7999999970198,
+                "presentationReceived": 1566.0999999977648,
+                "gateAccepted": 1566.199999999255,
+                "rendererPresented": 1566.699999999255,
+                "firstSnapshotPostRender": 1568.199999999255,
+                "firstPresentationPostRender": 1568.199999999255
+              },
+              "eventId": "renderer-05a-120"
+            },
+            {
+              "sessionId": "92f09d0f-6b3c-4562-8f46-6887c402dbb8",
+              "revision": 327,
+              "stages": {
+                "snapshotReceived": 1609.5999999977648,
+                "rendererApplied": 1610.8999999985099,
+                "presentationReceived": 1611.0999999977648,
+                "gateAccepted": 1611.199999999255,
+                "rendererPresented": 1611.5999999977648,
+                "firstSnapshotPostRender": 1613.2999999970198,
+                "firstPresentationPostRender": 1613.2999999970198
+              },
+              "eventId": "renderer-05a-121"
+            },
+            {
+              "sessionId": "92f09d0f-6b3c-4562-8f46-6887c402dbb8",
+              "revision": 328,
+              "stages": {
+                "snapshotReceived": 1657.199999999255,
+                "rendererApplied": 1658.2999999970198,
+                "presentationReceived": 1658.5,
+                "gateAccepted": 1658.5999999977648,
+                "rendererPresented": 1658.7999999970198,
+                "firstSnapshotPostRender": 1661.5,
+                "firstPresentationPostRender": 1661.5
+              },
+              "eventId": "renderer-05a-122"
+            },
+            {
+              "sessionId": "92f09d0f-6b3c-4562-8f46-6887c402dbb8",
+              "revision": 329,
+              "stages": {
+                "snapshotReceived": 1701.7999999970198,
+                "rendererApplied": 1703.199999999255,
+                "presentationReceived": 1703.5999999977648,
+                "gateAccepted": 1703.699999999255,
+                "rendererPresented": 1704.2999999970198,
+                "firstSnapshotPostRender": 1705,
+                "firstPresentationPostRender": 1705
+              },
+              "eventId": "renderer-05a-123"
+            },
+            {
+              "sessionId": "92f09d0f-6b3c-4562-8f46-6887c402dbb8",
+              "revision": 330,
+              "stages": {
+                "snapshotReceived": 1749.199999999255,
+                "rendererApplied": 1750.3999999985099,
+                "presentationReceived": 1750.699999999255,
+                "gateAccepted": 1750.8999999985099,
+                "rendererPresented": 1751.3999999985099,
+                "firstSnapshotPostRender": 1752.8999999985099,
+                "firstPresentationPostRender": 1752.8999999985099
+              },
+              "eventId": "renderer-05a-124"
+            },
+            {
+              "sessionId": "92f09d0f-6b3c-4562-8f46-6887c402dbb8",
+              "revision": 331,
+              "stages": {
+                "snapshotReceived": 1794.7999999970198,
+                "rendererApplied": 1795.8999999985099,
+                "presentationReceived": 1796,
+                "gateAccepted": 1796.0999999977648,
+                "rendererPresented": 1796.5,
+                "firstSnapshotPostRender": 1800.8999999985099,
+                "firstPresentationPostRender": 1800.8999999985099
+              },
+              "eventId": "renderer-05a-125"
+            },
+            {
+              "sessionId": "92f09d0f-6b3c-4562-8f46-6887c402dbb8",
+              "revision": 332,
+              "stages": {
+                "snapshotReceived": 1844,
+                "rendererApplied": 1845.0999999977648,
+                "presentationReceived": 1845.2999999970198,
+                "gateAccepted": 1845.3999999985099,
+                "rendererPresented": 1845.7999999970198,
+                "firstSnapshotPostRender": 1849,
+                "firstPresentationPostRender": 1849
+              },
+              "eventId": "renderer-05a-126"
+            },
+            {
+              "sessionId": "92f09d0f-6b3c-4562-8f46-6887c402dbb8",
+              "revision": 333,
+              "stages": {
+                "snapshotReceived": 1889.5,
+                "rendererApplied": 1891.5,
+                "presentationReceived": 1891.699999999255,
+                "gateAccepted": 1891.8999999985099,
+                "rendererPresented": 1892.5999999977648,
+                "firstSnapshotPostRender": 1893.5,
+                "firstPresentationPostRender": 1893.5
+              },
+              "eventId": "renderer-05a-127"
+            },
+            {
+              "sessionId": "92f09d0f-6b3c-4562-8f46-6887c402dbb8",
+              "revision": 334,
+              "stages": {
+                "snapshotReceived": 1935.8999999985099,
+                "rendererApplied": 1936.8999999985099,
+                "presentationReceived": 1937,
+                "gateAccepted": 1937.199999999255,
+                "rendererPresented": 1937.3999999985099,
+                "firstSnapshotPostRender": 1939.699999999255,
+                "firstPresentationPostRender": 1939.699999999255
+              },
+              "eventId": "renderer-05a-128"
+            }
+          ],
+          "droppedMarks": 0,
+          "droppedFrames": 0
+        },
+        "network": {
+          "rest": {},
+          "wsOpened": 0,
+          "wsClosed": 0,
+          "wsActiveAtEnd": 1,
+          "wsFramesReceived": 40,
+          "wsPayloadBytesReceived": 26560,
+          "failedRequests": 0
+        },
+        "resources": {
+          "scope": "Chromium target CDP; task time is main-thread busy time, heap is JavaScript heap only",
+          "jsHeapUsedBytesBefore": 8801152,
+          "jsHeapUsedBytesAfter": 9794008,
+          "jsHeapTotalBytesAfter": 17371136,
+          "domNodesAfter": 69,
+          "taskDurationSeconds": 0.22725199999999998,
+          "mainThreadBusyFraction": 0.2462804394796456,
+          "scriptDurationSeconds": 0.182582,
+          "layoutDurationSeconds": 0,
+          "cpuPercent": {
+            "available": false,
+            "reason": "CDP task duration is not OS process CPU; browser processes may be shared"
+          },
+          "totalBrowserRam": {
+            "available": false,
+            "reason": "Target JS heap excludes native allocations and other browser processes"
+          }
+        }
+      },
+      "admin": {
+        "network": {
+          "rest": {
+            "GET /api/provider": 20,
+            "GET /api/provider/unmapped?limit=50&offset=0": 1,
+            "GET /api/provider/stats": 1,
+            "GET /api/settings": 2,
+            "GET /api/rules": 2,
+            "GET /api/stats": 2,
+            "GET /api/events?limit=20&offset=0&source=mock": 2,
+            "GET /api/rounds?limit=10&offset=0&source=mock": 2
+          },
+          "wsOpened": 0,
+          "wsClosed": 0,
+          "wsActiveAtEnd": 1,
+          "wsFramesReceived": 40,
+          "wsPayloadBytesReceived": 26560,
+          "failedRequests": 0
+        },
+        "resources": {
+          "scope": "Chromium target CDP; task time is main-thread busy time, heap is JavaScript heap only",
+          "jsHeapUsedBytesBefore": 5894268,
+          "jsHeapUsedBytesAfter": 8212632,
+          "jsHeapTotalBytesAfter": 15536128,
+          "domNodesAfter": 3124,
+          "taskDurationSeconds": 0.317146,
+          "mainThreadBusyFraction": 0.3437015131185278,
+          "scriptDurationSeconds": 0.252616,
+          "layoutDurationSeconds": 0.00123,
+          "cpuPercent": {
+            "available": false,
+            "reason": "CDP task duration is not OS process CPU; browser processes may be shared"
+          },
+          "totalBrowserRam": {
+            "available": false,
+            "reason": "Target JS heap excludes native allocations and other browser processes"
+          }
+        },
+        "reactRerenders": {
+          "available": false,
+          "reason": "Production React does not expose commit counts without a profiling build; DOM mutations are not renders"
+        }
+      },
+      "nodeServerAndHarnessCpuMicroseconds": {
+        "user": 281000,
+        "system": 47000
+      },
+      "nodeServerAndHarnessMemory": {
+        "rss": 245870592,
+        "heapTotal": 68726784,
+        "heapUsed": 56533736,
+        "external": 11199080,
+        "arrayBuffers": 194180
+      },
+      "nodeServerAndHarnessEventLoop": {
+        "idle": 766.6150999999954,
+        "active": 183.18019999942044,
+        "utilization": 0.19286282001978014,
+        "delayMeanMs": 23.254932210526317,
+        "delayMaxMs": 27.738111
+      }
+    },
+    {
+      "condition": "statistics",
+      "warmupMs": 150,
+      "requestedMeasurementMs": 900,
+      "elapsedMs": 931.0662000000011,
+      "fixtureMessages": 20,
+      "navigationCount": 0,
+      "overlay": {
+        "frameTimeMs": {
+          "samples": 133,
+          "mean": 6.998496240579096,
+          "p50": 6.900000002235174,
+          "p95": 8.300000000745058,
+          "p99": 11.199999999254942,
+          "max": 14
+        },
+        "activeEffectFrameTimeMs": {
+          "samples": 133,
+          "mean": 6.998496240579096,
+          "p50": 6.900000002235174,
+          "p95": 8.300000000745058,
+          "p99": 11.199999999254942,
+          "max": 14
+        },
+        "averageFps": 142.88783841902216,
+        "framesOver16_67ms": 0,
+        "framesOver33_33ms": 0,
+        "longFramesOver50ms": 0,
+        "peakObjects": 193,
+        "peakActiveObjects": 193,
+        "peakParticles": 120,
+        "peakTweens": 4,
+        "peakTextureKeys": 31,
+        "browserLatencyMs": {
+          "presentationReceiveToGate": {
+            "samples": 20,
+            "mean": 0.15499999951571225,
+            "p50": 0.09999999776482582,
+            "p95": 0.19999999925494194,
+            "p99": 1.2000000029802322,
+            "max": 1.2000000029802322
+          },
+          "gateToRendererPresentation": {
+            "samples": 20,
+            "mean": 0.650000000372529,
+            "p50": 0.5,
+            "p95": 1,
+            "p99": 3,
+            "max": 3
+          },
+          "presentationReceiveToFirstPhaserPostRender": {
+            "samples": 20,
+            "mean": 3.2399999998509883,
+            "p50": 2.2000000029802322,
+            "p95": 5.899999998509884,
+            "p99": 6.900000002235174,
+            "max": 6.900000002235174
+          },
+          "snapshotReceiveToRendererApply": {
+            "samples": 20,
+            "mean": 1.330000000447035,
+            "p50": 1.199999999254942,
+            "p95": 2.2000000029802322,
+            "p99": 2.300000000745058,
+            "max": 2.300000000745058
+          },
+          "rendererApplyToFirstPhaserPostRender": {
+            "samples": 20,
+            "mean": 3.559999999962747,
+            "p50": 2.5,
+            "p95": 6.100000001490116,
+            "p99": 7.199999999254942,
+            "max": 7.199999999254942
+          },
+          "presentationReceiveToAudioScheduled": {
+            "samples": 0,
+            "mean": null,
+            "p50": null,
+            "p95": null,
+            "p99": null,
+            "max": null
+          }
+        },
+        "correlation": {
+          "totalRevisions": 20,
+          "presentationsReceived": 20,
+          "gateAccepted": 20,
+          "gateRejected": 0,
+          "presentationsMissingPostRender": 0,
+          "audioSchedules": 0,
+          "examples": [
+            {
+              "sessionId": "92f09d0f-6b3c-4562-8f46-6887c402dbb8",
+              "revision": 346,
+              "stages": {
+                "snapshotReceived": 1162.699999999255,
+                "rendererApplied": 1164.4000000022352,
+                "presentationReceived": 1164.699999999255,
+                "gateAccepted": 1165.9000000022352,
+                "rendererPresented": 1168.9000000022352,
+                "firstSnapshotPostRender": 1171.6000000014901,
+                "firstPresentationPostRender": 1171.6000000014901
+              },
+              "eventId": "renderer-05a-137"
+            },
+            {
+              "sessionId": "92f09d0f-6b3c-4562-8f46-6887c402dbb8",
+              "revision": 347,
+              "stages": {
+                "snapshotReceived": 1202.800000000745,
+                "rendererApplied": 1204.4000000022352,
+                "presentationReceived": 1205.1000000014901,
+                "gateAccepted": 1205.199999999255,
+                "rendererPresented": 1205.9000000022352,
+                "firstSnapshotPostRender": 1209.4000000022352,
+                "firstPresentationPostRender": 1209.4000000022352
+              },
+              "eventId": "renderer-05a-138"
+            },
+            {
+              "sessionId": "92f09d0f-6b3c-4562-8f46-6887c402dbb8",
+              "revision": 348,
+              "stages": {
+                "snapshotReceived": 1252.199999999255,
+                "rendererApplied": 1253.800000000745,
+                "presentationReceived": 1254.5,
+                "gateAccepted": 1254.699999999255,
+                "rendererPresented": 1255.5,
+                "firstSnapshotPostRender": 1258.699999999255,
+                "firstPresentationPostRender": 1258.699999999255
+              },
+              "eventId": "renderer-05a-139"
+            },
+            {
+              "sessionId": "92f09d0f-6b3c-4562-8f46-6887c402dbb8",
+              "revision": 349,
+              "stages": {
+                "snapshotReceived": 1296.9000000022352,
+                "rendererApplied": 1298,
+                "presentationReceived": 1298.300000000745,
+                "gateAccepted": 1298.300000000745,
+                "rendererPresented": 1298.800000000745,
+                "firstSnapshotPostRender": 1300.5,
+                "firstPresentationPostRender": 1300.5
+              },
+              "eventId": "renderer-05a-140"
+            },
+            {
+              "sessionId": "92f09d0f-6b3c-4562-8f46-6887c402dbb8",
+              "revision": 350,
+              "stages": {
+                "snapshotReceived": 1343.699999999255,
+                "rendererApplied": 1345,
+                "presentationReceived": 1345.5,
+                "gateAccepted": 1345.6000000014901,
+                "rendererPresented": 1346,
+                "firstSnapshotPostRender": 1348.5,
+                "firstPresentationPostRender": 1348.5
+              },
+              "eventId": "renderer-05a-141"
+            },
+            {
+              "sessionId": "92f09d0f-6b3c-4562-8f46-6887c402dbb8",
+              "revision": 351,
+              "stages": {
+                "snapshotReceived": 1390.300000000745,
+                "rendererApplied": 1391.4000000022352,
+                "presentationReceived": 1391.9000000022352,
+                "gateAccepted": 1392,
+                "rendererPresented": 1392.300000000745,
+                "firstSnapshotPostRender": 1397.1000000014901,
+                "firstPresentationPostRender": 1397.1000000014901
+              },
+              "eventId": "renderer-05a-142"
+            },
+            {
+              "sessionId": "92f09d0f-6b3c-4562-8f46-6887c402dbb8",
+              "revision": 352,
+              "stages": {
+                "snapshotReceived": 1436.699999999255,
+                "rendererApplied": 1438.300000000745,
+                "presentationReceived": 1438.6000000014901,
+                "gateAccepted": 1438.800000000745,
+                "rendererPresented": 1439.5,
+                "firstSnapshotPostRender": 1440.5,
+                "firstPresentationPostRender": 1440.5
+              },
+              "eventId": "renderer-05a-143"
+            },
+            {
+              "sessionId": "92f09d0f-6b3c-4562-8f46-6887c402dbb8",
+              "revision": 353,
+              "stages": {
+                "snapshotReceived": 1484.4000000022352,
+                "rendererApplied": 1485.6000000014901,
+                "presentationReceived": 1485.699999999255,
+                "gateAccepted": 1485.800000000745,
+                "rendererPresented": 1486.300000000745,
+                "firstSnapshotPostRender": 1487.800000000745,
+                "firstPresentationPostRender": 1487.800000000745
+              },
+              "eventId": "renderer-05a-144"
+            },
+            {
+              "sessionId": "92f09d0f-6b3c-4562-8f46-6887c402dbb8",
+              "revision": 354,
+              "stages": {
+                "snapshotReceived": 1532,
+                "rendererApplied": 1533.4000000022352,
+                "presentationReceived": 1533.699999999255,
+                "gateAccepted": 1533.800000000745,
+                "rendererPresented": 1534.4000000022352,
+                "firstSnapshotPostRender": 1535.9000000022352,
+                "firstPresentationPostRender": 1535.9000000022352
+              },
+              "eventId": "renderer-05a-145"
+            },
+            {
+              "sessionId": "92f09d0f-6b3c-4562-8f46-6887c402dbb8",
+              "revision": 355,
+              "stages": {
+                "snapshotReceived": 1578.300000000745,
+                "rendererApplied": 1579.5,
+                "presentationReceived": 1579.9000000022352,
+                "gateAccepted": 1580.1000000014901,
+                "rendererPresented": 1580.5,
+                "firstSnapshotPostRender": 1584.9000000022352,
+                "firstPresentationPostRender": 1584.9000000022352
+              },
+              "eventId": "renderer-05a-146"
+            },
+            {
+              "sessionId": "92f09d0f-6b3c-4562-8f46-6887c402dbb8",
+              "revision": 356,
+              "stages": {
+                "snapshotReceived": 1624.300000000745,
+                "rendererApplied": 1626.6000000014901,
+                "presentationReceived": 1626.9000000022352,
+                "gateAccepted": 1627.1000000014901,
+                "rendererPresented": 1627.800000000745,
+                "firstSnapshotPostRender": 1628.9000000022352,
+                "firstPresentationPostRender": 1628.9000000022352
+              },
+              "eventId": "renderer-05a-147"
+            },
+            {
+              "sessionId": "92f09d0f-6b3c-4562-8f46-6887c402dbb8",
+              "revision": 357,
+              "stages": {
+                "snapshotReceived": 1671.5,
+                "rendererApplied": 1672.4000000022352,
+                "presentationReceived": 1672.6000000014901,
+                "gateAccepted": 1672.699999999255,
+                "rendererPresented": 1672.9000000022352,
+                "firstSnapshotPostRender": 1674.4000000022352,
+                "firstPresentationPostRender": 1674.4000000022352
+              },
+              "eventId": "renderer-05a-148"
+            }
+          ],
+          "droppedMarks": 0,
+          "droppedFrames": 0
+        },
+        "network": {
+          "rest": {},
+          "wsOpened": 0,
+          "wsClosed": 0,
+          "wsActiveAtEnd": 1,
+          "wsFramesReceived": 40,
+          "wsPayloadBytesReceived": 26560,
+          "failedRequests": 0
+        },
+        "resources": {
+          "scope": "Chromium target CDP; task time is main-thread busy time, heap is JavaScript heap only",
+          "jsHeapUsedBytesBefore": 9696876,
+          "jsHeapUsedBytesAfter": 10911120,
+          "jsHeapTotalBytesAfter": 17371136,
+          "domNodesAfter": 69,
+          "taskDurationSeconds": 0.25679799999999997,
+          "mainThreadBusyFraction": 0.27581067812363896,
+          "scriptDurationSeconds": 0.206181,
+          "layoutDurationSeconds": 0,
+          "cpuPercent": {
+            "available": false,
+            "reason": "CDP task duration is not OS process CPU; browser processes may be shared"
+          },
+          "totalBrowserRam": {
+            "available": false,
+            "reason": "Target JS heap excludes native allocations and other browser processes"
+          }
+        }
+      },
+      "admin": {
+        "network": {
+          "rest": {
+            "GET /api/provider": 20,
+            "GET /api/provider/unmapped?limit=50&offset=0": 1,
+            "GET /api/provider/stats": 1,
+            "GET /api/settings": 3,
+            "GET /api/rules": 3,
+            "GET /api/stats": 3,
+            "GET /api/events?limit=20&offset=0&source=mock": 3,
+            "GET /api/rounds?limit=10&offset=0&source=mock": 3
+          },
+          "wsOpened": 0,
+          "wsClosed": 0,
+          "wsActiveAtEnd": 1,
+          "wsFramesReceived": 40,
+          "wsPayloadBytesReceived": 26560,
+          "failedRequests": 0
+        },
+        "resources": {
+          "scope": "Chromium target CDP; task time is main-thread busy time, heap is JavaScript heap only",
+          "jsHeapUsedBytesBefore": 5991216,
+          "jsHeapUsedBytesAfter": 7789608,
+          "jsHeapTotalBytesAfter": 15273984,
+          "domNodesAfter": 2966,
+          "taskDurationSeconds": 0.34584,
+          "mainThreadBusyFraction": 0.3714451238805571,
+          "scriptDurationSeconds": 0.29005800000000004,
+          "layoutDurationSeconds": 0.001179,
+          "cpuPercent": {
+            "available": false,
+            "reason": "CDP task duration is not OS process CPU; browser processes may be shared"
+          },
+          "totalBrowserRam": {
+            "available": false,
+            "reason": "Target JS heap excludes native allocations and other browser processes"
+          }
+        },
+        "reactRerenders": {
+          "available": false,
+          "reason": "Production React does not expose commit counts without a profiling build; DOM mutations are not renders"
+        }
+      },
+      "nodeServerAndHarnessCpuMicroseconds": {
+        "user": 203000,
+        "system": 31000
+      },
+      "nodeServerAndHarnessMemory": {
+        "rss": 245911552,
+        "heapTotal": 76521472,
+        "heapUsed": 56085696,
+        "external": 11679803,
+        "arrayBuffers": 674903
+      },
+      "nodeServerAndHarnessEventLoop": {
+        "idle": 747.8974999999919,
+        "active": 206.07790000081877,
+        "utilization": 0.21602014056195123,
+        "delayMeanMs": 24.07385254054054,
+        "delayMaxMs": 35.782655
+      }
+    },
+    {
+      "condition": "history",
+      "warmupMs": 150,
+      "requestedMeasurementMs": 900,
+      "elapsedMs": 945.078600000008,
+      "fixtureMessages": 21,
+      "navigationCount": 0,
+      "overlay": {
+        "frameTimeMs": {
+          "samples": 136,
+          "mean": 6.944852941176471,
+          "p50": 6.900000002235174,
+          "p95": 8.100000001490116,
+          "p99": 9.699999999254942,
+          "max": 10.199999999254942
+        },
+        "activeEffectFrameTimeMs": {
+          "samples": 136,
+          "mean": 6.944852941176471,
+          "p50": 6.900000002235174,
+          "p95": 8.100000001490116,
+          "p99": 9.699999999254942,
+          "max": 10.199999999254942
+        },
+        "averageFps": 143.99152991000528,
+        "framesOver16_67ms": 0,
+        "framesOver33_33ms": 0,
+        "longFramesOver50ms": 0,
+        "peakObjects": 193,
+        "peakActiveObjects": 193,
+        "peakParticles": 120,
+        "peakTweens": 4,
+        "peakTextureKeys": 31,
+        "browserLatencyMs": {
+          "presentationReceiveToGate": {
+            "samples": 21,
+            "mean": 0.1285714287133444,
+            "p50": 0.10000000149011612,
+            "p95": 0.20000000298023224,
+            "p99": 0.8999999985098839,
+            "max": 0.8999999985098839
+          },
+          "gateToRendererPresentation": {
+            "samples": 21,
+            "mean": 0.5476190479738372,
+            "p50": 0.4000000022351742,
+            "p95": 0.7000000029802322,
+            "p99": 2.800000000745058,
+            "max": 2.800000000745058
+          },
+          "presentationReceiveToFirstPhaserPostRender": {
+            "samples": 21,
+            "mean": 3.2714285719252767,
+            "p50": 3.5,
+            "p95": 5.100000001490116,
+            "p99": 6.299999997019768,
+            "max": 6.299999997019768
+          },
+          "snapshotReceiveToRendererApply": {
+            "samples": 21,
+            "mean": 1.2000000004967053,
+            "p50": 1.1000000014901161,
+            "p95": 2,
+            "p99": 2,
+            "max": 2
+          },
+          "rendererApplyToFirstPhaserPostRender": {
+            "samples": 21,
+            "mean": 3.4904761903342747,
+            "p50": 3.599999997764826,
+            "p95": 5.5,
+            "p99": 6.5,
+            "max": 6.5
+          },
+          "presentationReceiveToAudioScheduled": {
+            "samples": 0,
+            "mean": null,
+            "p50": null,
+            "p95": null,
+            "p99": null,
+            "max": null
+          }
+        },
+        "correlation": {
+          "totalRevisions": 21,
+          "presentationsReceived": 21,
+          "gateAccepted": 21,
+          "gateRejected": 0,
+          "presentationsMissingPostRender": 0,
+          "audioSchedules": 0,
+          "examples": [
+            {
+              "sessionId": "92f09d0f-6b3c-4562-8f46-6887c402dbb8",
+              "revision": 369,
+              "stages": {
+                "snapshotReceived": 1117,
+                "rendererApplied": 1119,
+                "presentationReceived": 1119.2000000029802,
+                "gateAccepted": 1120.1000000014901,
+                "rendererPresented": 1122.9000000022352,
+                "firstSnapshotPostRender": 1125.5,
+                "firstPresentationPostRender": 1125.5
+              },
+              "eventId": "renderer-05a-157"
+            },
+            {
+              "sessionId": "92f09d0f-6b3c-4562-8f46-6887c402dbb8",
+              "revision": 370,
+              "stages": {
+                "snapshotReceived": 1158.2000000029802,
+                "rendererApplied": 1159.4000000022352,
+                "presentationReceived": 1159.5,
+                "gateAccepted": 1159.7000000029802,
+                "rendererPresented": 1160.2000000029802,
+                "firstSnapshotPostRender": 1164.1000000014901,
+                "firstPresentationPostRender": 1164.1000000014901
+              },
+              "eventId": "renderer-05a-158"
+            },
+            {
+              "sessionId": "92f09d0f-6b3c-4562-8f46-6887c402dbb8",
+              "revision": 371,
+              "stages": {
+                "snapshotReceived": 1204,
+                "rendererApplied": 1205.7000000029802,
+                "presentationReceived": 1206.2000000029802,
+                "gateAccepted": 1206.300000000745,
+                "rendererPresented": 1207,
+                "firstSnapshotPostRender": 1207.9000000022352,
+                "firstPresentationPostRender": 1207.9000000022352
+              },
+              "eventId": "renderer-05a-159"
+            },
+            {
+              "sessionId": "92f09d0f-6b3c-4562-8f46-6887c402dbb8",
+              "revision": 372,
+              "stages": {
+                "snapshotReceived": 1244.1000000014901,
+                "rendererApplied": 1245,
+                "presentationReceived": 1245.300000000745,
+                "gateAccepted": 1245.4000000022352,
+                "rendererPresented": 1245.7000000029802,
+                "firstSnapshotPostRender": 1248.4000000022352,
+                "firstPresentationPostRender": 1248.4000000022352
+              },
+              "eventId": "renderer-05a-160"
+            },
+            {
+              "sessionId": "92f09d0f-6b3c-4562-8f46-6887c402dbb8",
+              "revision": 373,
+              "stages": {
+                "snapshotReceived": 1284.5,
+                "rendererApplied": 1285.9000000022352,
+                "presentationReceived": 1286,
+                "gateAccepted": 1286.2000000029802,
+                "rendererPresented": 1286.6000000014901,
+                "firstSnapshotPostRender": 1289.5,
+                "firstPresentationPostRender": 1289.5
+              },
+              "eventId": "renderer-05a-161"
+            },
+            {
+              "sessionId": "92f09d0f-6b3c-4562-8f46-6887c402dbb8",
+              "revision": 374,
+              "stages": {
+                "snapshotReceived": 1329.5,
+                "rendererApplied": 1330.800000000745,
+                "presentationReceived": 1331.2000000029802,
+                "gateAccepted": 1331.300000000745,
+                "rendererPresented": 1331.7000000029802,
+                "firstSnapshotPostRender": 1332.4000000022352,
+                "firstPresentationPostRender": 1332.4000000022352
+              },
+              "eventId": "renderer-05a-162"
+            },
+            {
+              "sessionId": "92f09d0f-6b3c-4562-8f46-6887c402dbb8",
+              "revision": 375,
+              "stages": {
+                "snapshotReceived": 1375.1000000014901,
+                "rendererApplied": 1376.2000000029802,
+                "presentationReceived": 1376.300000000745,
+                "gateAccepted": 1376.300000000745,
+                "rendererPresented": 1376.9000000022352,
+                "firstSnapshotPostRender": 1379.800000000745,
+                "firstPresentationPostRender": 1379.800000000745
+              },
+              "eventId": "renderer-05a-163"
+            },
+            {
+              "sessionId": "92f09d0f-6b3c-4562-8f46-6887c402dbb8",
+              "revision": 376,
+              "stages": {
+                "snapshotReceived": 1422.4000000022352,
+                "rendererApplied": 1423.300000000745,
+                "presentationReceived": 1423.6000000014901,
+                "gateAccepted": 1423.6000000014901,
+                "rendererPresented": 1423.800000000745,
+                "firstSnapshotPostRender": 1428,
+                "firstPresentationPostRender": 1428
+              },
+              "eventId": "renderer-05a-164"
+            },
+            {
+              "sessionId": "92f09d0f-6b3c-4562-8f46-6887c402dbb8",
+              "revision": 377,
+              "stages": {
+                "snapshotReceived": 1468.7000000029802,
+                "rendererApplied": 1470.7000000029802,
+                "presentationReceived": 1470.800000000745,
+                "gateAccepted": 1471,
+                "rendererPresented": 1471.5,
+                "firstSnapshotPostRender": 1472.5,
+                "firstPresentationPostRender": 1472.5
+              },
+              "eventId": "renderer-05a-165"
+            },
+            {
+              "sessionId": "92f09d0f-6b3c-4562-8f46-6887c402dbb8",
+              "revision": 378,
+              "stages": {
+                "snapshotReceived": 1515.2000000029802,
+                "rendererApplied": 1516.300000000745,
+                "presentationReceived": 1516.5,
+                "gateAccepted": 1516.6000000014901,
+                "rendererPresented": 1517,
+                "firstSnapshotPostRender": 1518.5,
+                "firstPresentationPostRender": 1518.5
+              },
+              "eventId": "renderer-05a-166"
+            },
+            {
+              "sessionId": "92f09d0f-6b3c-4562-8f46-6887c402dbb8",
+              "revision": 379,
+              "stages": {
+                "snapshotReceived": 1562.9000000022352,
+                "rendererApplied": 1564.2000000029802,
+                "presentationReceived": 1564.4000000022352,
+                "gateAccepted": 1564.5,
+                "rendererPresented": 1564.9000000022352,
+                "firstSnapshotPostRender": 1567.2000000029802,
+                "firstPresentationPostRender": 1567.2000000029802
+              },
+              "eventId": "renderer-05a-167"
+            },
+            {
+              "sessionId": "92f09d0f-6b3c-4562-8f46-6887c402dbb8",
+              "revision": 380,
+              "stages": {
+                "snapshotReceived": 1610.5,
+                "rendererApplied": 1611.300000000745,
+                "presentationReceived": 1611.5,
+                "gateAccepted": 1611.6000000014901,
+                "rendererPresented": 1611.800000000745,
+                "firstSnapshotPostRender": 1615.800000000745,
+                "firstPresentationPostRender": 1615.800000000745
+              },
+              "eventId": "renderer-05a-168"
+            }
+          ],
+          "droppedMarks": 0,
+          "droppedFrames": 0
+        },
+        "network": {
+          "rest": {},
+          "wsOpened": 0,
+          "wsClosed": 0,
+          "wsActiveAtEnd": 1,
+          "wsFramesReceived": 42,
+          "wsPayloadBytesReceived": 27891,
+          "failedRequests": 0
+        },
+        "resources": {
+          "scope": "Chromium target CDP; task time is main-thread busy time, heap is JavaScript heap only",
+          "jsHeapUsedBytesBefore": 9672496,
+          "jsHeapUsedBytesAfter": 11930824,
+          "jsHeapTotalBytesAfter": 17371136,
+          "domNodesAfter": 69,
+          "taskDurationSeconds": 0.246426,
+          "mainThreadBusyFraction": 0.260746566476056,
+          "scriptDurationSeconds": 0.198607,
+          "layoutDurationSeconds": 0,
+          "cpuPercent": {
+            "available": false,
+            "reason": "CDP task duration is not OS process CPU; browser processes may be shared"
+          },
+          "totalBrowserRam": {
+            "available": false,
+            "reason": "Target JS heap excludes native allocations and other browser processes"
+          }
+        }
+      },
+      "admin": {
+        "network": {
+          "rest": {
+            "GET /api/provider": 22,
+            "GET /api/provider/unmapped?limit=50&offset=0": 1,
+            "GET /api/provider/stats": 1,
+            "GET /api/settings": 3,
+            "GET /api/rules": 3,
+            "GET /api/stats": 3,
+            "GET /api/events?limit=20&offset=0&source=mock": 3,
+            "GET /api/rounds?limit=10&offset=0&source=mock": 3
+          },
+          "wsOpened": 0,
+          "wsClosed": 0,
+          "wsActiveAtEnd": 1,
+          "wsFramesReceived": 42,
+          "wsPayloadBytesReceived": 27891,
+          "failedRequests": 0
+        },
+        "resources": {
+          "scope": "Chromium target CDP; task time is main-thread busy time, heap is JavaScript heap only",
+          "jsHeapUsedBytesBefore": 6123268,
+          "jsHeapUsedBytesAfter": 7127912,
+          "jsHeapTotalBytesAfter": 15798272,
+          "domNodesAfter": 2844,
+          "taskDurationSeconds": 0.295871,
+          "mainThreadBusyFraction": 0.313064966236668,
+          "scriptDurationSeconds": 0.24663100000000002,
+          "layoutDurationSeconds": 0,
+          "cpuPercent": {
+            "available": false,
+            "reason": "CDP task duration is not OS process CPU; browser processes may be shared"
+          },
+          "totalBrowserRam": {
+            "available": false,
+            "reason": "Target JS heap excludes native allocations and other browser processes"
+          }
+        },
+        "reactRerenders": {
+          "available": false,
+          "reason": "Production React does not expose commit counts without a profiling build; DOM mutations are not renders"
+        }
+      },
+      "nodeServerAndHarnessCpuMicroseconds": {
+        "user": 141000,
+        "system": 31000
+      },
+      "nodeServerAndHarnessMemory": {
+        "rss": 245178368,
+        "heapTotal": 76783616,
+        "heapUsed": 61935720,
+        "external": 11174895,
+        "arrayBuffers": 169995
+      },
+      "nodeServerAndHarnessEventLoop": {
+        "idle": 770.3508000000147,
+        "active": 194.8616000005277,
+        "utilization": 0.20188468362032874,
+        "delayMeanMs": 23.765423157894737,
+        "delayMaxMs": 31.424511
+      }
+    },
+    {
+      "condition": "mapping",
+      "warmupMs": 150,
+      "requestedMeasurementMs": 900,
+      "elapsedMs": 933.5066999999981,
+      "fixtureMessages": 20,
+      "navigationCount": 0,
+      "overlay": {
+        "frameTimeMs": {
+          "samples": 133,
+          "mean": 6.892481203001917,
+          "p50": 6.899999998509884,
+          "p95": 7.599999997764826,
+          "p99": 8.199999999254942,
+          "max": 9.100000001490116
+        },
+        "activeEffectFrameTimeMs": {
+          "samples": 133,
+          "mean": 6.892481203001917,
+          "p50": 6.899999998509884,
+          "p95": 7.599999997764826,
+          "p99": 8.199999999254942,
+          "max": 9.100000001490116
+        },
+        "averageFps": 145.08563324981793,
+        "framesOver16_67ms": 0,
+        "framesOver33_33ms": 0,
+        "longFramesOver50ms": 0,
+        "peakObjects": 193,
+        "peakActiveObjects": 193,
+        "peakParticles": 120,
+        "peakTweens": 4,
+        "peakTextureKeys": 31,
+        "browserLatencyMs": {
+          "presentationReceiveToGate": {
+            "samples": 20,
+            "mean": 0.18000000026077032,
+            "p50": 0.10000000149011612,
+            "p95": 0.19999999925494194,
+            "p99": 1.2000000029802322,
+            "max": 1.2000000029802322
+          },
+          "gateToRendererPresentation": {
+            "samples": 20,
+            "mean": 0.5599999999627471,
+            "p50": 0.4000000022351742,
+            "p95": 0.8999999985098839,
+            "p99": 2.599999997764826,
+            "max": 2.599999997764826
+          },
+          "presentationReceiveToFirstPhaserPostRender": {
+            "samples": 20,
+            "mean": 3.589999999664724,
+            "p50": 3.199999999254942,
+            "p95": 5.699999999254942,
+            "p99": 6.600000001490116,
+            "max": 6.600000001490116
+          },
+          "snapshotReceiveToRendererApply": {
+            "samples": 20,
+            "mean": 1.200000000745058,
+            "p50": 1.1000000014901161,
+            "p95": 1.9000000022351742,
+            "p99": 2.5,
+            "max": 2.5
+          },
+          "rendererApplyToFirstPhaserPostRender": {
+            "samples": 20,
+            "mean": 3.5949999993667006,
+            "p50": 3.300000000745058,
+            "p95": 5.899999998509884,
+            "p99": 7,
+            "max": 7
+          },
+          "presentationReceiveToAudioScheduled": {
+            "samples": 0,
+            "mean": null,
+            "p50": null,
+            "p95": null,
+            "p99": null,
+            "max": null
+          }
+        },
+        "correlation": {
+          "totalRevisions": 20,
+          "presentationsReceived": 20,
+          "gateAccepted": 20,
+          "gateRejected": 0,
+          "presentationsMissingPostRender": 0,
+          "audioSchedules": 0,
+          "examples": [
+            {
+              "sessionId": "92f09d0f-6b3c-4562-8f46-6887c402dbb8",
+              "revision": 393,
+              "stages": {
+                "snapshotReceived": 1094.5,
+                "rendererApplied": 1097,
+                "presentationReceived": 1097.3999999985099,
+                "gateAccepted": 1098.6000000014901,
+                "rendererPresented": 1101.199999999255,
+                "firstSnapshotPostRender": 1104,
+                "firstPresentationPostRender": 1104
+              },
+              "eventId": "renderer-05a-178"
+            },
+            {
+              "sessionId": "92f09d0f-6b3c-4562-8f46-6887c402dbb8",
+              "revision": 394,
+              "stages": {
+                "snapshotReceived": 1134.699999999255,
+                "rendererApplied": 1135.699999999255,
+                "presentationReceived": 1135.800000000745,
+                "gateAccepted": 1136,
+                "rendererPresented": 1136.3999999985099,
+                "firstSnapshotPostRender": 1138.800000000745,
+                "firstPresentationPostRender": 1138.800000000745
+              },
+              "eventId": "renderer-05a-179"
+            },
+            {
+              "sessionId": "92f09d0f-6b3c-4562-8f46-6887c402dbb8",
+              "revision": 395,
+              "stages": {
+                "snapshotReceived": 1182.8999999985099,
+                "rendererApplied": 1184.1000000014901,
+                "presentationReceived": 1184.300000000745,
+                "gateAccepted": 1184.3999999985099,
+                "rendererPresented": 1185,
+                "firstSnapshotPostRender": 1187.3999999985099,
+                "firstPresentationPostRender": 1187.3999999985099
+              },
+              "eventId": "renderer-05a-180"
+            },
+            {
+              "sessionId": "92f09d0f-6b3c-4562-8f46-6887c402dbb8",
+              "revision": 396,
+              "stages": {
+                "snapshotReceived": 1225.199999999255,
+                "rendererApplied": 1226.3999999985099,
+                "presentationReceived": 1226.6000000014901,
+                "gateAccepted": 1226.800000000745,
+                "rendererPresented": 1227.300000000745,
+                "firstSnapshotPostRender": 1229.699999999255,
+                "firstPresentationPostRender": 1229.699999999255
+              },
+              "eventId": "renderer-05a-181"
+            },
+            {
+              "sessionId": "92f09d0f-6b3c-4562-8f46-6887c402dbb8",
+              "revision": 397,
+              "stages": {
+                "snapshotReceived": 1278.199999999255,
+                "rendererApplied": 1279.5,
+                "presentationReceived": 1279.699999999255,
+                "gateAccepted": 1279.800000000745,
+                "rendererPresented": 1280.300000000745,
+                "firstSnapshotPostRender": 1285,
+                "firstPresentationPostRender": 1285
+              },
+              "eventId": "renderer-05a-182"
+            },
+            {
+              "sessionId": "92f09d0f-6b3c-4562-8f46-6887c402dbb8",
+              "revision": 398,
+              "stages": {
+                "snapshotReceived": 1323.5,
+                "rendererApplied": 1324.3999999985099,
+                "presentationReceived": 1324.699999999255,
+                "gateAccepted": 1324.800000000745,
+                "rendererPresented": 1325.1000000014901,
+                "firstSnapshotPostRender": 1326.5,
+                "firstPresentationPostRender": 1326.5
+              },
+              "eventId": "renderer-05a-183"
+            },
+            {
+              "sessionId": "92f09d0f-6b3c-4562-8f46-6887c402dbb8",
+              "revision": 399,
+              "stages": {
+                "snapshotReceived": 1370.3999999985099,
+                "rendererApplied": 1371.5,
+                "presentationReceived": 1371.6000000014901,
+                "gateAccepted": 1371.800000000745,
+                "rendererPresented": 1372.199999999255,
+                "firstSnapshotPostRender": 1374.800000000745,
+                "firstPresentationPostRender": 1374.800000000745
+              },
+              "eventId": "renderer-05a-184"
+            },
+            {
+              "sessionId": "92f09d0f-6b3c-4562-8f46-6887c402dbb8",
+              "revision": 400,
+              "stages": {
+                "snapshotReceived": 1418.300000000745,
+                "rendererApplied": 1419.300000000745,
+                "presentationReceived": 1419.5,
+                "gateAccepted": 1419.6000000014901,
+                "rendererPresented": 1420,
+                "firstSnapshotPostRender": 1423.699999999255,
+                "firstPresentationPostRender": 1423.699999999255
+              },
+              "eventId": "renderer-05a-185"
+            },
+            {
+              "sessionId": "92f09d0f-6b3c-4562-8f46-6887c402dbb8",
+              "revision": 401,
+              "stages": {
+                "snapshotReceived": 1466.5,
+                "rendererApplied": 1468.1000000014901,
+                "presentationReceived": 1468.6000000014901,
+                "gateAccepted": 1468.800000000745,
+                "rendererPresented": 1469.300000000745,
+                "firstSnapshotPostRender": 1472.199999999255,
+                "firstPresentationPostRender": 1472.199999999255
+              },
+              "eventId": "renderer-05a-186"
+            },
+            {
+              "sessionId": "92f09d0f-6b3c-4562-8f46-6887c402dbb8",
+              "revision": 402,
+              "stages": {
+                "snapshotReceived": 1515,
+                "rendererApplied": 1516.1000000014901,
+                "presentationReceived": 1516.5,
+                "gateAccepted": 1516.699999999255,
+                "rendererPresented": 1516.8999999985099,
+                "firstSnapshotPostRender": 1521.199999999255,
+                "firstPresentationPostRender": 1521.199999999255
+              },
+              "eventId": "renderer-05a-187"
+            },
+            {
+              "sessionId": "92f09d0f-6b3c-4562-8f46-6887c402dbb8",
+              "revision": 403,
+              "stages": {
+                "snapshotReceived": 1560.699999999255,
+                "rendererApplied": 1562.6000000014901,
+                "firstSnapshotPostRender": 1564.199999999255,
+                "presentationReceived": 1564.8999999985099,
+                "gateAccepted": 1565,
+                "rendererPresented": 1565.8999999985099,
+                "firstPresentationPostRender": 1570.3999999985099
+              },
+              "eventId": "renderer-05a-188"
+            },
+            {
+              "sessionId": "92f09d0f-6b3c-4562-8f46-6887c402dbb8",
+              "revision": 404,
+              "stages": {
+                "snapshotReceived": 1607.199999999255,
+                "rendererApplied": 1608.300000000745,
+                "presentationReceived": 1608.3999999985099,
+                "gateAccepted": 1608.5,
+                "rendererPresented": 1608.699999999255,
+                "firstSnapshotPostRender": 1611.6000000014901,
+                "firstPresentationPostRender": 1611.6000000014901
+              },
+              "eventId": "renderer-05a-189"
+            }
+          ],
+          "droppedMarks": 0,
+          "droppedFrames": 0
+        },
+        "network": {
+          "rest": {},
+          "wsOpened": 0,
+          "wsClosed": 0,
+          "wsActiveAtEnd": 1,
+          "wsFramesReceived": 40,
+          "wsPayloadBytesReceived": 26560,
+          "failedRequests": 0
+        },
+        "resources": {
+          "scope": "Chromium target CDP; task time is main-thread busy time, heap is JavaScript heap only",
+          "jsHeapUsedBytesBefore": 9200752,
+          "jsHeapUsedBytesAfter": 10729684,
+          "jsHeapTotalBytesAfter": 17895424,
+          "domNodesAfter": 69,
+          "taskDurationSeconds": 0.24350000000000002,
+          "mainThreadBusyFraction": 0.2608444052945742,
+          "scriptDurationSeconds": 0.194078,
+          "layoutDurationSeconds": 0,
+          "cpuPercent": {
+            "available": false,
+            "reason": "CDP task duration is not OS process CPU; browser processes may be shared"
+          },
+          "totalBrowserRam": {
+            "available": false,
+            "reason": "Target JS heap excludes native allocations and other browser processes"
+          }
+        }
+      },
+      "admin": {
+        "network": {
+          "rest": {
+            "GET /api/provider": 20,
+            "GET /api/provider/unmapped?limit=50&offset=0": 1,
+            "GET /api/provider/stats": 1,
+            "GET /api/settings": 3,
+            "GET /api/rules": 3,
+            "GET /api/stats": 3,
+            "GET /api/events?limit=20&offset=0&source=mock": 3,
+            "GET /api/rounds?limit=10&offset=0&source=mock": 3
+          },
+          "wsOpened": 0,
+          "wsClosed": 0,
+          "wsActiveAtEnd": 1,
+          "wsFramesReceived": 40,
+          "wsPayloadBytesReceived": 26560,
+          "failedRequests": 0
+        },
+        "resources": {
+          "scope": "Chromium target CDP; task time is main-thread busy time, heap is JavaScript heap only",
+          "jsHeapUsedBytesBefore": 5618968,
+          "jsHeapUsedBytesAfter": 6633140,
+          "jsHeapTotalBytesAfter": 15011840,
+          "domNodesAfter": 2819,
+          "taskDurationSeconds": 0.33409900000000003,
+          "mainThreadBusyFraction": 0.3578967349671949,
+          "scriptDurationSeconds": 0.277322,
+          "layoutDurationSeconds": 0,
+          "cpuPercent": {
+            "available": false,
+            "reason": "CDP task duration is not OS process CPU; browser processes may be shared"
+          },
+          "totalBrowserRam": {
+            "available": false,
+            "reason": "Target JS heap excludes native allocations and other browser processes"
+          }
+        },
+        "reactRerenders": {
+          "available": false,
+          "reason": "Production React does not expose commit counts without a profiling build; DOM mutations are not renders"
+        }
+      },
+      "nodeServerAndHarnessCpuMicroseconds": {
+        "user": 375000,
+        "system": 0
+      },
+      "nodeServerAndHarnessMemory": {
+        "rss": 246317056,
+        "heapTotal": 94085120,
+        "heapUsed": 65842800,
+        "external": 11223530,
+        "arrayBuffers": 218630
+      },
+      "nodeServerAndHarnessEventLoop": {
+        "idle": 744.0007999999798,
+        "active": 209.1348000006401,
+        "utilization": 0.2194176778209775,
+        "delayMeanMs": 23.969349189189188,
+        "delayMaxMs": 34.537471
+      }
+    },
+    {
+      "condition": "navigate-10",
+      "warmupMs": 150,
+      "requestedMeasurementMs": 900,
+      "elapsedMs": 10497.183300000004,
+      "fixtureMessages": 10,
+      "navigationCount": 10,
+      "overlay": {
+        "frameTimeMs": {
+          "samples": 1491,
+          "mean": 7.037894030851778,
+          "p50": 6.900000002235174,
+          "p95": 7.300000000745058,
+          "p99": 7.899999998509884,
+          "max": 136
+        },
+        "activeEffectFrameTimeMs": {
+          "samples": 1491,
+          "mean": 7.037894030851778,
+          "p50": 6.900000002235174,
+          "p95": 7.300000000745058,
+          "p99": 7.899999998509884,
+          "max": 136
+        },
+        "averageFps": 142.08795921284604,
+        "framesOver16_67ms": 1,
+        "framesOver33_33ms": 1,
+        "longFramesOver50ms": 1,
+        "peakObjects": 193,
+        "peakActiveObjects": 193,
+        "peakParticles": 28,
+        "peakTweens": 2,
+        "peakTextureKeys": 31,
+        "browserLatencyMs": {
+          "presentationReceiveToGate": {
+            "samples": 10,
+            "mean": 0.2800000004470348,
+            "p50": 0.19999999925494194,
+            "p95": 1.1000000014901161,
+            "p99": 1.1000000014901161,
+            "max": 1.1000000014901161
+          },
+          "gateToRendererPresentation": {
+            "samples": 10,
+            "mean": 0.4599999990314245,
+            "p50": 0.10000000149011612,
+            "p95": 3,
+            "p99": 3,
+            "max": 3
+          },
+          "presentationReceiveToFirstPhaserPostRender": {
+            "samples": 10,
+            "mean": 2.6900000005960463,
+            "p50": 2.100000001490116,
+            "p95": 6.600000001490116,
+            "p99": 6.600000001490116,
+            "max": 6.600000001490116
+          },
+          "snapshotReceiveToRendererApply": {
+            "samples": 10,
+            "mean": 1.5100000005215406,
+            "p50": 1.3999999985098839,
+            "p95": 2.600000001490116,
+            "p99": 2.600000001490116,
+            "max": 2.600000001490116
+          },
+          "rendererApplyToFirstPhaserPostRender": {
+            "samples": 10,
+            "mean": 3.0700000002980232,
+            "p50": 2.400000002235174,
+            "p95": 7.199999999254942,
+            "p99": 7.199999999254942,
+            "max": 7.199999999254942
+          },
+          "presentationReceiveToAudioScheduled": {
+            "samples": 0,
+            "mean": null,
+            "p50": null,
+            "p95": null,
+            "p99": null,
+            "max": null
+          }
+        },
+        "correlation": {
+          "totalRevisions": 10,
+          "presentationsReceived": 10,
+          "gateAccepted": 10,
+          "gateRejected": 0,
+          "presentationsMissingPostRender": 0,
+          "audioSchedules": 0,
+          "examples": [
+            {
+              "sessionId": "92f09d0f-6b3c-4562-8f46-6887c402dbb8",
+              "revision": 416,
+              "stages": {
+                "snapshotReceived": 1110,
+                "rendererApplied": 1112.6000000014901,
+                "presentationReceived": 1113.199999999255,
+                "gateAccepted": 1114.300000000745,
+                "rendererPresented": 1117.300000000745,
+                "firstSnapshotPostRender": 1119.800000000745,
+                "firstPresentationPostRender": 1119.800000000745
+              },
+              "eventId": "renderer-05a-198"
+            },
+            {
+              "sessionId": "92f09d0f-6b3c-4562-8f46-6887c402dbb8",
+              "revision": 417,
+              "stages": {
+                "snapshotReceived": 2177.400000002235,
+                "rendererApplied": 2179,
+                "presentationReceived": 2179.400000002235,
+                "gateAccepted": 2179.60000000149,
+                "rendererPresented": 2180.199999999255,
+                "firstSnapshotPostRender": 2180.900000002235,
+                "firstPresentationPostRender": 2180.900000002235
+              },
+              "eventId": "renderer-05a-199"
+            },
+            {
+              "sessionId": "92f09d0f-6b3c-4562-8f46-6887c402dbb8",
+              "revision": 418,
+              "stages": {
+                "snapshotReceived": 3203.5,
+                "rendererApplied": 3204.699999999255,
+                "presentationReceived": 3205,
+                "gateAccepted": 3205.10000000149,
+                "rendererPresented": 3205.300000000745,
+                "firstSnapshotPostRender": 3207.10000000149,
+                "firstPresentationPostRender": 3207.10000000149
+              },
+              "eventId": "renderer-05a-200"
+            },
+            {
+              "sessionId": "92f09d0f-6b3c-4562-8f46-6887c402dbb8",
+              "revision": 419,
+              "stages": {
+                "snapshotReceived": 4374.199999999255,
+                "rendererApplied": 4375.60000000149,
+                "presentationReceived": 4376,
+                "gateAccepted": 4376.10000000149,
+                "rendererPresented": 4376.300000000745,
+                "firstSnapshotPostRender": 4380.699999999255,
+                "firstPresentationPostRender": 4380.699999999255
+              },
+              "eventId": "renderer-05a-201"
+            },
+            {
+              "sessionId": "92f09d0f-6b3c-4562-8f46-6887c402dbb8",
+              "revision": 420,
+              "stages": {
+                "snapshotReceived": 5397.10000000149,
+                "rendererApplied": 5398.5,
+                "presentationReceived": 5399.10000000149,
+                "gateAccepted": 5399.300000000745,
+                "rendererPresented": 5399.300000000745,
+                "firstSnapshotPostRender": 5401.699999999255,
+                "firstPresentationPostRender": 5401.699999999255
+              },
+              "eventId": "renderer-05a-202"
+            },
+            {
+              "sessionId": "92f09d0f-6b3c-4562-8f46-6887c402dbb8",
+              "revision": 421,
+              "stages": {
+                "snapshotReceived": 6412.199999999255,
+                "rendererApplied": 6413.199999999255,
+                "presentationReceived": 6413.5,
+                "gateAccepted": 6413.699999999255,
+                "rendererPresented": 6413.800000000745,
+                "firstSnapshotPostRender": 6415.60000000149,
+                "firstPresentationPostRender": 6415.60000000149
+              },
+              "eventId": "renderer-05a-203"
+            },
+            {
+              "sessionId": "92f09d0f-6b3c-4562-8f46-6887c402dbb8",
+              "revision": 422,
+              "stages": {
+                "snapshotReceived": 7439.300000000745,
+                "rendererApplied": 7440.900000002235,
+                "presentationReceived": 7441.300000000745,
+                "gateAccepted": 7441.5,
+                "rendererPresented": 7441.699999999255,
+                "firstSnapshotPostRender": 7443.60000000149,
+                "firstPresentationPostRender": 7443.60000000149
+              },
+              "eventId": "renderer-05a-204"
+            },
+            {
+              "sessionId": "92f09d0f-6b3c-4562-8f46-6887c402dbb8",
+              "revision": 423,
+              "stages": {
+                "snapshotReceived": 8481.10000000149,
+                "rendererApplied": 8482.400000002235,
+                "presentationReceived": 8482.5,
+                "gateAccepted": 8482.60000000149,
+                "rendererPresented": 8482.699999999255,
+                "firstSnapshotPostRender": 8485.10000000149,
+                "firstPresentationPostRender": 8485.10000000149
+              },
+              "eventId": "renderer-05a-205"
+            },
+            {
+              "sessionId": "92f09d0f-6b3c-4562-8f46-6887c402dbb8",
+              "revision": 424,
+              "stages": {
+                "snapshotReceived": 9505.199999999255,
+                "rendererApplied": 9507,
+                "presentationReceived": 9507.300000000745,
+                "gateAccepted": 9507.60000000149,
+                "rendererPresented": 9507.699999999255,
+                "firstSnapshotPostRender": 9508.60000000149,
+                "firstPresentationPostRender": 9508.60000000149
+              },
+              "eventId": "renderer-05a-206"
+            },
+            {
+              "sessionId": "92f09d0f-6b3c-4562-8f46-6887c402dbb8",
+              "revision": 425,
+              "stages": {
+                "snapshotReceived": 10539.699999999255,
+                "rendererApplied": 10540.900000002235,
+                "presentationReceived": 10541.300000000745,
+                "gateAccepted": 10541.60000000149,
+                "rendererPresented": 10541.699999999255,
+                "firstSnapshotPostRender": 10542.400000002235,
+                "firstPresentationPostRender": 10542.400000002235
+              },
+              "eventId": "renderer-05a-207"
+            }
+          ],
+          "droppedMarks": 0,
+          "droppedFrames": 0
+        },
+        "network": {
+          "rest": {},
+          "wsOpened": 0,
+          "wsClosed": 0,
+          "wsActiveAtEnd": 1,
+          "wsFramesReceived": 20,
+          "wsPayloadBytesReceived": 13280,
+          "failedRequests": 0
+        },
+        "resources": {
+          "scope": "Chromium target CDP; task time is main-thread busy time, heap is JavaScript heap only",
+          "jsHeapUsedBytesBefore": 9706728,
+          "jsHeapUsedBytesAfter": 12415664,
+          "jsHeapTotalBytesAfter": 19730432,
+          "domNodesAfter": 69,
+          "taskDurationSeconds": 1.5771929999999998,
+          "mainThreadBusyFraction": 0.15024916255392046,
+          "scriptDurationSeconds": 1.071923,
+          "layoutDurationSeconds": 0,
+          "cpuPercent": {
+            "available": false,
+            "reason": "CDP task duration is not OS process CPU; browser processes may be shared"
+          },
+          "totalBrowserRam": {
+            "available": false,
+            "reason": "Target JS heap excludes native allocations and other browser processes"
+          }
+        }
+      },
+      "admin": {
+        "network": {
+          "rest": {
+            "GET /api/provider": 20,
+            "GET /api/provider/unmapped?limit=50&offset=0": 10,
+            "GET /api/provider/stats": 10,
+            "GET /api/settings": 10,
+            "GET /api/rules": 10,
+            "GET /api/stats": 10,
+            "GET /api/events?limit=20&offset=0&source=mock": 10,
+            "GET /api/rounds?limit=10&offset=0&source=mock": 10
+          },
+          "wsOpened": 0,
+          "wsClosed": 0,
+          "wsActiveAtEnd": 1,
+          "wsFramesReceived": 20,
+          "wsPayloadBytesReceived": 13280,
+          "failedRequests": 0
+        },
+        "resources": {
+          "scope": "Chromium target CDP; task time is main-thread busy time, heap is JavaScript heap only",
+          "jsHeapUsedBytesBefore": 6002584,
+          "jsHeapUsedBytesAfter": 10486524,
+          "jsHeapTotalBytesAfter": 16060416,
+          "domNodesAfter": 3412,
+          "taskDurationSeconds": 0.874713,
+          "mainThreadBusyFraction": 0.08332835342600901,
+          "scriptDurationSeconds": 0.5588409999999999,
+          "layoutDurationSeconds": 0.071078,
+          "cpuPercent": {
+            "available": false,
+            "reason": "CDP task duration is not OS process CPU; browser processes may be shared"
+          },
+          "totalBrowserRam": {
+            "available": false,
+            "reason": "Target JS heap excludes native allocations and other browser processes"
+          }
+        },
+        "reactRerenders": {
+          "available": false,
+          "reason": "Production React does not expose commit counts without a profiling build; DOM mutations are not renders"
+        }
+      },
+      "nodeServerAndHarnessCpuMicroseconds": {
+        "user": 531000,
+        "system": 78000
+      },
+      "nodeServerAndHarnessMemory": {
+        "rss": 246050816,
+        "heapTotal": 100638720,
+        "heapUsed": 80452600,
+        "external": 11377035,
+        "arrayBuffers": 372135
+      },
+      "nodeServerAndHarnessEventLoop": {
+        "idle": 10181.163499999995,
+        "active": 499.5635999997903,
+        "utilization": 0.0467724336856992,
+        "delayMeanMs": 29.97779071633238,
+        "delayMaxMs": 35.356671
+      }
+    }
+  ],
+  "gpuUtilization": {
+    "status": "not tested",
+    "reason": "No validated attribution counter collected; shared GPU process cannot be assigned to a tab"
+  },
+  "totalBrowserMemory": {
+    "status": "not tested",
+    "reason": "CDP heap is not total browser working set"
+  },
+  "physicalVram": {
+    "status": "unavailable",
+    "reason": "CIM adapter RAM is not a reliable dedicated/shared VRAM measurement"
+  }
+}

@@ -1,0 +1,433 @@
+{
+  "evidence": [
+    {
+      "view": "overview",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "undersized": [],
+      "gaps": [
+        {
+          "className": "button-row",
+          "gap": "12px"
+        },
+        {
+          "className": "button-row",
+          "gap": "12px"
+        },
+        {
+          "className": "source-buttons",
+          "gap": "12px"
+        },
+        {
+          "className": "button-row connection-actions",
+          "gap": "12px"
+        }
+      ],
+      "minContrast": 5.660865727485877,
+      "contrastFailures": []
+    },
+    {
+      "view": "battle",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "undersized": [],
+      "gaps": [
+        {
+          "className": "button-row",
+          "gap": "12px"
+        },
+        {
+          "className": "button-row",
+          "gap": "12px"
+        }
+      ],
+      "minContrast": 5.660865727485877,
+      "contrastFailures": []
+    },
+    {
+      "view": "tikfinity",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "undersized": [],
+      "gaps": [
+        {
+          "className": "source-buttons",
+          "gap": "12px"
+        },
+        {
+          "className": "button-row connection-actions",
+          "gap": "12px"
+        }
+      ],
+      "minContrast": 6.2498416639744745,
+      "contrastFailures": []
+    },
+    {
+      "view": "mapping",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "undersized": [],
+      "gaps": [
+        {
+          "className": "button-row",
+          "gap": "12px"
+        },
+        {
+          "className": "row-actions",
+          "gap": "8px"
+        },
+        {
+          "className": "row-actions",
+          "gap": "8px"
+        },
+        {
+          "className": "row-actions",
+          "gap": "8px"
+        },
+        {
+          "className": "row-actions",
+          "gap": "8px"
+        },
+        {
+          "className": "row-actions",
+          "gap": "8px"
+        },
+        {
+          "className": "row-actions",
+          "gap": "8px"
+        },
+        {
+          "className": "row-actions",
+          "gap": "8px"
+        },
+        {
+          "className": "row-actions",
+          "gap": "8px"
+        },
+        {
+          "className": "row-actions",
+          "gap": "8px"
+        },
+        {
+          "className": "row-actions",
+          "gap": "8px"
+        }
+      ],
+      "minContrast": 5.7870107983381684,
+      "contrastFailures": []
+    },
+    {
+      "view": "testing",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "undersized": [],
+      "gaps": [
+        {
+          "className": "button-row test-actions",
+          "gap": "12px"
+        }
+      ],
+      "minContrast": 5.660865727485877,
+      "contrastFailures": []
+    },
+    {
+      "view": "history",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "undersized": [],
+      "gaps": [
+        {
+          "className": "button-row view-tabs",
+          "gap": "12px"
+        }
+      ],
+      "minContrast": 5.7870107983381684,
+      "contrastFailures": []
+    },
+    {
+      "view": "statistics",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "undersized": [],
+      "gaps": [],
+      "minContrast": 6.2498416639744745,
+      "contrastFailures": []
+    },
+    {
+      "view": "audio",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "undersized": [],
+      "gaps": [
+        {
+          "className": "audio-preview-grid",
+          "gap": "16px"
+        }
+      ],
+      "minContrast": 6.2498416639744745,
+      "contrastFailures": []
+    },
+    {
+      "view": "settings",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "undersized": [],
+      "gaps": [],
+      "minContrast": 6.223486493041153,
+      "contrastFailures": []
+    },
+    {
+      "view": "backup",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "undersized": [],
+      "gaps": [
+        {
+          "className": "button-row",
+          "gap": "12px"
+        }
+      ],
+      "minContrast": 6.738178944531253,
+      "contrastFailures": []
+    },
+    {
+      "view": "overview",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "undersized": [],
+      "gaps": [
+        {
+          "className": "button-row",
+          "gap": "12px"
+        },
+        {
+          "className": "button-row",
+          "gap": "12px"
+        },
+        {
+          "className": "source-buttons",
+          "gap": "12px"
+        },
+        {
+          "className": "button-row connection-actions",
+          "gap": "12px"
+        }
+      ],
+      "minContrast": 5.660865727485877,
+      "contrastFailures": []
+    },
+    {
+      "view": "battle",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "undersized": [],
+      "gaps": [
+        {
+          "className": "button-row",
+          "gap": "12px"
+        },
+        {
+          "className": "button-row",
+          "gap": "12px"
+        }
+      ],
+      "minContrast": 5.660865727485877,
+      "contrastFailures": []
+    },
+    {
+      "view": "tikfinity",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "undersized": [],
+      "gaps": [
+        {
+          "className": "source-buttons",
+          "gap": "12px"
+        },
+        {
+          "className": "button-row connection-actions",
+          "gap": "12px"
+        }
+      ],
+      "minContrast": 6.457010213098028,
+      "contrastFailures": []
+    },
+    {
+      "view": "mapping",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "undersized": [],
+      "gaps": [
+        {
+          "className": "button-row",
+          "gap": "12px"
+        },
+        {
+          "className": "row-actions",
+          "gap": "8px"
+        },
+        {
+          "className": "row-actions",
+          "gap": "8px"
+        },
+        {
+          "className": "row-actions",
+          "gap": "8px"
+        },
+        {
+          "className": "row-actions",
+          "gap": "8px"
+        },
+        {
+          "className": "row-actions",
+          "gap": "8px"
+        },
+        {
+          "className": "row-actions",
+          "gap": "8px"
+        },
+        {
+          "className": "row-actions",
+          "gap": "8px"
+        },
+        {
+          "className": "row-actions",
+          "gap": "8px"
+        },
+        {
+          "className": "row-actions",
+          "gap": "8px"
+        },
+        {
+          "className": "row-actions",
+          "gap": "8px"
+        }
+      ],
+      "minContrast": 5.7870107983381684,
+      "contrastFailures": []
+    },
+    {
+      "view": "testing",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "undersized": [],
+      "gaps": [
+        {
+          "className": "button-row test-actions",
+          "gap": "12px"
+        }
+      ],
+      "minContrast": 5.660865727485877,
+      "contrastFailures": []
+    },
+    {
+      "view": "history",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "undersized": [],
+      "gaps": [
+        {
+          "className": "button-row view-tabs",
+          "gap": "12px"
+        }
+      ],
+      "minContrast": 5.7870107983381684,
+      "contrastFailures": []
+    },
+    {
+      "view": "statistics",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "undersized": [],
+      "gaps": [],
+      "minContrast": 6.738178944531253,
+      "contrastFailures": []
+    },
+    {
+      "view": "audio",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "undersized": [],
+      "gaps": [
+        {
+          "className": "audio-preview-grid",
+          "gap": "12px"
+        }
+      ],
+      "minContrast": 6.738178944531253,
+      "contrastFailures": []
+    },
+    {
+      "view": "settings",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "undersized": [],
+      "gaps": [],
+      "minContrast": 6.738178944531253,
+      "contrastFailures": []
+    },
+    {
+      "view": "backup",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "undersized": [],
+      "gaps": [
+        {
+          "className": "button-row",
+          "gap": "12px"
+        }
+      ],
+      "minContrast": 6.738178944531253,
+      "contrastFailures": []
+    }
+  ],
+  "intervalCount": 3,
+  "finalIntervals": 3,
+  "listenerCount": 1,
+  "listenersAfterNavigation": 1,
+  "listenerScope": "Application window/document handlers; Playwright interceptors identified in listener-debug.json excluded",
+  "sockets": [
+    "ws://127.0.0.1:53988/ws"
+  ],
+  "errors": []
+}

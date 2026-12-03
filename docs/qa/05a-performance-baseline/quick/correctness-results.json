@@ -1,0 +1,3316 @@
+{
+  "complete": false,
+  "consistentProvenance": false,
+  "status": "incomplete-or-failed-checks",
+  "cases": [
+    {
+      "suite": "backend",
+      "mode": "disk-WAL-FULL",
+      "rate": 0,
+      "repetition": 1,
+      "check": {
+        "pass": true,
+        "expectedBricks": {
+          "messi": 1000,
+          "ronaldo": 1000
+        },
+        "actualBricks": {
+          "messi": 1000,
+          "ronaldo": 1000
+        },
+        "expectedGiftQuantity": 0,
+        "actualGiftQuantity": 0,
+        "expectedLedger": 0,
+        "actualLedger": 0,
+        "expectedRevisionDelta": 0,
+        "actualRevisionDelta": 0,
+        "duplicateCount": 0,
+        "combo": "1→2→5→5 final→3 out-of-order gives 5; finalized→6 quarantined (when full cycle fits)",
+        "sourceIsolation": "mock events are ignored by live-source round; their statistics remain separate",
+        "winner": null,
+        "roundStatus": "RUNNING"
+      }
+    },
+    {
+      "suite": "backend",
+      "mode": "disk-WAL-FULL",
+      "rate": 1,
+      "repetition": 1,
+      "check": {
+        "pass": true,
+        "expectedBricks": {
+          "messi": 1001,
+          "ronaldo": 1000
+        },
+        "actualBricks": {
+          "messi": 1001,
+          "ronaldo": 1000
+        },
+        "expectedGiftQuantity": 1,
+        "actualGiftQuantity": 1,
+        "expectedLedger": 1,
+        "actualLedger": 1,
+        "expectedRevisionDelta": 1,
+        "actualRevisionDelta": 1,
+        "duplicateCount": 0,
+        "combo": "1→2→5→5 final→3 out-of-order gives 5; finalized→6 quarantined (when full cycle fits)",
+        "sourceIsolation": "mock events are ignored by live-source round; their statistics remain separate",
+        "winner": null,
+        "roundStatus": "RUNNING"
+      }
+    },
+    {
+      "suite": "backend",
+      "mode": "disk-WAL-FULL",
+      "rate": 10,
+      "repetition": 1,
+      "check": {
+        "pass": true,
+        "expectedBricks": {
+          "messi": 1006,
+          "ronaldo": 1001
+        },
+        "actualBricks": {
+          "messi": 1006,
+          "ronaldo": 1001
+        },
+        "expectedGiftQuantity": 8,
+        "actualGiftQuantity": 8,
+        "expectedLedger": 8,
+        "actualLedger": 8,
+        "expectedRevisionDelta": 8,
+        "actualRevisionDelta": 8,
+        "duplicateCount": 1,
+        "combo": "1→2→5→5 final→3 out-of-order gives 5; finalized→6 quarantined (when full cycle fits)",
+        "sourceIsolation": "mock events are ignored by live-source round; their statistics remain separate",
+        "winner": null,
+        "roundStatus": "RUNNING"
+      }
+    },
+    {
+      "suite": "backend",
+      "mode": "disk-WAL-FULL",
+      "rate": 25,
+      "repetition": 1,
+      "check": {
+        "pass": true,
+        "expectedBricks": {
+          "messi": 1112,
+          "ronaldo": 993
+        },
+        "actualBricks": {
+          "messi": 1112,
+          "ronaldo": 993
+        },
+        "expectedGiftQuantity": 29,
+        "actualGiftQuantity": 29,
+        "expectedLedger": 22,
+        "actualLedger": 22,
+        "expectedRevisionDelta": 22,
+        "actualRevisionDelta": 22,
+        "duplicateCount": 2,
+        "combo": "1→2→5→5 final→3 out-of-order gives 5; finalized→6 quarantined (when full cycle fits)",
+        "sourceIsolation": "mock events are ignored by live-source round; their statistics remain separate",
+        "winner": null,
+        "roundStatus": "RUNNING"
+      }
+    },
+    {
+      "suite": "backend",
+      "mode": "disk-WAL-FULL",
+      "rate": 50,
+      "repetition": 1,
+      "check": {
+        "pass": true,
+        "expectedBricks": {
+          "messi": 1319,
+          "ronaldo": 977
+        },
+        "actualBricks": {
+          "messi": 1319,
+          "ronaldo": 977
+        },
+        "expectedGiftQuantity": 65,
+        "actualGiftQuantity": 65,
+        "expectedLedger": 44,
+        "actualLedger": 44,
+        "expectedRevisionDelta": 44,
+        "actualRevisionDelta": 44,
+        "duplicateCount": 3,
+        "combo": "1→2→5→5 final→3 out-of-order gives 5; finalized→6 quarantined (when full cycle fits)",
+        "sourceIsolation": "mock events are ignored by live-source round; their statistics remain separate",
+        "winner": null,
+        "roundStatus": "RUNNING"
+      }
+    },
+    {
+      "suite": "backend",
+      "mode": "disk-WAL-FULL",
+      "rate": 95,
+      "repetition": 1,
+      "check": {
+        "pass": true,
+        "expectedBricks": {
+          "messi": 1636,
+          "ronaldo": 951
+        },
+        "actualBricks": {
+          "messi": 1636,
+          "ronaldo": 951
+        },
+        "expectedGiftQuantity": 125,
+        "actualGiftQuantity": 125,
+        "expectedLedger": 83,
+        "actualLedger": 83,
+        "expectedRevisionDelta": 83,
+        "actualRevisionDelta": 83,
+        "duplicateCount": 6,
+        "combo": "1→2→5→5 final→3 out-of-order gives 5; finalized→6 quarantined (when full cycle fits)",
+        "sourceIsolation": "mock events are ignored by live-source round; their statistics remain separate",
+        "winner": null,
+        "roundStatus": "RUNNING"
+      }
+    },
+    {
+      "suite": "backend",
+      "mode": "disk-WAL-FULL",
+      "rate": 125,
+      "repetition": 1,
+      "check": {
+        "pass": true,
+        "expectedBricks": {
+          "messi": 1748,
+          "ronaldo": 935
+        },
+        "actualBricks": {
+          "messi": 1748,
+          "ronaldo": 935
+        },
+        "expectedGiftQuantity": 166,
+        "actualGiftQuantity": 166,
+        "expectedLedger": 109,
+        "actualLedger": 109,
+        "expectedRevisionDelta": 109,
+        "actualRevisionDelta": 109,
+        "duplicateCount": 8,
+        "combo": "1→2→5→5 final→3 out-of-order gives 5; finalized→6 quarantined (when full cycle fits)",
+        "sourceIsolation": "mock events are ignored by live-source round; their statistics remain separate",
+        "winner": null,
+        "roundStatus": "RUNNING"
+      }
+    },
+    {
+      "suite": "backend",
+      "mode": "memory-control",
+      "rate": 0,
+      "repetition": 1,
+      "check": {
+        "pass": true,
+        "expectedBricks": {
+          "messi": 1000,
+          "ronaldo": 1000
+        },
+        "actualBricks": {
+          "messi": 1000,
+          "ronaldo": 1000
+        },
+        "expectedGiftQuantity": 0,
+        "actualGiftQuantity": 0,
+        "expectedLedger": 0,
+        "actualLedger": 0,
+        "expectedRevisionDelta": 0,
+        "actualRevisionDelta": 0,
+        "duplicateCount": 0,
+        "combo": "1→2→5→5 final→3 out-of-order gives 5; finalized→6 quarantined (when full cycle fits)",
+        "sourceIsolation": "mock events are ignored by live-source round; their statistics remain separate",
+        "winner": null,
+        "roundStatus": "RUNNING"
+      }
+    },
+    {
+      "suite": "backend",
+      "mode": "memory-control",
+      "rate": 1,
+      "repetition": 1,
+      "check": {
+        "pass": true,
+        "expectedBricks": {
+          "messi": 1001,
+          "ronaldo": 1000
+        },
+        "actualBricks": {
+          "messi": 1001,
+          "ronaldo": 1000
+        },
+        "expectedGiftQuantity": 1,
+        "actualGiftQuantity": 1,
+        "expectedLedger": 1,
+        "actualLedger": 1,
+        "expectedRevisionDelta": 1,
+        "actualRevisionDelta": 1,
+        "duplicateCount": 0,
+        "combo": "1→2→5→5 final→3 out-of-order gives 5; finalized→6 quarantined (when full cycle fits)",
+        "sourceIsolation": "mock events are ignored by live-source round; their statistics remain separate",
+        "winner": null,
+        "roundStatus": "RUNNING"
+      }
+    },
+    {
+      "suite": "backend",
+      "mode": "memory-control",
+      "rate": 10,
+      "repetition": 1,
+      "check": {
+        "pass": true,
+        "expectedBricks": {
+          "messi": 1006,
+          "ronaldo": 1001
+        },
+        "actualBricks": {
+          "messi": 1006,
+          "ronaldo": 1001
+        },
+        "expectedGiftQuantity": 8,
+        "actualGiftQuantity": 8,
+        "expectedLedger": 8,
+        "actualLedger": 8,
+        "expectedRevisionDelta": 8,
+        "actualRevisionDelta": 8,
+        "duplicateCount": 1,
+        "combo": "1→2→5→5 final→3 out-of-order gives 5; finalized→6 quarantined (when full cycle fits)",
+        "sourceIsolation": "mock events are ignored by live-source round; their statistics remain separate",
+        "winner": null,
+        "roundStatus": "RUNNING"
+      }
+    },
+    {
+      "suite": "backend",
+      "mode": "memory-control",
+      "rate": 25,
+      "repetition": 1,
+      "check": {
+        "pass": true,
+        "expectedBricks": {
+          "messi": 1112,
+          "ronaldo": 993
+        },
+        "actualBricks": {
+          "messi": 1112,
+          "ronaldo": 993
+        },
+        "expectedGiftQuantity": 29,
+        "actualGiftQuantity": 29,
+        "expectedLedger": 22,
+        "actualLedger": 22,
+        "expectedRevisionDelta": 22,
+        "actualRevisionDelta": 22,
+        "duplicateCount": 2,
+        "combo": "1→2→5→5 final→3 out-of-order gives 5; finalized→6 quarantined (when full cycle fits)",
+        "sourceIsolation": "mock events are ignored by live-source round; their statistics remain separate",
+        "winner": null,
+        "roundStatus": "RUNNING"
+      }
+    },
+    {
+      "suite": "backend",
+      "mode": "memory-control",
+      "rate": 50,
+      "repetition": 1,
+      "check": {
+        "pass": true,
+        "expectedBricks": {
+          "messi": 1319,
+          "ronaldo": 977
+        },
+        "actualBricks": {
+          "messi": 1319,
+          "ronaldo": 977
+        },
+        "expectedGiftQuantity": 65,
+        "actualGiftQuantity": 65,
+        "expectedLedger": 44,
+        "actualLedger": 44,
+        "expectedRevisionDelta": 44,
+        "actualRevisionDelta": 44,
+        "duplicateCount": 3,
+        "combo": "1→2→5→5 final→3 out-of-order gives 5; finalized→6 quarantined (when full cycle fits)",
+        "sourceIsolation": "mock events are ignored by live-source round; their statistics remain separate",
+        "winner": null,
+        "roundStatus": "RUNNING"
+      }
+    },
+    {
+      "suite": "backend",
+      "mode": "memory-control",
+      "rate": 95,
+      "repetition": 1,
+      "check": {
+        "pass": true,
+        "expectedBricks": {
+          "messi": 1636,
+          "ronaldo": 951
+        },
+        "actualBricks": {
+          "messi": 1636,
+          "ronaldo": 951
+        },
+        "expectedGiftQuantity": 125,
+        "actualGiftQuantity": 125,
+        "expectedLedger": 83,
+        "actualLedger": 83,
+        "expectedRevisionDelta": 83,
+        "actualRevisionDelta": 83,
+        "duplicateCount": 6,
+        "combo": "1→2→5→5 final→3 out-of-order gives 5; finalized→6 quarantined (when full cycle fits)",
+        "sourceIsolation": "mock events are ignored by live-source round; their statistics remain separate",
+        "winner": null,
+        "roundStatus": "RUNNING"
+      }
+    },
+    {
+      "suite": "backend",
+      "mode": "memory-control",
+      "rate": 125,
+      "repetition": 1,
+      "check": {
+        "pass": true,
+        "expectedBricks": {
+          "messi": 1748,
+          "ronaldo": 935
+        },
+        "actualBricks": {
+          "messi": 1748,
+          "ronaldo": 935
+        },
+        "expectedGiftQuantity": 166,
+        "actualGiftQuantity": 166,
+        "expectedLedger": 109,
+        "actualLedger": 109,
+        "expectedRevisionDelta": 109,
+        "actualRevisionDelta": 109,
+        "duplicateCount": 8,
+        "combo": "1→2→5→5 final→3 out-of-order gives 5; finalized→6 quarantined (when full cycle fits)",
+        "sourceIsolation": "mock events are ignored by live-source round; their statistics remain separate",
+        "winner": null,
+        "roundStatus": "RUNNING"
+      }
+    },
+    {
+      "suite": "database",
+      "mode": "disk-WAL-FULL",
+      "size": 1000,
+      "check": {
+        "pass": true,
+        "integrity": "ok",
+        "expectedQuantity": 40,
+        "actualQuantity": 40,
+        "expectedBricks": {
+          "messi": 1040,
+          "ronaldo": 1000
+        },
+        "actualBricks": {
+          "messi": 1040,
+          "ronaldo": 1000
+        },
+        "expectedLedger": 1032,
+        "actualLedger": 1032,
+        "expectedRevisionDelta": 32,
+        "actualRevisionDelta": 32
+      }
+    },
+    {
+      "suite": "database",
+      "mode": "disk-WAL-FULL",
+      "size": 10000,
+      "check": {
+        "pass": true,
+        "integrity": "ok",
+        "expectedQuantity": 40,
+        "actualQuantity": 40,
+        "expectedBricks": {
+          "messi": 1040,
+          "ronaldo": 1000
+        },
+        "actualBricks": {
+          "messi": 1040,
+          "ronaldo": 1000
+        },
+        "expectedLedger": 10032,
+        "actualLedger": 10032,
+        "expectedRevisionDelta": 32,
+        "actualRevisionDelta": 32
+      }
+    },
+    {
+      "suite": "database",
+      "mode": "disk-WAL-FULL",
+      "size": 100000,
+      "check": {
+        "pass": true,
+        "integrity": "ok",
+        "expectedQuantity": 40,
+        "actualQuantity": 40,
+        "expectedBricks": {
+          "messi": 1040,
+          "ronaldo": 1000
+        },
+        "actualBricks": {
+          "messi": 1040,
+          "ronaldo": 1000
+        },
+        "expectedLedger": 100032,
+        "actualLedger": 100032,
+        "expectedRevisionDelta": 32,
+        "actualRevisionDelta": 32
+      }
+    },
+    {
+      "suite": "database",
+      "mode": "memory-control",
+      "size": 1000,
+      "check": {
+        "pass": true,
+        "integrity": "ok",
+        "expectedQuantity": 40,
+        "actualQuantity": 40,
+        "expectedBricks": {
+          "messi": 1040,
+          "ronaldo": 1000
+        },
+        "actualBricks": {
+          "messi": 1040,
+          "ronaldo": 1000
+        },
+        "expectedLedger": 1032,
+        "actualLedger": 1032,
+        "expectedRevisionDelta": 32,
+        "actualRevisionDelta": 32
+      }
+    },
+    {
+      "suite": "database",
+      "mode": "memory-control",
+      "size": 10000,
+      "check": {
+        "pass": true,
+        "integrity": "ok",
+        "expectedQuantity": 40,
+        "actualQuantity": 40,
+        "expectedBricks": {
+          "messi": 1040,
+          "ronaldo": 1000
+        },
+        "actualBricks": {
+          "messi": 1040,
+          "ronaldo": 1000
+        },
+        "expectedLedger": 10032,
+        "actualLedger": 10032,
+        "expectedRevisionDelta": 32,
+        "actualRevisionDelta": 32
+      }
+    },
+    {
+      "suite": "database",
+      "mode": "memory-control",
+      "size": 100000,
+      "check": {
+        "pass": true,
+        "integrity": "ok",
+        "expectedQuantity": 40,
+        "actualQuantity": 40,
+        "expectedBricks": {
+          "messi": 1040,
+          "ronaldo": 1000
+        },
+        "actualBricks": {
+          "messi": 1040,
+          "ronaldo": 1000
+        },
+        "expectedLedger": 100032,
+        "actualLedger": 100032,
+        "expectedRevisionDelta": 32,
+        "actualRevisionDelta": 32
+      }
+    },
+    {
+      "suite": "websocket",
+      "check": {
+        "pass": true,
+        "expectedMessages": 20,
+        "backendReceived": 20,
+        "normalizedGiftMessages": 17,
+        "rejectedMessages": 2,
+        "actualRejectionDiagnostics": 2,
+        "unsupportedMessages": 1,
+        "expectedBricks": {
+          "messi": 985,
+          "ronaldo": 985
+        },
+        "actualBricks": {
+          "messi": 985,
+          "ronaldo": 985
+        },
+        "expectedGiftQuantity": 14,
+        "actualGiftQuantity": 14,
+        "comboSequence": "1 -> 2 -> 5 -> 5 final",
+        "comboQuantityByTeam": {
+          "messi": 5,
+          "ronaldo": 5
+        },
+        "expectedDuplicates": 2,
+        "duplicateCount": 2,
+        "outOfOrderZeroDelta": true,
+        "quarantined": 2,
+        "unmapped": 1,
+        "expectedLedgerRows": 15,
+        "actualLedgerRows": 15,
+        "expectedRevisionDelta": 15,
+        "actualRevisionDelta": 15,
+        "mockRejectedHttpStatus": 403,
+        "mockGiftQuantity": 0,
+        "roundState": "RUNNING",
+        "winner": null,
+        "fixtureMode": true,
+        "live": "unverified",
+        "presentationCount": 8,
+        "snapshotBeforePresentationErrors": 0,
+        "source": "tikfinity",
+        "fixtureSource": "Existing tests/fixtures/tikfinity.ts (synthetic offline data; not captured LIVE payload)"
+      }
+    },
+    {
+      "suite": "websocket-clients",
+      "check": {
+        "pass": true
+      },
+      "name": "one-renderer",
+      "clients": 1,
+      "sent": 30,
+      "expected": 30
+    },
+    {
+      "suite": "websocket-clients",
+      "check": {
+        "pass": true
+      },
+      "name": "renderer-admin",
+      "clients": 2,
+      "sent": 30,
+      "expected": 30
+    },
+    {
+      "suite": "websocket-clients",
+      "check": {
+        "pass": true
+      },
+      "name": "admin-game-overlay",
+      "clients": 3,
+      "sent": 30,
+      "expected": 30
+    },
+    {
+      "suite": "websocket-clients",
+      "check": {
+        "pass": true
+      },
+      "name": "many-qa-clients",
+      "clients": 16,
+      "sent": 30,
+      "expected": 30
+    },
+    {
+      "suite": "websocket-clients",
+      "check": {
+        "pass": true
+      },
+      "name": "slow-client",
+      "clients": 3,
+      "sent": 30,
+      "expected": 30
+    },
+    {
+      "suite": "provider-load",
+      "targetMessagesPerSecond": 0,
+      "repetition": 0,
+      "check": {
+        "pass": true,
+        "expectedBricksDeltaFromAcceptedMessages": 0,
+        "expectedBricksDeltaWithoutRejection": 0,
+        "actualBricksDelta": 0,
+        "expectedGiftQuantityDelta": 0,
+        "actualGiftQuantityDelta": 0,
+        "ledgerMatchesProcessed": true,
+        "revisionDelta": 0,
+        "roundState": "RUNNING",
+        "winner": null,
+        "mockGiftQuantity": 0,
+        "source": "tikfinity",
+        "noSilentLoss": true,
+        "overloadNote": null
+      }
+    },
+    {
+      "suite": "provider-load",
+      "targetMessagesPerSecond": 1,
+      "repetition": 0,
+      "check": {
+        "pass": true,
+        "expectedBricksDeltaFromAcceptedMessages": 1,
+        "expectedBricksDeltaWithoutRejection": 1,
+        "actualBricksDelta": 1,
+        "expectedGiftQuantityDelta": 1,
+        "actualGiftQuantityDelta": 1,
+        "ledgerMatchesProcessed": true,
+        "revisionDelta": 1,
+        "roundState": "RUNNING",
+        "winner": null,
+        "mockGiftQuantity": 0,
+        "source": "tikfinity",
+        "noSilentLoss": true,
+        "overloadNote": null
+      }
+    },
+    {
+      "suite": "provider-load",
+      "targetMessagesPerSecond": 10,
+      "repetition": 0,
+      "check": {
+        "pass": true,
+        "expectedBricksDeltaFromAcceptedMessages": 11,
+        "expectedBricksDeltaWithoutRejection": 11,
+        "actualBricksDelta": 11,
+        "expectedGiftQuantityDelta": 11,
+        "actualGiftQuantityDelta": 11,
+        "ledgerMatchesProcessed": true,
+        "revisionDelta": 11,
+        "roundState": "RUNNING",
+        "winner": null,
+        "mockGiftQuantity": 0,
+        "source": "tikfinity",
+        "noSilentLoss": true,
+        "overloadNote": null
+      }
+    },
+    {
+      "suite": "provider-load",
+      "targetMessagesPerSecond": 25,
+      "repetition": 0,
+      "check": {
+        "pass": true,
+        "expectedBricksDeltaFromAcceptedMessages": 27,
+        "expectedBricksDeltaWithoutRejection": 27,
+        "actualBricksDelta": 27,
+        "expectedGiftQuantityDelta": 27,
+        "actualGiftQuantityDelta": 27,
+        "ledgerMatchesProcessed": true,
+        "revisionDelta": 27,
+        "roundState": "RUNNING",
+        "winner": null,
+        "mockGiftQuantity": 0,
+        "source": "tikfinity",
+        "noSilentLoss": true,
+        "overloadNote": null
+      }
+    },
+    {
+      "suite": "provider-load",
+      "targetMessagesPerSecond": 50,
+      "repetition": 0,
+      "check": {
+        "pass": true,
+        "expectedBricksDeltaFromAcceptedMessages": 55,
+        "expectedBricksDeltaWithoutRejection": 55,
+        "actualBricksDelta": 55,
+        "expectedGiftQuantityDelta": 55,
+        "actualGiftQuantityDelta": 55,
+        "ledgerMatchesProcessed": true,
+        "revisionDelta": 55,
+        "roundState": "RUNNING",
+        "winner": null,
+        "mockGiftQuantity": 0,
+        "source": "tikfinity",
+        "noSilentLoss": true,
+        "overloadNote": null
+      }
+    },
+    {
+      "suite": "provider-load",
+      "targetMessagesPerSecond": 95,
+      "repetition": 0,
+      "check": {
+        "pass": true,
+        "expectedBricksDeltaFromAcceptedMessages": 104,
+        "expectedBricksDeltaWithoutRejection": 104,
+        "actualBricksDelta": 104,
+        "expectedGiftQuantityDelta": 104,
+        "actualGiftQuantityDelta": 104,
+        "ledgerMatchesProcessed": true,
+        "revisionDelta": 104,
+        "roundState": "RUNNING",
+        "winner": null,
+        "mockGiftQuantity": 0,
+        "source": "tikfinity",
+        "noSilentLoss": true,
+        "overloadNote": null
+      }
+    },
+    {
+      "suite": "provider-load",
+      "targetMessagesPerSecond": 125,
+      "repetition": 0,
+      "check": {
+        "pass": true,
+        "expectedBricksDeltaFromAcceptedMessages": 102,
+        "expectedBricksDeltaWithoutRejection": 104,
+        "actualBricksDelta": 102,
+        "expectedGiftQuantityDelta": 102,
+        "actualGiftQuantityDelta": 102,
+        "ledgerMatchesProcessed": true,
+        "revisionDelta": 102,
+        "roundState": "RUNNING",
+        "winner": null,
+        "mockGiftQuantity": 0,
+        "source": "tikfinity",
+        "noSilentLoss": true,
+        "overloadNote": "Rate-limit termination has no application ACK/replay; unsent and sent-but-unreceived messages remain explicit."
+      }
+    },
+    {
+      "suite": "renderer",
+      "route": "/overlay",
+      "viewportWidth": 1080,
+      "scenario": "A",
+      "repetition": 1,
+      "check": {
+        "valid": true,
+        "checks": {
+          "actionsApplied": true,
+          "scenarioCompleted": true,
+          "finalBricks": true,
+          "finalStatus": true,
+          "revisionDelta": true,
+          "giftQuantityDelta": true,
+          "appliedQuantityDelta": true,
+          "winsDelta": true,
+          "winner": true,
+          "conditions": true,
+          "reconnect": true,
+          "autoNext": true,
+          "observation": true
+        },
+        "expectedFinalBricks": {
+          "messi": 200,
+          "ronaldo": 200
+        },
+        "actualFinalBricks": {
+          "messi": 200,
+          "ronaldo": 200
+        },
+        "expectedStatus": "RUNNING",
+        "actualStatus": "RUNNING",
+        "expectedQuantity": 0,
+        "actualGiftQuantityDelta": 0,
+        "actualAppliedQuantityDelta": 0,
+        "expectedRevisionDelta": 0,
+        "actualRevisionDelta": 0
+      }
+    },
+    {
+      "suite": "renderer",
+      "route": "/overlay",
+      "viewportWidth": 1080,
+      "scenario": "B",
+      "repetition": 1,
+      "check": {
+        "valid": true,
+        "checks": {
+          "actionsApplied": true,
+          "scenarioCompleted": true,
+          "finalBricks": true,
+          "finalStatus": true,
+          "revisionDelta": true,
+          "giftQuantityDelta": true,
+          "appliedQuantityDelta": true,
+          "winsDelta": true,
+          "winner": true,
+          "conditions": true,
+          "reconnect": true,
+          "autoNext": true,
+          "observation": true
+        },
+        "expectedFinalBricks": {
+          "messi": 201,
+          "ronaldo": 200
+        },
+        "actualFinalBricks": {
+          "messi": 201,
+          "ronaldo": 200
+        },
+        "expectedStatus": "RUNNING",
+        "actualStatus": "RUNNING",
+        "expectedQuantity": 1,
+        "actualGiftQuantityDelta": 1,
+        "actualAppliedQuantityDelta": 1,
+        "expectedRevisionDelta": 1,
+        "actualRevisionDelta": 1
+      }
+    },
+    {
+      "suite": "renderer",
+      "route": "/overlay",
+      "viewportWidth": 1080,
+      "scenario": "C",
+      "repetition": 1,
+      "check": {
+        "valid": true,
+        "checks": {
+          "actionsApplied": true,
+          "scenarioCompleted": true,
+          "finalBricks": true,
+          "finalStatus": true,
+          "revisionDelta": true,
+          "giftQuantityDelta": true,
+          "appliedQuantityDelta": true,
+          "winsDelta": true,
+          "winner": true,
+          "conditions": true,
+          "reconnect": true,
+          "autoNext": true,
+          "observation": true
+        },
+        "expectedFinalBricks": {
+          "messi": 210,
+          "ronaldo": 200
+        },
+        "actualFinalBricks": {
+          "messi": 210,
+          "ronaldo": 200
+        },
+        "expectedStatus": "RUNNING",
+        "actualStatus": "RUNNING",
+        "expectedQuantity": 1,
+        "actualGiftQuantityDelta": 1,
+        "actualAppliedQuantityDelta": 1,
+        "expectedRevisionDelta": 1,
+        "actualRevisionDelta": 1
+      }
+    },
+    {
+      "suite": "renderer",
+      "route": "/overlay",
+      "viewportWidth": 1080,
+      "scenario": "D",
+      "repetition": 1,
+      "check": {
+        "valid": true,
+        "checks": {
+          "actionsApplied": true,
+          "scenarioCompleted": true,
+          "finalBricks": true,
+          "finalStatus": true,
+          "revisionDelta": true,
+          "giftQuantityDelta": true,
+          "appliedQuantityDelta": true,
+          "winsDelta": true,
+          "winner": true,
+          "conditions": true,
+          "reconnect": true,
+          "autoNext": true,
+          "observation": true
+        },
+        "expectedFinalBricks": {
+          "messi": 300,
+          "ronaldo": 200
+        },
+        "actualFinalBricks": {
+          "messi": 300,
+          "ronaldo": 200
+        },
+        "expectedStatus": "RUNNING",
+        "actualStatus": "RUNNING",
+        "expectedQuantity": 1,
+        "actualGiftQuantityDelta": 1,
+        "actualAppliedQuantityDelta": 1,
+        "expectedRevisionDelta": 1,
+        "actualRevisionDelta": 1
+      }
+    },
+    {
+      "suite": "renderer",
+      "route": "/overlay",
+      "viewportWidth": 1080,
+      "scenario": "E",
+      "repetition": 1,
+      "check": {
+        "valid": true,
+        "checks": {
+          "actionsApplied": true,
+          "scenarioCompleted": true,
+          "finalBricks": true,
+          "finalStatus": true,
+          "revisionDelta": true,
+          "giftQuantityDelta": true,
+          "appliedQuantityDelta": true,
+          "winsDelta": true,
+          "winner": true,
+          "conditions": true,
+          "reconnect": true,
+          "autoNext": true,
+          "observation": true
+        },
+        "expectedFinalBricks": {
+          "messi": 200,
+          "ronaldo": 180
+        },
+        "actualFinalBricks": {
+          "messi": 200,
+          "ronaldo": 180
+        },
+        "expectedStatus": "RUNNING",
+        "actualStatus": "RUNNING",
+        "expectedQuantity": 1,
+        "actualGiftQuantityDelta": 1,
+        "actualAppliedQuantityDelta": 1,
+        "expectedRevisionDelta": 1,
+        "actualRevisionDelta": 1
+      }
+    },
+    {
+      "suite": "renderer",
+      "route": "/overlay",
+      "viewportWidth": 1080,
+      "scenario": "F",
+      "repetition": 1,
+      "check": {
+        "valid": true,
+        "checks": {
+          "actionsApplied": true,
+          "scenarioCompleted": true,
+          "finalBricks": true,
+          "finalStatus": true,
+          "revisionDelta": true,
+          "giftQuantityDelta": true,
+          "appliedQuantityDelta": true,
+          "winsDelta": true,
+          "winner": true,
+          "conditions": true,
+          "reconnect": true,
+          "autoNext": true,
+          "observation": true
+        },
+        "expectedFinalBricks": {
+          "messi": 200,
+          "ronaldo": 150
+        },
+        "actualFinalBricks": {
+          "messi": 200,
+          "ronaldo": 150
+        },
+        "expectedStatus": "RUNNING",
+        "actualStatus": "RUNNING",
+        "expectedQuantity": 1,
+        "actualGiftQuantityDelta": 1,
+        "actualAppliedQuantityDelta": 1,
+        "expectedRevisionDelta": 1,
+        "actualRevisionDelta": 1
+      }
+    },
+    {
+      "suite": "renderer",
+      "route": "/overlay",
+      "viewportWidth": 1080,
+      "scenario": "G",
+      "repetition": 1,
+      "check": {
+        "valid": true,
+        "checks": {
+          "actionsApplied": true,
+          "scenarioCompleted": true,
+          "finalBricks": true,
+          "finalStatus": true,
+          "revisionDelta": true,
+          "giftQuantityDelta": true,
+          "appliedQuantityDelta": true,
+          "winsDelta": true,
+          "winner": true,
+          "conditions": true,
+          "reconnect": true,
+          "autoNext": true,
+          "observation": true
+        },
+        "expectedFinalBricks": {
+          "messi": 201,
+          "ronaldo": 200
+        },
+        "actualFinalBricks": {
+          "messi": 201,
+          "ronaldo": 200
+        },
+        "expectedStatus": "FINISHED",
+        "actualStatus": "FINISHED",
+        "expectedQuantity": 1,
+        "actualGiftQuantityDelta": 1,
+        "actualAppliedQuantityDelta": 1,
+        "expectedRevisionDelta": 1,
+        "actualRevisionDelta": 1
+      }
+    },
+    {
+      "suite": "renderer",
+      "route": "/overlay",
+      "viewportWidth": 1080,
+      "scenario": "H",
+      "repetition": 1,
+      "check": {
+        "valid": true,
+        "checks": {
+          "actionsApplied": true,
+          "scenarioCompleted": true,
+          "finalBricks": true,
+          "finalStatus": true,
+          "revisionDelta": true,
+          "giftQuantityDelta": true,
+          "appliedQuantityDelta": true,
+          "winsDelta": true,
+          "winner": true,
+          "conditions": true,
+          "reconnect": true,
+          "autoNext": true,
+          "observation": true
+        },
+        "expectedFinalBricks": {
+          "messi": 210,
+          "ronaldo": 210
+        },
+        "actualFinalBricks": {
+          "messi": 210,
+          "ronaldo": 210
+        },
+        "expectedStatus": "RUNNING",
+        "actualStatus": "RUNNING",
+        "expectedQuantity": 2,
+        "actualGiftQuantityDelta": 2,
+        "actualAppliedQuantityDelta": 2,
+        "expectedRevisionDelta": 2,
+        "actualRevisionDelta": 2
+      }
+    },
+    {
+      "suite": "renderer",
+      "route": "/overlay",
+      "viewportWidth": 1080,
+      "scenario": "I",
+      "repetition": 1,
+      "check": {
+        "valid": true,
+        "checks": {
+          "actionsApplied": true,
+          "scenarioCompleted": true,
+          "finalBricks": true,
+          "finalStatus": true,
+          "revisionDelta": true,
+          "giftQuantityDelta": true,
+          "appliedQuantityDelta": true,
+          "winsDelta": true,
+          "winner": true,
+          "conditions": true,
+          "reconnect": true,
+          "autoNext": true,
+          "observation": true
+        },
+        "expectedFinalBricks": {
+          "messi": 190,
+          "ronaldo": 200
+        },
+        "actualFinalBricks": {
+          "messi": 190,
+          "ronaldo": 200
+        },
+        "expectedStatus": "RUNNING",
+        "actualStatus": "RUNNING",
+        "expectedQuantity": 2,
+        "actualGiftQuantityDelta": 2,
+        "actualAppliedQuantityDelta": 2,
+        "expectedRevisionDelta": 2,
+        "actualRevisionDelta": 2
+      }
+    },
+    {
+      "suite": "renderer",
+      "route": "/overlay",
+      "viewportWidth": 1080,
+      "scenario": "J",
+      "repetition": 1,
+      "check": {
+        "valid": true,
+        "checks": {
+          "actionsApplied": true,
+          "scenarioCompleted": true,
+          "finalBricks": true,
+          "finalStatus": true,
+          "revisionDelta": true,
+          "giftQuantityDelta": true,
+          "appliedQuantityDelta": true,
+          "winsDelta": true,
+          "winner": true,
+          "conditions": true,
+          "reconnect": true,
+          "autoNext": true,
+          "observation": true
+        },
+        "expectedFinalBricks": {
+          "messi": 330,
+          "ronaldo": 330
+        },
+        "actualFinalBricks": {
+          "messi": 330,
+          "ronaldo": 330
+        },
+        "expectedStatus": "RUNNING",
+        "actualStatus": "RUNNING",
+        "expectedQuantity": 8,
+        "actualGiftQuantityDelta": 8,
+        "actualAppliedQuantityDelta": 8,
+        "expectedRevisionDelta": 8,
+        "actualRevisionDelta": 8
+      }
+    },
+    {
+      "suite": "renderer",
+      "route": "/overlay",
+      "viewportWidth": 1080,
+      "scenario": "K",
+      "repetition": 1,
+      "check": {
+        "valid": true,
+        "checks": {
+          "actionsApplied": true,
+          "scenarioCompleted": true,
+          "finalBricks": true,
+          "finalStatus": true,
+          "revisionDelta": true,
+          "giftQuantityDelta": true,
+          "appliedQuantityDelta": true,
+          "winsDelta": true,
+          "winner": true,
+          "conditions": true,
+          "reconnect": true,
+          "autoNext": true,
+          "observation": true
+        },
+        "expectedFinalBricks": {
+          "messi": 1095,
+          "ronaldo": 995
+        },
+        "actualFinalBricks": {
+          "messi": 1095,
+          "ronaldo": 995
+        },
+        "expectedStatus": "RUNNING",
+        "actualStatus": "RUNNING",
+        "expectedQuantity": 1,
+        "actualGiftQuantityDelta": 1,
+        "actualAppliedQuantityDelta": 1,
+        "expectedRevisionDelta": 1,
+        "actualRevisionDelta": 1
+      }
+    },
+    {
+      "suite": "renderer",
+      "route": "/overlay",
+      "viewportWidth": 1080,
+      "scenario": "L",
+      "repetition": 1,
+      "check": {
+        "valid": true,
+        "checks": {
+          "actionsApplied": true,
+          "scenarioCompleted": true,
+          "finalBricks": true,
+          "finalStatus": true,
+          "revisionDelta": true,
+          "giftQuantityDelta": true,
+          "appliedQuantityDelta": true,
+          "winsDelta": true,
+          "winner": true,
+          "conditions": true,
+          "reconnect": true,
+          "autoNext": true,
+          "observation": true
+        },
+        "expectedFinalBricks": {
+          "messi": 10200,
+          "ronaldo": 200
+        },
+        "actualFinalBricks": {
+          "messi": 10200,
+          "ronaldo": 200
+        },
+        "expectedStatus": "RUNNING",
+        "actualStatus": "RUNNING",
+        "expectedQuantity": 10000,
+        "actualGiftQuantityDelta": 10000,
+        "actualAppliedQuantityDelta": 10000,
+        "expectedRevisionDelta": 1,
+        "actualRevisionDelta": 1
+      }
+    },
+    {
+      "suite": "renderer",
+      "route": "/overlay",
+      "viewportWidth": 1080,
+      "scenario": "M",
+      "repetition": 1,
+      "check": {
+        "valid": true,
+        "checks": {
+          "actionsApplied": true,
+          "scenarioCompleted": true,
+          "finalBricks": true,
+          "finalStatus": true,
+          "revisionDelta": true,
+          "giftQuantityDelta": true,
+          "appliedQuantityDelta": true,
+          "winsDelta": true,
+          "winner": true,
+          "conditions": true,
+          "reconnect": true,
+          "autoNext": true,
+          "observation": true
+        },
+        "expectedFinalBricks": null,
+        "actualFinalBricks": null,
+        "expectedStatus": "IDLE",
+        "actualStatus": "IDLE",
+        "expectedQuantity": 1,
+        "actualGiftQuantityDelta": 1,
+        "actualAppliedQuantityDelta": 1,
+        "expectedRevisionDelta": 2,
+        "actualRevisionDelta": 2
+      }
+    },
+    {
+      "suite": "renderer",
+      "route": "/overlay",
+      "viewportWidth": 1080,
+      "scenario": "N",
+      "repetition": 1,
+      "check": {
+        "valid": true,
+        "checks": {
+          "actionsApplied": true,
+          "scenarioCompleted": true,
+          "finalBricks": true,
+          "finalStatus": true,
+          "revisionDelta": true,
+          "giftQuantityDelta": true,
+          "appliedQuantityDelta": true,
+          "winsDelta": true,
+          "winner": true,
+          "conditions": true,
+          "reconnect": true,
+          "autoNext": true,
+          "observation": true
+        },
+        "expectedFinalBricks": {
+          "messi": 300,
+          "ronaldo": 200
+        },
+        "actualFinalBricks": {
+          "messi": 300,
+          "ronaldo": 200
+        },
+        "expectedStatus": "RUNNING",
+        "actualStatus": "RUNNING",
+        "expectedQuantity": 1,
+        "actualGiftQuantityDelta": 1,
+        "actualAppliedQuantityDelta": 1,
+        "expectedRevisionDelta": 1,
+        "actualRevisionDelta": 1
+      }
+    },
+    {
+      "suite": "renderer",
+      "route": "/overlay",
+      "viewportWidth": 1080,
+      "scenario": "O",
+      "repetition": 1,
+      "check": {
+        "valid": true,
+        "checks": {
+          "actionsApplied": true,
+          "scenarioCompleted": true,
+          "finalBricks": true,
+          "finalStatus": true,
+          "revisionDelta": true,
+          "giftQuantityDelta": true,
+          "appliedQuantityDelta": true,
+          "winsDelta": true,
+          "winner": true,
+          "conditions": true,
+          "reconnect": true,
+          "autoNext": true,
+          "observation": true
+        },
+        "expectedFinalBricks": {
+          "messi": 200,
+          "ronaldo": 200
+        },
+        "actualFinalBricks": {
+          "messi": 200,
+          "ronaldo": 200
+        },
+        "expectedStatus": "RUNNING",
+        "actualStatus": "RUNNING",
+        "expectedQuantity": 1,
+        "actualGiftQuantityDelta": 1,
+        "actualAppliedQuantityDelta": 1,
+        "expectedRevisionDelta": 2,
+        "actualRevisionDelta": 2
+      }
+    },
+    {
+      "suite": "renderer",
+      "route": "/overlay",
+      "viewportWidth": 1080,
+      "scenario": "P",
+      "repetition": 1,
+      "check": {
+        "valid": true,
+        "checks": {
+          "actionsApplied": true,
+          "scenarioCompleted": true,
+          "finalBricks": true,
+          "finalStatus": true,
+          "revisionDelta": true,
+          "giftQuantityDelta": true,
+          "appliedQuantityDelta": true,
+          "winsDelta": true,
+          "winner": true,
+          "conditions": true,
+          "reconnect": true,
+          "autoNext": true,
+          "observation": true
+        },
+        "expectedFinalBricks": {
+          "messi": 300,
+          "ronaldo": 200
+        },
+        "actualFinalBricks": {
+          "messi": 300,
+          "ronaldo": 200
+        },
+        "expectedStatus": "RUNNING",
+        "actualStatus": "RUNNING",
+        "expectedQuantity": 1,
+        "actualGiftQuantityDelta": 1,
+        "actualAppliedQuantityDelta": 1,
+        "expectedRevisionDelta": 1,
+        "actualRevisionDelta": 1
+      }
+    },
+    {
+      "suite": "renderer",
+      "route": "/overlay",
+      "viewportWidth": 390,
+      "scenario": "A",
+      "repetition": 1,
+      "check": {
+        "valid": true,
+        "checks": {
+          "actionsApplied": true,
+          "scenarioCompleted": true,
+          "finalBricks": true,
+          "finalStatus": true,
+          "revisionDelta": true,
+          "giftQuantityDelta": true,
+          "appliedQuantityDelta": true,
+          "winsDelta": true,
+          "winner": true,
+          "conditions": true,
+          "reconnect": true,
+          "autoNext": true,
+          "observation": true
+        },
+        "expectedFinalBricks": {
+          "messi": 200,
+          "ronaldo": 200
+        },
+        "actualFinalBricks": {
+          "messi": 200,
+          "ronaldo": 200
+        },
+        "expectedStatus": "RUNNING",
+        "actualStatus": "RUNNING",
+        "expectedQuantity": 0,
+        "actualGiftQuantityDelta": 0,
+        "actualAppliedQuantityDelta": 0,
+        "expectedRevisionDelta": 0,
+        "actualRevisionDelta": 0
+      }
+    },
+    {
+      "suite": "renderer",
+      "route": "/overlay",
+      "viewportWidth": 390,
+      "scenario": "B",
+      "repetition": 1,
+      "check": {
+        "valid": true,
+        "checks": {
+          "actionsApplied": true,
+          "scenarioCompleted": true,
+          "finalBricks": true,
+          "finalStatus": true,
+          "revisionDelta": true,
+          "giftQuantityDelta": true,
+          "appliedQuantityDelta": true,
+          "winsDelta": true,
+          "winner": true,
+          "conditions": true,
+          "reconnect": true,
+          "autoNext": true,
+          "observation": true
+        },
+        "expectedFinalBricks": {
+          "messi": 201,
+          "ronaldo": 200
+        },
+        "actualFinalBricks": {
+          "messi": 201,
+          "ronaldo": 200
+        },
+        "expectedStatus": "RUNNING",
+        "actualStatus": "RUNNING",
+        "expectedQuantity": 1,
+        "actualGiftQuantityDelta": 1,
+        "actualAppliedQuantityDelta": 1,
+        "expectedRevisionDelta": 1,
+        "actualRevisionDelta": 1
+      }
+    },
+    {
+      "suite": "renderer",
+      "route": "/overlay",
+      "viewportWidth": 390,
+      "scenario": "C",
+      "repetition": 1,
+      "check": {
+        "valid": true,
+        "checks": {
+          "actionsApplied": true,
+          "scenarioCompleted": true,
+          "finalBricks": true,
+          "finalStatus": true,
+          "revisionDelta": true,
+          "giftQuantityDelta": true,
+          "appliedQuantityDelta": true,
+          "winsDelta": true,
+          "winner": true,
+          "conditions": true,
+          "reconnect": true,
+          "autoNext": true,
+          "observation": true
+        },
+        "expectedFinalBricks": {
+          "messi": 210,
+          "ronaldo": 200
+        },
+        "actualFinalBricks": {
+          "messi": 210,
+          "ronaldo": 200
+        },
+        "expectedStatus": "RUNNING",
+        "actualStatus": "RUNNING",
+        "expectedQuantity": 1,
+        "actualGiftQuantityDelta": 1,
+        "actualAppliedQuantityDelta": 1,
+        "expectedRevisionDelta": 1,
+        "actualRevisionDelta": 1
+      }
+    },
+    {
+      "suite": "renderer",
+      "route": "/overlay",
+      "viewportWidth": 390,
+      "scenario": "D",
+      "repetition": 1,
+      "check": {
+        "valid": true,
+        "checks": {
+          "actionsApplied": true,
+          "scenarioCompleted": true,
+          "finalBricks": true,
+          "finalStatus": true,
+          "revisionDelta": true,
+          "giftQuantityDelta": true,
+          "appliedQuantityDelta": true,
+          "winsDelta": true,
+          "winner": true,
+          "conditions": true,
+          "reconnect": true,
+          "autoNext": true,
+          "observation": true
+        },
+        "expectedFinalBricks": {
+          "messi": 300,
+          "ronaldo": 200
+        },
+        "actualFinalBricks": {
+          "messi": 300,
+          "ronaldo": 200
+        },
+        "expectedStatus": "RUNNING",
+        "actualStatus": "RUNNING",
+        "expectedQuantity": 1,
+        "actualGiftQuantityDelta": 1,
+        "actualAppliedQuantityDelta": 1,
+        "expectedRevisionDelta": 1,
+        "actualRevisionDelta": 1
+      }
+    },
+    {
+      "suite": "renderer",
+      "route": "/overlay",
+      "viewportWidth": 390,
+      "scenario": "E",
+      "repetition": 1,
+      "check": {
+        "valid": true,
+        "checks": {
+          "actionsApplied": true,
+          "scenarioCompleted": true,
+          "finalBricks": true,
+          "finalStatus": true,
+          "revisionDelta": true,
+          "giftQuantityDelta": true,
+          "appliedQuantityDelta": true,
+          "winsDelta": true,
+          "winner": true,
+          "conditions": true,
+          "reconnect": true,
+          "autoNext": true,
+          "observation": true
+        },
+        "expectedFinalBricks": {
+          "messi": 200,
+          "ronaldo": 180
+        },
+        "actualFinalBricks": {
+          "messi": 200,
+          "ronaldo": 180
+        },
+        "expectedStatus": "RUNNING",
+        "actualStatus": "RUNNING",
+        "expectedQuantity": 1,
+        "actualGiftQuantityDelta": 1,
+        "actualAppliedQuantityDelta": 1,
+        "expectedRevisionDelta": 1,
+        "actualRevisionDelta": 1
+      }
+    },
+    {
+      "suite": "renderer",
+      "route": "/overlay",
+      "viewportWidth": 390,
+      "scenario": "F",
+      "repetition": 1,
+      "check": {
+        "valid": true,
+        "checks": {
+          "actionsApplied": true,
+          "scenarioCompleted": true,
+          "finalBricks": true,
+          "finalStatus": true,
+          "revisionDelta": true,
+          "giftQuantityDelta": true,
+          "appliedQuantityDelta": true,
+          "winsDelta": true,
+          "winner": true,
+          "conditions": true,
+          "reconnect": true,
+          "autoNext": true,
+          "observation": true
+        },
+        "expectedFinalBricks": {
+          "messi": 200,
+          "ronaldo": 150
+        },
+        "actualFinalBricks": {
+          "messi": 200,
+          "ronaldo": 150
+        },
+        "expectedStatus": "RUNNING",
+        "actualStatus": "RUNNING",
+        "expectedQuantity": 1,
+        "actualGiftQuantityDelta": 1,
+        "actualAppliedQuantityDelta": 1,
+        "expectedRevisionDelta": 1,
+        "actualRevisionDelta": 1
+      }
+    },
+    {
+      "suite": "renderer",
+      "route": "/overlay",
+      "viewportWidth": 390,
+      "scenario": "G",
+      "repetition": 1,
+      "check": {
+        "valid": true,
+        "checks": {
+          "actionsApplied": true,
+          "scenarioCompleted": true,
+          "finalBricks": true,
+          "finalStatus": true,
+          "revisionDelta": true,
+          "giftQuantityDelta": true,
+          "appliedQuantityDelta": true,
+          "winsDelta": true,
+          "winner": true,
+          "conditions": true,
+          "reconnect": true,
+          "autoNext": true,
+          "observation": true
+        },
+        "expectedFinalBricks": {
+          "messi": 201,
+          "ronaldo": 200
+        },
+        "actualFinalBricks": {
+          "messi": 201,
+          "ronaldo": 200
+        },
+        "expectedStatus": "FINISHED",
+        "actualStatus": "FINISHED",
+        "expectedQuantity": 1,
+        "actualGiftQuantityDelta": 1,
+        "actualAppliedQuantityDelta": 1,
+        "expectedRevisionDelta": 1,
+        "actualRevisionDelta": 1
+      }
+    },
+    {
+      "suite": "renderer",
+      "route": "/overlay",
+      "viewportWidth": 390,
+      "scenario": "H",
+      "repetition": 1,
+      "check": {
+        "valid": true,
+        "checks": {
+          "actionsApplied": true,
+          "scenarioCompleted": true,
+          "finalBricks": true,
+          "finalStatus": true,
+          "revisionDelta": true,
+          "giftQuantityDelta": true,
+          "appliedQuantityDelta": true,
+          "winsDelta": true,
+          "winner": true,
+          "conditions": true,
+          "reconnect": true,
+          "autoNext": true,
+          "observation": true
+        },
+        "expectedFinalBricks": {
+          "messi": 210,
+          "ronaldo": 210
+        },
+        "actualFinalBricks": {
+          "messi": 210,
+          "ronaldo": 210
+        },
+        "expectedStatus": "RUNNING",
+        "actualStatus": "RUNNING",
+        "expectedQuantity": 2,
+        "actualGiftQuantityDelta": 2,
+        "actualAppliedQuantityDelta": 2,
+        "expectedRevisionDelta": 2,
+        "actualRevisionDelta": 2
+      }
+    },
+    {
+      "suite": "renderer",
+      "route": "/overlay",
+      "viewportWidth": 390,
+      "scenario": "I",
+      "repetition": 1,
+      "check": {
+        "valid": true,
+        "checks": {
+          "actionsApplied": true,
+          "scenarioCompleted": true,
+          "finalBricks": true,
+          "finalStatus": true,
+          "revisionDelta": true,
+          "giftQuantityDelta": true,
+          "appliedQuantityDelta": true,
+          "winsDelta": true,
+          "winner": true,
+          "conditions": true,
+          "reconnect": true,
+          "autoNext": true,
+          "observation": true
+        },
+        "expectedFinalBricks": {
+          "messi": 190,
+          "ronaldo": 200
+        },
+        "actualFinalBricks": {
+          "messi": 190,
+          "ronaldo": 200
+        },
+        "expectedStatus": "RUNNING",
+        "actualStatus": "RUNNING",
+        "expectedQuantity": 2,
+        "actualGiftQuantityDelta": 2,
+        "actualAppliedQuantityDelta": 2,
+        "expectedRevisionDelta": 2,
+        "actualRevisionDelta": 2
+      }
+    },
+    {
+      "suite": "renderer",
+      "route": "/overlay",
+      "viewportWidth": 390,
+      "scenario": "J",
+      "repetition": 1,
+      "check": {
+        "valid": true,
+        "checks": {
+          "actionsApplied": true,
+          "scenarioCompleted": true,
+          "finalBricks": true,
+          "finalStatus": true,
+          "revisionDelta": true,
+          "giftQuantityDelta": true,
+          "appliedQuantityDelta": true,
+          "winsDelta": true,
+          "winner": true,
+          "conditions": true,
+          "reconnect": true,
+          "autoNext": true,
+          "observation": true
+        },
+        "expectedFinalBricks": {
+          "messi": 330,
+          "ronaldo": 330
+        },
+        "actualFinalBricks": {
+          "messi": 330,
+          "ronaldo": 330
+        },
+        "expectedStatus": "RUNNING",
+        "actualStatus": "RUNNING",
+        "expectedQuantity": 8,
+        "actualGiftQuantityDelta": 8,
+        "actualAppliedQuantityDelta": 8,
+        "expectedRevisionDelta": 8,
+        "actualRevisionDelta": 8
+      }
+    },
+    {
+      "suite": "renderer",
+      "route": "/overlay",
+      "viewportWidth": 390,
+      "scenario": "K",
+      "repetition": 1,
+      "check": {
+        "valid": true,
+        "checks": {
+          "actionsApplied": true,
+          "scenarioCompleted": true,
+          "finalBricks": true,
+          "finalStatus": true,
+          "revisionDelta": true,
+          "giftQuantityDelta": true,
+          "appliedQuantityDelta": true,
+          "winsDelta": true,
+          "winner": true,
+          "conditions": true,
+          "reconnect": true,
+          "autoNext": true,
+          "observation": true
+        },
+        "expectedFinalBricks": {
+          "messi": 1095,
+          "ronaldo": 995
+        },
+        "actualFinalBricks": {
+          "messi": 1095,
+          "ronaldo": 995
+        },
+        "expectedStatus": "RUNNING",
+        "actualStatus": "RUNNING",
+        "expectedQuantity": 1,
+        "actualGiftQuantityDelta": 1,
+        "actualAppliedQuantityDelta": 1,
+        "expectedRevisionDelta": 1,
+        "actualRevisionDelta": 1
+      }
+    },
+    {
+      "suite": "renderer",
+      "route": "/overlay",
+      "viewportWidth": 390,
+      "scenario": "L",
+      "repetition": 1,
+      "check": {
+        "valid": true,
+        "checks": {
+          "actionsApplied": true,
+          "scenarioCompleted": true,
+          "finalBricks": true,
+          "finalStatus": true,
+          "revisionDelta": true,
+          "giftQuantityDelta": true,
+          "appliedQuantityDelta": true,
+          "winsDelta": true,
+          "winner": true,
+          "conditions": true,
+          "reconnect": true,
+          "autoNext": true,
+          "observation": true
+        },
+        "expectedFinalBricks": {
+          "messi": 10200,
+          "ronaldo": 200
+        },
+        "actualFinalBricks": {
+          "messi": 10200,
+          "ronaldo": 200
+        },
+        "expectedStatus": "RUNNING",
+        "actualStatus": "RUNNING",
+        "expectedQuantity": 10000,
+        "actualGiftQuantityDelta": 10000,
+        "actualAppliedQuantityDelta": 10000,
+        "expectedRevisionDelta": 1,
+        "actualRevisionDelta": 1
+      }
+    },
+    {
+      "suite": "renderer",
+      "route": "/overlay",
+      "viewportWidth": 390,
+      "scenario": "M",
+      "repetition": 1,
+      "check": {
+        "valid": true,
+        "checks": {
+          "actionsApplied": true,
+          "scenarioCompleted": true,
+          "finalBricks": true,
+          "finalStatus": true,
+          "revisionDelta": true,
+          "giftQuantityDelta": true,
+          "appliedQuantityDelta": true,
+          "winsDelta": true,
+          "winner": true,
+          "conditions": true,
+          "reconnect": true,
+          "autoNext": true,
+          "observation": true
+        },
+        "expectedFinalBricks": null,
+        "actualFinalBricks": null,
+        "expectedStatus": "IDLE",
+        "actualStatus": "IDLE",
+        "expectedQuantity": 1,
+        "actualGiftQuantityDelta": 1,
+        "actualAppliedQuantityDelta": 1,
+        "expectedRevisionDelta": 2,
+        "actualRevisionDelta": 2
+      }
+    },
+    {
+      "suite": "renderer",
+      "route": "/overlay",
+      "viewportWidth": 390,
+      "scenario": "N",
+      "repetition": 1,
+      "check": {
+        "valid": true,
+        "checks": {
+          "actionsApplied": true,
+          "scenarioCompleted": true,
+          "finalBricks": true,
+          "finalStatus": true,
+          "revisionDelta": true,
+          "giftQuantityDelta": true,
+          "appliedQuantityDelta": true,
+          "winsDelta": true,
+          "winner": true,
+          "conditions": true,
+          "reconnect": true,
+          "autoNext": true,
+          "observation": true
+        },
+        "expectedFinalBricks": {
+          "messi": 300,
+          "ronaldo": 200
+        },
+        "actualFinalBricks": {
+          "messi": 300,
+          "ronaldo": 200
+        },
+        "expectedStatus": "RUNNING",
+        "actualStatus": "RUNNING",
+        "expectedQuantity": 1,
+        "actualGiftQuantityDelta": 1,
+        "actualAppliedQuantityDelta": 1,
+        "expectedRevisionDelta": 1,
+        "actualRevisionDelta": 1
+      }
+    },
+    {
+      "suite": "renderer",
+      "route": "/overlay",
+      "viewportWidth": 390,
+      "scenario": "O",
+      "repetition": 1,
+      "check": {
+        "valid": true,
+        "checks": {
+          "actionsApplied": true,
+          "scenarioCompleted": true,
+          "finalBricks": true,
+          "finalStatus": true,
+          "revisionDelta": true,
+          "giftQuantityDelta": true,
+          "appliedQuantityDelta": true,
+          "winsDelta": true,
+          "winner": true,
+          "conditions": true,
+          "reconnect": true,
+          "autoNext": true,
+          "observation": true
+        },
+        "expectedFinalBricks": {
+          "messi": 200,
+          "ronaldo": 200
+        },
+        "actualFinalBricks": {
+          "messi": 200,
+          "ronaldo": 200
+        },
+        "expectedStatus": "RUNNING",
+        "actualStatus": "RUNNING",
+        "expectedQuantity": 1,
+        "actualGiftQuantityDelta": 1,
+        "actualAppliedQuantityDelta": 1,
+        "expectedRevisionDelta": 2,
+        "actualRevisionDelta": 2
+      }
+    },
+    {
+      "suite": "renderer",
+      "route": "/overlay",
+      "viewportWidth": 390,
+      "scenario": "P",
+      "repetition": 1,
+      "check": {
+        "valid": true,
+        "checks": {
+          "actionsApplied": true,
+          "scenarioCompleted": true,
+          "finalBricks": true,
+          "finalStatus": true,
+          "revisionDelta": true,
+          "giftQuantityDelta": true,
+          "appliedQuantityDelta": true,
+          "winsDelta": true,
+          "winner": true,
+          "conditions": true,
+          "reconnect": true,
+          "autoNext": true,
+          "observation": true
+        },
+        "expectedFinalBricks": {
+          "messi": 300,
+          "ronaldo": 200
+        },
+        "actualFinalBricks": {
+          "messi": 300,
+          "ronaldo": 200
+        },
+        "expectedStatus": "RUNNING",
+        "actualStatus": "RUNNING",
+        "expectedQuantity": 1,
+        "actualGiftQuantityDelta": 1,
+        "actualAppliedQuantityDelta": 1,
+        "expectedRevisionDelta": 1,
+        "actualRevisionDelta": 1
+      }
+    },
+    {
+      "suite": "renderer",
+      "route": "/game",
+      "viewportWidth": 1080,
+      "scenario": "A",
+      "repetition": 1,
+      "check": {
+        "valid": true,
+        "checks": {
+          "actionsApplied": true,
+          "scenarioCompleted": true,
+          "finalBricks": true,
+          "finalStatus": true,
+          "revisionDelta": true,
+          "giftQuantityDelta": true,
+          "appliedQuantityDelta": true,
+          "winsDelta": true,
+          "winner": true,
+          "conditions": true,
+          "reconnect": true,
+          "autoNext": true,
+          "observation": true
+        },
+        "expectedFinalBricks": {
+          "messi": 200,
+          "ronaldo": 200
+        },
+        "actualFinalBricks": {
+          "messi": 200,
+          "ronaldo": 200
+        },
+        "expectedStatus": "RUNNING",
+        "actualStatus": "RUNNING",
+        "expectedQuantity": 0,
+        "actualGiftQuantityDelta": 0,
+        "actualAppliedQuantityDelta": 0,
+        "expectedRevisionDelta": 0,
+        "actualRevisionDelta": 0
+      }
+    },
+    {
+      "suite": "renderer",
+      "route": "/game",
+      "viewportWidth": 1080,
+      "scenario": "B",
+      "repetition": 1,
+      "check": {
+        "valid": true,
+        "checks": {
+          "actionsApplied": true,
+          "scenarioCompleted": true,
+          "finalBricks": true,
+          "finalStatus": true,
+          "revisionDelta": true,
+          "giftQuantityDelta": true,
+          "appliedQuantityDelta": true,
+          "winsDelta": true,
+          "winner": true,
+          "conditions": true,
+          "reconnect": true,
+          "autoNext": true,
+          "observation": true
+        },
+        "expectedFinalBricks": {
+          "messi": 201,
+          "ronaldo": 200
+        },
+        "actualFinalBricks": {
+          "messi": 201,
+          "ronaldo": 200
+        },
+        "expectedStatus": "RUNNING",
+        "actualStatus": "RUNNING",
+        "expectedQuantity": 1,
+        "actualGiftQuantityDelta": 1,
+        "actualAppliedQuantityDelta": 1,
+        "expectedRevisionDelta": 1,
+        "actualRevisionDelta": 1
+      }
+    },
+    {
+      "suite": "renderer",
+      "route": "/game",
+      "viewportWidth": 1080,
+      "scenario": "C",
+      "repetition": 1,
+      "check": {
+        "valid": true,
+        "checks": {
+          "actionsApplied": true,
+          "scenarioCompleted": true,
+          "finalBricks": true,
+          "finalStatus": true,
+          "revisionDelta": true,
+          "giftQuantityDelta": true,
+          "appliedQuantityDelta": true,
+          "winsDelta": true,
+          "winner": true,
+          "conditions": true,
+          "reconnect": true,
+          "autoNext": true,
+          "observation": true
+        },
+        "expectedFinalBricks": {
+          "messi": 210,
+          "ronaldo": 200
+        },
+        "actualFinalBricks": {
+          "messi": 210,
+          "ronaldo": 200
+        },
+        "expectedStatus": "RUNNING",
+        "actualStatus": "RUNNING",
+        "expectedQuantity": 1,
+        "actualGiftQuantityDelta": 1,
+        "actualAppliedQuantityDelta": 1,
+        "expectedRevisionDelta": 1,
+        "actualRevisionDelta": 1
+      }
+    },
+    {
+      "suite": "renderer",
+      "route": "/game",
+      "viewportWidth": 1080,
+      "scenario": "D",
+      "repetition": 1,
+      "check": {
+        "valid": true,
+        "checks": {
+          "actionsApplied": true,
+          "scenarioCompleted": true,
+          "finalBricks": true,
+          "finalStatus": true,
+          "revisionDelta": true,
+          "giftQuantityDelta": true,
+          "appliedQuantityDelta": true,
+          "winsDelta": true,
+          "winner": true,
+          "conditions": true,
+          "reconnect": true,
+          "autoNext": true,
+          "observation": true
+        },
+        "expectedFinalBricks": {
+          "messi": 300,
+          "ronaldo": 200
+        },
+        "actualFinalBricks": {
+          "messi": 300,
+          "ronaldo": 200
+        },
+        "expectedStatus": "RUNNING",
+        "actualStatus": "RUNNING",
+        "expectedQuantity": 1,
+        "actualGiftQuantityDelta": 1,
+        "actualAppliedQuantityDelta": 1,
+        "expectedRevisionDelta": 1,
+        "actualRevisionDelta": 1
+      }
+    },
+    {
+      "suite": "renderer",
+      "route": "/game",
+      "viewportWidth": 1080,
+      "scenario": "E",
+      "repetition": 1,
+      "check": {
+        "valid": true,
+        "checks": {
+          "actionsApplied": true,
+          "scenarioCompleted": true,
+          "finalBricks": true,
+          "finalStatus": true,
+          "revisionDelta": true,
+          "giftQuantityDelta": true,
+          "appliedQuantityDelta": true,
+          "winsDelta": true,
+          "winner": true,
+          "conditions": true,
+          "reconnect": true,
+          "autoNext": true,
+          "observation": true
+        },
+        "expectedFinalBricks": {
+          "messi": 200,
+          "ronaldo": 180
+        },
+        "actualFinalBricks": {
+          "messi": 200,
+          "ronaldo": 180
+        },
+        "expectedStatus": "RUNNING",
+        "actualStatus": "RUNNING",
+        "expectedQuantity": 1,
+        "actualGiftQuantityDelta": 1,
+        "actualAppliedQuantityDelta": 1,
+        "expectedRevisionDelta": 1,
+        "actualRevisionDelta": 1
+      }
+    },
+    {
+      "suite": "renderer",
+      "route": "/game",
+      "viewportWidth": 1080,
+      "scenario": "F",
+      "repetition": 1,
+      "check": {
+        "valid": true,
+        "checks": {
+          "actionsApplied": true,
+          "scenarioCompleted": true,
+          "finalBricks": true,
+          "finalStatus": true,
+          "revisionDelta": true,
+          "giftQuantityDelta": true,
+          "appliedQuantityDelta": true,
+          "winsDelta": true,
+          "winner": true,
+          "conditions": true,
+          "reconnect": true,
+          "autoNext": true,
+          "observation": true
+        },
+        "expectedFinalBricks": {
+          "messi": 200,
+          "ronaldo": 150
+        },
+        "actualFinalBricks": {
+          "messi": 200,
+          "ronaldo": 150
+        },
+        "expectedStatus": "RUNNING",
+        "actualStatus": "RUNNING",
+        "expectedQuantity": 1,
+        "actualGiftQuantityDelta": 1,
+        "actualAppliedQuantityDelta": 1,
+        "expectedRevisionDelta": 1,
+        "actualRevisionDelta": 1
+      }
+    },
+    {
+      "suite": "renderer",
+      "route": "/game",
+      "viewportWidth": 1080,
+      "scenario": "G",
+      "repetition": 1,
+      "check": {
+        "valid": true,
+        "checks": {
+          "actionsApplied": true,
+          "scenarioCompleted": true,
+          "finalBricks": true,
+          "finalStatus": true,
+          "revisionDelta": true,
+          "giftQuantityDelta": true,
+          "appliedQuantityDelta": true,
+          "winsDelta": true,
+          "winner": true,
+          "conditions": true,
+          "reconnect": true,
+          "autoNext": true,
+          "observation": true
+        },
+        "expectedFinalBricks": {
+          "messi": 201,
+          "ronaldo": 200
+        },
+        "actualFinalBricks": {
+          "messi": 201,
+          "ronaldo": 200
+        },
+        "expectedStatus": "FINISHED",
+        "actualStatus": "FINISHED",
+        "expectedQuantity": 1,
+        "actualGiftQuantityDelta": 1,
+        "actualAppliedQuantityDelta": 1,
+        "expectedRevisionDelta": 1,
+        "actualRevisionDelta": 1
+      }
+    },
+    {
+      "suite": "renderer",
+      "route": "/game",
+      "viewportWidth": 1080,
+      "scenario": "H",
+      "repetition": 1,
+      "check": {
+        "valid": true,
+        "checks": {
+          "actionsApplied": true,
+          "scenarioCompleted": true,
+          "finalBricks": true,
+          "finalStatus": true,
+          "revisionDelta": true,
+          "giftQuantityDelta": true,
+          "appliedQuantityDelta": true,
+          "winsDelta": true,
+          "winner": true,
+          "conditions": true,
+          "reconnect": true,
+          "autoNext": true,
+          "observation": true
+        },
+        "expectedFinalBricks": {
+          "messi": 210,
+          "ronaldo": 210
+        },
+        "actualFinalBricks": {
+          "messi": 210,
+          "ronaldo": 210
+        },
+        "expectedStatus": "RUNNING",
+        "actualStatus": "RUNNING",
+        "expectedQuantity": 2,
+        "actualGiftQuantityDelta": 2,
+        "actualAppliedQuantityDelta": 2,
+        "expectedRevisionDelta": 2,
+        "actualRevisionDelta": 2
+      }
+    },
+    {
+      "suite": "renderer",
+      "route": "/game",
+      "viewportWidth": 1080,
+      "scenario": "I",
+      "repetition": 1,
+      "check": {
+        "valid": true,
+        "checks": {
+          "actionsApplied": true,
+          "scenarioCompleted": true,
+          "finalBricks": true,
+          "finalStatus": true,
+          "revisionDelta": true,
+          "giftQuantityDelta": true,
+          "appliedQuantityDelta": true,
+          "winsDelta": true,
+          "winner": true,
+          "conditions": true,
+          "reconnect": true,
+          "autoNext": true,
+          "observation": true
+        },
+        "expectedFinalBricks": {
+          "messi": 190,
+          "ronaldo": 200
+        },
+        "actualFinalBricks": {
+          "messi": 190,
+          "ronaldo": 200
+        },
+        "expectedStatus": "RUNNING",
+        "actualStatus": "RUNNING",
+        "expectedQuantity": 2,
+        "actualGiftQuantityDelta": 2,
+        "actualAppliedQuantityDelta": 2,
+        "expectedRevisionDelta": 2,
+        "actualRevisionDelta": 2
+      }
+    },
+    {
+      "suite": "renderer",
+      "route": "/game",
+      "viewportWidth": 1080,
+      "scenario": "J",
+      "repetition": 1,
+      "check": {
+        "valid": true,
+        "checks": {
+          "actionsApplied": true,
+          "scenarioCompleted": true,
+          "finalBricks": true,
+          "finalStatus": true,
+          "revisionDelta": true,
+          "giftQuantityDelta": true,
+          "appliedQuantityDelta": true,
+          "winsDelta": true,
+          "winner": true,
+          "conditions": true,
+          "reconnect": true,
+          "autoNext": true,
+          "observation": true
+        },
+        "expectedFinalBricks": {
+          "messi": 330,
+          "ronaldo": 330
+        },
+        "actualFinalBricks": {
+          "messi": 330,
+          "ronaldo": 330
+        },
+        "expectedStatus": "RUNNING",
+        "actualStatus": "RUNNING",
+        "expectedQuantity": 8,
+        "actualGiftQuantityDelta": 8,
+        "actualAppliedQuantityDelta": 8,
+        "expectedRevisionDelta": 8,
+        "actualRevisionDelta": 8
+      }
+    },
+    {
+      "suite": "renderer",
+      "route": "/game",
+      "viewportWidth": 1080,
+      "scenario": "K",
+      "repetition": 1,
+      "check": {
+        "valid": true,
+        "checks": {
+          "actionsApplied": true,
+          "scenarioCompleted": true,
+          "finalBricks": true,
+          "finalStatus": true,
+          "revisionDelta": true,
+          "giftQuantityDelta": true,
+          "appliedQuantityDelta": true,
+          "winsDelta": true,
+          "winner": true,
+          "conditions": true,
+          "reconnect": true,
+          "autoNext": true,
+          "observation": true
+        },
+        "expectedFinalBricks": {
+          "messi": 1095,
+          "ronaldo": 995
+        },
+        "actualFinalBricks": {
+          "messi": 1095,
+          "ronaldo": 995
+        },
+        "expectedStatus": "RUNNING",
+        "actualStatus": "RUNNING",
+        "expectedQuantity": 1,
+        "actualGiftQuantityDelta": 1,
+        "actualAppliedQuantityDelta": 1,
+        "expectedRevisionDelta": 1,
+        "actualRevisionDelta": 1
+      }
+    },
+    {
+      "suite": "renderer",
+      "route": "/game",
+      "viewportWidth": 1080,
+      "scenario": "L",
+      "repetition": 1,
+      "check": {
+        "valid": true,
+        "checks": {
+          "actionsApplied": true,
+          "scenarioCompleted": true,
+          "finalBricks": true,
+          "finalStatus": true,
+          "revisionDelta": true,
+          "giftQuantityDelta": true,
+          "appliedQuantityDelta": true,
+          "winsDelta": true,
+          "winner": true,
+          "conditions": true,
+          "reconnect": true,
+          "autoNext": true,
+          "observation": true
+        },
+        "expectedFinalBricks": {
+          "messi": 10200,
+          "ronaldo": 200
+        },
+        "actualFinalBricks": {
+          "messi": 10200,
+          "ronaldo": 200
+        },
+        "expectedStatus": "RUNNING",
+        "actualStatus": "RUNNING",
+        "expectedQuantity": 10000,
+        "actualGiftQuantityDelta": 10000,
+        "actualAppliedQuantityDelta": 10000,
+        "expectedRevisionDelta": 1,
+        "actualRevisionDelta": 1
+      }
+    },
+    {
+      "suite": "renderer",
+      "route": "/game",
+      "viewportWidth": 1080,
+      "scenario": "M",
+      "repetition": 1,
+      "check": {
+        "valid": true,
+        "checks": {
+          "actionsApplied": true,
+          "scenarioCompleted": true,
+          "finalBricks": true,
+          "finalStatus": true,
+          "revisionDelta": true,
+          "giftQuantityDelta": true,
+          "appliedQuantityDelta": true,
+          "winsDelta": true,
+          "winner": true,
+          "conditions": true,
+          "reconnect": true,
+          "autoNext": true,
+          "observation": true
+        },
+        "expectedFinalBricks": null,
+        "actualFinalBricks": null,
+        "expectedStatus": "IDLE",
+        "actualStatus": "IDLE",
+        "expectedQuantity": 1,
+        "actualGiftQuantityDelta": 1,
+        "actualAppliedQuantityDelta": 1,
+        "expectedRevisionDelta": 2,
+        "actualRevisionDelta": 2
+      }
+    },
+    {
+      "suite": "renderer",
+      "route": "/game",
+      "viewportWidth": 1080,
+      "scenario": "N",
+      "repetition": 1,
+      "check": {
+        "valid": true,
+        "checks": {
+          "actionsApplied": true,
+          "scenarioCompleted": true,
+          "finalBricks": true,
+          "finalStatus": true,
+          "revisionDelta": true,
+          "giftQuantityDelta": true,
+          "appliedQuantityDelta": true,
+          "winsDelta": true,
+          "winner": true,
+          "conditions": true,
+          "reconnect": true,
+          "autoNext": true,
+          "observation": true
+        },
+        "expectedFinalBricks": {
+          "messi": 300,
+          "ronaldo": 200
+        },
+        "actualFinalBricks": {
+          "messi": 300,
+          "ronaldo": 200
+        },
+        "expectedStatus": "RUNNING",
+        "actualStatus": "RUNNING",
+        "expectedQuantity": 1,
+        "actualGiftQuantityDelta": 1,
+        "actualAppliedQuantityDelta": 1,
+        "expectedRevisionDelta": 1,
+        "actualRevisionDelta": 1
+      }
+    },
+    {
+      "suite": "renderer",
+      "route": "/game",
+      "viewportWidth": 1080,
+      "scenario": "O",
+      "repetition": 1,
+      "check": {
+        "valid": true,
+        "checks": {
+          "actionsApplied": true,
+          "scenarioCompleted": true,
+          "finalBricks": true,
+          "finalStatus": true,
+          "revisionDelta": true,
+          "giftQuantityDelta": true,
+          "appliedQuantityDelta": true,
+          "winsDelta": true,
+          "winner": true,
+          "conditions": true,
+          "reconnect": true,
+          "autoNext": true,
+          "observation": true
+        },
+        "expectedFinalBricks": {
+          "messi": 200,
+          "ronaldo": 200
+        },
+        "actualFinalBricks": {
+          "messi": 200,
+          "ronaldo": 200
+        },
+        "expectedStatus": "RUNNING",
+        "actualStatus": "RUNNING",
+        "expectedQuantity": 1,
+        "actualGiftQuantityDelta": 1,
+        "actualAppliedQuantityDelta": 1,
+        "expectedRevisionDelta": 2,
+        "actualRevisionDelta": 2
+      }
+    },
+    {
+      "suite": "renderer",
+      "route": "/game",
+      "viewportWidth": 1080,
+      "scenario": "P",
+      "repetition": 1,
+      "check": {
+        "valid": true,
+        "checks": {
+          "actionsApplied": true,
+          "scenarioCompleted": true,
+          "finalBricks": true,
+          "finalStatus": true,
+          "revisionDelta": true,
+          "giftQuantityDelta": true,
+          "appliedQuantityDelta": true,
+          "winsDelta": true,
+          "winner": true,
+          "conditions": true,
+          "reconnect": true,
+          "autoNext": true,
+          "observation": true
+        },
+        "expectedFinalBricks": {
+          "messi": 300,
+          "ronaldo": 200
+        },
+        "actualFinalBricks": {
+          "messi": 300,
+          "ronaldo": 200
+        },
+        "expectedStatus": "RUNNING",
+        "actualStatus": "RUNNING",
+        "expectedQuantity": 1,
+        "actualGiftQuantityDelta": 1,
+        "actualAppliedQuantityDelta": 1,
+        "expectedRevisionDelta": 1,
+        "actualRevisionDelta": 1
+      }
+    },
+    {
+      "suite": "renderer",
+      "route": "/game",
+      "viewportWidth": 390,
+      "scenario": "A",
+      "repetition": 1,
+      "check": {
+        "valid": true,
+        "checks": {
+          "actionsApplied": true,
+          "scenarioCompleted": true,
+          "finalBricks": true,
+          "finalStatus": true,
+          "revisionDelta": true,
+          "giftQuantityDelta": true,
+          "appliedQuantityDelta": true,
+          "winsDelta": true,
+          "winner": true,
+          "conditions": true,
+          "reconnect": true,
+          "autoNext": true,
+          "observation": true
+        },
+        "expectedFinalBricks": {
+          "messi": 200,
+          "ronaldo": 200
+        },
+        "actualFinalBricks": {
+          "messi": 200,
+          "ronaldo": 200
+        },
+        "expectedStatus": "RUNNING",
+        "actualStatus": "RUNNING",
+        "expectedQuantity": 0,
+        "actualGiftQuantityDelta": 0,
+        "actualAppliedQuantityDelta": 0,
+        "expectedRevisionDelta": 0,
+        "actualRevisionDelta": 0
+      }
+    },
+    {
+      "suite": "renderer",
+      "route": "/game",
+      "viewportWidth": 390,
+      "scenario": "B",
+      "repetition": 1,
+      "check": {
+        "valid": true,
+        "checks": {
+          "actionsApplied": true,
+          "scenarioCompleted": true,
+          "finalBricks": true,
+          "finalStatus": true,
+          "revisionDelta": true,
+          "giftQuantityDelta": true,
+          "appliedQuantityDelta": true,
+          "winsDelta": true,
+          "winner": true,
+          "conditions": true,
+          "reconnect": true,
+          "autoNext": true,
+          "observation": true
+        },
+        "expectedFinalBricks": {
+          "messi": 201,
+          "ronaldo": 200
+        },
+        "actualFinalBricks": {
+          "messi": 201,
+          "ronaldo": 200
+        },
+        "expectedStatus": "RUNNING",
+        "actualStatus": "RUNNING",
+        "expectedQuantity": 1,
+        "actualGiftQuantityDelta": 1,
+        "actualAppliedQuantityDelta": 1,
+        "expectedRevisionDelta": 1,
+        "actualRevisionDelta": 1
+      }
+    },
+    {
+      "suite": "renderer",
+      "route": "/game",
+      "viewportWidth": 390,
+      "scenario": "C",
+      "repetition": 1,
+      "check": {
+        "valid": true,
+        "checks": {
+          "actionsApplied": true,
+          "scenarioCompleted": true,
+          "finalBricks": true,
+          "finalStatus": true,
+          "revisionDelta": true,
+          "giftQuantityDelta": true,
+          "appliedQuantityDelta": true,
+          "winsDelta": true,
+          "winner": true,
+          "conditions": true,
+          "reconnect": true,
+          "autoNext": true,
+          "observation": true
+        },
+        "expectedFinalBricks": {
+          "messi": 210,
+          "ronaldo": 200
+        },
+        "actualFinalBricks": {
+          "messi": 210,
+          "ronaldo": 200
+        },
+        "expectedStatus": "RUNNING",
+        "actualStatus": "RUNNING",
+        "expectedQuantity": 1,
+        "actualGiftQuantityDelta": 1,
+        "actualAppliedQuantityDelta": 1,
+        "expectedRevisionDelta": 1,
+        "actualRevisionDelta": 1
+      }
+    },
+    {
+      "suite": "renderer",
+      "route": "/game",
+      "viewportWidth": 390,
+      "scenario": "D",
+      "repetition": 1,
+      "check": {
+        "valid": true,
+        "checks": {
+          "actionsApplied": true,
+          "scenarioCompleted": true,
+          "finalBricks": true,
+          "finalStatus": true,
+          "revisionDelta": true,
+          "giftQuantityDelta": true,
+          "appliedQuantityDelta": true,
+          "winsDelta": true,
+          "winner": true,
+          "conditions": true,
+          "reconnect": true,
+          "autoNext": true,
+          "observation": true
+        },
+        "expectedFinalBricks": {
+          "messi": 300,
+          "ronaldo": 200
+        },
+        "actualFinalBricks": {
+          "messi": 300,
+          "ronaldo": 200
+        },
+        "expectedStatus": "RUNNING",
+        "actualStatus": "RUNNING",
+        "expectedQuantity": 1,
+        "actualGiftQuantityDelta": 1,
+        "actualAppliedQuantityDelta": 1,
+        "expectedRevisionDelta": 1,
+        "actualRevisionDelta": 1
+      }
+    },
+    {
+      "suite": "renderer",
+      "route": "/game",
+      "viewportWidth": 390,
+      "scenario": "E",
+      "repetition": 1,
+      "check": {
+        "valid": true,
+        "checks": {
+          "actionsApplied": true,
+          "scenarioCompleted": true,
+          "finalBricks": true,
+          "finalStatus": true,
+          "revisionDelta": true,
+          "giftQuantityDelta": true,
+          "appliedQuantityDelta": true,
+          "winsDelta": true,
+          "winner": true,
+          "conditions": true,
+          "reconnect": true,
+          "autoNext": true,
+          "observation": true
+        },
+        "expectedFinalBricks": {
+          "messi": 200,
+          "ronaldo": 180
+        },
+        "actualFinalBricks": {
+          "messi": 200,
+          "ronaldo": 180
+        },
+        "expectedStatus": "RUNNING",
+        "actualStatus": "RUNNING",
+        "expectedQuantity": 1,
+        "actualGiftQuantityDelta": 1,
+        "actualAppliedQuantityDelta": 1,
+        "expectedRevisionDelta": 1,
+        "actualRevisionDelta": 1
+      }
+    },
+    {
+      "suite": "renderer",
+      "route": "/game",
+      "viewportWidth": 390,
+      "scenario": "F",
+      "repetition": 1,
+      "check": {
+        "valid": true,
+        "checks": {
+          "actionsApplied": true,
+          "scenarioCompleted": true,
+          "finalBricks": true,
+          "finalStatus": true,
+          "revisionDelta": true,
+          "giftQuantityDelta": true,
+          "appliedQuantityDelta": true,
+          "winsDelta": true,
+          "winner": true,
+          "conditions": true,
+          "reconnect": true,
+          "autoNext": true,
+          "observation": true
+        },
+        "expectedFinalBricks": {
+          "messi": 200,
+          "ronaldo": 150
+        },
+        "actualFinalBricks": {
+          "messi": 200,
+          "ronaldo": 150
+        },
+        "expectedStatus": "RUNNING",
+        "actualStatus": "RUNNING",
+        "expectedQuantity": 1,
+        "actualGiftQuantityDelta": 1,
+        "actualAppliedQuantityDelta": 1,
+        "expectedRevisionDelta": 1,
+        "actualRevisionDelta": 1
+      }
+    },
+    {
+      "suite": "renderer",
+      "route": "/game",
+      "viewportWidth": 390,
+      "scenario": "G",
+      "repetition": 1,
+      "check": {
+        "valid": true,
+        "checks": {
+          "actionsApplied": true,
+          "scenarioCompleted": true,
+          "finalBricks": true,
+          "finalStatus": true,
+          "revisionDelta": true,
+          "giftQuantityDelta": true,
+          "appliedQuantityDelta": true,
+          "winsDelta": true,
+          "winner": true,
+          "conditions": true,
+          "reconnect": true,
+          "autoNext": true,
+          "observation": true
+        },
+        "expectedFinalBricks": {
+          "messi": 201,
+          "ronaldo": 200
+        },
+        "actualFinalBricks": {
+          "messi": 201,
+          "ronaldo": 200
+        },
+        "expectedStatus": "FINISHED",
+        "actualStatus": "FINISHED",
+        "expectedQuantity": 1,
+        "actualGiftQuantityDelta": 1,
+        "actualAppliedQuantityDelta": 1,
+        "expectedRevisionDelta": 1,
+        "actualRevisionDelta": 1
+      }
+    },
+    {
+      "suite": "renderer",
+      "route": "/game",
+      "viewportWidth": 390,
+      "scenario": "H",
+      "repetition": 1,
+      "check": {
+        "valid": true,
+        "checks": {
+          "actionsApplied": true,
+          "scenarioCompleted": true,
+          "finalBricks": true,
+          "finalStatus": true,
+          "revisionDelta": true,
+          "giftQuantityDelta": true,
+          "appliedQuantityDelta": true,
+          "winsDelta": true,
+          "winner": true,
+          "conditions": true,
+          "reconnect": true,
+          "autoNext": true,
+          "observation": true
+        },
+        "expectedFinalBricks": {
+          "messi": 210,
+          "ronaldo": 210
+        },
+        "actualFinalBricks": {
+          "messi": 210,
+          "ronaldo": 210
+        },
+        "expectedStatus": "RUNNING",
+        "actualStatus": "RUNNING",
+        "expectedQuantity": 2,
+        "actualGiftQuantityDelta": 2,
+        "actualAppliedQuantityDelta": 2,
+        "expectedRevisionDelta": 2,
+        "actualRevisionDelta": 2
+      }
+    },
+    {
+      "suite": "renderer",
+      "route": "/game",
+      "viewportWidth": 390,
+      "scenario": "I",
+      "repetition": 1,
+      "check": {
+        "valid": true,
+        "checks": {
+          "actionsApplied": true,
+          "scenarioCompleted": true,
+          "finalBricks": true,
+          "finalStatus": true,
+          "revisionDelta": true,
+          "giftQuantityDelta": true,
+          "appliedQuantityDelta": true,
+          "winsDelta": true,
+          "winner": true,
+          "conditions": true,
+          "reconnect": true,
+          "autoNext": true,
+          "observation": true
+        },
+        "expectedFinalBricks": {
+          "messi": 190,
+          "ronaldo": 200
+        },
+        "actualFinalBricks": {
+          "messi": 190,
+          "ronaldo": 200
+        },
+        "expectedStatus": "RUNNING",
+        "actualStatus": "RUNNING",
+        "expectedQuantity": 2,
+        "actualGiftQuantityDelta": 2,
+        "actualAppliedQuantityDelta": 2,
+        "expectedRevisionDelta": 2,
+        "actualRevisionDelta": 2
+      }
+    },
+    {
+      "suite": "renderer",
+      "route": "/game",
+      "viewportWidth": 390,
+      "scenario": "J",
+      "repetition": 1,
+      "check": {
+        "valid": true,
+        "checks": {
+          "actionsApplied": true,
+          "scenarioCompleted": true,
+          "finalBricks": true,
+          "finalStatus": true,
+          "revisionDelta": true,
+          "giftQuantityDelta": true,
+          "appliedQuantityDelta": true,
+          "winsDelta": true,
+          "winner": true,
+          "conditions": true,
+          "reconnect": true,
+          "autoNext": true,
+          "observation": true
+        },
+        "expectedFinalBricks": {
+          "messi": 330,
+          "ronaldo": 330
+        },
+        "actualFinalBricks": {
+          "messi": 330,
+          "ronaldo": 330
+        },
+        "expectedStatus": "RUNNING",
+        "actualStatus": "RUNNING",
+        "expectedQuantity": 8,
+        "actualGiftQuantityDelta": 8,
+        "actualAppliedQuantityDelta": 8,
+        "expectedRevisionDelta": 8,
+        "actualRevisionDelta": 8
+      }
+    },
+    {
+      "suite": "renderer",
+      "route": "/game",
+      "viewportWidth": 390,
+      "scenario": "K",
+      "repetition": 1,
+      "check": {
+        "valid": true,
+        "checks": {
+          "actionsApplied": true,
+          "scenarioCompleted": true,
+          "finalBricks": true,
+          "finalStatus": true,
+          "revisionDelta": true,
+          "giftQuantityDelta": true,
+          "appliedQuantityDelta": true,
+          "winsDelta": true,
+          "winner": true,
+          "conditions": true,
+          "reconnect": true,
+          "autoNext": true,
+          "observation": true
+        },
+        "expectedFinalBricks": {
+          "messi": 1095,
+          "ronaldo": 995
+        },
+        "actualFinalBricks": {
+          "messi": 1095,
+          "ronaldo": 995
+        },
+        "expectedStatus": "RUNNING",
+        "actualStatus": "RUNNING",
+        "expectedQuantity": 1,
+        "actualGiftQuantityDelta": 1,
+        "actualAppliedQuantityDelta": 1,
+        "expectedRevisionDelta": 1,
+        "actualRevisionDelta": 1
+      }
+    },
+    {
+      "suite": "renderer",
+      "route": "/game",
+      "viewportWidth": 390,
+      "scenario": "L",
+      "repetition": 1,
+      "check": {
+        "valid": true,
+        "checks": {
+          "actionsApplied": true,
+          "scenarioCompleted": true,
+          "finalBricks": true,
+          "finalStatus": true,
+          "revisionDelta": true,
+          "giftQuantityDelta": true,
+          "appliedQuantityDelta": true,
+          "winsDelta": true,
+          "winner": true,
+          "conditions": true,
+          "reconnect": true,
+          "autoNext": true,
+          "observation": true
+        },
+        "expectedFinalBricks": {
+          "messi": 10200,
+          "ronaldo": 200
+        },
+        "actualFinalBricks": {
+          "messi": 10200,
+          "ronaldo": 200
+        },
+        "expectedStatus": "RUNNING",
+        "actualStatus": "RUNNING",
+        "expectedQuantity": 10000,
+        "actualGiftQuantityDelta": 10000,
+        "actualAppliedQuantityDelta": 10000,
+        "expectedRevisionDelta": 1,
+        "actualRevisionDelta": 1
+      }
+    },
+    {
+      "suite": "renderer",
+      "route": "/game",
+      "viewportWidth": 390,
+      "scenario": "M",
+      "repetition": 1,
+      "check": {
+        "valid": true,
+        "checks": {
+          "actionsApplied": true,
+          "scenarioCompleted": true,
+          "finalBricks": true,
+          "finalStatus": true,
+          "revisionDelta": true,
+          "giftQuantityDelta": true,
+          "appliedQuantityDelta": true,
+          "winsDelta": true,
+          "winner": true,
+          "conditions": true,
+          "reconnect": true,
+          "autoNext": true,
+          "observation": true
+        },
+        "expectedFinalBricks": null,
+        "actualFinalBricks": null,
+        "expectedStatus": "IDLE",
+        "actualStatus": "IDLE",
+        "expectedQuantity": 1,
+        "actualGiftQuantityDelta": 1,
+        "actualAppliedQuantityDelta": 1,
+        "expectedRevisionDelta": 2,
+        "actualRevisionDelta": 2
+      }
+    },
+    {
+      "suite": "renderer",
+      "route": "/game",
+      "viewportWidth": 390,
+      "scenario": "N",
+      "repetition": 1,
+      "check": {
+        "valid": true,
+        "checks": {
+          "actionsApplied": true,
+          "scenarioCompleted": true,
+          "finalBricks": true,
+          "finalStatus": true,
+          "revisionDelta": true,
+          "giftQuantityDelta": true,
+          "appliedQuantityDelta": true,
+          "winsDelta": true,
+          "winner": true,
+          "conditions": true,
+          "reconnect": true,
+          "autoNext": true,
+          "observation": true
+        },
+        "expectedFinalBricks": {
+          "messi": 300,
+          "ronaldo": 200
+        },
+        "actualFinalBricks": {
+          "messi": 300,
+          "ronaldo": 200
+        },
+        "expectedStatus": "RUNNING",
+        "actualStatus": "RUNNING",
+        "expectedQuantity": 1,
+        "actualGiftQuantityDelta": 1,
+        "actualAppliedQuantityDelta": 1,
+        "expectedRevisionDelta": 1,
+        "actualRevisionDelta": 1
+      }
+    },
+    {
+      "suite": "renderer",
+      "route": "/game",
+      "viewportWidth": 390,
+      "scenario": "O",
+      "repetition": 1,
+      "check": {
+        "valid": true,
+        "checks": {
+          "actionsApplied": true,
+          "scenarioCompleted": true,
+          "finalBricks": true,
+          "finalStatus": true,
+          "revisionDelta": true,
+          "giftQuantityDelta": true,
+          "appliedQuantityDelta": true,
+          "winsDelta": true,
+          "winner": true,
+          "conditions": true,
+          "reconnect": true,
+          "autoNext": true,
+          "observation": true
+        },
+        "expectedFinalBricks": {
+          "messi": 200,
+          "ronaldo": 200
+        },
+        "actualFinalBricks": {
+          "messi": 200,
+          "ronaldo": 200
+        },
+        "expectedStatus": "RUNNING",
+        "actualStatus": "RUNNING",
+        "expectedQuantity": 1,
+        "actualGiftQuantityDelta": 1,
+        "actualAppliedQuantityDelta": 1,
+        "expectedRevisionDelta": 2,
+        "actualRevisionDelta": 2
+      }
+    },
+    {
+      "suite": "renderer",
+      "route": "/game",
+      "viewportWidth": 390,
+      "scenario": "P",
+      "repetition": 1,
+      "check": {
+        "valid": true,
+        "checks": {
+          "actionsApplied": true,
+          "scenarioCompleted": true,
+          "finalBricks": true,
+          "finalStatus": true,
+          "revisionDelta": true,
+          "giftQuantityDelta": true,
+          "appliedQuantityDelta": true,
+          "winsDelta": true,
+          "winner": true,
+          "conditions": true,
+          "reconnect": true,
+          "autoNext": true,
+          "observation": true
+        },
+        "expectedFinalBricks": {
+          "messi": 300,
+          "ronaldo": 200
+        },
+        "actualFinalBricks": {
+          "messi": 300,
+          "ronaldo": 200
+        },
+        "expectedStatus": "RUNNING",
+        "actualStatus": "RUNNING",
+        "expectedQuantity": 1,
+        "actualGiftQuantityDelta": 1,
+        "actualAppliedQuantityDelta": 1,
+        "expectedRevisionDelta": 1,
+        "actualRevisionDelta": 1
+      }
+    }
+  ]
+}

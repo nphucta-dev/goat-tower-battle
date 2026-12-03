@@ -1,10 +1,11 @@
 import { mkdir } from 'node:fs/promises';
 import { expect, test } from '@playwright/test';
+const qaDir = process.env['QA_ARTIFACT_DIR'] ?? 'docs/qa/05a-performance-baseline/regression';
 
 test('admin, Phaser game and overlay load locally without browser errors', async ({ page }) => {
   const errors: string[] = [];
   const mode = process.env['QA_DEV'] === '1' ? 'dev' : 'production';
-  const artifacts = 'docs/qa/04b-admin-redesign';
+  const artifacts = qaDir;
   page.on('pageerror', (error) => errors.push(error.message));
   page.on('console', (message) => {
     if (message.type() === 'error' || message.type() === 'warning') errors.push(message.text());
@@ -20,6 +21,7 @@ test('admin, Phaser game and overlay load locally without browser errors', async
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto('/admin');
   await expect(page.getByRole('heading', { name: 'Tổng quan', exact: true })).toBeVisible();
+  expect(await page.evaluate(() => '__goatBenchmark' in window)).toBe(false);
   await page.locator('a[href="/game"]').first().focus();
   await expect(page.locator('a[href="/game"]').first()).toBeFocused();
   await page.screenshot({ path: `${artifacts}/${mode}-admin.png`, fullPage: true });
@@ -31,6 +33,7 @@ test('admin, Phaser game and overlay load locally without browser errors', async
   await expect(page.locator('canvas')).toHaveCount(1);
   await expect(page.locator('canvas')).toHaveAttribute('data-scene', 'play');
   await expect(page.locator('canvas')).toHaveAttribute('data-phaser-version', '3.90.0');
+  expect(await page.evaluate(() => '__goatBenchmark' in window)).toBe(false);
   await expect(page.locator('canvas')).toHaveAttribute('data-renderer', 'webgl');
   await page.screenshot({ path: `${artifacts}/${mode}-game.png`, fullPage: true });
 

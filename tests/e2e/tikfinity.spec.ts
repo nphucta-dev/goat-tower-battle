@@ -5,6 +5,7 @@ import type { AddressInfo } from 'node:net';
 import { startServer } from '../../apps/server/src/server.ts';
 import { fixtureGift } from '../fixtures/tikfinity.ts';
 import { adminNav } from './admin-navigation.ts';
+const qaDir = process.env['QA_ARTIFACT_DIR'] ?? 'docs/qa/05a-performance-baseline/regression';
 
 test('TikFinity dashboard offline socket, manual mapping, counters and source controls', async ({ page }) => {
   test.setTimeout(40000);
@@ -44,8 +45,8 @@ test('TikFinity dashboard offline socket, manual mapping, counters and source co
     await adminNav(page, 'TikFinity');
     await expect(page.locator('.provider-counters > div').filter({ hasText: 'Lỗi' }).locator('strong')).toHaveText('1');
     await expect(page.locator('.provider-counters > div').filter({ hasText: 'Trùng lặp' }).locator('strong')).toHaveText('1');
-    await mkdir('docs/qa/04b-admin-redesign', { recursive: true });
-    await page.screenshot({ animations: 'disabled', path: 'docs/qa/04b-admin-redesign/provider-dashboard.png', fullPage: true });
+    await mkdir(qaDir, { recursive: true });
+    await page.screenshot({ animations: 'disabled', path: `${qaDir}/provider-dashboard.png`, fullPage: true });
     await page.getByRole('button', { name: 'Ngắt kết nối', exact: true }).click();
     await expect(status).toHaveAttribute('data-socket-state', 'disconnected'); await expect(status).toContainText('TIKFINITY');
     await adminNav(page, 'Tổng quan');
@@ -53,7 +54,7 @@ test('TikFinity dashboard offline socket, manual mapping, counters and source co
     await page.getByRole('button', { name: 'Chọn MOCK', exact: true }).click();
     await expect(status).toContainText('MOCK');
     await page.setViewportSize({ width: 390, height: 693 });
-    await page.screenshot({ animations: 'disabled', path: 'docs/qa/04b-admin-redesign/provider-mobile.png', fullPage: true });
+    await page.screenshot({ animations: 'disabled', path: `${qaDir}/provider-mobile.png`, fullPage: true });
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
   } finally {
     if (!page.isClosed()) await page.goto('about:blank').catch(() => {});

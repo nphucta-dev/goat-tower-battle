@@ -21,7 +21,9 @@
     "test": "npm run build -w @goat/shared && node --test tests/unit/*.test.ts tests/integration/*.test.ts",
     "test:unit": "npm run build -w @goat/shared && node --test tests/unit/*.test.ts",
     "test:integration": "npm run build -w @goat/shared && node --test tests/integration/*.test.ts",
-    "test:e2e": "npm run build && playwright test"
+    "test:e2e": "npm run build && playwright test",
+    "benchmark:quick": "npm run build && node scripts/benchmark/run.ts",
+    "benchmark:full": "npm run build && node scripts/benchmark/run.ts --full"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",

@@ -1,9 +1,10 @@
 import { mkdir, writeFile } from 'node:fs/promises';
 import { test, expect } from '@playwright/test';
 import { adminNav } from './admin-navigation.ts';
+const qaDir = process.env['QA_ARTIFACT_DIR'] ?? 'docs/qa/05a-performance-baseline/regression';
 test('03C English HUD sizes, exclusive audio, settings, mute and recording', async ({ page, context, request }) => {
   test.setTimeout(120000);
-  const dir = 'docs/qa/04b-admin-redesign'; await mkdir(dir, { recursive: true });
+  const dir = qaDir; await mkdir(dir, { recursive: true });
   await page.addInitScript(() => {
     const Native = window.AudioContext;
     const target = window as Window & { qaAudioContexts?: AudioContext[] };

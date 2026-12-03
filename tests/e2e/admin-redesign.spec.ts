@@ -1,5 +1,6 @@
 import { mkdir } from 'node:fs/promises';
 import { expect, test } from '@playwright/test';
+const qaDir = process.env['QA_ARTIFACT_DIR'] ?? 'docs/qa/05a-performance-baseline/regression';
 
 test('04B ten admin destinations share state, accessible shell, drafts and responsive layout', async ({ page }) => {
   const sockets: string[] = []; page.on('websocket', (ws) => sockets.push(ws.url()));
@@ -27,14 +28,14 @@ test('04B ten admin destinations share state, accessible shell, drafts and respo
   await expect(page.getByLabel('Tên hiển thị', { exact: true })).toHaveValue('Draft giữ nguyên');
   await page.getByRole('button', { name: 'Hủy', exact: true }).click();
   await nav.getByRole('button', { name: 'Tổng quan', exact: true }).click();
-  await mkdir('docs/qa/04b-admin-redesign', { recursive: true });
+  await mkdir(qaDir, { recursive: true });
   await page.getByRole('button', { name: 'Thu gọn sidebar', exact: true }).click();
   await expect(page.locator('.admin-workspace')).toHaveCSS('margin-left', '80px');
-  await page.screenshot({ animations: 'disabled', path: 'docs/qa/04b-admin-redesign/sidebar-collapsed.png' });
+  await page.screenshot({ animations: 'disabled', path: `${qaDir}/sidebar-collapsed.png` });
   await page.setViewportSize({ width: 390, height: 844 });
   await page.getByRole('button', { name: 'Mở menu quản trị', exact: true }).click();
   await expect(page.getByRole('dialog', { name: 'Menu quản trị', exact: true })).toBeVisible();
-  await page.screenshot({ animations: 'disabled', path: 'docs/qa/04b-admin-redesign/mobile-drawer.png' });
+  await page.screenshot({ animations: 'disabled', path: `${qaDir}/mobile-drawer.png` });
   await page.keyboard.press('Escape');
   await expect(page.getByRole('button', { name: 'Mở menu quản trị', exact: true })).toBeFocused();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
@@ -47,7 +48,7 @@ test('04B rendered QA for ten views, six viewports, spacing, forms and audio own
   const { writeFile } = await import('node:fs/promises');
   const { adminNav } = await import('./admin-navigation.ts');
   const app = await startServer({ port: 0, databasePath: ':memory:' });
-  const base = `http://127.0.0.1:${app.address.port}`; const dir = 'docs/qa/04b-admin-redesign';
+  const base = `http://127.0.0.1:${app.address.port}`; const dir = qaDir;
   const errors: string[] = []; page.on('pageerror', (e) => errors.push(e.message));
   const sockets: string[] = []; page.on('websocket', (ws) => sockets.push(ws.url()));
   await page.addInitScript(() => {
@@ -183,7 +184,7 @@ test('04B rendered QA for ten views, six viewports, spacing, forms and audio own
 test('04B source loading, API errors and active state remain visible beside controls', async ({ page, request }) => {
   const { startServer } = await import('../../apps/server/src/server.ts');
   const app = await startServer({ port: 0, databasePath: ':memory:' });
-  const base = `http://127.0.0.1:${app.address.port}`; const dir = 'docs/qa/04b-admin-redesign';
+  const base = `http://127.0.0.1:${app.address.port}`; const dir = qaDir;
   let release = () => {};
   try {
     await page.goto(base + '/admin');

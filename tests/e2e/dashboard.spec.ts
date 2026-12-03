@@ -1,6 +1,7 @@
 import { mkdir, readFile } from 'node:fs/promises';
 import { expect, test } from '@playwright/test';
 import { adminNav } from './admin-navigation.ts';
+const qaDir = process.env['QA_ARTIFACT_DIR'] ?? 'docs/qa/05a-performance-baseline/regression';
 
 test('dashboard controls, dynamic CRUD, import/export, mock and responsive operation', async ({ page, request }) => {
   const reset = await request.post(`http://127.0.0.1:${process.env['QA_PORT'] ?? '3001'}/api/round/reset`, { headers: { Origin: `http://127.0.0.1:${process.env['QA_PORT'] ?? '3001'}` }, data: { confirm: true } });
@@ -61,11 +62,11 @@ test('dashboard controls, dynamic CRUD, import/export, mock and responsive opera
   await expect(page.getByRole('button', { name: 'Combo 1 → 2 → 5 → 5', exact: true })).toBeEnabled();
   await page.getByRole('button', { name: 'Combo 1 → 2 → 5 → 5', exact: true }).click();
   await expect(page.getByTestId('score-messi')).toContainText('13');
-  await mkdir('docs/qa/04b-admin-redesign', { recursive: true });
-  await page.screenshot({ animations: 'disabled', path: 'docs/qa/04b-admin-redesign/dashboard-desktop.png', fullPage: true });
+  await mkdir(qaDir, { recursive: true });
+  await page.screenshot({ animations: 'disabled', path: `${qaDir}/dashboard-desktop.png`, fullPage: true });
   await page.setViewportSize({ width: 390, height: 693 });
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
-  await page.screenshot({ animations: 'disabled', path: 'docs/qa/04b-admin-redesign/dashboard-mobile.png', fullPage: true });
+  await page.screenshot({ animations: 'disabled', path: `${qaDir}/dashboard-mobile.png`, fullPage: true });
   await adminNav(page, 'Tổng quan');
   await page.getByRole('button', { name: 'Dừng trận', exact: true }).click();
   await expect(page.getByRole('button', { name: 'Reset trận', exact: true })).toBeEnabled();

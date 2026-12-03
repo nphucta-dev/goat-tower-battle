@@ -1,0 +1,4324 @@
+{
+  "status": "measured",
+  "startedAt": "2026-12-02T18:41:20.316Z",
+  "finishedAt": "2026-12-02T18:41:38.026Z",
+  "full": false,
+  "scope": "In-process synthetic fixture → real normalizer → real GameEngine/GameStore → snapshot/serialization. No WebSocket or provider rate limiter in this suite.",
+  "notes": [
+    "125 message/s measures core only; actual provider overload protection is tested separately.",
+    "No maximum-throughput claim. Full: 10s warmup +30s measurement ×3 per rate/storage; quick: 100ms +1s ×1.",
+    "SQL execution timings exclude prepare, transaction includes nested SQL and COMMIT; stage durations overlap and must not be summed.",
+    "Standalone validation/core microbenchmarks are separate measurements, not isolated stages inside ingest. Normalizer includes its schema validation.",
+    "All messages, including invalid/duplicate/ignored/quarantined, remain in counters; no async application queue in this in-process suite.",
+    "Instrumentation wraps only isolated benchmark objects; production source/protocol/defaults/database remain unchanged."
+  ],
+  "unavailable": {
+    "websocketBroadcast": "Measured by separate WebSocket suite; not present in in-process core benchmark.",
+    "gameCoreInsideIngest": "Unavailable without production instrumentation; real pure applyGift measured separately.",
+    "validationInsideIngest": "Included in engineIngest; real schema measured separately."
+  },
+  "standaloneTimings": {
+    "validationStandalone": {
+      "unit": "ms",
+      "count": 1000,
+      "sampledCount": 1000,
+      "min": 0.002599999999802094,
+      "max": 0.04530000000158907,
+      "mean": 0.003214700000004086,
+      "p50": 0.0028000000020256266,
+      "p95": 0.00450000000273576,
+      "p99": 0.0072000000000116415,
+      "note": "Nearest-rank percentiles; deterministic reservoir bounded to 30000 samples."
+    },
+    "gameCoreStandalone": {
+      "unit": "ms",
+      "count": 1000,
+      "sampledCount": 1000,
+      "min": 0.00019999999858555384,
+      "max": 0.8080000000009022,
+      "mean": 0.0013759999999128922,
+      "p50": 0.000499999998282874,
+      "p95": 0.0007000000005064066,
+      "p99": 0.001299999999901047,
+      "note": "Nearest-rank percentiles; deterministic reservoir bounded to 30000 samples."
+    }
+  },
+  "runs": [
+    {
+      "rate": 0,
+      "repetition": 1,
+      "mode": "disk-WAL-FULL",
+      "plannedMessages": 0,
+      "sentMessages": 0,
+      "receivedMessages": 0,
+      "processedMessages": 0,
+      "counts": {
+        "applied": 0,
+        "ignored": 0,
+        "duplicate": 0,
+        "unmapped": 0,
+        "quarantined": 0,
+        "rejected": 0,
+        "pending": 0
+      },
+      "pendingBacklog": 0,
+      "durationMs": 1002.2074,
+      "warmupMs": 100,
+      "actualReceivedPerSecond": 0,
+      "actualProcessedPerSecond": 0,
+      "giftQuantityDelta": 0,
+      "brickChanges": 0,
+      "timings": {},
+      "eventLoopDelay": {
+        "unit": "ms",
+        "count": 65,
+        "min": 9.87136,
+        "max": 16.375807,
+        "mean": 15.4148864,
+        "p50": 15.507455,
+        "p95": 16.064511,
+        "p99": 16.121855
+      },
+      "eventLoopUtilization": {
+        "idle": 999.1689000000001,
+        "active": 3.1346999999846474,
+        "utilization": 0.0031274955013477906
+      },
+      "cpu": {
+        "userMs": 0,
+        "systemMs": 16,
+        "percentOfOneCore": 1.5964759390122243
+      },
+      "memory": {
+        "scope": "benchmark Node process; includes generator/instrumentation; bytes; peak sampled after each message",
+        "start": {
+          "rss": 77635584,
+          "heapTotal": 23085056,
+          "heapUsed": 16351880,
+          "external": 8784297,
+          "arrayBuffers": 24871
+        },
+        "end": {
+          "rss": 77905920,
+          "heapTotal": 23085056,
+          "heapUsed": 16436880,
+          "external": 8814742,
+          "arrayBuffers": 24871
+        },
+        "peak": {
+          "rss": 77635584,
+          "heapTotal": 23085056,
+          "heapUsed": 16351880,
+          "external": 8784297,
+          "arrayBuffers": 24871
+        }
+      },
+      "correctness": {
+        "pass": true,
+        "expectedBricks": {
+          "messi": 1000,
+          "ronaldo": 1000
+        },
+        "actualBricks": {
+          "messi": 1000,
+          "ronaldo": 1000
+        },
+        "expectedGiftQuantity": 0,
+        "actualGiftQuantity": 0,
+        "expectedLedger": 0,
+        "actualLedger": 0,
+        "expectedRevisionDelta": 0,
+        "actualRevisionDelta": 0,
+        "duplicateCount": 0,
+        "combo": "1→2→5→5 final→3 out-of-order gives 5; finalized→6 quarantined (when full cycle fits)",
+        "sourceIsolation": "mock events are ignored by live-source round; their statistics remain separate",
+        "winner": null,
+        "roundStatus": "RUNNING"
+      }
+    },
+    {
+      "rate": 1,
+      "repetition": 1,
+      "mode": "disk-WAL-FULL",
+      "plannedMessages": 1,
+      "sentMessages": 1,
+      "receivedMessages": 1,
+      "processedMessages": 1,
+      "counts": {
+        "applied": 1,
+        "ignored": 0,
+        "duplicate": 0,
+        "unmapped": 0,
+        "quarantined": 0,
+        "rejected": 0,
+        "pending": 0
+      },
+      "pendingBacklog": 0,
+      "durationMs": 1006.8339999999998,
+      "warmupMs": 100,
+      "actualReceivedPerSecond": 0.9932123865503153,
+      "actualProcessedPerSecond": 0.9932123865503153,
+      "giftQuantityDelta": 1,
+      "brickChanges": 1,
+      "timings": {
+        "scheduledArrivalDelay": {
+          "unit": "ms",
+          "count": 1,
+          "sampledCount": 1,
+          "min": 0.004399999999805004,
+          "max": 0.004399999999805004,
+          "mean": 0.004399999999805004,
+          "p50": 0.004399999999805004,
+          "p95": 0.004399999999805004,
+          "p99": 0.004399999999805004,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "jsonParse": {
+          "unit": "ms",
+          "count": 1,
+          "sampledCount": 1,
+          "min": 0.010899999999764987,
+          "max": 0.010899999999764987,
+          "mean": 0.010899999999764987,
+          "p50": 0.010899999999764987,
+          "p95": 0.010899999999764987,
+          "p99": 0.010899999999764987,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "normalizeIncludingValidation": {
+          "unit": "ms",
+          "count": 1,
+          "sampledCount": 1,
+          "min": 0.177599999999984,
+          "max": 0.177599999999984,
+          "mean": 0.177599999999984,
+          "p50": 0.177599999999984,
+          "p95": 0.177599999999984,
+          "p99": 0.177599999999984,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "begin": {
+          "unit": "ms",
+          "count": 1,
+          "sampledCount": 1,
+          "min": 0.026899999999841384,
+          "max": 0.026899999999841384,
+          "mean": 0.026899999999841384,
+          "p50": 0.026899999999841384,
+          "p95": 0.026899999999841384,
+          "p99": 0.026899999999841384,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "statementPrepare": {
+          "unit": "ms",
+          "count": 14,
+          "sampledCount": 14,
+          "min": 0.00889999999981228,
+          "max": 0.06550000000015643,
+          "mean": 0.026749999999960243,
+          "p50": 0.02289999999993597,
+          "p95": 0.06550000000015643,
+          "p99": 0.06550000000015643,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "dedupLookup": {
+          "unit": "ms",
+          "count": 1,
+          "sampledCount": 1,
+          "min": 0.014000000000123691,
+          "max": 0.014000000000123691,
+          "mean": 0.014000000000123691,
+          "p50": 0.014000000000123691,
+          "p95": 0.014000000000123691,
+          "p99": 0.014000000000123691,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "roundRead": {
+          "unit": "ms",
+          "count": 3,
+          "sampledCount": 3,
+          "min": 0.011499999999614374,
+          "max": 0.04169999999976426,
+          "mean": 0.021566666666482586,
+          "p50": 0.011500000000069122,
+          "p95": 0.04169999999976426,
+          "p99": 0.04169999999976426,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "giftRuleQuery": {
+          "unit": "ms",
+          "count": 1,
+          "sampledCount": 1,
+          "min": 0.03470000000015716,
+          "max": 0.03470000000015716,
+          "mean": 0.03470000000015716,
+          "p50": 0.03470000000015716,
+          "p95": 0.03470000000015716,
+          "p99": 0.03470000000015716,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "roundUpdate": {
+          "unit": "ms",
+          "count": 1,
+          "sampledCount": 1,
+          "min": 0.060099999999692955,
+          "max": 0.060099999999692955,
+          "mean": 0.060099999999692955,
+          "p50": 0.060099999999692955,
+          "p95": 0.060099999999692955,
+          "p99": 0.060099999999692955,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "metadataQuery": {
+          "unit": "ms",
+          "count": 4,
+          "sampledCount": 4,
+          "min": 0.005500000000211003,
+          "max": 0.015200000000277214,
+          "mean": 0.010650000000168802,
+          "p50": 0.009000000000014552,
+          "p95": 0.015200000000277214,
+          "p99": 0.015200000000277214,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "statsRead": {
+          "unit": "ms",
+          "count": 2,
+          "sampledCount": 2,
+          "min": 0.009900000000016007,
+          "max": 0.01139999999986685,
+          "mean": 0.010649999999941429,
+          "p50": 0.009900000000016007,
+          "p95": 0.01139999999986685,
+          "p99": 0.01139999999986685,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "statsUpdate": {
+          "unit": "ms",
+          "count": 1,
+          "sampledCount": 1,
+          "min": 0.013699999999971624,
+          "max": 0.013699999999971624,
+          "mean": 0.013699999999971624,
+          "p50": 0.013699999999971624,
+          "p95": 0.013699999999971624,
+          "p99": 0.013699999999971624,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "ledgerInsert": {
+          "unit": "ms",
+          "count": 1,
+          "sampledCount": 1,
+          "min": 0.018299999999726424,
+          "max": 0.018299999999726424,
+          "mean": 0.018299999999726424,
+          "p50": 0.018299999999726424,
+          "p95": 0.018299999999726424,
+          "p99": 0.018299999999726424,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "commit": {
+          "unit": "ms",
+          "count": 1,
+          "sampledCount": 1,
+          "min": 1.0993000000003121,
+          "max": 1.0993000000003121,
+          "mean": 1.0993000000003121,
+          "p50": 1.0993000000003121,
+          "p95": 1.0993000000003121,
+          "p99": 1.0993000000003121,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "transactionIncludingCommit": {
+          "unit": "ms",
+          "count": 1,
+          "sampledCount": 1,
+          "min": 2.240600000000086,
+          "max": 2.240600000000086,
+          "mean": 2.240600000000086,
+          "p50": 2.240600000000086,
+          "p95": 2.240600000000086,
+          "p99": 2.240600000000086,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "engineIngest": {
+          "unit": "ms",
+          "count": 1,
+          "sampledCount": 1,
+          "min": 2.606699999999819,
+          "max": 2.606699999999819,
+          "mean": 2.606699999999819,
+          "p50": 2.606699999999819,
+          "p95": 2.606699999999819,
+          "p99": 2.606699999999819,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "snapshotGeneration": {
+          "unit": "ms",
+          "count": 1,
+          "sampledCount": 1,
+          "min": 0.11409999999978027,
+          "max": 0.11409999999978027,
+          "mean": 0.11409999999978027,
+          "p50": 0.11409999999978027,
+          "p95": 0.11409999999978027,
+          "p99": 0.11409999999978027,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "jsonSerialization": {
+          "unit": "ms",
+          "count": 1,
+          "sampledCount": 1,
+          "min": 0.006899999999859574,
+          "max": 0.006899999999859574,
+          "mean": 0.006899999999859574,
+          "p50": 0.006899999999859574,
+          "p95": 0.006899999999859574,
+          "p99": 0.006899999999859574,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "receiveToSerializedSnapshot": {
+          "unit": "ms",
+          "count": 1,
+          "sampledCount": 1,
+          "min": 2.94800000000032,
+          "max": 2.94800000000032,
+          "mean": 2.94800000000032,
+          "p50": 2.94800000000032,
+          "p95": 2.94800000000032,
+          "p99": 2.94800000000032,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        }
+      },
+      "eventLoopDelay": {
+        "unit": "ms",
+        "count": 67,
+        "min": 0.006144,
+        "max": 16.490495,
+        "mean": 14.977253253731345,
+        "p50": 15.458303,
+        "p95": 16.089087,
+        "p99": 16.113663
+      },
+      "eventLoopUtilization": {
+        "idle": 1000.7046,
+        "active": 6.201300000012452,
+        "utilization": 0.006158768162955818
+      },
+      "cpu": {
+        "userMs": 15,
+        "systemMs": 0,
+        "percentOfOneCore": 1.489818579825473
+      },
+      "memory": {
+        "scope": "benchmark Node process; includes generator/instrumentation; bytes; peak sampled after each message",
+        "start": {
+          "rss": 81178624,
+          "heapTotal": 32522240,
+          "heapUsed": 13883992,
+          "external": 8814742,
+          "arrayBuffers": 24835
+        },
+        "end": {
+          "rss": 81244160,
+          "heapTotal": 32522240,
+          "heapUsed": 14134912,
+          "external": 8814742,
+          "arrayBuffers": 24835
+        },
+        "peak": {
+          "rss": 81244160,
+          "heapUsed": 14069944,
+          "heapTotal": 32522240,
+          "external": 8814742,
+          "arrayBuffers": 24835
+        }
+      },
+      "correctness": {
+        "pass": true,
+        "expectedBricks": {
+          "messi": 1001,
+          "ronaldo": 1000
+        },
+        "actualBricks": {
+          "messi": 1001,
+          "ronaldo": 1000
+        },
+        "expectedGiftQuantity": 1,
+        "actualGiftQuantity": 1,
+        "expectedLedger": 1,
+        "actualLedger": 1,
+        "expectedRevisionDelta": 1,
+        "actualRevisionDelta": 1,
+        "duplicateCount": 0,
+        "combo": "1→2→5→5 final→3 out-of-order gives 5; finalized→6 quarantined (when full cycle fits)",
+        "sourceIsolation": "mock events are ignored by live-source round; their statistics remain separate",
+        "winner": null,
+        "roundStatus": "RUNNING"
+      }
+    },
+    {
+      "rate": 10,
+      "repetition": 1,
+      "mode": "disk-WAL-FULL",
+      "plannedMessages": 10,
+      "sentMessages": 10,
+      "receivedMessages": 10,
+      "processedMessages": 9,
+      "counts": {
+        "applied": 5,
+        "ignored": 2,
+        "duplicate": 1,
+        "unmapped": 1,
+        "quarantined": 0,
+        "rejected": 1,
+        "pending": 0
+      },
+      "pendingBacklog": 0,
+      "durationMs": 1007.4881999999998,
+      "warmupMs": 100,
+      "actualReceivedPerSecond": 9.925674563731866,
+      "actualProcessedPerSecond": 8.933107107358678,
+      "giftQuantityDelta": 8,
+      "brickChanges": 7,
+      "timings": {
+        "scheduledArrivalDelay": {
+          "unit": "ms",
+          "count": 10,
+          "sampledCount": 10,
+          "min": 0,
+          "max": 13.268799999999828,
+          "mean": 6.169559999999956,
+          "p50": 4.505000000000109,
+          "p95": 13.268799999999828,
+          "p99": 13.268799999999828,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "jsonParse": {
+          "unit": "ms",
+          "count": 10,
+          "sampledCount": 10,
+          "min": 0.0061000000000603904,
+          "max": 0.055900000000292493,
+          "mean": 0.01997000000001208,
+          "p50": 0.015100000000074942,
+          "p95": 0.055900000000292493,
+          "p99": 0.055900000000292493,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "normalizeIncludingValidation": {
+          "unit": "ms",
+          "count": 9,
+          "sampledCount": 9,
+          "min": 0.16640000000006694,
+          "max": 0.7105000000001382,
+          "mean": 0.26264444444425156,
+          "p50": 0.2032999999992171,
+          "p95": 0.7105000000001382,
+          "p99": 0.7105000000001382,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "begin": {
+          "unit": "ms",
+          "count": 9,
+          "sampledCount": 9,
+          "min": 0.017699999999877036,
+          "max": 0.060199999999895226,
+          "mean": 0.04237777777785191,
+          "p50": 0.03920000000016444,
+          "p95": 0.060199999999895226,
+          "p99": 0.060199999999895226,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "statementPrepare": {
+          "unit": "ms",
+          "count": 110,
+          "sampledCount": 110,
+          "min": 0.007399999999961437,
+          "max": 0.09599999999954889,
+          "mean": 0.02559727272726129,
+          "p50": 0.020300000000133878,
+          "p95": 0.06329999999979918,
+          "p99": 0.07430000000022119,
+          "note": "Nearest-rank percentiles; deterministic reservoir bounded to 30000 samples."
+        },
+        "dedupLookup": {
+          "unit": "ms",
+          "count": 9,
+          "sampledCount": 9,
+          "min": 0.006200000000262662,
+          "max": 0.02779999999984284,
+          "mean": 0.012299999999918832,
+          "p50": 0.01069999999981519,
+          "p95": 0.02779999999984284,
+          "p99": 0.02779999999984284,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "roundRead": {
+          "unit": "ms",
+          "count": 22,
+          "sampledCount": 22,
+          "min": 0.007699999999658758,
+          "max": 0.03600000000005821,
+          "mean": 0.01759090909081351,
+          "p50": 0.01540000000022701,
+          "p95": 0.03359999999975116,
+          "p99": 0.03600000000005821,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "giftRuleQuery": {
+          "unit": "ms",
+          "count": 8,
+          "sampledCount": 8,
+          "min": 0.03470000000015716,
+          "max": 0.06179999999949359,
+          "mean": 0.04528750000002901,
+          "p50": 0.0419000000001688,
+          "p95": 0.06179999999949359,
+          "p99": 0.06179999999949359,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "roundUpdate": {
+          "unit": "ms",
+          "count": 5,
+          "sampledCount": 5,
+          "min": 0.037699999999858846,
+          "max": 0.05949999999984357,
+          "mean": 0.04763999999986481,
+          "p50": 0.046199999999771535,
+          "p95": 0.05949999999984357,
+          "p99": 0.05949999999984357,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "metadataQuery": {
+          "unit": "ms",
+          "count": 27,
+          "sampledCount": 27,
+          "min": 0.002800000000206637,
+          "max": 0.042400000000270666,
+          "mean": 0.008737037037109176,
+          "p50": 0.007999999999810825,
+          "p95": 0.014500000000225555,
+          "p99": 0.042400000000270666,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "statsRead": {
+          "unit": "ms",
+          "count": 15,
+          "sampledCount": 15,
+          "min": 0.005200000000058935,
+          "max": 0.012500000000727596,
+          "mean": 0.008453333333363844,
+          "p50": 0.008100000000013097,
+          "p95": 0.012500000000727596,
+          "p99": 0.012500000000727596,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "statsUpdate": {
+          "unit": "ms",
+          "count": 6,
+          "sampledCount": 6,
+          "min": 0.007500000000618456,
+          "max": 0.017300000000432192,
+          "mean": 0.009600000000091313,
+          "p50": 0.00809999999955835,
+          "p95": 0.017300000000432192,
+          "p99": 0.017300000000432192,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "ledgerInsert": {
+          "unit": "ms",
+          "count": 8,
+          "sampledCount": 8,
+          "min": 0.012600000000020373,
+          "max": 0.037100000000464206,
+          "mean": 0.01906250000001819,
+          "p50": 0.015899999999874126,
+          "p95": 0.037100000000464206,
+          "p99": 0.037100000000464206,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "commit": {
+          "unit": "ms",
+          "count": 9,
+          "sampledCount": 9,
+          "min": 0.015199999999822467,
+          "max": 1.6688999999996668,
+          "mean": 1.1822111111112261,
+          "p50": 1.2659000000003289,
+          "p95": 1.6688999999996668,
+          "p99": 1.6688999999996668,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "transactionIncludingCommit": {
+          "unit": "ms",
+          "count": 9,
+          "sampledCount": 9,
+          "min": 0.24290000000019063,
+          "max": 2.3684000000002925,
+          "mean": 1.8958444444443658,
+          "p50": 2.0797999999995227,
+          "p95": 2.3684000000002925,
+          "p99": 2.3684000000002925,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "engineIngest": {
+          "unit": "ms",
+          "count": 9,
+          "sampledCount": 9,
+          "min": 0.2782999999999447,
+          "max": 2.408100000000559,
+          "mean": 2.040422222222181,
+          "p50": 2.3057999999996355,
+          "p95": 2.408100000000559,
+          "p99": 2.408100000000559,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "snapshotGeneration": {
+          "unit": "ms",
+          "count": 9,
+          "sampledCount": 9,
+          "min": 0.09540000000015425,
+          "max": 0.2407999999995809,
+          "mean": 0.1569666666667015,
+          "p50": 0.13259999999991123,
+          "p95": 0.2407999999995809,
+          "p99": 0.2407999999995809,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "jsonSerialization": {
+          "unit": "ms",
+          "count": 9,
+          "sampledCount": 9,
+          "min": 0.0052999999998064595,
+          "max": 0.010299999999915599,
+          "mean": 0.007388888888827851,
+          "p50": 0.0072000000000116415,
+          "p95": 0.010299999999915599,
+          "p99": 0.010299999999915599,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "receiveToSerializedSnapshot": {
+          "unit": "ms",
+          "count": 10,
+          "sampledCount": 10,
+          "min": 0.07670000000052823,
+          "max": 3.173400000000129,
+          "mean": 2.2588700000000244,
+          "p50": 2.6425999999996748,
+          "p95": 3.173400000000129,
+          "p99": 3.173400000000129,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "streakLookup": {
+          "unit": "ms",
+          "count": 5,
+          "sampledCount": 5,
+          "min": 0.004600000000209548,
+          "max": 0.02459999999973661,
+          "mean": 0.014380000000073778,
+          "p50": 0.014599999999973079,
+          "p95": 0.02459999999973661,
+          "p99": 0.02459999999973661,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "streakUpdate": {
+          "unit": "ms",
+          "count": 5,
+          "sampledCount": 5,
+          "min": 0.010099999999511056,
+          "max": 0.020199999999931606,
+          "mean": 0.013819999999759603,
+          "p50": 0.012899999999717693,
+          "p95": 0.020199999999931606,
+          "p99": 0.020199999999931606,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        }
+      },
+      "eventLoopDelay": {
+        "unit": "ms",
+        "count": 74,
+        "min": 0.306176,
+        "max": 16.367615,
+        "mean": 13.583602162162162,
+        "p50": 15.368191,
+        "p95": 16.113663,
+        "p99": 16.351231
+      },
+      "eventLoopUtilization": {
+        "idle": 979.6953999999996,
+        "active": 27.88389999998344,
+        "utilization": 0.027674149320042512
+      },
+      "cpu": {
+        "userMs": 0,
+        "systemMs": 0,
+        "percentOfOneCore": 0
+      },
+      "memory": {
+        "scope": "benchmark Node process; includes generator/instrumentation; bytes; peak sampled after each message",
+        "start": {
+          "rss": 81616896,
+          "heapTotal": 32522240,
+          "heapUsed": 14533712,
+          "external": 8814742,
+          "arrayBuffers": 24835
+        },
+        "end": {
+          "rss": 82493440,
+          "heapTotal": 32522240,
+          "heapUsed": 15955696,
+          "external": 8814742,
+          "arrayBuffers": 24835
+        },
+        "peak": {
+          "rss": 82309120,
+          "heapUsed": 15850208,
+          "heapTotal": 32522240,
+          "external": 8814742,
+          "arrayBuffers": 24835
+        }
+      },
+      "correctness": {
+        "pass": true,
+        "expectedBricks": {
+          "messi": 1006,
+          "ronaldo": 1001
+        },
+        "actualBricks": {
+          "messi": 1006,
+          "ronaldo": 1001
+        },
+        "expectedGiftQuantity": 8,
+        "actualGiftQuantity": 8,
+        "expectedLedger": 8,
+        "actualLedger": 8,
+        "expectedRevisionDelta": 8,
+        "actualRevisionDelta": 8,
+        "duplicateCount": 1,
+        "combo": "1→2→5→5 final→3 out-of-order gives 5; finalized→6 quarantined (when full cycle fits)",
+        "sourceIsolation": "mock events are ignored by live-source round; their statistics remain separate",
+        "winner": null,
+        "roundStatus": "RUNNING"
+      }
+    },
+    {
+      "rate": 25,
+      "repetition": 1,
+      "mode": "disk-WAL-FULL",
+      "plannedMessages": 25,
+      "sentMessages": 25,
+      "receivedMessages": 25,
+      "processedMessages": 24,
+      "counts": {
+        "applied": 14,
+        "ignored": 5,
+        "duplicate": 2,
+        "unmapped": 2,
+        "quarantined": 1,
+        "rejected": 1,
+        "pending": 0
+      },
+      "pendingBacklog": 0,
+      "durationMs": 1001.5281000000004,
+      "warmupMs": 100,
+      "actualReceivedPerSecond": 24.961855788170087,
+      "actualProcessedPerSecond": 23.963381556643284,
+      "giftQuantityDelta": 29,
+      "brickChanges": 145,
+      "timings": {
+        "scheduledArrivalDelay": {
+          "unit": "ms",
+          "count": 25,
+          "sampledCount": 25,
+          "min": 0.018299999999726424,
+          "max": 13.562799999999697,
+          "mean": 6.993108000000174,
+          "p50": 7.386400000000322,
+          "p95": 13.480800000000272,
+          "p99": 13.562799999999697,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "jsonParse": {
+          "unit": "ms",
+          "count": 24,
+          "sampledCount": 24,
+          "min": 0.012999999999919964,
+          "max": 0.10350000000016735,
+          "mean": 0.027816666666581114,
+          "p50": 0.024900000000343425,
+          "p95": 0.033500000000458385,
+          "p99": 0.10350000000016735,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "normalizeIncludingValidation": {
+          "unit": "ms",
+          "count": 23,
+          "sampledCount": 23,
+          "min": 0.1386000000002241,
+          "max": 0.28579999999965366,
+          "mean": 0.1973173913043549,
+          "p50": 0.19430000000011205,
+          "p95": 0.28150000000005093,
+          "p99": 0.28579999999965366,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "begin": {
+          "unit": "ms",
+          "count": 24,
+          "sampledCount": 24,
+          "min": 0.03459999999995489,
+          "max": 0.07740000000012515,
+          "mean": 0.05267083333330902,
+          "p50": 0.0500000000001819,
+          "p95": 0.06850000000031287,
+          "p99": 0.07740000000012515,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "statementPrepare": {
+          "unit": "ms",
+          "count": 295,
+          "sampledCount": 295,
+          "min": 0.006999999999607098,
+          "max": 0.33590000000003783,
+          "mean": 0.03378881355933796,
+          "p50": 0.02370000000064465,
+          "p95": 0.09680000000025757,
+          "p99": 0.21489999999994325,
+          "note": "Nearest-rank percentiles; deterministic reservoir bounded to 30000 samples."
+        },
+        "dedupLookup": {
+          "unit": "ms",
+          "count": 24,
+          "sampledCount": 24,
+          "min": 0.007500000000618456,
+          "max": 0.03849999999965803,
+          "mean": 0.015158333333298893,
+          "p50": 0.013199999999415013,
+          "p95": 0.030600000000049477,
+          "p99": 0.03849999999965803,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "roundRead": {
+          "unit": "ms",
+          "count": 60,
+          "sampledCount": 60,
+          "min": 0.008399999999710417,
+          "max": 0.0646999999999025,
+          "mean": 0.023238333333392803,
+          "p50": 0.02080000000023574,
+          "p95": 0.04519999999956781,
+          "p99": 0.0646999999999025,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "giftRuleQuery": {
+          "unit": "ms",
+          "count": 22,
+          "sampledCount": 22,
+          "min": 0.03900000000066939,
+          "max": 0.08589999999912834,
+          "mean": 0.0541409090909507,
+          "p50": 0.050900000000183354,
+          "p95": 0.07859999999982392,
+          "p99": 0.08589999999912834,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "roundUpdate": {
+          "unit": "ms",
+          "count": 14,
+          "sampledCount": 14,
+          "min": 0.051300000000082946,
+          "max": 0.14180000000033033,
+          "mean": 0.08542857142850023,
+          "p50": 0.0716999999995096,
+          "p95": 0.14180000000033033,
+          "p99": 0.14180000000033033,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "metadataQuery": {
+          "unit": "ms",
+          "count": 74,
+          "sampledCount": 74,
+          "min": 0.002899999999499414,
+          "max": 0.03130000000055588,
+          "mean": 0.008844594594614359,
+          "p50": 0.007700000000113505,
+          "p95": 0.01890000000003056,
+          "p99": 0.03130000000055588,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "statsRead": {
+          "unit": "ms",
+          "count": 41,
+          "sampledCount": 41,
+          "min": 0.006300000000010186,
+          "max": 0.05410000000028958,
+          "mean": 0.011243902438941515,
+          "p50": 0.009300000000621367,
+          "p95": 0.01540000000022701,
+          "p99": 0.05410000000028958,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "statsUpdate": {
+          "unit": "ms",
+          "count": 17,
+          "sampledCount": 17,
+          "min": 0.008299999999508145,
+          "max": 0.04069999999956053,
+          "mean": 0.014435294117581233,
+          "p50": 0.012999999999919964,
+          "p95": 0.04069999999956053,
+          "p99": 0.04069999999956053,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "ledgerInsert": {
+          "unit": "ms",
+          "count": 22,
+          "sampledCount": 22,
+          "min": 0.013299999999617285,
+          "max": 0.056599999999889405,
+          "mean": 0.022009090908919792,
+          "p50": 0.0194999999994252,
+          "p95": 0.02989999999954307,
+          "p99": 0.056599999999889405,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "commit": {
+          "unit": "ms",
+          "count": 24,
+          "sampledCount": 24,
+          "min": 0.020000000000436557,
+          "max": 2.0546000000003914,
+          "mean": 1.2482958333333727,
+          "p50": 1.3393999999998414,
+          "p95": 1.8739999999997963,
+          "p99": 2.0546000000003914,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "transactionIncludingCommit": {
+          "unit": "ms",
+          "count": 24,
+          "sampledCount": 24,
+          "min": 0.21000000000003638,
+          "max": 3.411800000000767,
+          "mean": 2.164716666666777,
+          "p50": 2.2377000000005864,
+          "p95": 3.021099999999933,
+          "p99": 3.411800000000767,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "engineIngest": {
+          "unit": "ms",
+          "count": 24,
+          "sampledCount": 24,
+          "min": 0.23959999999988213,
+          "max": 3.779799999999341,
+          "mean": 2.310949999999972,
+          "p50": 2.3981000000003405,
+          "p95": 3.2664999999997235,
+          "p99": 3.779799999999341,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "snapshotGeneration": {
+          "unit": "ms",
+          "count": 24,
+          "sampledCount": 24,
+          "min": 0.08220000000073924,
+          "max": 0.4695000000001528,
+          "mean": 0.1627416666666098,
+          "p50": 0.13069999999970605,
+          "p95": 0.3375999999998385,
+          "p99": 0.4695000000001528,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "jsonSerialization": {
+          "unit": "ms",
+          "count": 24,
+          "sampledCount": 24,
+          "min": 0.004899999999906868,
+          "max": 0.014400000000023283,
+          "mean": 0.0072249999999864185,
+          "p50": 0.00680000000011205,
+          "p95": 0.011799999999311694,
+          "p99": 0.014400000000023283,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "receiveToSerializedSnapshot": {
+          "unit": "ms",
+          "count": 25,
+          "sampledCount": 25,
+          "min": 0.11979999999948632,
+          "max": 4.232099999999264,
+          "mean": 2.6101560000000243,
+          "p50": 2.778400000000147,
+          "p95": 3.7095999999992273,
+          "p99": 4.232099999999264,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "streakLookup": {
+          "unit": "ms",
+          "count": 11,
+          "sampledCount": 11,
+          "min": 0.008699999999407737,
+          "max": 0.024999999999636202,
+          "mean": 0.018181818181801646,
+          "p50": 0.017600000000129512,
+          "p95": 0.024999999999636202,
+          "p99": 0.024999999999636202,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "streakUpdate": {
+          "unit": "ms",
+          "count": 10,
+          "sampledCount": 10,
+          "min": 0.011499999999614374,
+          "max": 0.02839999999923748,
+          "mean": 0.018869999999878928,
+          "p50": 0.01779999999962456,
+          "p95": 0.02839999999923748,
+          "p99": 0.02839999999923748,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        }
+      },
+      "eventLoopDelay": {
+        "unit": "ms",
+        "count": 88,
+        "min": 0.84736,
+        "max": 16.457727,
+        "mean": 11.341533090909092,
+        "p50": 13.672447,
+        "p95": 15.933439,
+        "p99": 16.031743
+      },
+      "eventLoopUtilization": {
+        "idle": 928.4094999999998,
+        "active": 73.2607999999982,
+        "utilization": 0.07313863653539328
+      },
+      "cpu": {
+        "userMs": 0,
+        "systemMs": 15,
+        "percentOfOneCore": 1.4977113472902053
+      },
+      "memory": {
+        "scope": "benchmark Node process; includes generator/instrumentation; bytes; peak sampled after each message",
+        "start": {
+          "rss": 82948096,
+          "heapTotal": 32522240,
+          "heapUsed": 16435800,
+          "external": 8814742,
+          "arrayBuffers": 24835
+        },
+        "end": {
+          "rss": 85561344,
+          "heapTotal": 32522240,
+          "heapUsed": 19496360,
+          "external": 8814742,
+          "arrayBuffers": 24835
+        },
+        "peak": {
+          "rss": 85368832,
+          "heapUsed": 19352472,
+          "heapTotal": 32522240,
+          "external": 8814742,
+          "arrayBuffers": 24835
+        }
+      },
+      "correctness": {
+        "pass": true,
+        "expectedBricks": {
+          "messi": 1112,
+          "ronaldo": 993
+        },
+        "actualBricks": {
+          "messi": 1112,
+          "ronaldo": 993
+        },
+        "expectedGiftQuantity": 29,
+        "actualGiftQuantity": 29,
+        "expectedLedger": 22,
+        "actualLedger": 22,
+        "expectedRevisionDelta": 22,
+        "actualRevisionDelta": 22,
+        "duplicateCount": 2,
+        "combo": "1→2→5→5 final→3 out-of-order gives 5; finalized→6 quarantined (when full cycle fits)",
+        "sourceIsolation": "mock events are ignored by live-source round; their statistics remain separate",
+        "winner": null,
+        "roundStatus": "RUNNING"
+      }
+    },
+    {
+      "rate": 50,
+      "repetition": 1,
+      "mode": "disk-WAL-FULL",
+      "plannedMessages": 50,
+      "sentMessages": 50,
+      "receivedMessages": 50,
+      "processedMessages": 47,
+      "counts": {
+        "applied": 29,
+        "ignored": 9,
+        "duplicate": 3,
+        "unmapped": 3,
+        "quarantined": 3,
+        "rejected": 3,
+        "pending": 0
+      },
+      "pendingBacklog": 0,
+      "durationMs": 1011.3281000000006,
+      "warmupMs": 100,
+      "actualReceivedPerSecond": 49.43993942223099,
+      "actualProcessedPerSecond": 46.473543056897135,
+      "giftQuantityDelta": 65,
+      "brickChanges": 416,
+      "timings": {
+        "scheduledArrivalDelay": {
+          "unit": "ms",
+          "count": 50,
+          "sampledCount": 50,
+          "min": 0,
+          "max": 14.52100000000064,
+          "mean": 6.555164000000405,
+          "p50": 6.158400000000256,
+          "p95": 13.61700000000019,
+          "p99": 14.52100000000064,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "jsonParse": {
+          "unit": "ms",
+          "count": 47,
+          "sampledCount": 47,
+          "min": 0.00709999999980937,
+          "max": 0.23340000000007421,
+          "mean": 0.032568085106349634,
+          "p50": 0.024800000000141154,
+          "p95": 0.0761000000002241,
+          "p99": 0.23340000000007421,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "normalizeIncludingValidation": {
+          "unit": "ms",
+          "count": 44,
+          "sampledCount": 44,
+          "min": 0.0864000000001397,
+          "max": 0.38659999999981665,
+          "mean": 0.17625909090911177,
+          "p50": 0.15900000000056025,
+          "p95": 0.32439999999951397,
+          "p99": 0.38659999999981665,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "begin": {
+          "unit": "ms",
+          "count": 47,
+          "sampledCount": 47,
+          "min": 0.0316000000002532,
+          "max": 0.08010000000012951,
+          "mean": 0.05070851063834546,
+          "p50": 0.04730000000017753,
+          "p95": 0.07089999999971042,
+          "p99": 0.08010000000012951,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "statementPrepare": {
+          "unit": "ms",
+          "count": 583,
+          "sampledCount": 583,
+          "min": 0.005700000000615546,
+          "max": 0.1734999999998763,
+          "mean": 0.02692881646654715,
+          "p50": 0.01959999999962747,
+          "p95": 0.07219999999961146,
+          "p99": 0.11639999999988504,
+          "note": "Nearest-rank percentiles; deterministic reservoir bounded to 30000 samples."
+        },
+        "dedupLookup": {
+          "unit": "ms",
+          "count": 47,
+          "sampledCount": 47,
+          "min": 0.006300000000010186,
+          "max": 0.030300000000352156,
+          "mean": 0.011982978723260223,
+          "p50": 0.010500000000320142,
+          "p95": 0.019399999999222928,
+          "p99": 0.030300000000352156,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "roundRead": {
+          "unit": "ms",
+          "count": 120,
+          "sampledCount": 120,
+          "min": 0.007100000000718865,
+          "max": 0.05309999999917636,
+          "mean": 0.020290833333380456,
+          "p50": 0.01890000000003056,
+          "p95": 0.03790000000026339,
+          "p99": 0.04680000000007567,
+          "note": "Nearest-rank percentiles; deterministic reservoir bounded to 30000 samples."
+        },
+        "giftRuleQuery": {
+          "unit": "ms",
+          "count": 44,
+          "sampledCount": 44,
+          "min": 0.0342000000000553,
+          "max": 0.08919999999943684,
+          "mean": 0.050504545454487015,
+          "p50": 0.04569999999966967,
+          "p95": 0.07729999999992287,
+          "p99": 0.08919999999943684,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "roundUpdate": {
+          "unit": "ms",
+          "count": 29,
+          "sampledCount": 29,
+          "min": 0.03480000000035943,
+          "max": 0.15020000000004075,
+          "mean": 0.07023793103454753,
+          "p50": 0.061300000000301225,
+          "p95": 0.13439999999991414,
+          "p99": 0.15020000000004075,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "metadataQuery": {
+          "unit": "ms",
+          "count": 149,
+          "sampledCount": 149,
+          "min": 0.0024999999995998223,
+          "max": 0.02070000000003347,
+          "mean": 0.007492617449663658,
+          "p50": 0.006600000000617001,
+          "p95": 0.015399999999317515,
+          "p99": 0.019400000000132422,
+          "note": "Nearest-rank percentiles; deterministic reservoir bounded to 30000 samples."
+        },
+        "statsRead": {
+          "unit": "ms",
+          "count": 82,
+          "sampledCount": 82,
+          "min": 0.004799999999704596,
+          "max": 0.2523000000001048,
+          "mean": 0.01237439024396558,
+          "p50": 0.008499999999912689,
+          "p95": 0.015500000000429281,
+          "p99": 0.2523000000001048,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "statsUpdate": {
+          "unit": "ms",
+          "count": 35,
+          "sampledCount": 35,
+          "min": 0.0065999999997075065,
+          "max": 0.023199999999633292,
+          "mean": 0.011419999999998254,
+          "p50": 0.010800000000017462,
+          "p95": 0.020799999999326246,
+          "p99": 0.023199999999633292,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "ledgerInsert": {
+          "unit": "ms",
+          "count": 44,
+          "sampledCount": 44,
+          "min": 0.012899999999717693,
+          "max": 0.04179999999996653,
+          "mean": 0.021497727272824042,
+          "p50": 0.0202000000008411,
+          "p95": 0.03150000000005093,
+          "p99": 0.04179999999996653,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "commit": {
+          "unit": "ms",
+          "count": 47,
+          "sampledCount": 47,
+          "min": 0.010000000000218279,
+          "max": 2.6364999999996144,
+          "mean": 1.045489361702184,
+          "p50": 1.0247999999992317,
+          "p95": 1.4149000000006708,
+          "p99": 2.6364999999996144,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "transactionIncludingCommit": {
+          "unit": "ms",
+          "count": 47,
+          "sampledCount": 47,
+          "min": 0.12860000000000582,
+          "max": 3.1779999999998836,
+          "mean": 1.7685680851064969,
+          "p50": 1.7937000000001717,
+          "p95": 2.2268000000003667,
+          "p99": 3.1779999999998836,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "engineIngest": {
+          "unit": "ms",
+          "count": 47,
+          "sampledCount": 47,
+          "min": 0.1451999999999316,
+          "max": 3.207300000000032,
+          "mean": 1.8927680851064461,
+          "p50": 1.94590000000062,
+          "p95": 2.462800000000243,
+          "p99": 3.207300000000032,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "snapshotGeneration": {
+          "unit": "ms",
+          "count": 47,
+          "sampledCount": 47,
+          "min": 0.06430000000000291,
+          "max": 0.2379000000000815,
+          "mean": 0.13005319148942363,
+          "p50": 0.12659999999959837,
+          "p95": 0.23280000000067957,
+          "p99": 0.2379000000000815,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "jsonSerialization": {
+          "unit": "ms",
+          "count": 47,
+          "sampledCount": 47,
+          "min": 0.003499999999803549,
+          "max": 0.00889999999981228,
+          "mean": 0.005938297872334976,
+          "p50": 0.005500000000211003,
+          "p95": 0.00830000000041764,
+          "p99": 0.00889999999981228,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "receiveToSerializedSnapshot": {
+          "unit": "ms",
+          "count": 50,
+          "sampledCount": 50,
+          "min": 0.0830999999998312,
+          "max": 3.6395000000002256,
+          "mean": 2.1124460000000362,
+          "p50": 2.248099999999795,
+          "p95": 2.901100000000042,
+          "p99": 3.6395000000002256,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "streakLookup": {
+          "unit": "ms",
+          "count": 18,
+          "sampledCount": 18,
+          "min": 0.0052999999998064595,
+          "max": 0.02200000000084401,
+          "mean": 0.014066666666773623,
+          "p50": 0.013999999999214197,
+          "p95": 0.02200000000084401,
+          "p99": 0.02200000000084401,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "streakUpdate": {
+          "unit": "ms",
+          "count": 15,
+          "sampledCount": 15,
+          "min": 0.010800000000017462,
+          "max": 0.025599999999940337,
+          "mean": 0.015919999999884263,
+          "p50": 0.014000000000123691,
+          "p95": 0.025599999999940337,
+          "p99": 0.025599999999940337,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        }
+      },
+      "eventLoopDelay": {
+        "unit": "ms",
+        "count": 111,
+        "min": 0.00256,
+        "max": 19.611647,
+        "mean": 9.08535927927928,
+        "p50": 12.656639,
+        "p95": 15.466495,
+        "p99": 18.202623
+      },
+      "eventLoopUtilization": {
+        "idle": 892.4851999999992,
+        "active": 118.97820000000866,
+        "utilization": 0.11762976297511876
+      },
+      "cpu": {
+        "userMs": 0,
+        "systemMs": 0,
+        "percentOfOneCore": 0
+      },
+      "memory": {
+        "scope": "benchmark Node process; includes generator/instrumentation; bytes; peak sampled after each message",
+        "start": {
+          "rss": 86179840,
+          "heapTotal": 32522240,
+          "heapUsed": 20135776,
+          "external": 8814742,
+          "arrayBuffers": 24835
+        },
+        "end": {
+          "rss": 86675456,
+          "heapTotal": 32784384,
+          "heapUsed": 18718840,
+          "external": 8814706,
+          "arrayBuffers": 24835
+        },
+        "peak": {
+          "rss": 87502848,
+          "heapUsed": 21000448,
+          "heapTotal": 32784384,
+          "external": 8814742,
+          "arrayBuffers": 24835
+        }
+      },
+      "correctness": {
+        "pass": true,
+        "expectedBricks": {
+          "messi": 1319,
+          "ronaldo": 977
+        },
+        "actualBricks": {
+          "messi": 1319,
+          "ronaldo": 977
+        },
+        "expectedGiftQuantity": 65,
+        "actualGiftQuantity": 65,
+        "expectedLedger": 44,
+        "actualLedger": 44,
+        "expectedRevisionDelta": 44,
+        "actualRevisionDelta": 44,
+        "duplicateCount": 3,
+        "combo": "1→2→5→5 final→3 out-of-order gives 5; finalized→6 quarantined (when full cycle fits)",
+        "sourceIsolation": "mock events are ignored by live-source round; their statistics remain separate",
+        "winner": null,
+        "roundStatus": "RUNNING"
+      }
+    },
+    {
+      "rate": 95,
+      "repetition": 1,
+      "mode": "disk-WAL-FULL",
+      "plannedMessages": 95,
+      "sentMessages": 95,
+      "receivedMessages": 95,
+      "processedMessages": 89,
+      "counts": {
+        "applied": 53,
+        "ignored": 18,
+        "duplicate": 6,
+        "unmapped": 6,
+        "quarantined": 6,
+        "rejected": 6,
+        "pending": 0
+      },
+      "pendingBacklog": 0,
+      "durationMs": 1005.3197,
+      "warmupMs": 100,
+      "actualReceivedPerSecond": 94.49730269883301,
+      "actualProcessedPerSecond": 88.52905200206462,
+      "giftQuantityDelta": 125,
+      "brickChanges": 827,
+      "timings": {
+        "scheduledArrivalDelay": {
+          "unit": "ms",
+          "count": 95,
+          "sampledCount": 95,
+          "min": 0.002500000000509317,
+          "max": 14.969563157895209,
+          "mean": 6.31023052631589,
+          "p50": 6.024847368420524,
+          "p95": 12.45462105263141,
+          "p99": 14.969563157895209,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "jsonParse": {
+          "unit": "ms",
+          "count": 89,
+          "sampledCount": 89,
+          "min": 0.0037999999995008693,
+          "max": 0.09699999999975262,
+          "mean": 0.02372808988767768,
+          "p50": 0.018299999999726424,
+          "p95": 0.08449999999993452,
+          "p99": 0.09699999999975262,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "normalizeIncludingValidation": {
+          "unit": "ms",
+          "count": 83,
+          "sampledCount": 83,
+          "min": 0.04519999999956781,
+          "max": 0.31379999999990105,
+          "mean": 0.13120240963858615,
+          "p50": 0.1364000000003216,
+          "p95": 0.21150000000034197,
+          "p99": 0.31379999999990105,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "begin": {
+          "unit": "ms",
+          "count": 89,
+          "sampledCount": 89,
+          "min": 0.009299999999711872,
+          "max": 0.06319999999959691,
+          "mean": 0.033831460674141604,
+          "p50": 0.0375000000003638,
+          "p95": 0.05320000000028813,
+          "p99": 0.06319999999959691,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "statementPrepare": {
+          "unit": "ms",
+          "count": 1096,
+          "sampledCount": 1096,
+          "min": 0.005400000000008731,
+          "max": 0.1768999999994776,
+          "mean": 0.021902372262770503,
+          "p50": 0.01589999999941938,
+          "p95": 0.05779999999958818,
+          "p99": 0.09970000000066648,
+          "note": "Nearest-rank percentiles; deterministic reservoir bounded to 30000 samples."
+        },
+        "dedupLookup": {
+          "unit": "ms",
+          "count": 89,
+          "sampledCount": 89,
+          "min": 0.002599999999802094,
+          "max": 0.02669999999943684,
+          "mean": 0.009104494381982691,
+          "p50": 0.009099999999307329,
+          "p95": 0.018100000000231375,
+          "p99": 0.02669999999943684,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "roundRead": {
+          "unit": "ms",
+          "count": 225,
+          "sampledCount": 225,
+          "min": 0.004399999999805004,
+          "max": 0.12330000000019936,
+          "mean": 0.01661599999997836,
+          "p50": 0.015199999999822467,
+          "p95": 0.03319999999985157,
+          "p99": 0.041099999999460124,
+          "note": "Nearest-rank percentiles; deterministic reservoir bounded to 30000 samples."
+        },
+        "giftRuleQuery": {
+          "unit": "ms",
+          "count": 83,
+          "sampledCount": 83,
+          "min": 0.028000000000247383,
+          "max": 0.07809999999972206,
+          "mean": 0.04930120481927281,
+          "p50": 0.050099999999474676,
+          "p95": 0.06649999999990541,
+          "p99": 0.07809999999972206,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "roundUpdate": {
+          "unit": "ms",
+          "count": 53,
+          "sampledCount": 53,
+          "min": 0.02779999999984284,
+          "max": 0.11489999999957945,
+          "mean": 0.056739622641509654,
+          "p50": 0.05279999999947904,
+          "p95": 0.09830000000056316,
+          "p99": 0.11489999999957945,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "metadataQuery": {
+          "unit": "ms",
+          "count": 278,
+          "sampledCount": 278,
+          "min": 0.0023999999993975507,
+          "max": 0.018799999999828287,
+          "mean": 0.006459712230225181,
+          "p50": 0.006100000000515138,
+          "p95": 0.012899999999717693,
+          "p99": 0.017400000000634464,
+          "note": "Nearest-rank percentiles; deterministic reservoir bounded to 30000 samples."
+        },
+        "statsRead": {
+          "unit": "ms",
+          "count": 154,
+          "sampledCount": 154,
+          "min": 0.0037999999995008693,
+          "max": 0.03400000000056025,
+          "mean": 0.007970779220820325,
+          "p50": 0.00709999999980937,
+          "p95": 0.01389999999992142,
+          "p99": 0.019700000000739237,
+          "note": "Nearest-rank percentiles; deterministic reservoir bounded to 30000 samples."
+        },
+        "statsUpdate": {
+          "unit": "ms",
+          "count": 65,
+          "sampledCount": 65,
+          "min": 0.006300000000010186,
+          "max": 0.020599999999831198,
+          "mean": 0.010241538461587669,
+          "p50": 0.009299999999711872,
+          "p95": 0.01710000000002765,
+          "p99": 0.020599999999831198,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "ledgerInsert": {
+          "unit": "ms",
+          "count": 83,
+          "sampledCount": 83,
+          "min": 0.010199999999713327,
+          "max": 0.05320000000028813,
+          "mean": 0.018802409638551745,
+          "p50": 0.01710000000002765,
+          "p95": 0.028699999999844295,
+          "p99": 0.05320000000028813,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "commit": {
+          "unit": "ms",
+          "count": 89,
+          "sampledCount": 89,
+          "min": 0.006100000000515138,
+          "max": 2.588999999999942,
+          "mean": 0.8996764044943856,
+          "p50": 0.9319000000004962,
+          "p95": 1.2763999999997395,
+          "p99": 2.588999999999942,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "transactionIncludingCommit": {
+          "unit": "ms",
+          "count": 89,
+          "sampledCount": 89,
+          "min": 0.05320000000028813,
+          "max": 3.069800000000214,
+          "mean": 1.459895505618007,
+          "p50": 1.519999999999527,
+          "p95": 1.9570000000003347,
+          "p99": 3.069800000000214,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "engineIngest": {
+          "unit": "ms",
+          "count": 89,
+          "sampledCount": 89,
+          "min": 0.06340000000000146,
+          "max": 3.092200000000048,
+          "mean": 1.5534123595505847,
+          "p50": 1.6078999999999724,
+          "p95": 2.0851000000002387,
+          "p99": 3.092200000000048,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "snapshotGeneration": {
+          "unit": "ms",
+          "count": 89,
+          "sampledCount": 89,
+          "min": 0.05579999999918073,
+          "max": 0.26519999999982247,
+          "mean": 0.10898651685391578,
+          "p50": 0.09159999999974389,
+          "p95": 0.2124999999996362,
+          "p99": 0.26519999999982247,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "jsonSerialization": {
+          "unit": "ms",
+          "count": 89,
+          "sampledCount": 89,
+          "min": 0.0030000000006111804,
+          "max": 0.048900000000685395,
+          "mean": 0.005970786516862451,
+          "p50": 0.005000000000109139,
+          "p95": 0.007999999999810825,
+          "p99": 0.048900000000685395,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "receiveToSerializedSnapshot": {
+          "unit": "ms",
+          "count": 95,
+          "sampledCount": 95,
+          "min": 0.056300000000192085,
+          "max": 3.4781999999995605,
+          "mean": 1.7105084210525858,
+          "p50": 1.8589999999994689,
+          "p95": 2.490299999999479,
+          "p99": 3.4781999999995605,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "streakLookup": {
+          "unit": "ms",
+          "count": 36,
+          "sampledCount": 36,
+          "min": 0.003899999999703141,
+          "max": 0.01890000000003056,
+          "mean": 0.012091666666618848,
+          "p50": 0.012200000000120781,
+          "p95": 0.01779999999962456,
+          "p99": 0.01890000000003056,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "streakUpdate": {
+          "unit": "ms",
+          "count": 30,
+          "sampledCount": 30,
+          "min": 0.008299999999508145,
+          "max": 0.022100000000136788,
+          "mean": 0.013020000000051369,
+          "p50": 0.012299999999413558,
+          "p95": 0.02070000000003347,
+          "p99": 0.022100000000136788,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        }
+      },
+      "eventLoopDelay": {
+        "unit": "ms",
+        "count": 117,
+        "min": 0.20736,
+        "max": 18.317311,
+        "mean": 8.578942905982906,
+        "p50": 11.165695,
+        "p95": 16.990207,
+        "p99": 17.874943
+      },
+      "eventLoopUtilization": {
+        "idle": 828.0524999999998,
+        "active": 177.33719999994173,
+        "utilization": 0.17638652952178846
+      },
+      "cpu": {
+        "userMs": 31,
+        "systemMs": 47,
+        "percentOfOneCore": 7.758725905798921
+      },
+      "memory": {
+        "scope": "benchmark Node process; includes generator/instrumentation; bytes; peak sampled after each message",
+        "start": {
+          "rss": 87302144,
+          "heapTotal": 33046528,
+          "heapUsed": 19392680,
+          "external": 8814706,
+          "arrayBuffers": 24835
+        },
+        "end": {
+          "rss": 90710016,
+          "heapTotal": 33308672,
+          "heapUsed": 21443024,
+          "external": 8814706,
+          "arrayBuffers": 24835
+        },
+        "peak": {
+          "rss": 90525696,
+          "heapUsed": 21301664,
+          "heapTotal": 33308672,
+          "external": 8814706,
+          "arrayBuffers": 24835
+        }
+      },
+      "correctness": {
+        "pass": true,
+        "expectedBricks": {
+          "messi": 1636,
+          "ronaldo": 951
+        },
+        "actualBricks": {
+          "messi": 1636,
+          "ronaldo": 951
+        },
+        "expectedGiftQuantity": 125,
+        "actualGiftQuantity": 125,
+        "expectedLedger": 83,
+        "actualLedger": 83,
+        "expectedRevisionDelta": 83,
+        "actualRevisionDelta": 83,
+        "duplicateCount": 6,
+        "combo": "1→2→5→5 final→3 out-of-order gives 5; finalized→6 quarantined (when full cycle fits)",
+        "sourceIsolation": "mock events are ignored by live-source round; their statistics remain separate",
+        "winner": null,
+        "roundStatus": "RUNNING"
+      }
+    },
+    {
+      "rate": 125,
+      "repetition": 1,
+      "mode": "disk-WAL-FULL",
+      "plannedMessages": 125,
+      "sentMessages": 125,
+      "receivedMessages": 125,
+      "processedMessages": 117,
+      "counts": {
+        "applied": 70,
+        "ignored": 23,
+        "duplicate": 8,
+        "unmapped": 8,
+        "quarantined": 8,
+        "rejected": 8,
+        "pending": 0
+      },
+      "pendingBacklog": 0,
+      "durationMs": 1004.4959999999992,
+      "warmupMs": 100,
+      "actualReceivedPerSecond": 124.4405154425703,
+      "actualProcessedPerSecond": 116.4763224542458,
+      "giftQuantityDelta": 166,
+      "brickChanges": 1003,
+      "timings": {
+        "scheduledArrivalDelay": {
+          "unit": "ms",
+          "count": 125,
+          "sampledCount": 125,
+          "min": 0,
+          "max": 13.855900000000474,
+          "mean": 5.926114399999613,
+          "p50": 6.081000000000131,
+          "p95": 12.683499999999185,
+          "p99": 13.180099999999584,
+          "note": "Nearest-rank percentiles; deterministic reservoir bounded to 30000 samples."
+        },
+        "jsonParse": {
+          "unit": "ms",
+          "count": 118,
+          "sampledCount": 118,
+          "min": 0.0030999999999039574,
+          "max": 0.10829999999987194,
+          "mean": 0.017949999999997336,
+          "p50": 0.014900000000125146,
+          "p95": 0.05709999999999127,
+          "p99": 0.09859999999935098,
+          "note": "Nearest-rank percentiles; deterministic reservoir bounded to 30000 samples."
+        },
+        "normalizeIncludingValidation": {
+          "unit": "ms",
+          "count": 110,
+          "sampledCount": 110,
+          "min": 0.034600000000864384,
+          "max": 0.3709999999991851,
+          "mean": 0.11392999999999037,
+          "p50": 0.1113999999997759,
+          "p95": 0.22299999999995634,
+          "p99": 0.29280000000107975,
+          "note": "Nearest-rank percentiles; deterministic reservoir bounded to 30000 samples."
+        },
+        "begin": {
+          "unit": "ms",
+          "count": 117,
+          "sampledCount": 117,
+          "min": 0.008400000000619912,
+          "max": 0.16380000000026484,
+          "mean": 0.030041880341912505,
+          "p50": 0.0319999999992433,
+          "p95": 0.06430000000000291,
+          "p99": 0.08829999999943539,
+          "note": "Nearest-rank percentiles; deterministic reservoir bounded to 30000 samples."
+        },
+        "statementPrepare": {
+          "unit": "ms",
+          "count": 1442,
+          "sampledCount": 1442,
+          "min": 0.005000000001018634,
+          "max": 0.15060000000084983,
+          "mean": 0.020244313453539702,
+          "p50": 0.01389999999992142,
+          "p95": 0.05580000000009022,
+          "p99": 0.09269999999924039,
+          "note": "Nearest-rank percentiles; deterministic reservoir bounded to 30000 samples."
+        },
+        "dedupLookup": {
+          "unit": "ms",
+          "count": 117,
+          "sampledCount": 117,
+          "min": 0.002999999998792191,
+          "max": 0.03260000000045693,
+          "mean": 0.008567521367329656,
+          "p50": 0.008499999999912689,
+          "p95": 0.020699999999123975,
+          "p99": 0.02599999999983993,
+          "note": "Nearest-rank percentiles; deterministic reservoir bounded to 30000 samples."
+        },
+        "roundRead": {
+          "unit": "ms",
+          "count": 296,
+          "sampledCount": 296,
+          "min": 0.004100000000107684,
+          "max": 0.046000000000276486,
+          "mean": 0.01434256756755457,
+          "p50": 0.01389999999992142,
+          "p95": 0.029099999999743886,
+          "p99": 0.03719999999884749,
+          "note": "Nearest-rank percentiles; deterministic reservoir bounded to 30000 samples."
+        },
+        "giftRuleQuery": {
+          "unit": "ms",
+          "count": 109,
+          "sampledCount": 109,
+          "min": 0.025200000000040745,
+          "max": 0.11640000000079453,
+          "mean": 0.04696422018346853,
+          "p50": 0.04579999999987194,
+          "p95": 0.07230000000163272,
+          "p99": 0.08909999999923457,
+          "note": "Nearest-rank percentiles; deterministic reservoir bounded to 30000 samples."
+        },
+        "roundUpdate": {
+          "unit": "ms",
+          "count": 70,
+          "sampledCount": 70,
+          "min": 0.02599999999983993,
+          "max": 0.13240000000041618,
+          "mean": 0.05410571428567761,
+          "p50": 0.04790000000139116,
+          "p95": 0.10459999999875436,
+          "p99": 0.13240000000041618,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "metadataQuery": {
+          "unit": "ms",
+          "count": 366,
+          "sampledCount": 366,
+          "min": 0.002200000000811997,
+          "max": 0.020699999999123975,
+          "mean": 0.005787158469944496,
+          "p50": 0.0055000000011204975,
+          "p95": 0.011099999999714782,
+          "p99": 0.013500000000931323,
+          "note": "Nearest-rank percentiles; deterministic reservoir bounded to 30000 samples."
+        },
+        "statsRead": {
+          "unit": "ms",
+          "count": 202,
+          "sampledCount": 202,
+          "min": 0.003700000001117587,
+          "max": 0.01599999999962165,
+          "mean": 0.007159405940586625,
+          "p50": 0.0068000000010215444,
+          "p95": 0.011300000000119326,
+          "p99": 0.013799999998809653,
+          "note": "Nearest-rank percentiles; deterministic reservoir bounded to 30000 samples."
+        },
+        "statsUpdate": {
+          "unit": "ms",
+          "count": 85,
+          "sampledCount": 85,
+          "min": 0.0059999999994033715,
+          "max": 0.017700000000331784,
+          "mean": 0.009468235294116311,
+          "p50": 0.009400000000823638,
+          "p95": 0.01540000000022701,
+          "p99": 0.017700000000331784,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "ledgerInsert": {
+          "unit": "ms",
+          "count": 109,
+          "sampledCount": 109,
+          "min": 0.010200000000622822,
+          "max": 0.064700000000812,
+          "mean": 0.018724770642211713,
+          "p50": 0.016799999999420834,
+          "p95": 0.031899999999950523,
+          "p99": 0.04110000000036962,
+          "note": "Nearest-rank percentiles; deterministic reservoir bounded to 30000 samples."
+        },
+        "commit": {
+          "unit": "ms",
+          "count": 117,
+          "sampledCount": 117,
+          "min": 0.005800000000817818,
+          "max": 2.4457000000002154,
+          "mean": 0.9081726495726168,
+          "p50": 0.9266999999999825,
+          "p95": 1.2925999999988562,
+          "p99": 1.3465999999989435,
+          "note": "Nearest-rank percentiles; deterministic reservoir bounded to 30000 samples."
+        },
+        "transactionIncludingCommit": {
+          "unit": "ms",
+          "count": 117,
+          "sampledCount": 117,
+          "min": 0.04989999999997963,
+          "max": 3.0043000000005122,
+          "mean": 1.4215504273504647,
+          "p50": 1.4737000000004628,
+          "p95": 1.8867999999984022,
+          "p99": 2.120999999999185,
+          "note": "Nearest-rank percentiles; deterministic reservoir bounded to 30000 samples."
+        },
+        "engineIngest": {
+          "unit": "ms",
+          "count": 117,
+          "sampledCount": 117,
+          "min": 0.05819999999948777,
+          "max": 3.1283000000003085,
+          "mean": 1.5019923076923187,
+          "p50": 1.5411000000003696,
+          "p95": 2.0504000000000815,
+          "p99": 2.3968999999997322,
+          "note": "Nearest-rank percentiles; deterministic reservoir bounded to 30000 samples."
+        },
+        "snapshotGeneration": {
+          "unit": "ms",
+          "count": 117,
+          "sampledCount": 117,
+          "min": 0.05370000000038999,
+          "max": 0.2209000000002561,
+          "mean": 0.09648547008539461,
+          "p50": 0.0853000000006432,
+          "p95": 0.18119999999908032,
+          "p99": 0.19490000000041618,
+          "note": "Nearest-rank percentiles; deterministic reservoir bounded to 30000 samples."
+        },
+        "jsonSerialization": {
+          "unit": "ms",
+          "count": 117,
+          "sampledCount": 117,
+          "min": 0.002899999999499414,
+          "max": 0.01540000000022701,
+          "mean": 0.005117094017082426,
+          "p50": 0.004800000000614091,
+          "p95": 0.007999999999810825,
+          "p99": 0.010400000001027365,
+          "note": "Nearest-rank percentiles; deterministic reservoir bounded to 30000 samples."
+        },
+        "receiveToSerializedSnapshot": {
+          "unit": "ms",
+          "count": 125,
+          "sampledCount": 125,
+          "min": 0.052999999999883585,
+          "max": 3.379799999998795,
+          "mean": 1.6266591999999946,
+          "p50": 1.7639999999992142,
+          "p95": 2.3166000000001077,
+          "p99": 2.6445000000003347,
+          "note": "Nearest-rank percentiles; deterministic reservoir bounded to 30000 samples."
+        },
+        "streakLookup": {
+          "unit": "ms",
+          "count": 48,
+          "sampledCount": 48,
+          "min": 0.003999999998995918,
+          "max": 0.024099999998725252,
+          "mean": 0.011797916666788902,
+          "p50": 0.010999999998603016,
+          "p95": 0.021900000001551234,
+          "p99": 0.024099999998725252,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "streakUpdate": {
+          "unit": "ms",
+          "count": 40,
+          "sampledCount": 40,
+          "min": 0.007400000000416185,
+          "max": 0.058100000000194996,
+          "mean": 0.012895000000071377,
+          "p50": 0.012600000000020373,
+          "p95": 0.016700000000128057,
+          "p99": 0.058100000000194996,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        }
+      },
+      "eventLoopDelay": {
+        "unit": "ms",
+        "count": 110,
+        "min": 0.521216,
+        "max": 20.381695,
+        "mean": 9.115347781818182,
+        "p50": 11.124735,
+        "p95": 16.859135,
+        "p99": 19.644415
+      },
+      "eventLoopUtilization": {
+        "idle": 785.9409999999998,
+        "active": 218.5973000000149,
+        "utilization": 0.21760972179956872
+      },
+      "cpu": {
+        "userMs": 0,
+        "systemMs": 0,
+        "percentOfOneCore": 0
+      },
+      "memory": {
+        "scope": "benchmark Node process; includes generator/instrumentation; bytes; peak sampled after each message",
+        "start": {
+          "rss": 88547328,
+          "heapTotal": 33308672,
+          "heapUsed": 15317256,
+          "external": 8814706,
+          "arrayBuffers": 24835
+        },
+        "end": {
+          "rss": 90292224,
+          "heapTotal": 33832960,
+          "heapUsed": 20058784,
+          "external": 8814706,
+          "arrayBuffers": 24835
+        },
+        "peak": {
+          "rss": 92254208,
+          "heapUsed": 21577640,
+          "heapTotal": 33832960,
+          "external": 8814706,
+          "arrayBuffers": 24835
+        }
+      },
+      "correctness": {
+        "pass": true,
+        "expectedBricks": {
+          "messi": 1748,
+          "ronaldo": 935
+        },
+        "actualBricks": {
+          "messi": 1748,
+          "ronaldo": 935
+        },
+        "expectedGiftQuantity": 166,
+        "actualGiftQuantity": 166,
+        "expectedLedger": 109,
+        "actualLedger": 109,
+        "expectedRevisionDelta": 109,
+        "actualRevisionDelta": 109,
+        "duplicateCount": 8,
+        "combo": "1→2→5→5 final→3 out-of-order gives 5; finalized→6 quarantined (when full cycle fits)",
+        "sourceIsolation": "mock events are ignored by live-source round; their statistics remain separate",
+        "winner": null,
+        "roundStatus": "RUNNING"
+      }
+    },
+    {
+      "rate": 0,
+      "repetition": 1,
+      "mode": "memory-control",
+      "plannedMessages": 0,
+      "sentMessages": 0,
+      "receivedMessages": 0,
+      "processedMessages": 0,
+      "counts": {
+        "applied": 0,
+        "ignored": 0,
+        "duplicate": 0,
+        "unmapped": 0,
+        "quarantined": 0,
+        "rejected": 0,
+        "pending": 0
+      },
+      "pendingBacklog": 0,
+      "durationMs": 1010.4313000000002,
+      "warmupMs": 100,
+      "actualReceivedPerSecond": 0,
+      "actualProcessedPerSecond": 0,
+      "giftQuantityDelta": 0,
+      "brickChanges": 0,
+      "timings": {},
+      "eventLoopDelay": {
+        "unit": "ms",
+        "count": 66,
+        "min": 0.008192,
+        "max": 16.244735,
+        "mean": 15.307810909090907,
+        "p50": 15.523839,
+        "p95": 16.080895,
+        "p99": 16.171007
+      },
+      "eventLoopUtilization": {
+        "idle": 1007.5756999999994,
+        "active": 2.8991000000842178,
+        "utilization": 0.002869047303390424
+      },
+      "cpu": {
+        "userMs": 16,
+        "systemMs": 0,
+        "percentOfOneCore": 1.5834822218987077
+      },
+      "memory": {
+        "scope": "benchmark Node process; includes generator/instrumentation; bytes; peak sampled after each message",
+        "start": {
+          "rss": 88952832,
+          "heapTotal": 33832960,
+          "heapUsed": 20243672,
+          "external": 8814706,
+          "arrayBuffers": 24835
+        },
+        "end": {
+          "rss": 88952832,
+          "heapTotal": 33832960,
+          "heapUsed": 20258816,
+          "external": 8814706,
+          "arrayBuffers": 24835
+        },
+        "peak": {
+          "rss": 88952832,
+          "heapTotal": 33832960,
+          "heapUsed": 20243672,
+          "external": 8814706,
+          "arrayBuffers": 24835
+        }
+      },
+      "correctness": {
+        "pass": true,
+        "expectedBricks": {
+          "messi": 1000,
+          "ronaldo": 1000
+        },
+        "actualBricks": {
+          "messi": 1000,
+          "ronaldo": 1000
+        },
+        "expectedGiftQuantity": 0,
+        "actualGiftQuantity": 0,
+        "expectedLedger": 0,
+        "actualLedger": 0,
+        "expectedRevisionDelta": 0,
+        "actualRevisionDelta": 0,
+        "duplicateCount": 0,
+        "combo": "1→2→5→5 final→3 out-of-order gives 5; finalized→6 quarantined (when full cycle fits)",
+        "sourceIsolation": "mock events are ignored by live-source round; their statistics remain separate",
+        "winner": null,
+        "roundStatus": "RUNNING"
+      }
+    },
+    {
+      "rate": 1,
+      "repetition": 1,
+      "mode": "memory-control",
+      "plannedMessages": 1,
+      "sentMessages": 1,
+      "receivedMessages": 1,
+      "processedMessages": 1,
+      "counts": {
+        "applied": 1,
+        "ignored": 0,
+        "duplicate": 0,
+        "unmapped": 0,
+        "quarantined": 0,
+        "rejected": 0,
+        "pending": 0
+      },
+      "pendingBacklog": 0,
+      "durationMs": 1010.2057999999997,
+      "warmupMs": 100,
+      "actualReceivedPerSecond": 0.9898973060736735,
+      "actualProcessedPerSecond": 0.9898973060736735,
+      "giftQuantityDelta": 1,
+      "brickChanges": 1,
+      "timings": {
+        "scheduledArrivalDelay": {
+          "unit": "ms",
+          "count": 1,
+          "sampledCount": 1,
+          "min": 0.0031999999991967343,
+          "max": 0.0031999999991967343,
+          "mean": 0.0031999999991967343,
+          "p50": 0.0031999999991967343,
+          "p95": 0.0031999999991967343,
+          "p99": 0.0031999999991967343,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "jsonParse": {
+          "unit": "ms",
+          "count": 1,
+          "sampledCount": 1,
+          "min": 0.009000000000014552,
+          "max": 0.009000000000014552,
+          "mean": 0.009000000000014552,
+          "p50": 0.009000000000014552,
+          "p95": 0.009000000000014552,
+          "p99": 0.009000000000014552,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "normalizeIncludingValidation": {
+          "unit": "ms",
+          "count": 1,
+          "sampledCount": 1,
+          "min": 0.08009999999922002,
+          "max": 0.08009999999922002,
+          "mean": 0.08009999999922002,
+          "p50": 0.08009999999922002,
+          "p95": 0.08009999999922002,
+          "p99": 0.08009999999922002,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "begin": {
+          "unit": "ms",
+          "count": 1,
+          "sampledCount": 1,
+          "min": 0.007099999998899875,
+          "max": 0.007099999998899875,
+          "mean": 0.007099999998899875,
+          "p50": 0.007099999998899875,
+          "p95": 0.007099999998899875,
+          "p99": 0.007099999998899875,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "statementPrepare": {
+          "unit": "ms",
+          "count": 14,
+          "sampledCount": 14,
+          "min": 0.004399999999805004,
+          "max": 0.07480000000032305,
+          "mean": 0.01861428571399821,
+          "p50": 0.011599999999816646,
+          "p95": 0.07480000000032305,
+          "p99": 0.07480000000032305,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "dedupLookup": {
+          "unit": "ms",
+          "count": 1,
+          "sampledCount": 1,
+          "min": 0.005799999998998828,
+          "max": 0.005799999998998828,
+          "mean": 0.005799999998998828,
+          "p50": 0.005799999998998828,
+          "p95": 0.005799999998998828,
+          "p99": 0.005799999998998828,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "roundRead": {
+          "unit": "ms",
+          "count": 3,
+          "sampledCount": 3,
+          "min": 0.0039000000015221303,
+          "max": 0.010299999999915599,
+          "mean": 0.006466666667013972,
+          "p50": 0.005199999999604188,
+          "p95": 0.010299999999915599,
+          "p99": 0.010299999999915599,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "giftRuleQuery": {
+          "unit": "ms",
+          "count": 1,
+          "sampledCount": 1,
+          "min": 0.03980000000046857,
+          "max": 0.03980000000046857,
+          "mean": 0.03980000000046857,
+          "p50": 0.03980000000046857,
+          "p95": 0.03980000000046857,
+          "p99": 0.03980000000046857,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "roundUpdate": {
+          "unit": "ms",
+          "count": 1,
+          "sampledCount": 1,
+          "min": 0.05580000000009022,
+          "max": 0.05580000000009022,
+          "mean": 0.05580000000009022,
+          "p50": 0.05580000000009022,
+          "p95": 0.05580000000009022,
+          "p99": 0.05580000000009022,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "metadataQuery": {
+          "unit": "ms",
+          "count": 4,
+          "sampledCount": 4,
+          "min": 0.0022999999982857844,
+          "max": 0.004100000000107684,
+          "mean": 0.0033499999995001417,
+          "p50": 0.0030999999999039574,
+          "p95": 0.004100000000107684,
+          "p99": 0.004100000000107684,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "statsRead": {
+          "unit": "ms",
+          "count": 2,
+          "sampledCount": 2,
+          "min": 0.002999999998792191,
+          "max": 0.0072999999993044185,
+          "mean": 0.005149999999048305,
+          "p50": 0.002999999998792191,
+          "p95": 0.0072999999993044185,
+          "p99": 0.0072999999993044185,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "statsUpdate": {
+          "unit": "ms",
+          "count": 1,
+          "sampledCount": 1,
+          "min": 0.008299999999508145,
+          "max": 0.008299999999508145,
+          "mean": 0.008299999999508145,
+          "p50": 0.008299999999508145,
+          "p95": 0.008299999999508145,
+          "p99": 0.008299999999508145,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "ledgerInsert": {
+          "unit": "ms",
+          "count": 1,
+          "sampledCount": 1,
+          "min": 0.01569999999992433,
+          "max": 0.01569999999992433,
+          "mean": 0.01569999999992433,
+          "p50": 0.01569999999992433,
+          "p95": 0.01569999999992433,
+          "p99": 0.01569999999992433,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "commit": {
+          "unit": "ms",
+          "count": 1,
+          "sampledCount": 1,
+          "min": 0.0036000000000058208,
+          "max": 0.0036000000000058208,
+          "mean": 0.0036000000000058208,
+          "p50": 0.0036000000000058208,
+          "p95": 0.0036000000000058208,
+          "p99": 0.0036000000000058208,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "transactionIncludingCommit": {
+          "unit": "ms",
+          "count": 1,
+          "sampledCount": 1,
+          "min": 0.5956999999998516,
+          "max": 0.5956999999998516,
+          "mean": 0.5956999999998516,
+          "p50": 0.5956999999998516,
+          "p95": 0.5956999999998516,
+          "p99": 0.5956999999998516,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "engineIngest": {
+          "unit": "ms",
+          "count": 1,
+          "sampledCount": 1,
+          "min": 0.6554999999989377,
+          "max": 0.6554999999989377,
+          "mean": 0.6554999999989377,
+          "p50": 0.6554999999989377,
+          "p95": 0.6554999999989377,
+          "p99": 0.6554999999989377,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "snapshotGeneration": {
+          "unit": "ms",
+          "count": 1,
+          "sampledCount": 1,
+          "min": 0.060299999999188,
+          "max": 0.060299999999188,
+          "mean": 0.060299999999188,
+          "p50": 0.060299999999188,
+          "p95": 0.060299999999188,
+          "p99": 0.060299999999188,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "jsonSerialization": {
+          "unit": "ms",
+          "count": 1,
+          "sampledCount": 1,
+          "min": 0.004000000000814907,
+          "max": 0.004000000000814907,
+          "mean": 0.004000000000814907,
+          "p50": 0.004000000000814907,
+          "p95": 0.004000000000814907,
+          "p99": 0.004000000000814907,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "receiveToSerializedSnapshot": {
+          "unit": "ms",
+          "count": 1,
+          "sampledCount": 1,
+          "min": 0.8153000000002066,
+          "max": 0.8153000000002066,
+          "mean": 0.8153000000002066,
+          "p50": 0.8153000000002066,
+          "p95": 0.8153000000002066,
+          "p99": 0.8153000000002066,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        }
+      },
+      "eventLoopDelay": {
+        "unit": "ms",
+        "count": 65,
+        "min": 13.14816,
+        "max": 16.261119,
+        "mean": 15.52642363076923,
+        "p50": 15.572991,
+        "p95": 16.252927,
+        "p99": 16.252927
+      },
+      "eventLoopUtilization": {
+        "idle": 1006.8209000000006,
+        "active": 3.4253999999982625,
+        "utilization": 0.0033906582978806914
+      },
+      "cpu": {
+        "userMs": 15,
+        "systemMs": 0,
+        "percentOfOneCore": 1.4848459591105103
+      },
+      "memory": {
+        "scope": "benchmark Node process; includes generator/instrumentation; bytes; peak sampled after each message",
+        "start": {
+          "rss": 89686016,
+          "heapTotal": 33832960,
+          "heapUsed": 20548120,
+          "external": 8814706,
+          "arrayBuffers": 24835
+        },
+        "end": {
+          "rss": 89796608,
+          "heapTotal": 33832960,
+          "heapUsed": 20701760,
+          "external": 8814706,
+          "arrayBuffers": 24835
+        },
+        "peak": {
+          "rss": 89726976,
+          "heapUsed": 20651416,
+          "heapTotal": 33832960,
+          "external": 8814706,
+          "arrayBuffers": 24835
+        }
+      },
+      "correctness": {
+        "pass": true,
+        "expectedBricks": {
+          "messi": 1001,
+          "ronaldo": 1000
+        },
+        "actualBricks": {
+          "messi": 1001,
+          "ronaldo": 1000
+        },
+        "expectedGiftQuantity": 1,
+        "actualGiftQuantity": 1,
+        "expectedLedger": 1,
+        "actualLedger": 1,
+        "expectedRevisionDelta": 1,
+        "actualRevisionDelta": 1,
+        "duplicateCount": 0,
+        "combo": "1→2→5→5 final→3 out-of-order gives 5; finalized→6 quarantined (when full cycle fits)",
+        "sourceIsolation": "mock events are ignored by live-source round; their statistics remain separate",
+        "winner": null,
+        "roundStatus": "RUNNING"
+      }
+    },
+    {
+      "rate": 10,
+      "repetition": 1,
+      "mode": "memory-control",
+      "plannedMessages": 10,
+      "sentMessages": 10,
+      "receivedMessages": 10,
+      "processedMessages": 9,
+      "counts": {
+        "applied": 5,
+        "ignored": 2,
+        "duplicate": 1,
+        "unmapped": 1,
+        "quarantined": 0,
+        "rejected": 1,
+        "pending": 0
+      },
+      "pendingBacklog": 0,
+      "durationMs": 1008.158300000001,
+      "warmupMs": 100,
+      "actualReceivedPerSecond": 9.91907719254009,
+      "actualProcessedPerSecond": 8.927169473286082,
+      "giftQuantityDelta": 8,
+      "brickChanges": 7,
+      "timings": {
+        "scheduledArrivalDelay": {
+          "unit": "ms",
+          "count": 10,
+          "sampledCount": 10,
+          "min": 0,
+          "max": 12.356100000000879,
+          "mean": 5.2249300000008585,
+          "p50": 5.600600000001577,
+          "p95": 12.356100000000879,
+          "p99": 12.356100000000879,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "jsonParse": {
+          "unit": "ms",
+          "count": 10,
+          "sampledCount": 10,
+          "min": 0.009199999998600106,
+          "max": 0.10239999999976135,
+          "mean": 0.027429999999549183,
+          "p50": 0.01869999999871652,
+          "p95": 0.10239999999976135,
+          "p99": 0.10239999999976135,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "normalizeIncludingValidation": {
+          "unit": "ms",
+          "count": 9,
+          "sampledCount": 9,
+          "min": 0.0820000000003347,
+          "max": 0.1879000000008091,
+          "mean": 0.1355222222225873,
+          "p50": 0.1327000000001135,
+          "p95": 0.1879000000008091,
+          "p99": 0.1879000000008091,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "begin": {
+          "unit": "ms",
+          "count": 9,
+          "sampledCount": 9,
+          "min": 0.008200000000215368,
+          "max": 0.02109999999993306,
+          "mean": 0.017199999999825702,
+          "p50": 0.017700000000331784,
+          "p95": 0.02109999999993306,
+          "p99": 0.02109999999993306,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "statementPrepare": {
+          "unit": "ms",
+          "count": 110,
+          "sampledCount": 110,
+          "min": 0.004300000000512227,
+          "max": 0.09329999999863503,
+          "mean": 0.02117818181804151,
+          "p50": 0.013699999999516876,
+          "p95": 0.06009999999878346,
+          "p99": 0.08890000000064902,
+          "note": "Nearest-rank percentiles; deterministic reservoir bounded to 30000 samples."
+        },
+        "dedupLookup": {
+          "unit": "ms",
+          "count": 9,
+          "sampledCount": 9,
+          "min": 0.005799999998998828,
+          "max": 0.02110000000175205,
+          "mean": 0.010433333333316518,
+          "p50": 0.009500000000116415,
+          "p95": 0.02110000000175205,
+          "p99": 0.02110000000175205,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "roundRead": {
+          "unit": "ms",
+          "count": 22,
+          "sampledCount": 22,
+          "min": 0.0030999999999039574,
+          "max": 0.01779999999962456,
+          "mean": 0.009004545454362496,
+          "p50": 0.007099999998899875,
+          "p95": 0.016499999999723514,
+          "p99": 0.01779999999962456,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "giftRuleQuery": {
+          "unit": "ms",
+          "count": 8,
+          "sampledCount": 8,
+          "min": 0.04130000000077416,
+          "max": 0.07259999999951106,
+          "mean": 0.048562500000116415,
+          "p50": 0.045400000000881846,
+          "p95": 0.07259999999951106,
+          "p99": 0.07259999999951106,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "roundUpdate": {
+          "unit": "ms",
+          "count": 5,
+          "sampledCount": 5,
+          "min": 0.0459999999984575,
+          "max": 0.10670000000027358,
+          "mean": 0.062459999999555295,
+          "p50": 0.05439999999907741,
+          "p95": 0.10670000000027358,
+          "p99": 0.10670000000027358,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "metadataQuery": {
+          "unit": "ms",
+          "count": 27,
+          "sampledCount": 27,
+          "min": 0.001699999998891144,
+          "max": 0.01720000000022992,
+          "mean": 0.004196296296194541,
+          "p50": 0.003800000000410364,
+          "p95": 0.006000000001222361,
+          "p99": 0.01720000000022992,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "statsRead": {
+          "unit": "ms",
+          "count": 15,
+          "sampledCount": 15,
+          "min": 0.002599999999802094,
+          "max": 0.008299999999508145,
+          "mean": 0.00489999999954307,
+          "p50": 0.0046999999995023245,
+          "p95": 0.008299999999508145,
+          "p99": 0.008299999999508145,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "statsUpdate": {
+          "unit": "ms",
+          "count": 6,
+          "sampledCount": 6,
+          "min": 0.008700000000317232,
+          "max": 0.018299999999726424,
+          "mean": 0.011466666667123112,
+          "p50": 0.009500000000116415,
+          "p95": 0.018299999999726424,
+          "p99": 0.018299999999726424,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "ledgerInsert": {
+          "unit": "ms",
+          "count": 8,
+          "sampledCount": 8,
+          "min": 0.014600000000427826,
+          "max": 0.032499999999345164,
+          "mean": 0.02051249999931315,
+          "p50": 0.0183999999990192,
+          "p95": 0.032499999999345164,
+          "p99": 0.032499999999345164,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "commit": {
+          "unit": "ms",
+          "count": 9,
+          "sampledCount": 9,
+          "min": 0.0033000000003085006,
+          "max": 0.008499999999912689,
+          "mean": 0.0050444444441382075,
+          "p50": 0.005000000001018634,
+          "p95": 0.008499999999912689,
+          "p99": 0.008499999999912689,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "transactionIncludingCommit": {
+          "unit": "ms",
+          "count": 9,
+          "sampledCount": 9,
+          "min": 0.12089999999989232,
+          "max": 0.8063000000001921,
+          "mean": 0.5750222222225906,
+          "p50": 0.5377000000007683,
+          "p95": 0.8063000000001921,
+          "p99": 0.8063000000001921,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "engineIngest": {
+          "unit": "ms",
+          "count": 9,
+          "sampledCount": 9,
+          "min": 0.13599999999860302,
+          "max": 0.872800000001007,
+          "mean": 0.619655555555154,
+          "p50": 0.6087999999999738,
+          "p95": 0.872800000001007,
+          "p99": 0.872800000001007,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "snapshotGeneration": {
+          "unit": "ms",
+          "count": 9,
+          "sampledCount": 9,
+          "min": 0.04069999999956053,
+          "max": 0.09599999999954889,
+          "mean": 0.06203333333339995,
+          "p50": 0.05709999999999127,
+          "p95": 0.09599999999954889,
+          "p99": 0.09599999999954889,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "jsonSerialization": {
+          "unit": "ms",
+          "count": 9,
+          "sampledCount": 9,
+          "min": 0.0036000000000058208,
+          "max": 0.011400000001231092,
+          "mean": 0.005700000000110271,
+          "p50": 0.005199999999604188,
+          "p95": 0.011400000001231092,
+          "p99": 0.011400000001231092,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "receiveToSerializedSnapshot": {
+          "unit": "ms",
+          "count": 10,
+          "sampledCount": 10,
+          "min": 0.1113999999997759,
+          "max": 1.1550999999999476,
+          "mean": 0.7756599999996979,
+          "p50": 0.7539999999989959,
+          "p95": 1.1550999999999476,
+          "p99": 1.1550999999999476,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "streakLookup": {
+          "unit": "ms",
+          "count": 5,
+          "sampledCount": 5,
+          "min": 0.004600000000209548,
+          "max": 0.015199999999822467,
+          "mean": 0.011560000000099536,
+          "p50": 0.012899999999717693,
+          "p95": 0.015199999999822467,
+          "p99": 0.015199999999822467,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "streakUpdate": {
+          "unit": "ms",
+          "count": 5,
+          "sampledCount": 5,
+          "min": 0.013100000000122236,
+          "max": 0.017600000001039007,
+          "mean": 0.016220000000612345,
+          "p50": 0.017300000001341687,
+          "p95": 0.017600000001039007,
+          "p99": 0.017600000001039007,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        }
+      },
+      "eventLoopDelay": {
+        "unit": "ms",
+        "count": 72,
+        "min": 0.892416,
+        "max": 16.318463,
+        "mean": 13.989176888888888,
+        "p50": 15.327231,
+        "p95": 16.089087,
+        "p99": 16.228351
+      },
+      "eventLoopUtilization": {
+        "idle": 996.4447999999993,
+        "active": 11.752599999947051,
+        "utilization": 0.011657042559272298
+      },
+      "cpu": {
+        "userMs": 0,
+        "systemMs": 0,
+        "percentOfOneCore": 0
+      },
+      "memory": {
+        "scope": "benchmark Node process; includes generator/instrumentation; bytes; peak sampled after each message",
+        "start": {
+          "rss": 90189824,
+          "heapTotal": 33832960,
+          "heapUsed": 20957120,
+          "external": 8814706,
+          "arrayBuffers": 24835
+        },
+        "end": {
+          "rss": 90640384,
+          "heapTotal": 33832960,
+          "heapUsed": 21847024,
+          "external": 8814706,
+          "arrayBuffers": 24835
+        },
+        "peak": {
+          "rss": 90619904,
+          "heapUsed": 21770160,
+          "heapTotal": 33832960,
+          "external": 8814706,
+          "arrayBuffers": 24835
+        }
+      },
+      "correctness": {
+        "pass": true,
+        "expectedBricks": {
+          "messi": 1006,
+          "ronaldo": 1001
+        },
+        "actualBricks": {
+          "messi": 1006,
+          "ronaldo": 1001
+        },
+        "expectedGiftQuantity": 8,
+        "actualGiftQuantity": 8,
+        "expectedLedger": 8,
+        "actualLedger": 8,
+        "expectedRevisionDelta": 8,
+        "actualRevisionDelta": 8,
+        "duplicateCount": 1,
+        "combo": "1→2→5→5 final→3 out-of-order gives 5; finalized→6 quarantined (when full cycle fits)",
+        "sourceIsolation": "mock events are ignored by live-source round; their statistics remain separate",
+        "winner": null,
+        "roundStatus": "RUNNING"
+      }
+    },
+    {
+      "rate": 25,
+      "repetition": 1,
+      "mode": "memory-control",
+      "plannedMessages": 25,
+      "sentMessages": 25,
+      "receivedMessages": 25,
+      "processedMessages": 24,
+      "counts": {
+        "applied": 14,
+        "ignored": 5,
+        "duplicate": 2,
+        "unmapped": 2,
+        "quarantined": 1,
+        "rejected": 1,
+        "pending": 0
+      },
+      "pendingBacklog": 0,
+      "durationMs": 1008.1559000000016,
+      "warmupMs": 100,
+      "actualReceivedPerSecond": 24.797752014346155,
+      "actualProcessedPerSecond": 23.80584193377231,
+      "giftQuantityDelta": 29,
+      "brickChanges": 145,
+      "timings": {
+        "scheduledArrivalDelay": {
+          "unit": "ms",
+          "count": 25,
+          "sampledCount": 25,
+          "min": 0,
+          "max": 14.81880000000092,
+          "mean": 6.365996000000742,
+          "p50": 5.925600000000486,
+          "p95": 12.538500000000568,
+          "p99": 14.81880000000092,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "jsonParse": {
+          "unit": "ms",
+          "count": 24,
+          "sampledCount": 24,
+          "min": 0.007799999999406282,
+          "max": 0.11130000000048312,
+          "mean": 0.026079166666325666,
+          "p50": 0.018299999999726424,
+          "p95": 0.08460000000013679,
+          "p99": 0.11130000000048312,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "normalizeIncludingValidation": {
+          "unit": "ms",
+          "count": 23,
+          "sampledCount": 23,
+          "min": 0.07929999999942083,
+          "max": 0.2986000000000786,
+          "mean": 0.14585217391291022,
+          "p50": 0.13799999999901047,
+          "p95": 0.21459999999933643,
+          "p99": 0.2986000000000786,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "begin": {
+          "unit": "ms",
+          "count": 24,
+          "sampledCount": 24,
+          "min": 0.006999999999607098,
+          "max": 0.027400000000852742,
+          "mean": 0.017762500000192933,
+          "p50": 0.017600000001039007,
+          "p95": 0.02410000000054424,
+          "p99": 0.027400000000852742,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "statementPrepare": {
+          "unit": "ms",
+          "count": 295,
+          "sampledCount": 295,
+          "min": 0.0046999999995023245,
+          "max": 0.13559999999961292,
+          "mean": 0.023129152542359237,
+          "p50": 0.017099999999118154,
+          "p95": 0.06819999999970605,
+          "p99": 0.11169999999947322,
+          "note": "Nearest-rank percentiles; deterministic reservoir bounded to 30000 samples."
+        },
+        "dedupLookup": {
+          "unit": "ms",
+          "count": 24,
+          "sampledCount": 24,
+          "min": 0.005000000001018634,
+          "max": 0.021200000001044828,
+          "mean": 0.010720833333380142,
+          "p50": 0.009899999999106512,
+          "p95": 0.02080000000023574,
+          "p99": 0.021200000001044828,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "roundRead": {
+          "unit": "ms",
+          "count": 60,
+          "sampledCount": 60,
+          "min": 0.002899999999499414,
+          "max": 0.021800000000439468,
+          "mean": 0.01030833333343253,
+          "p50": 0.007800000001225271,
+          "p95": 0.018200000000433647,
+          "p99": 0.021800000000439468,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "giftRuleQuery": {
+          "unit": "ms",
+          "count": 22,
+          "sampledCount": 22,
+          "min": 0.03389999999853899,
+          "max": 0.12889999999970314,
+          "mean": 0.04967727272733927,
+          "p50": 0.04529999999977008,
+          "p95": 0.06059999999888532,
+          "p99": 0.12889999999970314,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "roundUpdate": {
+          "unit": "ms",
+          "count": 14,
+          "sampledCount": 14,
+          "min": 0.042099999998754356,
+          "max": 0.08910000000105356,
+          "mean": 0.05942142857124314,
+          "p50": 0.0522000000000844,
+          "p95": 0.08910000000105356,
+          "p99": 0.08910000000105356,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "metadataQuery": {
+          "unit": "ms",
+          "count": 74,
+          "sampledCount": 74,
+          "min": 0.0018000000000029104,
+          "max": 0.01959999999962747,
+          "mean": 0.004367567567503618,
+          "p50": 0.004199999999400461,
+          "p95": 0.006400000000212458,
+          "p99": 0.01959999999962747,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "statsRead": {
+          "unit": "ms",
+          "count": 41,
+          "sampledCount": 41,
+          "min": 0.002599999999802094,
+          "max": 0.013399999999819556,
+          "mean": 0.005573170731600485,
+          "p50": 0.0055000000011204975,
+          "p95": 0.007999999999810825,
+          "p99": 0.013399999999819556,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "statsUpdate": {
+          "unit": "ms",
+          "count": 17,
+          "sampledCount": 17,
+          "min": 0.007799999999406282,
+          "max": 0.022399999999834108,
+          "mean": 0.01275294117647932,
+          "p50": 0.010900000001129229,
+          "p95": 0.022399999999834108,
+          "p99": 0.022399999999834108,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "ledgerInsert": {
+          "unit": "ms",
+          "count": 22,
+          "sampledCount": 22,
+          "min": 0.017300000001341687,
+          "max": 0.042099999998754356,
+          "mean": 0.025195454545196713,
+          "p50": 0.02289999999993597,
+          "p95": 0.04079999999885331,
+          "p99": 0.042099999998754356,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "commit": {
+          "unit": "ms",
+          "count": 24,
+          "sampledCount": 24,
+          "min": 0.0031999999991967343,
+          "max": 0.008799999999610009,
+          "mean": 0.0051916666667845375,
+          "p50": 0.005000000001018634,
+          "p95": 0.007400000000416185,
+          "p99": 0.008799999999610009,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "transactionIncludingCommit": {
+          "unit": "ms",
+          "count": 24,
+          "sampledCount": 24,
+          "min": 0.12099999999918509,
+          "max": 1.0872999999992317,
+          "mean": 0.6003833333333356,
+          "p50": 0.5889999999999418,
+          "p95": 0.8235999999997148,
+          "p99": 1.0872999999992317,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "engineIngest": {
+          "unit": "ms",
+          "count": 24,
+          "sampledCount": 24,
+          "min": 0.13460000000122818,
+          "max": 1.1748999999999796,
+          "mean": 0.6551791666666608,
+          "p50": 0.6386999999995169,
+          "p95": 0.9445999999988999,
+          "p99": 1.1748999999999796,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "snapshotGeneration": {
+          "unit": "ms",
+          "count": 24,
+          "sampledCount": 24,
+          "min": 0.04110000000036962,
+          "max": 0.15689999999995052,
+          "mean": 0.07367500000001807,
+          "p50": 0.06739999999990687,
+          "p95": 0.10970000000088476,
+          "p99": 0.15689999999995052,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "jsonSerialization": {
+          "unit": "ms",
+          "count": 24,
+          "sampledCount": 24,
+          "min": 0.0030999999999039574,
+          "max": 0.008299999999508145,
+          "mean": 0.004937499999793242,
+          "p50": 0.004600000000209548,
+          "p95": 0.007900000000518048,
+          "p99": 0.008299999999508145,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "receiveToSerializedSnapshot": {
+          "unit": "ms",
+          "count": 25,
+          "sampledCount": 25,
+          "min": 0.09130000000004657,
+          "max": 1.575299999998606,
+          "mean": 0.8777759999999398,
+          "p50": 0.8775999999998021,
+          "p95": 1.2762999999995372,
+          "p99": 1.575299999998606,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "streakLookup": {
+          "unit": "ms",
+          "count": 11,
+          "sampledCount": 11,
+          "min": 0.005100000000311411,
+          "max": 0.07560000000012224,
+          "mean": 0.017836363636227114,
+          "p50": 0.013999999999214197,
+          "p95": 0.07560000000012224,
+          "p99": 0.07560000000012224,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "streakUpdate": {
+          "unit": "ms",
+          "count": 10,
+          "sampledCount": 10,
+          "min": 0.013999999999214197,
+          "max": 0.023999999999432475,
+          "mean": 0.01728999999977532,
+          "p50": 0.016399999998611747,
+          "p95": 0.023999999999432475,
+          "p99": 0.023999999999432475,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        }
+      },
+      "eventLoopDelay": {
+        "unit": "ms",
+        "count": 87,
+        "min": 0.617984,
+        "max": 17.186815,
+        "mean": 11.577364597701148,
+        "p50": 14.761983,
+        "p95": 16.072703,
+        "p99": 16.105471
+      },
+      "eventLoopUtilization": {
+        "idle": 979.6126999999997,
+        "active": 28.585000000019136,
+        "utilization": 0.028352574103292044
+      },
+      "cpu": {
+        "userMs": 31,
+        "systemMs": 0,
+        "percentOfOneCore": 3.074921249778923
+      },
+      "memory": {
+        "scope": "benchmark Node process; includes generator/instrumentation; bytes; peak sampled after each message",
+        "start": {
+          "rss": 88907776,
+          "heapTotal": 33832960,
+          "heapUsed": 15526840,
+          "external": 8814706,
+          "arrayBuffers": 24835
+        },
+        "end": {
+          "rss": 89661440,
+          "heapTotal": 33832960,
+          "heapUsed": 17773824,
+          "external": 8814706,
+          "arrayBuffers": 24835
+        },
+        "peak": {
+          "rss": 89575424,
+          "heapUsed": 17633824,
+          "heapTotal": 33832960,
+          "external": 8814706,
+          "arrayBuffers": 24835
+        }
+      },
+      "correctness": {
+        "pass": true,
+        "expectedBricks": {
+          "messi": 1112,
+          "ronaldo": 993
+        },
+        "actualBricks": {
+          "messi": 1112,
+          "ronaldo": 993
+        },
+        "expectedGiftQuantity": 29,
+        "actualGiftQuantity": 29,
+        "expectedLedger": 22,
+        "actualLedger": 22,
+        "expectedRevisionDelta": 22,
+        "actualRevisionDelta": 22,
+        "duplicateCount": 2,
+        "combo": "1→2→5→5 final→3 out-of-order gives 5; finalized→6 quarantined (when full cycle fits)",
+        "sourceIsolation": "mock events are ignored by live-source round; their statistics remain separate",
+        "winner": null,
+        "roundStatus": "RUNNING"
+      }
+    },
+    {
+      "rate": 50,
+      "repetition": 1,
+      "mode": "memory-control",
+      "plannedMessages": 50,
+      "sentMessages": 50,
+      "receivedMessages": 50,
+      "processedMessages": 47,
+      "counts": {
+        "applied": 29,
+        "ignored": 9,
+        "duplicate": 3,
+        "unmapped": 3,
+        "quarantined": 3,
+        "rejected": 3,
+        "pending": 0
+      },
+      "pendingBacklog": 0,
+      "durationMs": 1006.1571999999996,
+      "warmupMs": 100,
+      "actualReceivedPerSecond": 49.69402395569998,
+      "actualProcessedPerSecond": 46.712382518357984,
+      "giftQuantityDelta": 65,
+      "brickChanges": 416,
+      "timings": {
+        "scheduledArrivalDelay": {
+          "unit": "ms",
+          "count": 50,
+          "sampledCount": 50,
+          "min": 0,
+          "max": 14.801899999998568,
+          "mean": 6.796931999999178,
+          "p50": 6.714699999998629,
+          "p95": 14.203599999998914,
+          "p99": 14.801899999998568,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "jsonParse": {
+          "unit": "ms",
+          "count": 47,
+          "sampledCount": 47,
+          "min": 0.007999999999810825,
+          "max": 0.13179999999920256,
+          "mean": 0.026295744680805425,
+          "p50": 0.0202000000008411,
+          "p95": 0.08790000000044529,
+          "p99": 0.13179999999920256,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "normalizeIncludingValidation": {
+          "unit": "ms",
+          "count": 44,
+          "sampledCount": 44,
+          "min": 0.07700000000113505,
+          "max": 0.23250000000007276,
+          "mean": 0.14565000000001502,
+          "p50": 0.14580000000023574,
+          "p95": 0.20899999999892316,
+          "p99": 0.23250000000007276,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "begin": {
+          "unit": "ms",
+          "count": 47,
+          "sampledCount": 47,
+          "min": 0.008200000000215368,
+          "max": 0.04079999999885331,
+          "mean": 0.018512765957487493,
+          "p50": 0.017400000000634464,
+          "p95": 0.029200000000855653,
+          "p99": 0.04079999999885331,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "statementPrepare": {
+          "unit": "ms",
+          "count": 583,
+          "sampledCount": 583,
+          "min": 0.004000000000814907,
+          "max": 0.1992000000009284,
+          "mean": 0.023232246998245335,
+          "p50": 0.015900000000328873,
+          "p95": 0.06710000000020955,
+          "p99": 0.12509999999929278,
+          "note": "Nearest-rank percentiles; deterministic reservoir bounded to 30000 samples."
+        },
+        "dedupLookup": {
+          "unit": "ms",
+          "count": 47,
+          "sampledCount": 47,
+          "min": 0.004099999998288695,
+          "max": 0.035799999999653664,
+          "mean": 0.011717021276552336,
+          "p50": 0.009799999999813735,
+          "p95": 0.01959999999962747,
+          "p99": 0.035799999999653664,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "roundRead": {
+          "unit": "ms",
+          "count": 120,
+          "sampledCount": 120,
+          "min": 0.0030000000006111804,
+          "max": 0.0408000000006723,
+          "mean": 0.010300833333333988,
+          "p50": 0.008799999999610009,
+          "p95": 0.020300000000133878,
+          "p99": 0.02510000000074797,
+          "note": "Nearest-rank percentiles; deterministic reservoir bounded to 30000 samples."
+        },
+        "giftRuleQuery": {
+          "unit": "ms",
+          "count": 44,
+          "sampledCount": 44,
+          "min": 0.03289999999833526,
+          "max": 0.08560000000034051,
+          "mean": 0.05170454545461987,
+          "p50": 0.04949999999917054,
+          "p95": 0.08120000000053551,
+          "p99": 0.08560000000034051,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "roundUpdate": {
+          "unit": "ms",
+          "count": 29,
+          "sampledCount": 29,
+          "min": 0.03319999999985157,
+          "max": 0.1588000000010652,
+          "mean": 0.06878965517227761,
+          "p50": 0.06860000000051514,
+          "p95": 0.12009999999827414,
+          "p99": 0.1588000000010652,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "metadataQuery": {
+          "unit": "ms",
+          "count": 149,
+          "sampledCount": 149,
+          "min": 0.0017000000007101335,
+          "max": 0.02900000000045111,
+          "mean": 0.004758389261823195,
+          "p50": 0.004199999999400461,
+          "p95": 0.009100000001126318,
+          "p99": 0.013199999999415013,
+          "note": "Nearest-rank percentiles; deterministic reservoir bounded to 30000 samples."
+        },
+        "statsRead": {
+          "unit": "ms",
+          "count": 82,
+          "sampledCount": 82,
+          "min": 0.002599999999802094,
+          "max": 0.015499999999519787,
+          "mean": 0.006365853658546878,
+          "p50": 0.005600000000413274,
+          "p95": 0.011700000000928412,
+          "p99": 0.015499999999519787,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "statsUpdate": {
+          "unit": "ms",
+          "count": 35,
+          "sampledCount": 35,
+          "min": 0.007499999999708962,
+          "max": 0.028000000000247383,
+          "mean": 0.012974285714309579,
+          "p50": 0.01119999999900756,
+          "p95": 0.024699999999938882,
+          "p99": 0.028000000000247383,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "ledgerInsert": {
+          "unit": "ms",
+          "count": 44,
+          "sampledCount": 44,
+          "min": 0.015199999999822467,
+          "max": 0.09699999999975262,
+          "mean": 0.02692272727269731,
+          "p50": 0.022199999999429565,
+          "p95": 0.05140000000028522,
+          "p99": 0.09699999999975262,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "commit": {
+          "unit": "ms",
+          "count": 47,
+          "sampledCount": 47,
+          "min": 0.0033000000003085006,
+          "max": 0.04159999999865249,
+          "mean": 0.006038297872246984,
+          "p50": 0.005100000000311411,
+          "p95": 0.009000000000014552,
+          "p99": 0.04159999999865249,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "transactionIncludingCommit": {
+          "unit": "ms",
+          "count": 47,
+          "sampledCount": 47,
+          "min": 0.1069999999999709,
+          "max": 1.1373999999996158,
+          "mean": 0.6335808510636738,
+          "p50": 0.6281999999991967,
+          "p95": 0.8937999999998283,
+          "p99": 1.1373999999996158,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "engineIngest": {
+          "unit": "ms",
+          "count": 47,
+          "sampledCount": 47,
+          "min": 0.11950000000069849,
+          "max": 1.2140999999992346,
+          "mean": 0.689236170212872,
+          "p50": 0.6971000000012282,
+          "p95": 1.0095000000001164,
+          "p99": 1.2140999999992346,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "snapshotGeneration": {
+          "unit": "ms",
+          "count": 47,
+          "sampledCount": 47,
+          "min": 0.038199999999051215,
+          "max": 0.19540000000051805,
+          "mean": 0.07119148936153773,
+          "p50": 0.062099999999190914,
+          "p95": 0.125,
+          "p99": 0.19540000000051805,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "jsonSerialization": {
+          "unit": "ms",
+          "count": 47,
+          "sampledCount": 47,
+          "min": 0.0030999999999039574,
+          "max": 0.02959999999984575,
+          "mean": 0.005491489361489546,
+          "p50": 0.004899999999906868,
+          "p95": 0.008799999999610009,
+          "p99": 0.02959999999984575,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "receiveToSerializedSnapshot": {
+          "unit": "ms",
+          "count": 50,
+          "sampledCount": 50,
+          "min": 0.09539999999833526,
+          "max": 1.4508000000005268,
+          "mean": 0.8842439999998533,
+          "p50": 0.8929000000007363,
+          "p95": 1.2433000000000902,
+          "p99": 1.4508000000005268,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "streakLookup": {
+          "unit": "ms",
+          "count": 18,
+          "sampledCount": 18,
+          "min": 0.003800000000410364,
+          "max": 0.027599999999438296,
+          "mean": 0.013955555555690403,
+          "p50": 0.014100000000325963,
+          "p95": 0.027599999999438296,
+          "p99": 0.027599999999438296,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "streakUpdate": {
+          "unit": "ms",
+          "count": 15,
+          "sampledCount": 15,
+          "min": 0.010399999999208376,
+          "max": 0.027699999998731073,
+          "mean": 0.017253333333307332,
+          "p50": 0.017299999999522697,
+          "p95": 0.027699999998731073,
+          "p99": 0.027699999998731073,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        }
+      },
+      "eventLoopDelay": {
+        "unit": "ms",
+        "count": 108,
+        "min": 0.450048,
+        "max": 16.629759,
+        "mean": 9.30925274074074,
+        "p50": 13.959167,
+        "p95": 16.039935,
+        "p99": 16.302079
+      },
+      "eventLoopUtilization": {
+        "idle": 950.0401000000002,
+        "active": 56.163599999954386,
+        "utilization": 0.055817326054313776
+      },
+      "cpu": {
+        "userMs": 15,
+        "systemMs": 0,
+        "percentOfOneCore": 1.4908207186709994
+      },
+      "memory": {
+        "scope": "benchmark Node process; includes generator/instrumentation; bytes; peak sampled after each message",
+        "start": {
+          "rss": 89534464,
+          "heapTotal": 33832960,
+          "heapUsed": 18222336,
+          "external": 8814706,
+          "arrayBuffers": 24835
+        },
+        "end": {
+          "rss": 88973312,
+          "heapTotal": 34357248,
+          "heapUsed": 16100608,
+          "external": 8814706,
+          "arrayBuffers": 24835
+        },
+        "peak": {
+          "rss": 91213824,
+          "heapUsed": 22018136,
+          "heapTotal": 34357248,
+          "external": 8814706,
+          "arrayBuffers": 24835
+        }
+      },
+      "correctness": {
+        "pass": true,
+        "expectedBricks": {
+          "messi": 1319,
+          "ronaldo": 977
+        },
+        "actualBricks": {
+          "messi": 1319,
+          "ronaldo": 977
+        },
+        "expectedGiftQuantity": 65,
+        "actualGiftQuantity": 65,
+        "expectedLedger": 44,
+        "actualLedger": 44,
+        "expectedRevisionDelta": 44,
+        "actualRevisionDelta": 44,
+        "duplicateCount": 3,
+        "combo": "1→2→5→5 final→3 out-of-order gives 5; finalized→6 quarantined (when full cycle fits)",
+        "sourceIsolation": "mock events are ignored by live-source round; their statistics remain separate",
+        "winner": null,
+        "roundStatus": "RUNNING"
+      }
+    },
+    {
+      "rate": 95,
+      "repetition": 1,
+      "mode": "memory-control",
+      "plannedMessages": 95,
+      "sentMessages": 95,
+      "receivedMessages": 95,
+      "processedMessages": 89,
+      "counts": {
+        "applied": 53,
+        "ignored": 18,
+        "duplicate": 6,
+        "unmapped": 6,
+        "quarantined": 6,
+        "rejected": 6,
+        "pending": 0
+      },
+      "pendingBacklog": 0,
+      "durationMs": 1002.8288000000011,
+      "warmupMs": 100,
+      "actualReceivedPerSecond": 94.73202205600786,
+      "actualProcessedPerSecond": 88.74894697878631,
+      "giftQuantityDelta": 125,
+      "brickChanges": 827,
+      "timings": {
+        "scheduledArrivalDelay": {
+          "unit": "ms",
+          "count": 95,
+          "sampledCount": 95,
+          "min": 0.0032000000010157237,
+          "max": 13.843252631579162,
+          "mean": 6.835533684210972,
+          "p50": 6.633331578947036,
+          "p95": 13.405905263160093,
+          "p99": 13.843252631579162,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "jsonParse": {
+          "unit": "ms",
+          "count": 89,
+          "sampledCount": 89,
+          "min": 0.004099999998288695,
+          "max": 0.08660000000054424,
+          "mean": 0.01926067415720507,
+          "p50": 0.017099999999118154,
+          "p95": 0.058100000002013985,
+          "p99": 0.08660000000054424,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "normalizeIncludingValidation": {
+          "unit": "ms",
+          "count": 83,
+          "sampledCount": 83,
+          "min": 0.03600000000005821,
+          "max": 0.25469999999768334,
+          "mean": 0.110118072289079,
+          "p50": 0.11850000000049477,
+          "p95": 0.15090000000054715,
+          "p99": 0.25469999999768334,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "begin": {
+          "unit": "ms",
+          "count": 89,
+          "sampledCount": 89,
+          "min": 0.0030999999999039574,
+          "max": 0.058399999999892316,
+          "mean": 0.013911235955143392,
+          "p50": 0.015299999999115244,
+          "p95": 0.02329999999710708,
+          "p99": 0.058399999999892316,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "statementPrepare": {
+          "unit": "ms",
+          "count": 1096,
+          "sampledCount": 1096,
+          "min": 0.0037999999985913746,
+          "max": 0.3096000000005006,
+          "mean": 0.019972536496332224,
+          "p50": 0.013499999997293344,
+          "p95": 0.05619999999908032,
+          "p99": 0.10389999999824795,
+          "note": "Nearest-rank percentiles; deterministic reservoir bounded to 30000 samples."
+        },
+        "dedupLookup": {
+          "unit": "ms",
+          "count": 89,
+          "sampledCount": 89,
+          "min": 0.002800000000206637,
+          "max": 0.04469999999855645,
+          "mean": 0.008916853932369326,
+          "p50": 0.008900000000721775,
+          "p95": 0.016499999999723514,
+          "p99": 0.04469999999855645,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "roundRead": {
+          "unit": "ms",
+          "count": 225,
+          "sampledCount": 225,
+          "min": 0.0024999999986903276,
+          "max": 0.02660000000105356,
+          "mean": 0.00809333333339762,
+          "p50": 0.0063999999983934686,
+          "p95": 0.016200000001845183,
+          "p99": 0.02260000000023865,
+          "note": "Nearest-rank percentiles; deterministic reservoir bounded to 30000 samples."
+        },
+        "giftRuleQuery": {
+          "unit": "ms",
+          "count": 83,
+          "sampledCount": 83,
+          "min": 0.022499999999126885,
+          "max": 0.0694999999996071,
+          "mean": 0.04223614457820866,
+          "p50": 0.04309999999895808,
+          "p95": 0.060499999999592546,
+          "p99": 0.0694999999996071,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "roundUpdate": {
+          "unit": "ms",
+          "count": 53,
+          "sampledCount": 53,
+          "min": 0.027299999999740976,
+          "max": 0.12789999999949941,
+          "mean": 0.06262641509423496,
+          "p50": 0.056000000000494765,
+          "p95": 0.11880000000019209,
+          "p99": 0.12789999999949941,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "metadataQuery": {
+          "unit": "ms",
+          "count": 278,
+          "sampledCount": 278,
+          "min": 0.0015999999995983671,
+          "max": 0.024900000000343425,
+          "mean": 0.003952877697766329,
+          "p50": 0.003500000000713044,
+          "p95": 0.006400000000212458,
+          "p99": 0.021699999997508712,
+          "note": "Nearest-rank percentiles; deterministic reservoir bounded to 30000 samples."
+        },
+        "statsRead": {
+          "unit": "ms",
+          "count": 154,
+          "sampledCount": 154,
+          "min": 0.0021999999989930075,
+          "max": 0.010300000001734588,
+          "mean": 0.004881168831197066,
+          "p50": 0.004399999999805004,
+          "p95": 0.008799999999610009,
+          "p99": 0.009799999999813735,
+          "note": "Nearest-rank percentiles; deterministic reservoir bounded to 30000 samples."
+        },
+        "statsUpdate": {
+          "unit": "ms",
+          "count": 65,
+          "sampledCount": 65,
+          "min": 0.006499999999505235,
+          "max": 0.0272000000004482,
+          "mean": 0.011147692307741427,
+          "p50": 0.01059999999779393,
+          "p95": 0.01989999999932479,
+          "p99": 0.0272000000004482,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "ledgerInsert": {
+          "unit": "ms",
+          "count": 83,
+          "sampledCount": 83,
+          "min": 0.010300000001734588,
+          "max": 0.0485000000007858,
+          "mean": 0.021096385542236876,
+          "p50": 0.020599999999831198,
+          "p95": 0.03689999999915017,
+          "p99": 0.0485000000007858,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "commit": {
+          "unit": "ms",
+          "count": 89,
+          "sampledCount": 89,
+          "min": 0.002799999998387648,
+          "max": 0.018899999999121064,
+          "mean": 0.004793258427178423,
+          "p50": 0.004499999999097781,
+          "p95": 0.008200000000215368,
+          "p99": 0.018899999999121064,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "transactionIncludingCommit": {
+          "unit": "ms",
+          "count": 89,
+          "sampledCount": 89,
+          "min": 0.04890000000159489,
+          "max": 1.0701000000008207,
+          "mean": 0.5259089887639767,
+          "p50": 0.5345999999990454,
+          "p95": 0.8382000000019616,
+          "p99": 1.0701000000008207,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "engineIngest": {
+          "unit": "ms",
+          "count": 89,
+          "sampledCount": 89,
+          "min": 0.060499999999592546,
+          "max": 1.1411000000007334,
+          "mean": 0.5719247191010366,
+          "p50": 0.5709999999999127,
+          "p95": 0.9246999999995751,
+          "p99": 1.1411000000007334,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "snapshotGeneration": {
+          "unit": "ms",
+          "count": 89,
+          "sampledCount": 89,
+          "min": 0.03450000000157161,
+          "max": 0.1304999999993015,
+          "mean": 0.061167415730237276,
+          "p50": 0.05620000000089931,
+          "p95": 0.10230000000046857,
+          "p99": 0.1304999999993015,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "jsonSerialization": {
+          "unit": "ms",
+          "count": 89,
+          "sampledCount": 89,
+          "min": 0.0026999999972758815,
+          "max": 0.010200000000622822,
+          "mean": 0.004420224718987913,
+          "p50": 0.004199999999400461,
+          "p95": 0.006900000000314321,
+          "p99": 0.010200000000622822,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "receiveToSerializedSnapshot": {
+          "unit": "ms",
+          "count": 95,
+          "sampledCount": 95,
+          "min": 0.05050000000119326,
+          "max": 1.3827999999994063,
+          "mean": 0.719651578947148,
+          "p50": 0.7572000000000116,
+          "p95": 1.1759999999994761,
+          "p99": 1.3827999999994063,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "streakLookup": {
+          "unit": "ms",
+          "count": 36,
+          "sampledCount": 36,
+          "min": 0.003899999999703141,
+          "max": 0.027699999998731073,
+          "mean": 0.011549999999968148,
+          "p50": 0.01239999999961583,
+          "p95": 0.017400000000634464,
+          "p99": 0.027699999998731073,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "streakUpdate": {
+          "unit": "ms",
+          "count": 30,
+          "sampledCount": 30,
+          "min": 0.006799999999202555,
+          "max": 0.02600000000165892,
+          "mean": 0.014326666666784149,
+          "p50": 0.014400000000023283,
+          "p95": 0.02299999999922875,
+          "p99": 0.02600000000165892,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        }
+      },
+      "eventLoopDelay": {
+        "unit": "ms",
+        "count": 117,
+        "min": 0.462336,
+        "max": 16.441343,
+        "mean": 8.550415316239317,
+        "p50": 13.713407,
+        "p95": 15.859711,
+        "p99": 16.367615
+      },
+      "eventLoopUtilization": {
+        "idle": 920.172700000001,
+        "active": 82.68400000000292,
+        "utilization": 0.08244846945730393
+      },
+      "cpu": {
+        "userMs": 110,
+        "systemMs": 0,
+        "percentOfOneCore": 10.968970974906172
+      },
+      "memory": {
+        "scope": "benchmark Node process; includes generator/instrumentation; bytes; peak sampled after each message",
+        "start": {
+          "rss": 89759744,
+          "heapTotal": 34357248,
+          "heapUsed": 16735912,
+          "external": 8814706,
+          "arrayBuffers": 24835
+        },
+        "end": {
+          "rss": 90103808,
+          "heapTotal": 34619392,
+          "heapUsed": 18284464,
+          "external": 8814706,
+          "arrayBuffers": 24835
+        },
+        "peak": {
+          "rss": 92733440,
+          "heapUsed": 22274512,
+          "heapTotal": 34619392,
+          "external": 8814706,
+          "arrayBuffers": 24835
+        }
+      },
+      "correctness": {
+        "pass": true,
+        "expectedBricks": {
+          "messi": 1636,
+          "ronaldo": 951
+        },
+        "actualBricks": {
+          "messi": 1636,
+          "ronaldo": 951
+        },
+        "expectedGiftQuantity": 125,
+        "actualGiftQuantity": 125,
+        "expectedLedger": 83,
+        "actualLedger": 83,
+        "expectedRevisionDelta": 83,
+        "actualRevisionDelta": 83,
+        "duplicateCount": 6,
+        "combo": "1→2→5→5 final→3 out-of-order gives 5; finalized→6 quarantined (when full cycle fits)",
+        "sourceIsolation": "mock events are ignored by live-source round; their statistics remain separate",
+        "winner": null,
+        "roundStatus": "RUNNING"
+      }
+    },
+    {
+      "rate": 125,
+      "repetition": 1,
+      "mode": "memory-control",
+      "plannedMessages": 125,
+      "sentMessages": 125,
+      "receivedMessages": 125,
+      "processedMessages": 117,
+      "counts": {
+        "applied": 70,
+        "ignored": 23,
+        "duplicate": 8,
+        "unmapped": 8,
+        "quarantined": 8,
+        "rejected": 8,
+        "pending": 0
+      },
+      "pendingBacklog": 0,
+      "durationMs": 1007.1538,
+      "warmupMs": 100,
+      "actualReceivedPerSecond": 124.11212666824073,
+      "actualProcessedPerSecond": 116.16895056147332,
+      "giftQuantityDelta": 166,
+      "brickChanges": 1003,
+      "timings": {
+        "scheduledArrivalDelay": {
+          "unit": "ms",
+          "count": 125,
+          "sampledCount": 125,
+          "min": 0.003400000001420267,
+          "max": 14.718000000000757,
+          "mean": 6.8268936000011164,
+          "p50": 6.291000000001077,
+          "p95": 13.066100000000006,
+          "p99": 14.006499999999505,
+          "note": "Nearest-rank percentiles; deterministic reservoir bounded to 30000 samples."
+        },
+        "jsonParse": {
+          "unit": "ms",
+          "count": 118,
+          "sampledCount": 118,
+          "min": 0.00240000000121654,
+          "max": 0.09760000000096625,
+          "mean": 0.01753050847456522,
+          "p50": 0.01540000000022701,
+          "p95": 0.06109999999898719,
+          "p99": 0.09720000000015716,
+          "note": "Nearest-rank percentiles; deterministic reservoir bounded to 30000 samples."
+        },
+        "normalizeIncludingValidation": {
+          "unit": "ms",
+          "count": 110,
+          "sampledCount": 110,
+          "min": 0.0253999999986263,
+          "max": 0.3826999999982945,
+          "mean": 0.09538636363633321,
+          "p50": 0.09889999999722932,
+          "p95": 0.1735000000007858,
+          "p99": 0.2201999999997497,
+          "note": "Nearest-rank percentiles; deterministic reservoir bounded to 30000 samples."
+        },
+        "begin": {
+          "unit": "ms",
+          "count": 117,
+          "sampledCount": 117,
+          "min": 0.0029999999969732016,
+          "max": 0.22990000000208966,
+          "mean": 0.014072649572702557,
+          "p50": 0.013399999999819556,
+          "p95": 0.024900000000343425,
+          "p99": 0.04550000000017462,
+          "note": "Nearest-rank percentiles; deterministic reservoir bounded to 30000 samples."
+        },
+        "statementPrepare": {
+          "unit": "ms",
+          "count": 1442,
+          "sampledCount": 1442,
+          "min": 0.0036999999974796083,
+          "max": 0.15989999999874271,
+          "mean": 0.019334674063767765,
+          "p50": 0.013300000002345769,
+          "p95": 0.05669999999736319,
+          "p99": 0.1069999999999709,
+          "note": "Nearest-rank percentiles; deterministic reservoir bounded to 30000 samples."
+        },
+        "dedupLookup": {
+          "unit": "ms",
+          "count": 117,
+          "sampledCount": 117,
+          "min": 0.002300000000104774,
+          "max": 0.06220000000030268,
+          "mean": 0.008721367521347074,
+          "p50": 0.008900000000721775,
+          "p95": 0.01989999999932479,
+          "p99": 0.024099999998725252,
+          "note": "Nearest-rank percentiles; deterministic reservoir bounded to 30000 samples."
+        },
+        "roundRead": {
+          "unit": "ms",
+          "count": 296,
+          "sampledCount": 296,
+          "min": 0.002299999996466795,
+          "max": 0.04199999999764259,
+          "mean": 0.0077216216213732754,
+          "p50": 0.006299999997281702,
+          "p95": 0.017100000000937143,
+          "p99": 0.0239000000001397,
+          "note": "Nearest-rank percentiles; deterministic reservoir bounded to 30000 samples."
+        },
+        "giftRuleQuery": {
+          "unit": "ms",
+          "count": 109,
+          "sampledCount": 109,
+          "min": 0.022700000001350418,
+          "max": 0.06829999999899883,
+          "mean": 0.0405981651373614,
+          "p50": 0.04279999999926076,
+          "p95": 0.05679999999847496,
+          "p99": 0.06799999999930151,
+          "note": "Nearest-rank percentiles; deterministic reservoir bounded to 30000 samples."
+        },
+        "roundUpdate": {
+          "unit": "ms",
+          "count": 70,
+          "sampledCount": 70,
+          "min": 0.025899999996909173,
+          "max": 0.14860000000044238,
+          "mean": 0.06139999999982787,
+          "p50": 0.05429999999978463,
+          "p95": 0.11129999999684514,
+          "p99": 0.14860000000044238,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "metadataQuery": {
+          "unit": "ms",
+          "count": 366,
+          "sampledCount": 366,
+          "min": 0.0014999999984866008,
+          "max": 0.19180000000051223,
+          "mean": 0.004466120218503072,
+          "p50": 0.0036000000000058208,
+          "p95": 0.006900000000314321,
+          "p99": 0.01689999999871361,
+          "note": "Nearest-rank percentiles; deterministic reservoir bounded to 30000 samples."
+        },
+        "statsRead": {
+          "unit": "ms",
+          "count": 202,
+          "sampledCount": 202,
+          "min": 0.0021999999989930075,
+          "max": 0.01299999999901047,
+          "mean": 0.004897524752318577,
+          "p50": 0.00420000000303844,
+          "p95": 0.009099999999307329,
+          "p99": 0.011899999997694977,
+          "note": "Nearest-rank percentiles; deterministic reservoir bounded to 30000 samples."
+        },
+        "statsUpdate": {
+          "unit": "ms",
+          "count": 85,
+          "sampledCount": 85,
+          "min": 0.006299999997281702,
+          "max": 0.026700000002165325,
+          "mean": 0.01090823529409724,
+          "p50": 0.010300000001734588,
+          "p95": 0.017899999998917338,
+          "p99": 0.026700000002165325,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "ledgerInsert": {
+          "unit": "ms",
+          "count": 109,
+          "sampledCount": 109,
+          "min": 0.010300000001734588,
+          "max": 0.04820000000108848,
+          "mean": 0.02219357798194407,
+          "p50": 0.020399999997607665,
+          "p95": 0.03620000000228174,
+          "p99": 0.04620000000068103,
+          "note": "Nearest-rank percentiles; deterministic reservoir bounded to 30000 samples."
+        },
+        "commit": {
+          "unit": "ms",
+          "count": 117,
+          "sampledCount": 117,
+          "min": 0.002099999997881241,
+          "max": 0.06530000000202563,
+          "mean": 0.0052829059830587655,
+          "p50": 0.004400000001623994,
+          "p95": 0.009600000001228182,
+          "p99": 0.02690000000075088,
+          "note": "Nearest-rank percentiles; deterministic reservoir bounded to 30000 samples."
+        },
+        "transactionIncludingCommit": {
+          "unit": "ms",
+          "count": 117,
+          "sampledCount": 117,
+          "min": 0.03559999999924912,
+          "max": 1.0381999999990512,
+          "mean": 0.5145538461538075,
+          "p50": 0.48040000000037253,
+          "p95": 0.9073000000025786,
+          "p99": 1.0069000000003143,
+          "note": "Nearest-rank percentiles; deterministic reservoir bounded to 30000 samples."
+        },
+        "engineIngest": {
+          "unit": "ms",
+          "count": 117,
+          "sampledCount": 117,
+          "min": 0.04399999999805004,
+          "max": 1.1346000000012282,
+          "mean": 0.5612393162397279,
+          "p50": 0.5217999999986205,
+          "p95": 0.9906999999984691,
+          "p99": 1.0826000000015483,
+          "note": "Nearest-rank percentiles; deterministic reservoir bounded to 30000 samples."
+        },
+        "snapshotGeneration": {
+          "unit": "ms",
+          "count": 117,
+          "sampledCount": 117,
+          "min": 0.031199999997625127,
+          "max": 0.25419999999940046,
+          "mean": 0.06216837606835826,
+          "p50": 0.05400000000008731,
+          "p95": 0.12150000000110595,
+          "p99": 0.16979999999966822,
+          "note": "Nearest-rank percentiles; deterministic reservoir bounded to 30000 samples."
+        },
+        "jsonSerialization": {
+          "unit": "ms",
+          "count": 117,
+          "sampledCount": 117,
+          "min": 0.00240000000121654,
+          "max": 0.042699999998148996,
+          "mean": 0.005153846153590189,
+          "p50": 0.004399999997986015,
+          "p95": 0.007999999997991836,
+          "p99": 0.03110000000015134,
+          "note": "Nearest-rank percentiles; deterministic reservoir bounded to 30000 samples."
+        },
+        "receiveToSerializedSnapshot": {
+          "unit": "ms",
+          "count": 125,
+          "sampledCount": 125,
+          "min": 0.05040000000008149,
+          "max": 1.3780000000006112,
+          "mean": 0.6946047999997681,
+          "p50": 0.694999999999709,
+          "p95": 1.2006000000001222,
+          "p99": 1.335800000000745,
+          "note": "Nearest-rank percentiles; deterministic reservoir bounded to 30000 samples."
+        },
+        "streakLookup": {
+          "unit": "ms",
+          "count": 48,
+          "sampledCount": 48,
+          "min": 0.003400000001420267,
+          "max": 0.01809999999750289,
+          "mean": 0.011456249999734306,
+          "p50": 0.011800000000221189,
+          "p95": 0.01659999999901629,
+          "p99": 0.01809999999750289,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        },
+        "streakUpdate": {
+          "unit": "ms",
+          "count": 40,
+          "sampledCount": 40,
+          "min": 0.007799999999406282,
+          "max": 0.052999999999883585,
+          "mean": 0.015677500000310828,
+          "p50": 0.01420000000143773,
+          "p95": 0.025800000003073364,
+          "p99": 0.052999999999883585,
+          "note": "Low sample count; tail percentiles are descriptive only."
+        }
+      },
+      "eventLoopDelay": {
+        "unit": "ms",
+        "count": 111,
+        "min": 0.444416,
+        "max": 17.743871,
+        "mean": 9.064358054054054,
+        "p50": 13.311999,
+        "p95": 15.671295,
+        "p99": 16.670719
+      },
+      "eventLoopUtilization": {
+        "idle": 905.479199999998,
+        "active": 101.72139999998399,
+        "utilization": 0.1009941812981305
+      },
+      "cpu": {
+        "userMs": 0,
+        "systemMs": 0,
+        "percentOfOneCore": 0
+      },
+      "memory": {
+        "scope": "benchmark Node process; includes generator/instrumentation; bytes; peak sampled after each message",
+        "start": {
+          "rss": 90243072,
+          "heapTotal": 34619392,
+          "heapUsed": 18927712,
+          "external": 8814706,
+          "arrayBuffers": 24835
+        },
+        "end": {
+          "rss": 92352512,
+          "heapTotal": 34619392,
+          "heapUsed": 22756360,
+          "external": 8814706,
+          "arrayBuffers": 24835
+        },
+        "peak": {
+          "rss": 92491776,
+          "heapUsed": 22886640,
+          "heapTotal": 34619392,
+          "external": 8814706,
+          "arrayBuffers": 24835
+        }
+      },
+      "correctness": {
+        "pass": true,
+        "expectedBricks": {
+          "messi": 1748,
+          "ronaldo": 935
+        },
+        "actualBricks": {
+          "messi": 1748,
+          "ronaldo": 935
+        },
+        "expectedGiftQuantity": 166,
+        "actualGiftQuantity": 166,
+        "expectedLedger": 109,
+        "actualLedger": 109,
+        "expectedRevisionDelta": 109,
+        "actualRevisionDelta": 109,
+        "duplicateCount": 8,
+        "combo": "1→2→5→5 final→3 out-of-order gives 5; finalized→6 quarantined (when full cycle fits)",
+        "sourceIsolation": "mock events are ignored by live-source round; their statistics remain separate",
+        "winner": null,
+        "roundStatus": "RUNNING"
+      }
+    }
+  ]
+}

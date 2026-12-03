@@ -24,5 +24,10 @@
   - [x] Lint/typecheck/build,46unit/smoke/integration và16Edge E2E (13cũ+3mới) đạt;6viewport,20ảnh10view, trạng thái lỗi/loading/409/empty, resource/contrast/draft/audio ownership. QA: docs/qa/04b-admin-redesign/README.md.
   - [x] Mở ảnh thật/sửa lỗi visual; Impeccable source0finding, rendered còn3cảnh báo nested-card theo thiết kế; manual audit17/20. Không coi audit thay nghiệm thu hoặc chứng nhận WCAG/LIVE.
   - [ ] Owner nghiệm thu giao diện04B; không triển khai05/06 từ nhiệm vụ này.
-- [ ] 05 Release: regression, performance/soak, OBS local source, Windows readme; report results.
+- [x] 05A – Performance & Latency Benchmark (2026-12-03): runner/opt-in probes, full42core/6DB/21provider/35renderer+6dashboard đã đo tuần tự76,88phút;49unit/integration và16E2E đạt. Báo cáo ở docs/qa/05a-performance-baseline/README.md. EventloopP95chưa đạt10ms; headed/OBS/GPUutil/1mDB/soak chưađo. Đây làbaseline, khôngđánh dấuđã tốiưu05B/C.
+- [ ] 05B – Backend Optimization: chỉ thực hiện sau baseline05A và yêu cầu tiếp theo.
+- [ ] 05C – Rendering Optimization: chưa bắt đầu.
+- [ ] 05D – Performance Monitor: chưa bắt đầu.
+- [ ] 05E – Stability & Stress Test: chưa bắt đầu; không suy độ ổn định dài hạn từ short benchmark.
+- [ ] 05F – Production Release: chưa bắt đầu.
 - [ ] 06 Live smoke: real authorized LIVE if available, verify connector, audio and display; otherwise mark blocked.

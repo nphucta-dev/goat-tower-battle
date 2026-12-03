@@ -1,0 +1,11 @@
+{
+  "runId": "supervised-session66739-node5892",
+  "basis": "All four modules observed sequentially in unified exec session66739, Node5892, exit0. No previous full module results existed at run start. Metadata assigned after the supervised run; measurements unchanged.",
+  "originalSha256": {
+    "backend": "de16a5a68e21d367a93e4d82dcca3520d83c94dcf651f57ab0d584e0469a0306",
+    "database": "dee32f2c78222689f8e160ef36b5ccc38bf1c4629010bdaa28cb74df1980cdf0",
+    "websocket": "5d96d2ab37d87c49a3099356586c7c702ba6e5291d8d9d5e96ce77d0b6bfe068",
+    "renderer": "2262fa7deeac9d691c8ccde1219dab5acecdf1fef09974a5ce60addc354e96a1",
+    "run": "a34aa36ac284be3ee539f5896a085f2e780407658ae51999fbaaeb1ced78568d"
+  }
+}

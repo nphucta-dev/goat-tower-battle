@@ -4,7 +4,14 @@
     "module": "NodeNext",
     "moduleResolution": "NodeNext",
     "noEmit": true,
-    "types": ["node"]
+    "types": [
+      "node"
+    ]
   },
-  "include": ["tests/**/*.ts", "playwright.config.ts", "apps/web/vite.config.ts"]
+  "include": [
+    "tests/**/*.ts",
+    "playwright.config.ts",
+    "apps/web/vite.config.ts",
+    "scripts/benchmark/**/*.ts"
+  ]
 }

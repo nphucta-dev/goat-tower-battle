@@ -1,9 +1,10 @@
 import { mkdir, writeFile } from 'node:fs/promises';
 import { expect, test } from '@playwright/test';
+const qaDir = process.env['QA_ARTIFACT_DIR'] ?? 'docs/qa/05a-performance-baseline/regression';
 
 test('03B effects, commit metadata, net-zero bursts, budgets and reconnect without replay', async ({ page, request, context }) => {
   test.setTimeout(120_000);
-  const dir = 'docs/qa/04b-admin-redesign';
+  const dir = qaDir;
   const base = `http://127.0.0.1:${process.env['QA_PORT'] ?? '3001'}`;
   const api = async (path: string, data: unknown = {}, method = 'POST') => {
     const response = await request.fetch(`${base}/api${path}`, { method, headers: { Origin: base }, data });

@@ -1,5 +1,6 @@
 import { mkdir, writeFile } from 'node:fs/promises';
 import { expect, test } from '@playwright/test';
+const qaDir = process.env['QA_ARTIFACT_DIR'] ?? 'docs/qa/05a-performance-baseline/regression';
 
 test('03D projected glass, moving energy, bounded pools and reduced motion', async ({ page, request }) => {
   const base = `http://127.0.0.1:${process.env['QA_PORT'] ?? '3001'}`;
@@ -34,8 +35,8 @@ test('03D projected glass, moving energy, bounded pools and reduced motion', asy
   await page.waitForTimeout(90);
   expect(await c.getAttribute('data-messi-energy-phase')).not.toBe(phase);
   expect((await page.screenshot({ clip: { x: 50, y: 870, width: 450, height: 690 } })).equals(frame)).toBe(false);
-  await mkdir('docs/qa/04b-admin-redesign', { recursive: true });
-  await page.screenshot({ path: 'docs/qa/04b-admin-redesign/energy-1080x1920.png' });
+  await mkdir(qaDir, { recursive: true });
+  await page.screenshot({ path: `${qaDir}/energy-1080x1920.png` });
   for (let i = 0; i < 8; i++) {
     await api('/mock/event', { ruleId: 'messi_5' }); await page.waitForTimeout(25);
   }
@@ -52,7 +53,7 @@ test('03D projected glass, moving energy, bounded pools and reduced motion', asy
   await expect(c).toHaveAttribute('data-animating', 'false');
   await expect(c).toHaveAttribute('data-messi-falling', 'false');
   await page.setViewportSize({ width: 390, height: 693 });
-  await page.screenshot({ path: 'docs/qa/04b-admin-redesign/reduced-motion-390x693.png' });
+  await page.screenshot({ path: `${qaDir}/reduced-motion-390x693.png` });
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   for (const step of [20, 80, 45]) {
     await api('/round/reset', { confirm: true });
@@ -74,6 +75,6 @@ test('03D projected glass, moving energy, bounded pools and reduced motion', asy
   await expect(c).toHaveAttribute('data-effects-active', 'false');
   await expect(c).toHaveAttribute('data-messi-lightning', '0');
   await api('/settings', { visual: { maxParticles: 120 } }, 'PATCH');
-  await writeFile('docs/qa/04b-admin-redesign/polish-budget.json', JSON.stringify({ objects,
+  await writeFile(`${qaDir}/polish-budget.json`, JSON.stringify({ objects,
     graphics: await c.getAttribute('data-energy-graphics'), projection: await c.getAttribute('data-glass-projection') }, null, 2));
 });

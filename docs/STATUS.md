@@ -1,5 +1,45 @@
 # Trạng thái dự án
 
+## 2026-12-03 — 05A Performance & Latency Benchmark: đã triển khai và đo baseline local/headless
+
+Baseline `b26bb4f605f7a6b298bdb5aa7cd42f2a9ef37e24`. Lượt full chạy tuần tự76,88phút, kết thúc03:22 ngày03/12 (Asia/Bangkok), SQLiteQA riêng. **Đây là baseline, chưa thực hiện tối ưu05B/C hoặc chứng nhận OBS/LIVE.**
+
+### Đã triển khai và đo
+
+- Runner tái sử dụng ở `scripts/benchmark/`: environment/backend/database/websocket/renderer/report/run, npm `benchmark:quick`/`benchmark:full`. Productionemitted server/webassets cho suitesend-to-end; core/DBmicrobench dùng sourceTS Node24 riêng, không gộp thành network. Không thêm dependency hoặc đổi lockfile.
+- Browserprobe loopback opt-in `?benchmark=1`, mặc định tắt, cap2048revision/12000frame, identity/stages tối thiểu. Marks receive/gate/apply/PhaserPOST_RENDER/AudioBuffer.start theoeventId/session/revision. Không đổi protocol hoặc giả clock-sync; POST_RENDER không phải photon-to-photon, audio-schedule không phải âm thanh tới loa. Backendwrapper chỉ gắn trên instanceQA, không sửa production SQL/schema/durability/provider.
+- Full42coreloads (7mức×2storage×3),6DBcases (1k/10k/100k×diskWAL-FULL/memory),21providerloads +RTT/multiclient/slow/reconnect,35rendererwindowsA..P và6dashboardconditions. Warmup10s/measure30s cho load/window,3repetition quan trọng. Quick tách riêng, không dùng thay full.1mDB/headed/OBS/soak dài hạn chưa đo.
+- Hardware thực: Windows11build26300,Ryzen7 7435HS8/16,RAM≈16GB,RTX4050Laptop,driver32.0.16.1088,NVMeSSD,powerplanTurbo,1920×1080@144Hz. Đọc tối thiểu, không tài khoản/serial, không đổi Windowssettings. Có TikFinity/Edge nền nhưng chỉ nối fixtureloopback, không app/operator/live thật.
+
+### Kết quả chính và giới hạn
+
+| Metric | Kết quả thực tế |
+| --- | --- |
+| ProtocolRTT P95 /ws NodeQA |0,220ms,829mẫu |
+| ProtocolRTT P95 fixture-provider |0,458ms,829mẫu,0pingtimeout |
+| Coreingest P95 cao nhất giữa các fileload |5,697ms (memorycontrol1,107ms), không phải HTTP/network |
+| DB100k WAL/FULL engineIngest/COMMIT P95 |1,847/0,985ms |
+| DB100k providerStats/unmapped/historySource mean |300,5/348,3/130,4ms: ưu tiênreadpressure cho05B |
+| Browserreceive→firstPOST_RENDER P95 lớn nhất theo window |8,800ms; không phải T0 backend→display |
+| Cadence/headless frame |143,988–144FPS; windowP95 tốiđa7,2ms/P99 tốiđa7,5ms/max16,2ms;0frame>50ms |
+| Pools |193objects tổng,40brick,particlepeak120; source/E2E giữ2drop |
+| Event-loopdelay backendP95 |15,909–17,089ms, **chưa đạt target≤10ms**, kể cảidle; cầnxácminh timer/histogram Windows vàblocking |
+| Node resources |RSSquan sát tốiđa171,72MiB; CPUtốiđa12,76%mộtcore, scope runner+generator+instrumentation |
+
+1..95provider message/s gửi/nhận/ledger đủ ở cả3lượt.125/s planned3750slot/lượt nhưng thựcgửi304, nhận303, ledger300,reject3,sent-but-unreceived1,3446slotkhônggửi khi ngắt; rate-limitđược quan sát cả3lượt. Không gọi đây là throughput125/sđạt.110recordoraclefull đạt (core/DB/fixture/load/subscribers/renderer); dashboard6lượt làmeasuredcomparison, không gánPASScorrectness riêng. Combo/dedup/quarantine/unmapped/outoforder/score/revision/ledger/sourceisolation có đốichiếu; renderer0timeout/0presentationmissingpostrender.
+
+Dashboard30s/1MOCK/s có≈60GETprovider và30mỗiendpointstats/catalog/settings/rules/events/rounds ởcácview,1WS/admin; viewẩn vẫnpoll. MainthreadbusyCDP≈3,86–5,05%, không phảiOSCPU. Chưađo dashboard100kledger: nguycơ2aggregate≈0,65s làsuyluận từquery+source, khôngE2Eđãđo. Không kếtluận SQLite synchronous hoặcGPUlightning làbottleneck từtêncôngnghệ. GPUutil/VRAM/totalbrowserRAM/OSCPU/diskactivity/Reactcommits/clock-safeonewayT0→frame/per-eventFXcompletion giữnot-tested/unavailable cólýdo, khônggán0.
+
+### Kiểm thử, provenance và file
+
+Lint/typecheck/productionbuild đạt;49unit/smoke/integration (46cũ+3benchmarktests),16PlaywrightE2E đạt trênsource cuối. Newtests kiểmstatisticalsummary,defaultoff/boundedprobe vàreport khôngPASSkhi trộnrun/thiếubảovệ/clientsend0. E2E giữassertions cũ, thêmprobe-absent trênURLthường; artifactchuyển05A/regression, giữQA04B.
+
+Rawfull gốc trong `raw-supervised-run/`, SHA256/provenance ở `supervised-provenance.json`; metadata gán sau lượtfull đượcgiámsát mộtNode/session66739, sốđo khôngđổi. Runner mới tựgắnrunID, report kiểmđủcounts/cùngphiên/bảovệoverload/sentđủ, không trộnkếtquả `--only` thànhPASS. Timeout renderer được ghi rõ; không bỏ eventchưa quan sát.
+
+File mới: `scripts/benchmark/{environment,backend,database,websocket,renderer,report,run}.ts`, environment.ps1/module-notes, `apps/web/src/benchmark.ts`, `tests/unit/benchmark.test.ts`, QA05A. Productionchỉ sửa tốithiểu `live.ts`, `GamePage.tsx`, `PlayScene.ts`, `audio.ts` đểmarkopt-in; khôngđổi graphics/camera/gameplay/audioarchitecture. Package thêm2script, toolsTSinclude; E2Eđổioutputpath/defaultoffassert; docsPLAN tách05A–F. Không đổi server/API/provider/adapter/database/migrations/defaults/mapping/revenue/Phaser3.90.0 hoặc dữliệuoperator. Không commit/push.
+
+Báocáo đủ cáchchạyWindows/metric/load/evidence/bottleneck/rủiro/giớihạn: [QA05A](qa/05a-performance-baseline/README.md).05B ưu tiênaggregate/history vàtimerbaseline;05C soheaded/activeframe trước tốiưu;05DmonitorUI,05Esoak,05Frelease,06LIVE chưa triểnkhai. Chưa tựnhận quyền thươngmạiasset hoặc nghiệmthuOBS/LIVE.
+
 ## 2026-12-02 — 04B Admin Dashboard Redesign: hoàn tất kỹ thuật, chờ owner nghiệm thu hình ảnh
 
 Baseline `70a38f0` (04-FIX). Đã đọc `docs/ADMIN_DESIGN.md` và mở trực tiếp `references/admin-dashboard-reference.png`; dựng React/CSS thật theo bố cục sidebar/topbar/KPI/battle/provider/activity. Không dùng mockup làm runtime asset hoặc số liệu minh họa làm dữ liệu thật.

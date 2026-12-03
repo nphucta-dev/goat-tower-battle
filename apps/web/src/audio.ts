@@ -1,4 +1,5 @@
 import type { AudioSettings, PresentationEvent } from '@goat/shared';
+import { benchmarkMark } from './benchmark.ts';
 
 export const soundKeys = ['build_single', 'build_combo', 'build_super', 'break_small', 'break_large', 'victory'] as const;
 export type SoundKey = typeof soundKeys[number];
@@ -81,7 +82,7 @@ export class GameAudio {
       });
     });
   }
-  play(key: string) {
+  play(key: string, event?: PresentationEvent) {
     if (!this.release || !this.context || !this.gain || this.context.state !== 'running'
       || this.settings.muted || !this.settings.master || !this.settings.sfx) return;
     const buffer = this.buffers.get(key as SoundKey); if (!buffer || (key === 'victory' && !this.settings.victory)) return;
@@ -95,8 +96,9 @@ export class GameAudio {
     const source = this.context.createBufferSource(); source.buffer = buffer; source.connect(this.gain);
     this.voices.add(source); source.onended = () => { this.voices.delete(source); source.disconnect(); };
     this.played++; this.lastSound = key; this.peakVoices = Math.max(this.peakVoices, this.voices.size); source.start();
+    if (event) benchmarkMark(event, 'audioScheduled');
   }
-  present(event: PresentationEvent) { this.play(event.soundKey); if (event.winner) this.play('victory'); }
+  present(event: PresentationEvent) { this.play(event.soundKey, event); if (event.winner) this.play('victory', event); }
   stop() { for (const voice of this.voices) { voice.stop(); voice.disconnect(); } this.voices.clear(); }
   close() { this.closed = true; this.stop(); this.release?.(); this.release = null; void this.context?.close(); }
   diagnostics() { return { played: this.played, voices: this.voices.size, status: this.status }; }
