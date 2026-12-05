@@ -1,0 +1,2404 @@
+{
+  "suite": "05b-dashboard-readpressure",
+  "status": "measured",
+  "runId": "05b-readpressure-acadd307-e7a9-4abd-83f8-ba452ec6c0d6",
+  "startedAt": "2026-12-04T07:48:18.221Z",
+  "baselineCommit": "5df5b65446305f38e0ec86fb1f891a3eff3ccdbc",
+  "workingTree": " M README.md\n M apps/server/src/db/migrations.ts\n M apps/server/src/providers/tikfinity.ts\n M apps/web/src/pages/AdminBattle.tsx\n M apps/web/src/pages/AdminPage.tsx\n M apps/web/src/pages/AdminViews.tsx\n M apps/web/src/pages/useAdminController.ts\n M apps/web/src/pages/useProviderController.ts\n M docs/API.md\n M docs/ARCHITECTURE.md\n M docs/STATUS.md\n M docs/qa/05a-performance-baseline/bottlenecks.md\n M docs/qa/05a-performance-baseline/correctness-results.json\n M docs/qa/05a-performance-baseline/database-results.json\n M docs/qa/05a-performance-baseline/latency-summary.json\n M docs/qa/05a-performance-baseline/run.json\n M scripts/benchmark/database.ts\n M scripts/benchmark/environment.ts\n M scripts/benchmark/report.ts\n M scripts/benchmark/run.ts\n M tests/unit/store.test.ts\n?? docs/qa/05b-backend-optimization/\n?? qa05b-readpressure-baseline/\n?? scripts/benchmark/migration.ts\n?? scripts/benchmark/options.ts\n?? scripts/benchmark/readpressure.ts\n?? tests/e2e/admin-polling.spec.ts\n?? tests/fixtures/provider-oracle.ts\n?? tests/unit/benchmark-options.test.ts\n?? tests/unit/read-models.test.ts\n",
+  "node": "v24.12.0",
+  "productionRoot": "D:\\goat-tower-battle",
+  "hashes": {
+    "apps/server/dist/server.js": "273ad7ab68c26bd93fa233bdb1a72b0dd8255856659c128ad231d373744b801d",
+    "apps/server/dist/db/store.js": "d2dba2a00efce46d1190a1d9f7d64228e2f4f525d267e9bf8e0cb8bd83f1bc4f",
+    "apps/server/dist/providers/tikfinity.js": "aba29acd8eccf3d9563db954a1a3dc8d53182698fe2879901065b49e52c376f5",
+    "apps/web/dist/index.html": "1cca73ce0b809e7170cb30e5a71f46ffd56ec2bdbabaeaebe8a568116ca3fa50",
+    "scripts/benchmark/readpressure.ts": "373dbb964324fb4ab874902da711740911d627286b192e751f4b032235599121"
+  },
+  "finishedAt": "2026-12-04T08:00:43.524Z",
+  "full": true,
+  "browser": {
+    "channel": "msedge",
+    "version": "158.0.4370.45",
+    "headed": false,
+    "overlayForeground": true
+  },
+  "server": {
+    "port": 61775,
+    "database": "temporary-file-WAL-FULL",
+    "source": "MOCK TEST MODE",
+    "tikfinityConnected": false
+  },
+  "seeded": {
+    "rows": 100000,
+    "elapsedMs": 6431.580599999999,
+    "journalMode": "wal",
+    "synchronous": 2,
+    "currentProviderSessionRows": 50000,
+    "unmappedQuantity": 10000,
+    "method": "Prepared direct inserts after production server startup, on a second temporary-file connection closed before measurements; production INSERT triggers maintain any aggregate. Session ID read from this server. Synthetic historic scores not replayed."
+  },
+  "queries": {
+    "/provider/stats": {
+      "firstObservedMs": 5.621100000000297,
+      "warmMs": {
+        "count": 10,
+        "mean": 3.4225900000000364,
+        "p50": 2.740799999999581,
+        "p95": 8.113400000000183,
+        "p99": 8.113400000000183,
+        "max": 8.113400000000183
+      },
+      "responseRows": null
+    },
+    "/provider/unmapped?limit=50&offset=0": {
+      "firstObservedMs": 3.069300000000112,
+      "warmMs": {
+        "count": 10,
+        "mean": 2.6117299999998975,
+        "p50": 2.3995999999997366,
+        "p95": 3.3987999999999374,
+        "p99": 3.3987999999999374,
+        "max": 3.3987999999999374
+      },
+      "responseRows": 2
+    },
+    "/events?source=tikfinity&limit=50&offset=0": {
+      "firstObservedMs": 3.4643999999998414,
+      "warmMs": {
+        "count": 10,
+        "mean": 3.119100000000162,
+        "p50": 2.9191000000000713,
+        "p95": 3.975199999999859,
+        "p99": 3.975199999999859,
+        "max": 3.975199999999859
+      },
+      "responseRows": 50
+    }
+  },
+  "results": [
+    {
+      "condition": "idle-no-browser",
+      "repetition": 1,
+      "size": 100000,
+      "warmupMs": 10000,
+      "requestedMeasurementMs": 30000,
+      "elapsedMs": 30000.068000000003,
+      "counts": {
+        "planned": 0,
+        "sent": 0,
+        "committed": 0,
+        "received": 0,
+        "lost": 0,
+        "rejected": 0,
+        "duplicates": 0,
+        "timeout": 0,
+        "disconnect": 0,
+        "unsentSlots": 0
+      },
+      "actualGiftRate": 0,
+      "httpMockIngestMs": {
+        "count": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "max": null
+      },
+      "nodeSendToPresentationMs": {
+        "count": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "max": null
+      },
+      "protocolRttMs": {
+        "count": 148,
+        "mean": 0.549071621621462,
+        "p50": 0.48219999999855645,
+        "p95": 0.9121000000013737,
+        "p99": 1.4193000000013853,
+        "max": 1.958200000000943
+      },
+      "eventLoop": [
+        {
+          "resolution": 1,
+          "count": 2243,
+          "mean": 13.374158922871153,
+          "p50": 15.433727,
+          "p95": 16.195583,
+          "p99": 16.539647,
+          "max": 17.121279
+        },
+        {
+          "resolution": 10,
+          "count": 1921,
+          "mean": 15.601229026548673,
+          "p50": 15.589375,
+          "p95": 16.383999,
+          "p99": 16.736255,
+          "max": 17.842175
+        }
+      ],
+      "eventLoopUtilization": {
+        "idle": 29586.1284,
+        "active": 414.5127999999513,
+        "utilization": 0.013816798022302002
+      },
+      "nodeServerAndHarness": {
+        "cpuMicroseconds": {
+          "user": 234000,
+          "system": 78000
+        },
+        "memoryStart": {
+          "rss": 120864768,
+          "heapTotal": 57036800,
+          "heapUsed": 54006392,
+          "external": 10834687,
+          "arrayBuffers": 83034
+        },
+        "memoryEnd": {
+          "rss": 121847808,
+          "heapTotal": 57036800,
+          "heapUsed": 54509424,
+          "external": 10852209,
+          "arrayBuffers": 100516
+        }
+      },
+      "visibility": {
+        "overlay": null,
+        "admin": null
+      },
+      "admin": null,
+      "correctness": {
+        "pass": null,
+        "reason": "Idle control; no gift correctness PASS assigned",
+        "revisionDelta": 0,
+        "giftQuantityDelta": 0
+      },
+      "browserErrors": []
+    },
+    {
+      "condition": "overlay-only",
+      "repetition": 1,
+      "size": 100000,
+      "warmupMs": 10000,
+      "requestedMeasurementMs": 30000,
+      "elapsedMs": 30008.795599999998,
+      "counts": {
+        "planned": 300,
+        "sent": 300,
+        "committed": 300,
+        "received": 300,
+        "lost": 0,
+        "rejected": 0,
+        "duplicates": 0,
+        "timeout": 0,
+        "disconnect": 0,
+        "unsentSlots": 0
+      },
+      "actualGiftRate": 9.997068992665605,
+      "httpMockIngestMs": {
+        "count": 300,
+        "mean": 5.669436333333918,
+        "p50": 5.479300000006333,
+        "p95": 7.435100000002421,
+        "p99": 10.82159999999567,
+        "max": 13.76260000000184
+      },
+      "nodeSendToPresentationMs": {
+        "count": 300,
+        "mean": 5.1522323333329645,
+        "p50": 4.927700000000186,
+        "p95": 6.865299999990384,
+        "p99": 9.224799999996321,
+        "max": 13.03229999999894
+      },
+      "protocolRttMs": {
+        "count": 148,
+        "mean": 1.5822939189191045,
+        "p50": 0.4599000000016531,
+        "p95": 6.21480000000156,
+        "p99": 9.135699999998906,
+        "max": 11.604899999998452
+      },
+      "eventLoop": [
+        {
+          "resolution": 1,
+          "count": 2962,
+          "mean": 10.130443581363943,
+          "p50": 14.958591,
+          "p95": 16.031743,
+          "p99": 16.130047,
+          "max": 16.670719
+        },
+        {
+          "resolution": 10,
+          "count": 1927,
+          "mean": 15.558518899844318,
+          "p50": 15.622143,
+          "p95": 16.687103,
+          "p99": 17.170431,
+          "max": 22.773759
+        }
+      ],
+      "eventLoopUtilization": {
+        "idle": 27747.2843,
+        "active": 2261.60619999998,
+        "utilization": 0.07536453905218461
+      },
+      "nodeServerAndHarness": {
+        "cpuMicroseconds": {
+          "user": 2266000,
+          "system": 328000
+        },
+        "memoryStart": {
+          "rss": 125198336,
+          "heapTotal": 61755392,
+          "heapUsed": 57099256,
+          "external": 10864069,
+          "arrayBuffers": 112376
+        },
+        "memoryEnd": {
+          "rss": 137736192,
+          "heapTotal": 74784768,
+          "heapUsed": 56908216,
+          "external": 11049228,
+          "arrayBuffers": 297535
+        }
+      },
+      "visibility": {
+        "overlay": "visible",
+        "admin": null
+      },
+      "admin": null,
+      "correctness": {
+        "pass": true,
+        "reason": "Nonempty synthetic fixture; commit, presentation, stats, exact revision and both scores reconciled",
+        "revisionDelta": 300,
+        "giftQuantityDelta": 300
+      },
+      "browserErrors": []
+    },
+    {
+      "condition": "overview",
+      "repetition": 1,
+      "size": 100000,
+      "warmupMs": 10000,
+      "requestedMeasurementMs": 30000,
+      "elapsedMs": 30010.7969,
+      "counts": {
+        "planned": 300,
+        "sent": 300,
+        "committed": 300,
+        "received": 300,
+        "lost": 0,
+        "rejected": 0,
+        "duplicates": 0,
+        "timeout": 0,
+        "disconnect": 0,
+        "unsentSlots": 0
+      },
+      "actualGiftRate": 9.996402328123448,
+      "httpMockIngestMs": {
+        "count": 300,
+        "mean": 5.447608666666832,
+        "p50": 5.220900000000256,
+        "p95": 7.0789999999979045,
+        "p99": 9.006600000007893,
+        "max": 9.16129999999248
+      },
+      "nodeSendToPresentationMs": {
+        "count": 300,
+        "mean": 4.973436333333666,
+        "p50": 4.771399999997811,
+        "p95": 6.6318000000028405,
+        "p99": 8.57390000000305,
+        "max": 8.745800000004238
+      },
+      "protocolRttMs": {
+        "count": 149,
+        "mean": 1.4133557046977678,
+        "p50": 0.42320000000472646,
+        "p95": 5.440800000011222,
+        "p99": 6.152399999991758,
+        "max": 8.770400000008522
+      },
+      "eventLoop": [
+        {
+          "resolution": 1,
+          "count": 3185,
+          "mean": 9.421410220408164,
+          "p50": 12.287999,
+          "p95": 16.031743,
+          "p99": 16.154623,
+          "max": 16.695295
+        },
+        {
+          "resolution": 10,
+          "count": 1931,
+          "mean": 15.528868258933196,
+          "p50": 15.523839,
+          "p95": 16.547839,
+          "p99": 17.055743,
+          "max": 22.331391
+        }
+      ],
+      "eventLoopUtilization": {
+        "idle": 27677.94600000001,
+        "active": 2332.989199999938,
+        "utilization": 0.07773797065810673
+      },
+      "nodeServerAndHarness": {
+        "cpuMicroseconds": {
+          "user": 2250000,
+          "system": 218000
+        },
+        "memoryStart": {
+          "rss": 139509760,
+          "heapTotal": 58007552,
+          "heapUsed": 51364520,
+          "external": 13427902,
+          "arrayBuffers": 2683741
+        },
+        "memoryEnd": {
+          "rss": 146612224,
+          "heapTotal": 83435520,
+          "heapUsed": 56691688,
+          "external": 10975985,
+          "arrayBuffers": 233229
+        }
+      },
+      "visibility": {
+        "overlay": "visible",
+        "admin": "visible"
+      },
+      "admin": {
+        "requests": {
+          "GET /api/stats": 15,
+          "GET /api/events?limit=3&offset=0&source=mock": 15,
+          "GET /api/provider": 30,
+          "GET /api/settings": 2
+        },
+        "durationsMs": {
+          "GET /api/stats": {
+            "count": 15,
+            "mean": 2.105773333334946,
+            "p50": 1.974899999986519,
+            "p95": 3.1686999999947147,
+            "p99": 3.1686999999947147,
+            "max": 3.1686999999947147
+          },
+          "GET /api/events": {
+            "count": 15,
+            "mean": 3.476219999998769,
+            "p50": 3.541400000001886,
+            "p95": 4.7960000000020955,
+            "p99": 4.7960000000020955,
+            "max": 4.7960000000020955
+          },
+          "GET /api/provider": {
+            "count": 30,
+            "mean": 2.388510000001406,
+            "p50": 2.346000000005006,
+            "p95": 3.306299999996554,
+            "p99": 3.47280000000319,
+            "max": 3.47280000000319
+          },
+          "GET /api/settings": {
+            "count": 2,
+            "mean": 2.1515999999974156,
+            "p50": 1.4219000000011874,
+            "p95": 2.8812999999936437,
+            "p99": 2.8812999999936437,
+            "max": 2.8812999999936437
+          }
+        },
+        "failedRequests": [],
+        "wsOpenedIncludingStartup": 1,
+        "wsActiveAtEnd": 1
+      },
+      "correctness": {
+        "pass": true,
+        "reason": "Nonempty synthetic fixture; commit, presentation, stats, exact revision and both scores reconciled",
+        "revisionDelta": 300,
+        "giftQuantityDelta": 300
+      },
+      "browserErrors": []
+    },
+    {
+      "condition": "statistics",
+      "repetition": 1,
+      "size": 100000,
+      "warmupMs": 10000,
+      "requestedMeasurementMs": 30000,
+      "elapsedMs": 30010.30229999998,
+      "counts": {
+        "planned": 300,
+        "sent": 300,
+        "committed": 300,
+        "received": 300,
+        "lost": 0,
+        "rejected": 0,
+        "duplicates": 0,
+        "timeout": 0,
+        "disconnect": 0,
+        "unsentSlots": 0
+      },
+      "actualGiftRate": 9.996567078899442,
+      "httpMockIngestMs": {
+        "count": 300,
+        "mean": 4.978416666666744,
+        "p50": 4.594500000006519,
+        "p95": 7.362300000007963,
+        "p99": 9.643799999990733,
+        "max": 10.6019999999844
+      },
+      "nodeSendToPresentationMs": {
+        "count": 300,
+        "mean": 4.597994333332753,
+        "p50": 4.249900000024354,
+        "p95": 6.859700000000885,
+        "p99": 8.707699999999022,
+        "max": 10.261099999974249
+      },
+      "protocolRttMs": {
+        "count": 148,
+        "mean": 0.9580162162162958,
+        "p50": 0.3913999999931548,
+        "p95": 4.8549999999813735,
+        "p99": 6.036200000002282,
+        "max": 10.378300000011222
+      },
+      "eventLoop": [
+        {
+          "resolution": 1,
+          "count": 3095,
+          "mean": 9.695739450726979,
+          "p50": 14.680063,
+          "p95": 16.007167,
+          "p99": 16.179199,
+          "max": 18.530303
+        },
+        {
+          "resolution": 10,
+          "count": 1931,
+          "mean": 15.528228722941481,
+          "p50": 15.523839,
+          "p95": 16.474111,
+          "p99": 17.022975,
+          "max": 21.725183
+        }
+      ],
+      "eventLoopUtilization": {
+        "idle": 27875.348599999998,
+        "active": 2135.1011,
+        "utilization": 0.07114525511425442
+      },
+      "nodeServerAndHarness": {
+        "cpuMicroseconds": {
+          "user": 1469000,
+          "system": 343000
+        },
+        "memoryStart": {
+          "rss": 147202048,
+          "heapTotal": 83066880,
+          "heapUsed": 57721760,
+          "external": 11974690,
+          "arrayBuffers": 1231934
+        },
+        "memoryEnd": {
+          "rss": 148197376,
+          "heapTotal": 78454784,
+          "heapUsed": 62940392,
+          "external": 11149353,
+          "arrayBuffers": 406597
+        }
+      },
+      "visibility": {
+        "overlay": "visible",
+        "admin": "visible"
+      },
+      "admin": {
+        "requests": {
+          "GET /api/stats": 15,
+          "GET /api/provider": 30,
+          "GET /api/provider/stats": 11,
+          "GET /api/settings": 2
+        },
+        "durationsMs": {
+          "GET /api/stats": {
+            "count": 15,
+            "mean": 2.1216599999985193,
+            "p50": 1.8343999999924563,
+            "p95": 3.3179999999993015,
+            "p99": 3.3179999999993015,
+            "max": 3.3179999999993015
+          },
+          "GET /api/provider": {
+            "count": 30,
+            "mean": 2.3041933333316895,
+            "p50": 2.1334999999962747,
+            "p95": 4.625599999999395,
+            "p99": 5.0666999999957625,
+            "max": 5.0666999999957625
+          },
+          "GET /api/provider/stats": {
+            "count": 11,
+            "mean": 2.8709000000063414,
+            "p50": 2.821200000005774,
+            "p95": 4.8870999999926426,
+            "p99": 4.8870999999926426,
+            "max": 4.8870999999926426
+          },
+          "GET /api/settings": {
+            "count": 2,
+            "mean": 1.3888999999908265,
+            "p50": 1.1303999999945518,
+            "p95": 1.6473999999871012,
+            "p99": 1.6473999999871012,
+            "max": 1.6473999999871012
+          }
+        },
+        "failedRequests": [],
+        "wsOpenedIncludingStartup": 1,
+        "wsActiveAtEnd": 1
+      },
+      "correctness": {
+        "pass": true,
+        "reason": "Nonempty synthetic fixture; commit, presentation, stats, exact revision and both scores reconciled",
+        "revisionDelta": 300,
+        "giftQuantityDelta": 300
+      },
+      "browserErrors": []
+    },
+    {
+      "condition": "history",
+      "repetition": 1,
+      "size": 100000,
+      "warmupMs": 10000,
+      "requestedMeasurementMs": 30000,
+      "elapsedMs": 30009.200099999987,
+      "counts": {
+        "planned": 300,
+        "sent": 300,
+        "committed": 300,
+        "received": 300,
+        "lost": 0,
+        "rejected": 0,
+        "duplicates": 0,
+        "timeout": 0,
+        "disconnect": 0,
+        "unsentSlots": 0
+      },
+      "actualGiftRate": 9.99693424017657,
+      "httpMockIngestMs": {
+        "count": 300,
+        "mean": 4.44511099999984,
+        "p50": 4.291999999986729,
+        "p95": 5.598700000002282,
+        "p99": 7.74210000000312,
+        "max": 9.8690999999817
+      },
+      "nodeSendToPresentationMs": {
+        "count": 300,
+        "mean": 4.122256666665684,
+        "p50": 3.957699999999022,
+        "p95": 5.2123999999894295,
+        "p99": 7.465700000000652,
+        "max": 9.434999999997672
+      },
+      "protocolRttMs": {
+        "count": 148,
+        "mean": 0.7789777027019472,
+        "p50": 0.353899999987334,
+        "p95": 4.079800000006799,
+        "p99": 4.853999999992084,
+        "max": 4.943800000008196
+      },
+      "eventLoop": [
+        {
+          "resolution": 1,
+          "count": 3280,
+          "mean": 9.148786809756098,
+          "p50": 10.903551,
+          "p95": 16.023551,
+          "p99": 16.171007,
+          "max": 16.613375
+        },
+        {
+          "resolution": 10,
+          "count": 1931,
+          "mean": 15.527829940963231,
+          "p50": 15.523839,
+          "p95": 16.482303,
+          "p99": 16.957439,
+          "max": 24.592383
+        }
+      ],
+      "eventLoopUtilization": {
+        "idle": 28056.919900000008,
+        "active": 1952.4147999999986,
+        "utilization": 0.06506024940299654
+      },
+      "nodeServerAndHarness": {
+        "cpuMicroseconds": {
+          "user": 2078000,
+          "system": 406000
+        },
+        "memoryStart": {
+          "rss": 152514560,
+          "heapTotal": 98533376,
+          "heapUsed": 58070216,
+          "external": 14449639,
+          "arrayBuffers": 3706883
+        },
+        "memoryEnd": {
+          "rss": 162897920,
+          "heapTotal": 99950592,
+          "heapUsed": 62552640,
+          "external": 11324425,
+          "arrayBuffers": 581669
+        }
+      },
+      "visibility": {
+        "overlay": "visible",
+        "admin": "visible"
+      },
+      "admin": {
+        "requests": {
+          "GET /api/events?limit=20&offset=0&source=mock": 15,
+          "GET /api/provider": 30,
+          "GET /api/settings": 2
+        },
+        "durationsMs": {
+          "GET /api/events": {
+            "count": 15,
+            "mean": 2.8019399999970727,
+            "p50": 2.6345999999903142,
+            "p95": 4.667799999995623,
+            "p99": 4.667799999995623,
+            "max": 4.667799999995623
+          },
+          "GET /api/provider": {
+            "count": 30,
+            "mean": 1.9430166666657898,
+            "p50": 1.821300000010524,
+            "p95": 2.5151000000187196,
+            "p99": 7.713799999997718,
+            "max": 7.713799999997718
+          },
+          "GET /api/settings": {
+            "count": 2,
+            "mean": 2.4325499999977183,
+            "p50": 1.78080000000773,
+            "p95": 3.0842999999877065,
+            "p99": 3.0842999999877065,
+            "max": 3.0842999999877065
+          }
+        },
+        "failedRequests": [],
+        "wsOpenedIncludingStartup": 1,
+        "wsActiveAtEnd": 1
+      },
+      "correctness": {
+        "pass": true,
+        "reason": "Nonempty synthetic fixture; commit, presentation, stats, exact revision and both scores reconciled",
+        "revisionDelta": 300,
+        "giftQuantityDelta": 300
+      },
+      "browserErrors": []
+    },
+    {
+      "condition": "mapping",
+      "repetition": 1,
+      "size": 100000,
+      "warmupMs": 10000,
+      "requestedMeasurementMs": 30000,
+      "elapsedMs": 30008.36739999999,
+      "counts": {
+        "planned": 300,
+        "sent": 300,
+        "committed": 300,
+        "received": 300,
+        "lost": 0,
+        "rejected": 0,
+        "duplicates": 0,
+        "timeout": 0,
+        "disconnect": 0,
+        "unsentSlots": 0
+      },
+      "actualGiftRate": 9.997211644376232,
+      "httpMockIngestMs": {
+        "count": 300,
+        "mean": 4.31271933333405,
+        "p50": 4.200299999996787,
+        "p95": 5.21040000001085,
+        "p99": 6.9333000000042375,
+        "max": 9.955300000001444
+      },
+      "nodeSendToPresentationMs": {
+        "count": 300,
+        "mean": 4.009207333332936,
+        "p50": 3.8995999999751803,
+        "p95": 4.912100000015926,
+        "p99": 6.662599999981467,
+        "max": 9.676299999991897
+      },
+      "protocolRttMs": {
+        "count": 149,
+        "mean": 1.070683221477076,
+        "p50": 0.36369999998714775,
+        "p95": 4.198399999993853,
+        "p99": 4.550699999992503,
+        "max": 7.167400000005728
+      },
+      "eventLoop": [
+        {
+          "resolution": 1,
+          "count": 2937,
+          "mean": 10.216839191011235,
+          "p50": 14.983167,
+          "p95": 16.039935,
+          "p99": 16.195583,
+          "max": 16.793599
+        },
+        {
+          "resolution": 10,
+          "count": 1931,
+          "mean": 15.527310251683065,
+          "p50": 15.532031,
+          "p95": 16.449535,
+          "p99": 16.891903,
+          "max": 20.922367
+        }
+      ],
+      "eventLoopUtilization": {
+        "idle": 28215.232800000027,
+        "active": 1793.2687999999325,
+        "utilization": 0.059758691850176716
+      },
+      "nodeServerAndHarness": {
+        "cpuMicroseconds": {
+          "user": 1203000,
+          "system": 407000
+        },
+        "memoryStart": {
+          "rss": 161918976,
+          "heapTotal": 97222656,
+          "heapUsed": 56744568,
+          "external": 11047860,
+          "arrayBuffers": 305104
+        },
+        "memoryEnd": {
+          "rss": 186593280,
+          "heapTotal": 134553600,
+          "heapUsed": 71786720,
+          "external": 11624738,
+          "arrayBuffers": 881982
+        }
+      },
+      "visibility": {
+        "overlay": "visible",
+        "admin": "visible"
+      },
+      "admin": {
+        "requests": {
+          "GET /api/provider": 30,
+          "GET /api/settings": 2,
+          "GET /api/rules": 2
+        },
+        "durationsMs": {
+          "GET /api/provider": {
+            "count": 30,
+            "mean": 1.0326466666670362,
+            "p50": 0.8409000000101514,
+            "p95": 1.606100000004517,
+            "p99": 4.891600000002654,
+            "max": 4.891600000002654
+          },
+          "GET /api/settings": {
+            "count": 2,
+            "mean": 1.5117999999929452,
+            "p50": 1.480699999985518,
+            "p95": 1.5429000000003725,
+            "p99": 1.5429000000003725,
+            "max": 1.5429000000003725
+          },
+          "GET /api/rules": {
+            "count": 2,
+            "mean": 2.7092499999998836,
+            "p50": 2.4830000000074506,
+            "p95": 2.9354999999923166,
+            "p99": 2.9354999999923166,
+            "max": 2.9354999999923166
+          }
+        },
+        "failedRequests": [],
+        "wsOpenedIncludingStartup": 1,
+        "wsActiveAtEnd": 1
+      },
+      "correctness": {
+        "pass": true,
+        "reason": "Nonempty synthetic fixture; commit, presentation, stats, exact revision and both scores reconciled",
+        "revisionDelta": 300,
+        "giftQuantityDelta": 300
+      },
+      "browserErrors": []
+    },
+    {
+      "condition": "idle-no-browser",
+      "repetition": 2,
+      "size": 100000,
+      "warmupMs": 10000,
+      "requestedMeasurementMs": 30000,
+      "elapsedMs": 30015.2941,
+      "counts": {
+        "planned": 0,
+        "sent": 0,
+        "committed": 0,
+        "received": 0,
+        "lost": 0,
+        "rejected": 0,
+        "duplicates": 0,
+        "timeout": 0,
+        "disconnect": 0,
+        "unsentSlots": 0
+      },
+      "actualGiftRate": 0,
+      "httpMockIngestMs": {
+        "count": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "max": null
+      },
+      "nodeSendToPresentationMs": {
+        "count": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "max": null
+      },
+      "protocolRttMs": {
+        "count": 148,
+        "mean": 0.3749743243227115,
+        "p50": 0.3366999999852851,
+        "p95": 0.6116000000038184,
+        "p99": 0.7184999999590218,
+        "max": 0.8085000000428408
+      },
+      "eventLoop": [
+        {
+          "resolution": 1,
+          "count": 2155,
+          "mean": 13.928176794431554,
+          "p50": 15.491071,
+          "p95": 16.195583,
+          "p99": 16.523263,
+          "max": 17.154047
+        },
+        {
+          "resolution": 10,
+          "count": 1922,
+          "mean": 15.60080942351717,
+          "p50": 15.572991,
+          "p95": 16.326655,
+          "p99": 16.613375,
+          "max": 17.104895
+        }
+      ],
+      "eventLoopUtilization": {
+        "idle": 29697.436999999976,
+        "active": 317.9674000000232,
+        "utilization": 0.010593473796409127
+      },
+      "nodeServerAndHarness": {
+        "cpuMicroseconds": {
+          "user": 485000,
+          "system": 78000
+        },
+        "memoryStart": {
+          "rss": 188850176,
+          "heapTotal": 134864896,
+          "heapUsed": 74860160,
+          "external": 12055147,
+          "arrayBuffers": 1312391
+        },
+        "memoryEnd": {
+          "rss": 194203648,
+          "heapTotal": 134864896,
+          "heapUsed": 80887264,
+          "external": 12089379,
+          "arrayBuffers": 1346623
+        }
+      },
+      "visibility": {
+        "overlay": null,
+        "admin": null
+      },
+      "admin": null,
+      "correctness": {
+        "pass": null,
+        "reason": "Idle control; no gift correctness PASS assigned",
+        "revisionDelta": 0,
+        "giftQuantityDelta": 0
+      },
+      "browserErrors": []
+    },
+    {
+      "condition": "overlay-only",
+      "repetition": 2,
+      "size": 100000,
+      "warmupMs": 10000,
+      "requestedMeasurementMs": 30000,
+      "elapsedMs": 30014.92339999997,
+      "counts": {
+        "planned": 300,
+        "sent": 300,
+        "committed": 300,
+        "received": 300,
+        "lost": 0,
+        "rejected": 0,
+        "duplicates": 0,
+        "timeout": 0,
+        "disconnect": 0,
+        "unsentSlots": 0
+      },
+      "actualGiftRate": 9.99502800663487,
+      "httpMockIngestMs": {
+        "count": 300,
+        "mean": 4.188013333334045,
+        "p50": 3.982900000002701,
+        "p95": 5.5728000000235625,
+        "p99": 7.7700000000186265,
+        "max": 10.201299999956973
+      },
+      "nodeSendToPresentationMs": {
+        "count": 300,
+        "mean": 3.9147139999986393,
+        "p50": 3.721300000033807,
+        "p95": 5.305999999982305,
+        "p99": 7.511400000017602,
+        "max": 9.84320000000298
+      },
+      "protocolRttMs": {
+        "count": 149,
+        "mean": 0.9470523489895433,
+        "p50": 0.3608999999705702,
+        "p95": 4.072600000014063,
+        "p99": 5.247599999944214,
+        "max": 5.520300000032876
+      },
+      "eventLoop": [
+        {
+          "resolution": 1,
+          "count": 2921,
+          "mean": 10.269969352961315,
+          "p50": 14.983167,
+          "p95": 16.031743,
+          "p99": 16.211967,
+          "max": 16.678911
+        },
+        {
+          "resolution": 10,
+          "count": 1929,
+          "mean": 15.547141972006221,
+          "p50": 15.540223,
+          "p95": 16.424959,
+          "p99": 16.924671,
+          "max": 21.184511
+        }
+      ],
+      "eventLoopUtilization": {
+        "idle": 28317.137199999997,
+        "active": 1697.8564000000479,
+        "utilization": 0.05656694192998413
+      },
+      "nodeServerAndHarness": {
+        "cpuMicroseconds": {
+          "user": 1531000,
+          "system": 375000
+        },
+        "memoryStart": {
+          "rss": 189874176,
+          "heapTotal": 60628992,
+          "heapUsed": 51849608,
+          "external": 10879211,
+          "arrayBuffers": 135749
+        },
+        "memoryEnd": {
+          "rss": 190996480,
+          "heapTotal": 76881920,
+          "heapUsed": 60183328,
+          "external": 11057781,
+          "arrayBuffers": 315025
+        }
+      },
+      "visibility": {
+        "overlay": "visible",
+        "admin": null
+      },
+      "admin": null,
+      "correctness": {
+        "pass": true,
+        "reason": "Nonempty synthetic fixture; commit, presentation, stats, exact revision and both scores reconciled",
+        "revisionDelta": 300,
+        "giftQuantityDelta": 300
+      },
+      "browserErrors": []
+    },
+    {
+      "condition": "overview",
+      "repetition": 2,
+      "size": 100000,
+      "warmupMs": 10000,
+      "requestedMeasurementMs": 30000,
+      "elapsedMs": 30012.456000000006,
+      "counts": {
+        "planned": 300,
+        "sent": 300,
+        "committed": 300,
+        "received": 300,
+        "lost": 0,
+        "rejected": 0,
+        "duplicates": 0,
+        "timeout": 0,
+        "disconnect": 0,
+        "unsentSlots": 0
+      },
+      "actualGiftRate": 9.995849723194928,
+      "httpMockIngestMs": {
+        "count": 300,
+        "mean": 4.189691333331866,
+        "p50": 4.082799999974668,
+        "p95": 5.082200000004377,
+        "p99": 6.157200000016019,
+        "max": 8.554000000003725
+      },
+      "nodeSendToPresentationMs": {
+        "count": 300,
+        "mean": 3.9011116666692156,
+        "p50": 3.7999999999883585,
+        "p95": 4.77970000001369,
+        "p99": 5.816099999996368,
+        "max": 8.28059999999823
+      },
+      "protocolRttMs": {
+        "count": 149,
+        "mean": 1.0002342281888876,
+        "p50": 0.36690000002272427,
+        "p95": 3.9892999999574386,
+        "p99": 4.553700000047684,
+        "max": 4.64000000001397
+      },
+      "eventLoop": [
+        {
+          "resolution": 1,
+          "count": 3172,
+          "mean": 9.461116852459018,
+          "p50": 13.664255,
+          "p95": 16.023551,
+          "p99": 16.187391,
+          "max": 16.990207
+        },
+        {
+          "resolution": 10,
+          "count": 1930,
+          "mean": 15.537715465284974,
+          "p50": 15.507455,
+          "p95": 16.424959,
+          "p99": 16.842751,
+          "max": 22.724607
+        }
+      ],
+      "eventLoopUtilization": {
+        "idle": 28159.632500000007,
+        "active": 1852.903500000073,
+        "utilization": 0.06173765189319783
+      },
+      "nodeServerAndHarness": {
+        "cpuMicroseconds": {
+          "user": 1297000,
+          "system": 390000
+        },
+        "memoryStart": {
+          "rss": 190697472,
+          "heapTotal": 76775424,
+          "heapUsed": 58811304,
+          "external": 11178011,
+          "arrayBuffers": 435255
+        },
+        "memoryEnd": {
+          "rss": 192389120,
+          "heapTotal": 90251264,
+          "heapUsed": 55478272,
+          "external": 10881397,
+          "arrayBuffers": 138641
+        }
+      },
+      "visibility": {
+        "overlay": "visible",
+        "admin": "visible"
+      },
+      "admin": {
+        "requests": {
+          "GET /api/stats": 15,
+          "GET /api/events?limit=3&offset=0&source=mock": 15,
+          "GET /api/provider": 30,
+          "GET /api/settings": 2
+        },
+        "durationsMs": {
+          "GET /api/stats": {
+            "count": 15,
+            "mean": 1.7773933333383563,
+            "p50": 1.574800000002142,
+            "p95": 3.9103999999933876,
+            "p99": 3.9103999999933876,
+            "max": 3.9103999999933876
+          },
+          "GET /api/events": {
+            "count": 15,
+            "mean": 2.786379999993369,
+            "p50": 2.8957999999984168,
+            "p95": 3.915500000002794,
+            "p99": 3.915500000002794,
+            "max": 3.915500000002794
+          },
+          "GET /api/provider": {
+            "count": 30,
+            "mean": 1.7643333333331006,
+            "p50": 1.748299999977462,
+            "p95": 2.2580999999772757,
+            "p99": 2.348500000021886,
+            "max": 2.348500000021886
+          },
+          "GET /api/settings": {
+            "count": 2,
+            "mean": 2.5502500000293367,
+            "p50": 1.90300000004936,
+            "p95": 3.1975000000093132,
+            "p99": 3.1975000000093132,
+            "max": 3.1975000000093132
+          }
+        },
+        "failedRequests": [],
+        "wsOpenedIncludingStartup": 1,
+        "wsActiveAtEnd": 1
+      },
+      "correctness": {
+        "pass": true,
+        "reason": "Nonempty synthetic fixture; commit, presentation, stats, exact revision and both scores reconciled",
+        "revisionDelta": 300,
+        "giftQuantityDelta": 300
+      },
+      "browserErrors": []
+    },
+    {
+      "condition": "statistics",
+      "repetition": 2,
+      "size": 100000,
+      "warmupMs": 10000,
+      "requestedMeasurementMs": 30000,
+      "elapsedMs": 30013.1814,
+      "counts": {
+        "planned": 300,
+        "sent": 300,
+        "committed": 300,
+        "received": 300,
+        "lost": 0,
+        "rejected": 0,
+        "duplicates": 0,
+        "timeout": 0,
+        "disconnect": 0,
+        "unsentSlots": 0
+      },
+      "actualGiftRate": 9.995608129699972,
+      "httpMockIngestMs": {
+        "count": 300,
+        "mean": 4.313869000001383,
+        "p50": 4.147999999986496,
+        "p95": 5.363200000021607,
+        "p99": 7.358399999968242,
+        "max": 10.495899999979883
+      },
+      "nodeSendToPresentationMs": {
+        "count": 300,
+        "mean": 4.01565300000036,
+        "p50": 3.872700000007171,
+        "p95": 5.035399999993388,
+        "p99": 7.012199999997392,
+        "max": 10.216699999989942
+      },
+      "protocolRttMs": {
+        "count": 148,
+        "mean": 1.1992385135165171,
+        "p50": 0.3630000000121072,
+        "p95": 4.114300000015646,
+        "p99": 4.816200000001118,
+        "max": 6.606800000008661
+      },
+      "eventLoop": [
+        {
+          "resolution": 1,
+          "count": 3109,
+          "mean": 9.653208064329368,
+          "p50": 14.680063,
+          "p95": 16.015359,
+          "p99": 16.154623,
+          "max": 16.990207
+        },
+        {
+          "resolution": 10,
+          "count": 1931,
+          "mean": 15.5299150616261,
+          "p50": 15.515647,
+          "p95": 16.498687,
+          "p99": 16.826367,
+          "max": 22.020095
+        }
+      ],
+      "eventLoopUtilization": {
+        "idle": 28144.56880000001,
+        "active": 1868.7125999999698,
+        "utilization": 0.0622628554037404
+      },
+      "nodeServerAndHarness": {
+        "cpuMicroseconds": {
+          "user": 1234000,
+          "system": 422000
+        },
+        "memoryStart": {
+          "rss": 193810432,
+          "heapTotal": 89620480,
+          "heapUsed": 58806552,
+          "external": 11871722,
+          "arrayBuffers": 1128966
+        },
+        "memoryEnd": {
+          "rss": 194854912,
+          "heapTotal": 92086272,
+          "heapUsed": 65451392,
+          "external": 11399650,
+          "arrayBuffers": 656894
+        }
+      },
+      "visibility": {
+        "overlay": "visible",
+        "admin": "visible"
+      },
+      "admin": {
+        "requests": {
+          "GET /api/stats": 15,
+          "GET /api/provider": 30,
+          "GET /api/provider/stats": 12,
+          "GET /api/settings": 2
+        },
+        "durationsMs": {
+          "GET /api/stats": {
+            "count": 15,
+            "mean": 1.847793333325535,
+            "p50": 1.9495000000461005,
+            "p95": 2.864199999952689,
+            "p99": 2.864199999952689,
+            "max": 2.864199999952689
+          },
+          "GET /api/provider": {
+            "count": 30,
+            "mean": 1.8919633333260815,
+            "p50": 1.7940999999991618,
+            "p95": 2.522800000035204,
+            "p99": 3.7114000000292435,
+            "max": 3.7114000000292435
+          },
+          "GET /api/provider/stats": {
+            "count": 12,
+            "mean": 2.5105166666714163,
+            "p50": 2.4662999999709427,
+            "p95": 3.409400000004098,
+            "p99": 3.409400000004098,
+            "max": 3.409400000004098
+          },
+          "GET /api/settings": {
+            "count": 2,
+            "mean": 1.9329500000167172,
+            "p50": 1.8779000000213273,
+            "p95": 1.9880000000121072,
+            "p99": 1.9880000000121072,
+            "max": 1.9880000000121072
+          }
+        },
+        "failedRequests": [],
+        "wsOpenedIncludingStartup": 1,
+        "wsActiveAtEnd": 1
+      },
+      "correctness": {
+        "pass": true,
+        "reason": "Nonempty synthetic fixture; commit, presentation, stats, exact revision and both scores reconciled",
+        "revisionDelta": 300,
+        "giftQuantityDelta": 300
+      },
+      "browserErrors": []
+    },
+    {
+      "condition": "history",
+      "repetition": 2,
+      "size": 100000,
+      "warmupMs": 10000,
+      "requestedMeasurementMs": 30000,
+      "elapsedMs": 30003.679000000004,
+      "counts": {
+        "planned": 300,
+        "sent": 300,
+        "committed": 300,
+        "received": 300,
+        "lost": 0,
+        "rejected": 0,
+        "duplicates": 0,
+        "timeout": 0,
+        "disconnect": 0,
+        "unsentSlots": 0
+      },
+      "actualGiftRate": 9.99877381703757,
+      "httpMockIngestMs": {
+        "count": 300,
+        "mean": 5.24421866666642,
+        "p50": 4.943199999979697,
+        "p95": 6.995599999965634,
+        "p99": 10.558900000003632,
+        "max": 13.477099999960046
+      },
+      "nodeSendToPresentationMs": {
+        "count": 300,
+        "mean": 4.807986333337612,
+        "p50": 4.5825000000186265,
+        "p95": 6.385499999974854,
+        "p99": 9.61119999998482,
+        "max": 12.752199999988079
+      },
+      "protocolRttMs": {
+        "count": 148,
+        "mean": 0.8631060810785621,
+        "p50": 0.3604999999515712,
+        "p95": 4.715300000039861,
+        "p99": 6.972799999988638,
+        "max": 7.23599999997532
+      },
+      "eventLoop": [
+        {
+          "resolution": 1,
+          "count": 3331,
+          "mean": 9.007007087361153,
+          "p50": 9.854975,
+          "p95": 16.023551,
+          "p99": 16.171007,
+          "max": 16.629759
+        },
+        {
+          "resolution": 10,
+          "count": 1933,
+          "mean": 15.507371240558717,
+          "p50": 15.532031,
+          "p95": 16.736255,
+          "p99": 21.004287,
+          "max": 22.069247
+        }
+      ],
+      "eventLoopUtilization": {
+        "idle": 27766.70630000002,
+        "active": 2237.0504000000074,
+        "utilization": 0.07455901013888722
+      },
+      "nodeServerAndHarness": {
+        "cpuMicroseconds": {
+          "user": 1906000,
+          "system": 422000
+        },
+        "memoryStart": {
+          "rss": 194674688,
+          "heapTotal": 119767040,
+          "heapUsed": 58327848,
+          "external": 11177458,
+          "arrayBuffers": 434702
+        },
+        "memoryEnd": {
+          "rss": 202141696,
+          "heapTotal": 122232832,
+          "heapUsed": 64532104,
+          "external": 11043226,
+          "arrayBuffers": 300470
+        }
+      },
+      "visibility": {
+        "overlay": "visible",
+        "admin": "visible"
+      },
+      "admin": {
+        "requests": {
+          "GET /api/events?limit=20&offset=0&source=mock": 15,
+          "GET /api/provider": 30,
+          "GET /api/settings": 2
+        },
+        "durationsMs": {
+          "GET /api/events": {
+            "count": 15,
+            "mean": 4.602293333329726,
+            "p50": 4.224099999992177,
+            "p95": 6.422000000020489,
+            "p99": 6.422000000020489,
+            "max": 6.422000000020489
+          },
+          "GET /api/provider": {
+            "count": 30,
+            "mean": 2.297043333328717,
+            "p50": 2.1819999999715947,
+            "p95": 2.9596000000019558,
+            "p99": 3.4523000000044703,
+            "max": 3.4523000000044703
+          },
+          "GET /api/settings": {
+            "count": 2,
+            "mean": 5.0411500000045635,
+            "p50": 3.7947000000276603,
+            "p95": 6.287599999981467,
+            "p99": 6.287599999981467,
+            "max": 6.287599999981467
+          }
+        },
+        "failedRequests": [],
+        "wsOpenedIncludingStartup": 1,
+        "wsActiveAtEnd": 1
+      },
+      "correctness": {
+        "pass": true,
+        "reason": "Nonempty synthetic fixture; commit, presentation, stats, exact revision and both scores reconciled",
+        "revisionDelta": 300,
+        "giftQuantityDelta": 300
+      },
+      "browserErrors": []
+    },
+    {
+      "condition": "mapping",
+      "repetition": 2,
+      "size": 100000,
+      "warmupMs": 10000,
+      "requestedMeasurementMs": 30000,
+      "elapsedMs": 30001.554999999993,
+      "counts": {
+        "planned": 300,
+        "sent": 300,
+        "committed": 300,
+        "received": 300,
+        "lost": 0,
+        "rejected": 0,
+        "duplicates": 0,
+        "timeout": 0,
+        "disconnect": 0,
+        "unsentSlots": 0
+      },
+      "actualGiftRate": 9.999481693532221,
+      "httpMockIngestMs": {
+        "count": 300,
+        "mean": 5.236330333332105,
+        "p50": 4.937799999956042,
+        "p95": 6.869499999971595,
+        "p99": 10.26749999995809,
+        "max": 13.718700000026729
+      },
+      "nodeSendToPresentationMs": {
+        "count": 300,
+        "mean": 4.806157333335722,
+        "p50": 4.528999999980442,
+        "p95": 6.244300000020303,
+        "p99": 9.645100000023376,
+        "max": 12.464200000045821
+      },
+      "protocolRttMs": {
+        "count": 148,
+        "mean": 0.9967695945957236,
+        "p50": 0.3752000000094995,
+        "p95": 4.869300000020303,
+        "p99": 5.756400000012945,
+        "max": 5.869200000015553
+      },
+      "eventLoop": [
+        {
+          "resolution": 1,
+          "count": 3107,
+          "mean": 9.655465238493724,
+          "p50": 14.819327,
+          "p95": 16.023551,
+          "p99": 16.195583,
+          "max": 16.875519
+        },
+        {
+          "resolution": 10,
+          "count": 1931,
+          "mean": 15.52362894251683,
+          "p50": 15.523839,
+          "p95": 16.580607,
+          "p99": 17.317887,
+          "max": 22.167551
+        }
+      ],
+      "eventLoopUtilization": {
+        "idle": 27878.324100000027,
+        "active": 2123.302099999797,
+        "utilization": 0.07077290030364453
+      },
+      "nodeServerAndHarness": {
+        "cpuMicroseconds": {
+          "user": 1625000,
+          "system": 328000
+        },
+        "memoryStart": {
+          "rss": 201502720,
+          "heapTotal": 119504896,
+          "heapUsed": 57707384,
+          "external": 11095284,
+          "arrayBuffers": 352528
+        },
+        "memoryEnd": {
+          "rss": 206327808,
+          "heapTotal": 119873536,
+          "heapUsed": 80708248,
+          "external": 11912627,
+          "arrayBuffers": 1169871
+        }
+      },
+      "visibility": {
+        "overlay": "visible",
+        "admin": "visible"
+      },
+      "admin": {
+        "requests": {
+          "GET /api/provider": 30,
+          "GET /api/settings": 2,
+          "GET /api/rules": 2
+        },
+        "durationsMs": {
+          "GET /api/provider": {
+            "count": 30,
+            "mean": 3.0113333333380674,
+            "p50": 1.5237999999662861,
+            "p95": 7.275800000003073,
+            "p99": 7.458299999998417,
+            "max": 7.458299999998417
+          },
+          "GET /api/settings": {
+            "count": 2,
+            "mean": 1.3712000000232365,
+            "p50": 0.5176000000210479,
+            "p95": 2.224800000025425,
+            "p99": 2.224800000025425,
+            "max": 2.224800000025425
+          },
+          "GET /api/rules": {
+            "count": 2,
+            "mean": 3.0710499999986496,
+            "p50": 2.0944000000017695,
+            "p95": 4.04769999999553,
+            "p99": 4.04769999999553,
+            "max": 4.04769999999553
+          }
+        },
+        "failedRequests": [],
+        "wsOpenedIncludingStartup": 1,
+        "wsActiveAtEnd": 1
+      },
+      "correctness": {
+        "pass": true,
+        "reason": "Nonempty synthetic fixture; commit, presentation, stats, exact revision and both scores reconciled",
+        "revisionDelta": 300,
+        "giftQuantityDelta": 300
+      },
+      "browserErrors": []
+    },
+    {
+      "condition": "idle-no-browser",
+      "repetition": 3,
+      "size": 100000,
+      "warmupMs": 10000,
+      "requestedMeasurementMs": 30000,
+      "elapsedMs": 30011.66340000002,
+      "counts": {
+        "planned": 0,
+        "sent": 0,
+        "committed": 0,
+        "received": 0,
+        "lost": 0,
+        "rejected": 0,
+        "duplicates": 0,
+        "timeout": 0,
+        "disconnect": 0,
+        "unsentSlots": 0
+      },
+      "actualGiftRate": 0,
+      "httpMockIngestMs": {
+        "count": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "max": null
+      },
+      "nodeSendToPresentationMs": {
+        "count": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "max": null
+      },
+      "protocolRttMs": {
+        "count": 148,
+        "mean": 0.38884121621644274,
+        "p50": 0.34829999995417893,
+        "p95": 0.6437000000150874,
+        "p99": 0.8253000000258908,
+        "max": 0.8503999999957159
+      },
+      "eventLoop": [
+        {
+          "resolution": 1,
+          "count": 2192,
+          "mean": 13.677698802919709,
+          "p50": 15.491071,
+          "p95": 16.138239,
+          "p99": 16.474111,
+          "max": 17.367039
+        },
+        {
+          "resolution": 10,
+          "count": 1920,
+          "mean": 15.615323733333332,
+          "p50": 15.622143,
+          "p95": 16.326655,
+          "p99": 16.662527,
+          "max": 17.793023
+        }
+      ],
+      "eventLoopUtilization": {
+        "idle": 29684.15989999997,
+        "active": 327.5657999998657,
+        "utilization": 0.010914593958183068
+      },
+      "nodeServerAndHarness": {
+        "cpuMicroseconds": {
+          "user": 203000,
+          "system": 62000
+        },
+        "memoryStart": {
+          "rss": 201666560,
+          "heapTotal": 121708544,
+          "heapUsed": 55132488,
+          "external": 10838707,
+          "arrayBuffers": 95951
+        },
+        "memoryEnd": {
+          "rss": 201797632,
+          "heapTotal": 121708544,
+          "heapUsed": 60972560,
+          "external": 10864747,
+          "arrayBuffers": 121991
+        }
+      },
+      "visibility": {
+        "overlay": null,
+        "admin": null
+      },
+      "admin": null,
+      "correctness": {
+        "pass": null,
+        "reason": "Idle control; no gift correctness PASS assigned",
+        "revisionDelta": 0,
+        "giftQuantityDelta": 0
+      },
+      "browserErrors": []
+    },
+    {
+      "condition": "overlay-only",
+      "repetition": 3,
+      "size": 100000,
+      "warmupMs": 10000,
+      "requestedMeasurementMs": 30000,
+      "elapsedMs": 30002.324499999988,
+      "counts": {
+        "planned": 300,
+        "sent": 300,
+        "committed": 300,
+        "received": 300,
+        "lost": 0,
+        "rejected": 0,
+        "duplicates": 0,
+        "timeout": 0,
+        "disconnect": 0,
+        "unsentSlots": 0
+      },
+      "actualGiftRate": 9.99922522669869,
+      "httpMockIngestMs": {
+        "count": 300,
+        "mean": 8.545982000000077,
+        "p50": 5.714399999938905,
+        "p95": 18.442400000058115,
+        "p99": 20.186700000078417,
+        "max": 24.496099999989383
+      },
+      "nodeSendToPresentationMs": {
+        "count": 300,
+        "mean": 8.152835333330247,
+        "p50": 5.240800000028685,
+        "p95": 18.09429999999702,
+        "p99": 19.736700000008568,
+        "max": 23.561299999943003
+      },
+      "protocolRttMs": {
+        "count": 148,
+        "mean": 1.7057831081132266,
+        "p50": 0.4060999999055639,
+        "p95": 7.551599999889731,
+        "p99": 17.545600000070408,
+        "max": 18.564800000051036
+      },
+      "eventLoop": [
+        {
+          "resolution": 1,
+          "count": 2944,
+          "mean": 10.190101565217391,
+          "p50": 14.983167,
+          "p95": 16.048127,
+          "p99": 16.564223,
+          "max": 23.248895
+        },
+        {
+          "resolution": 10,
+          "count": 1926,
+          "mean": 15.563745163032191,
+          "p50": 15.597567,
+          "p95": 16.859135,
+          "p99": 20.496383,
+          "max": 23.822335
+        }
+      ],
+      "eventLoopUtilization": {
+        "idle": 26934.83699999994,
+        "active": 3067.5580999999074,
+        "utilization": 0.10224377386457133
+      },
+      "nodeServerAndHarness": {
+        "cpuMicroseconds": {
+          "user": 1750000,
+          "system": 204000
+        },
+        "memoryStart": {
+          "rss": 211472384,
+          "heapTotal": 122388480,
+          "heapUsed": 66003416,
+          "external": 19495489,
+          "arrayBuffers": 8752733
+        },
+        "memoryEnd": {
+          "rss": 202547200,
+          "heapTotal": 77406208,
+          "heapUsed": 55657568,
+          "external": 10901222,
+          "arrayBuffers": 158466
+        }
+      },
+      "visibility": {
+        "overlay": "visible",
+        "admin": null
+      },
+      "admin": null,
+      "correctness": {
+        "pass": true,
+        "reason": "Nonempty synthetic fixture; commit, presentation, stats, exact revision and both scores reconciled",
+        "revisionDelta": 300,
+        "giftQuantityDelta": 300
+      },
+      "browserErrors": []
+    },
+    {
+      "condition": "overview",
+      "repetition": 3,
+      "size": 100000,
+      "warmupMs": 10000,
+      "requestedMeasurementMs": 30000,
+      "elapsedMs": 30011.1152,
+      "counts": {
+        "planned": 300,
+        "sent": 300,
+        "committed": 300,
+        "received": 300,
+        "lost": 0,
+        "rejected": 0,
+        "duplicates": 0,
+        "timeout": 0,
+        "disconnect": 0,
+        "unsentSlots": 0
+      },
+      "actualGiftRate": 9.996296305576807,
+      "httpMockIngestMs": {
+        "count": 300,
+        "mean": 7.618860000000568,
+        "p50": 5.470700000063516,
+        "p95": 18.40929999994114,
+        "p99": 21.395699999993667,
+        "max": 21.84699999995064
+      },
+      "nodeSendToPresentationMs": {
+        "count": 300,
+        "mean": 7.192170000002564,
+        "p50": 5.025499999988824,
+        "p95": 17.982899999944493,
+        "p99": 20.569200000027195,
+        "max": 21.506600000080653
+      },
+      "protocolRttMs": {
+        "count": 148,
+        "mean": 1.7191608108106586,
+        "p50": 0.4009000000078231,
+        "p95": 10.857599999988452,
+        "p99": 17.152900000102818,
+        "max": 17.72630000009667
+      },
+      "eventLoop": [
+        {
+          "resolution": 1,
+          "count": 3261,
+          "mean": 9.202547478687519,
+          "p50": 12.345343,
+          "p95": 16.031743,
+          "p99": 16.392191,
+          "max": 21.512191
+        },
+        {
+          "resolution": 10,
+          "count": 1933,
+          "mean": 15.511196010346612,
+          "p50": 15.523839,
+          "p95": 16.662527,
+          "p99": 19.677183,
+          "max": 25.313279
+        }
+      ],
+      "eventLoopUtilization": {
+        "idle": 27054.08600000001,
+        "active": 2957.103599999915,
+        "utilization": 0.09853336836737463
+      },
+      "nodeServerAndHarness": {
+        "cpuMicroseconds": {
+          "user": 2110000,
+          "system": 297000
+        },
+        "memoryStart": {
+          "rss": 202375168,
+          "heapTotal": 78348288,
+          "heapUsed": 58956280,
+          "external": 11182279,
+          "arrayBuffers": 439523
+        },
+        "memoryEnd": {
+          "rss": 201781248,
+          "heapTotal": 90775552,
+          "heapUsed": 61846440,
+          "external": 11173791,
+          "arrayBuffers": 431035
+        }
+      },
+      "visibility": {
+        "overlay": "visible",
+        "admin": "visible"
+      },
+      "admin": {
+        "requests": {
+          "GET /api/stats": 15,
+          "GET /api/events?limit=3&offset=0&source=mock": 15,
+          "GET /api/provider": 30,
+          "GET /api/settings": 2
+        },
+        "durationsMs": {
+          "GET /api/stats": {
+            "count": 15,
+            "mean": 1.8618000000016763,
+            "p50": 1.809899999992922,
+            "p95": 3.155599999940023,
+            "p99": 3.155599999940023,
+            "max": 3.155599999940023
+          },
+          "GET /api/events": {
+            "count": 15,
+            "mean": 4.109946666657924,
+            "p50": 3.9494000000413507,
+            "p95": 7.141100000008009,
+            "p99": 7.141100000008009,
+            "max": 7.141100000008009
+          },
+          "GET /api/provider": {
+            "count": 30,
+            "mean": 2.456650000003477,
+            "p50": 2.3268999999854714,
+            "p95": 3.256500000017695,
+            "p99": 7.159300000057556,
+            "max": 7.159300000057556
+          },
+          "GET /api/settings": {
+            "count": 2,
+            "mean": 2.0531000000191852,
+            "p50": 1.5722000000532717,
+            "p95": 2.533999999985099,
+            "p99": 2.533999999985099,
+            "max": 2.533999999985099
+          }
+        },
+        "failedRequests": [],
+        "wsOpenedIncludingStartup": 1,
+        "wsActiveAtEnd": 1
+      },
+      "correctness": {
+        "pass": true,
+        "reason": "Nonempty synthetic fixture; commit, presentation, stats, exact revision and both scores reconciled",
+        "revisionDelta": 300,
+        "giftQuantityDelta": 300
+      },
+      "browserErrors": []
+    },
+    {
+      "condition": "statistics",
+      "repetition": 3,
+      "size": 100000,
+      "warmupMs": 10000,
+      "requestedMeasurementMs": 30000,
+      "elapsedMs": 30015.142699999968,
+      "counts": {
+        "planned": 300,
+        "sent": 300,
+        "committed": 300,
+        "received": 300,
+        "lost": 0,
+        "rejected": 0,
+        "duplicates": 0,
+        "timeout": 0,
+        "disconnect": 0,
+        "unsentSlots": 0
+      },
+      "actualGiftRate": 9.994954979840903,
+      "httpMockIngestMs": {
+        "count": 300,
+        "mean": 5.125892999997983,
+        "p50": 4.950799999991432,
+        "p95": 6.602099999901839,
+        "p99": 8.460800000000745,
+        "max": 10.128700000001118
+      },
+      "nodeSendToPresentationMs": {
+        "count": 300,
+        "mean": 4.727341666667489,
+        "p50": 4.565100000007078,
+        "p95": 6.20140000001993,
+        "p99": 8.01589999999851,
+        "max": 9.440100000007078
+      },
+      "protocolRttMs": {
+        "count": 148,
+        "mean": 1.0286452702617876,
+        "p50": 0.3796999999321997,
+        "p95": 5.015099999960512,
+        "p99": 5.604300000006333,
+        "max": 6.316399999894202
+      },
+      "eventLoop": [
+        {
+          "resolution": 1,
+          "count": 3193,
+          "mean": 9.39972766426558,
+          "p50": 12.394495,
+          "p95": 16.031743,
+          "p99": 16.187391,
+          "max": 17.334271
+        },
+        {
+          "resolution": 10,
+          "count": 1931,
+          "mean": 15.528714473329881,
+          "p50": 15.532031,
+          "p95": 16.556031,
+          "p99": 17.137663,
+          "max": 22.298623
+        }
+      ],
+      "eventLoopUtilization": {
+        "idle": 27807.472499999916,
+        "active": 2207.7652000000235,
+        "utilization": 0.07355481312746785
+      },
+      "nodeServerAndHarness": {
+        "cpuMicroseconds": {
+          "user": 1609000,
+          "system": 297000
+        },
+        "memoryStart": {
+          "rss": 202895360,
+          "heapTotal": 90144768,
+          "heapUsed": 59015584,
+          "external": 11180101,
+          "arrayBuffers": 437345
+        },
+        "memoryEnd": {
+          "rss": 202305536,
+          "heapTotal": 123019264,
+          "heapUsed": 58571448,
+          "external": 11053673,
+          "arrayBuffers": 310917
+        }
+      },
+      "visibility": {
+        "overlay": "visible",
+        "admin": "visible"
+      },
+      "admin": {
+        "requests": {
+          "GET /api/stats": 15,
+          "GET /api/provider": 30,
+          "GET /api/provider/stats": 11,
+          "GET /api/settings": 2
+        },
+        "durationsMs": {
+          "GET /api/stats": {
+            "count": 15,
+            "mean": 2.8473066666473943,
+            "p50": 2.766700000036508,
+            "p95": 3.632800000021234,
+            "p99": 3.632800000021234,
+            "max": 3.632800000021234
+          },
+          "GET /api/provider": {
+            "count": 30,
+            "mean": 2.468356666667387,
+            "p50": 2.331800000043586,
+            "p95": 3.33109999995213,
+            "p99": 6.584199999924749,
+            "max": 6.584199999924749
+          },
+          "GET /api/provider/stats": {
+            "count": 11,
+            "mean": 3.5036181818101215,
+            "p50": 3.180900000035763,
+            "p95": 5.71730000001844,
+            "p99": 5.71730000001844,
+            "max": 5.71730000001844
+          },
+          "GET /api/settings": {
+            "count": 2,
+            "mean": 2.56160000001546,
+            "p50": 2.349400000064634,
+            "p95": 2.773799999966286,
+            "p99": 2.773799999966286,
+            "max": 2.773799999966286
+          }
+        },
+        "failedRequests": [],
+        "wsOpenedIncludingStartup": 1,
+        "wsActiveAtEnd": 1
+      },
+      "correctness": {
+        "pass": true,
+        "reason": "Nonempty synthetic fixture; commit, presentation, stats, exact revision and both scores reconciled",
+        "revisionDelta": 300,
+        "giftQuantityDelta": 300
+      },
+      "browserErrors": []
+    },
+    {
+      "condition": "history",
+      "repetition": 3,
+      "size": 100000,
+      "warmupMs": 10000,
+      "requestedMeasurementMs": 30000,
+      "elapsedMs": 30006.153700000024,
+      "counts": {
+        "planned": 300,
+        "sent": 300,
+        "committed": 300,
+        "received": 300,
+        "lost": 0,
+        "rejected": 0,
+        "duplicates": 0,
+        "timeout": 0,
+        "disconnect": 0,
+        "unsentSlots": 0
+      },
+      "actualGiftRate": 9.997949187336188,
+      "httpMockIngestMs": {
+        "count": 300,
+        "mean": 5.151578999996418,
+        "p50": 4.937200000043958,
+        "p95": 6.548999999999069,
+        "p99": 8.350100000039674,
+        "max": 11.679699999978766
+      },
+      "nodeSendToPresentationMs": {
+        "count": 300,
+        "mean": 4.747815333334729,
+        "p50": 4.500800000037998,
+        "p95": 6.094700000016019,
+        "p99": 7.822199999936856,
+        "max": 11.278300000005402
+      },
+      "protocolRttMs": {
+        "count": 148,
+        "mean": 1.0663087837802359,
+        "p50": 0.36869999999180436,
+        "p95": 4.577900000032969,
+        "p99": 5.731100000091828,
+        "max": 6.239999999990687
+      },
+      "eventLoop": [
+        {
+          "resolution": 1,
+          "count": 3223,
+          "mean": 9.30952181197642,
+          "p50": 14.262271,
+          "p95": 16.023551,
+          "p99": 16.162815,
+          "max": 16.719871
+        },
+        {
+          "resolution": 10,
+          "count": 1930,
+          "mean": 15.532637910880828,
+          "p50": 15.556607,
+          "p95": 16.654335,
+          "p99": 21.151743,
+          "max": 22.544383
+        }
+      ],
+      "eventLoopUtilization": {
+        "idle": 27845.190700000036,
+        "active": 2161.046799999778,
+        "utilization": 0.07201991919179443
+      },
+      "nodeServerAndHarness": {
+        "cpuMicroseconds": {
+          "user": 1735000,
+          "system": 312000
+        },
+        "memoryStart": {
+          "rss": 212967424,
+          "heapTotal": 124641280,
+          "heapUsed": 68815816,
+          "external": 19985335,
+          "arrayBuffers": 9242579
+        },
+        "memoryEnd": {
+          "rss": 201228288,
+          "heapTotal": 124592128,
+          "heapUsed": 56633800,
+          "external": 10961565,
+          "arrayBuffers": 218809
+        }
+      },
+      "visibility": {
+        "overlay": "visible",
+        "admin": "visible"
+      },
+      "admin": {
+        "requests": {
+          "GET /api/events?limit=20&offset=0&source=mock": 15,
+          "GET /api/provider": 30,
+          "GET /api/settings": 2
+        },
+        "durationsMs": {
+          "GET /api/events": {
+            "count": 15,
+            "mean": 4.253873333327162,
+            "p50": 4.259799999999814,
+            "p95": 5.924400000018068,
+            "p99": 5.924400000018068,
+            "max": 5.924400000018068
+          },
+          "GET /api/provider": {
+            "count": 30,
+            "mean": 3.4222633333372263,
+            "p50": 3.313300000037998,
+            "p95": 5.2739000000292435,
+            "p99": 5.526799999992363,
+            "max": 5.526799999992363
+          },
+          "GET /api/settings": {
+            "count": 2,
+            "mean": 4.774549999972805,
+            "p50": 4.449499999987893,
+            "p95": 5.099599999957718,
+            "p99": 5.099599999957718,
+            "max": 5.099599999957718
+          }
+        },
+        "failedRequests": [],
+        "wsOpenedIncludingStartup": 1,
+        "wsActiveAtEnd": 1
+      },
+      "correctness": {
+        "pass": true,
+        "reason": "Nonempty synthetic fixture; commit, presentation, stats, exact revision and both scores reconciled",
+        "revisionDelta": 300,
+        "giftQuantityDelta": 300
+      },
+      "browserErrors": []
+    },
+    {
+      "condition": "mapping",
+      "repetition": 3,
+      "size": 100000,
+      "warmupMs": 10000,
+      "requestedMeasurementMs": 30000,
+      "elapsedMs": 30012.003099999973,
+      "counts": {
+        "planned": 300,
+        "sent": 300,
+        "committed": 300,
+        "received": 300,
+        "lost": 0,
+        "rejected": 0,
+        "duplicates": 0,
+        "timeout": 0,
+        "disconnect": 0,
+        "unsentSlots": 0
+      },
+      "actualGiftRate": 9.99600056685321,
+      "httpMockIngestMs": {
+        "count": 300,
+        "mean": 5.114700333330547,
+        "p50": 4.941200000001118,
+        "p95": 6.301899999962188,
+        "p99": 10.256900000036694,
+        "max": 12.194200000027195
+      },
+      "nodeSendToPresentationMs": {
+        "count": 300,
+        "mean": 4.726483666661661,
+        "p50": 4.558799999998882,
+        "p95": 5.852300000027753,
+        "p99": 9.846499999985099,
+        "max": 11.841899999999441
+      },
+      "protocolRttMs": {
+        "count": 148,
+        "mean": 1.0235864864882536,
+        "p50": 0.3734999999869615,
+        "p95": 4.779899999964982,
+        "p99": 5.075100000016391,
+        "max": 5.120400000014342
+      },
+      "eventLoop": [
+        {
+          "resolution": 1,
+          "count": 3150,
+          "mean": 9.527164667936507,
+          "p50": 14.622719,
+          "p95": 16.023551,
+          "p99": 16.211967,
+          "max": 16.859135
+        },
+        {
+          "resolution": 10,
+          "count": 1930,
+          "mean": 15.535941239378237,
+          "p50": 15.515647,
+          "p95": 16.539647,
+          "p99": 17.154047,
+          "max": 21.823487
+        }
+      ],
+      "eventLoopUtilization": {
+        "idle": 27896.556100000045,
+        "active": 2115.5340999999316,
+        "utilization": 0.0704893956369601
+      },
+      "nodeServerAndHarness": {
+        "cpuMicroseconds": {
+          "user": 1984000,
+          "system": 359000
+        },
+        "memoryStart": {
+          "rss": 202719232,
+          "heapTotal": 120291328,
+          "heapUsed": 58046872,
+          "external": 11111646,
+          "arrayBuffers": 368890
+        },
+        "memoryEnd": {
+          "rss": 209211392,
+          "heapTotal": 120135680,
+          "heapUsed": 80487760,
+          "external": 11902962,
+          "arrayBuffers": 1160206
+        }
+      },
+      "visibility": {
+        "overlay": "visible",
+        "admin": "visible"
+      },
+      "admin": {
+        "requests": {
+          "GET /api/provider": 30,
+          "GET /api/settings": 2,
+          "GET /api/rules": 2
+        },
+        "durationsMs": {
+          "GET /api/provider": {
+            "count": 30,
+            "mean": 2.530249999999069,
+            "p50": 2.297400000039488,
+            "p95": 2.9470999999903142,
+            "p99": 7.758499999996275,
+            "max": 7.758499999996275
+          },
+          "GET /api/settings": {
+            "count": 2,
+            "mean": 1.4905499999877065,
+            "p50": 0.5080999999772757,
+            "p95": 2.4729999999981374,
+            "p99": 2.4729999999981374,
+            "max": 2.4729999999981374
+          },
+          "GET /api/rules": {
+            "count": 2,
+            "mean": 3.5412500000093132,
+            "p50": 2.9747000000206754,
+            "p95": 4.107799999997951,
+            "p99": 4.107799999997951,
+            "max": 4.107799999997951
+          }
+        },
+        "failedRequests": [],
+        "wsOpenedIncludingStartup": 1,
+        "wsActiveAtEnd": 1
+      },
+      "correctness": {
+        "pass": true,
+        "reason": "Nonempty synthetic fixture; commit, presentation, stats, exact revision and both scores reconciled",
+        "revisionDelta": 300,
+        "giftQuantityDelta": 300
+      },
+      "browserErrors": []
+    }
+  ],
+  "integrity": "ok",
+  "finalLedger": 104500,
+  "cleanup": "Server/browser/sockets closed; checked temporary directory deleted in finally",
+  "methodology": [
+    "Production emitted server and web assets; no operator DB/port or TikFinity connection. Node harness and server share process/clock; browser is a separate process.",
+    "Dataset 50% mock/50% tikfinity; 80% applied/10% ignored/10% unmapped. Both mapped catalog and provider current-session statistics are nonempty.",
+    "10 MOCK HTTP requests/s target, sequential bounded requests; planned/sent/committed/presentation/unsent reconciled. Scheduling pauses under blocking, so achieved rate is reported.",
+    "Warmup is settled idle browser exposure, without gift ingest. Measurement includes loopback HTTP, JSON, COMMIT, WS transport and harness; it is not isolated core-ingest latency.",
+    "Node WebSocket protocol ping RTT and send-to-presentation use performance.now in one process; no physical display/audio or cross-process one-way claim.",
+    "monitorEventLoopDelay resolutions 1 and 10ms observed simultaneously in every window; no idle subtraction. CPU/memory scope includes server + generator + instrumentation.",
+    "First observed query is not guaranteed OS cold cache; warm query repeats are separate. Seed/startup/queries/screenshots excluded from measurement windows.",
+    "Admin uses real production polling; overlay stays foreground, so browser background timer policy applies. Request durations use Node Playwright event arrivals including server blocking.",
+    "Full important windows repeated three times, 10s warm/30s measured; no OBS/TikTok LIVE, 1m optional omitted."
+  ]
+}

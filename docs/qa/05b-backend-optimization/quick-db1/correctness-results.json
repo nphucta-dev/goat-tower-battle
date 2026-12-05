@@ -1,0 +1,153 @@
+{
+  "complete": true,
+  "modules": [
+    "database"
+  ],
+  "excludedModules": [
+    "backend",
+    "websocket",
+    "renderer"
+  ],
+  "consistentProvenance": true,
+  "status": "measured-pass",
+  "cases": [
+    {
+      "suite": "database",
+      "mode": "disk-WAL-FULL",
+      "size": 1000,
+      "check": {
+        "pass": true,
+        "integrity": "ok",
+        "expectedQuantity": 40,
+        "actualQuantity": 40,
+        "expectedBricks": {
+          "messi": 1040,
+          "ronaldo": 1000
+        },
+        "actualBricks": {
+          "messi": 1040,
+          "ronaldo": 1000
+        },
+        "expectedLedger": 1032,
+        "actualLedger": 1032,
+        "expectedRevisionDelta": 32,
+        "actualRevisionDelta": 32
+      }
+    },
+    {
+      "suite": "database",
+      "mode": "disk-WAL-FULL",
+      "size": 10000,
+      "check": {
+        "pass": true,
+        "integrity": "ok",
+        "expectedQuantity": 40,
+        "actualQuantity": 40,
+        "expectedBricks": {
+          "messi": 1040,
+          "ronaldo": 1000
+        },
+        "actualBricks": {
+          "messi": 1040,
+          "ronaldo": 1000
+        },
+        "expectedLedger": 10032,
+        "actualLedger": 10032,
+        "expectedRevisionDelta": 32,
+        "actualRevisionDelta": 32
+      }
+    },
+    {
+      "suite": "database",
+      "mode": "disk-WAL-FULL",
+      "size": 100000,
+      "check": {
+        "pass": true,
+        "integrity": "ok",
+        "expectedQuantity": 40,
+        "actualQuantity": 40,
+        "expectedBricks": {
+          "messi": 1040,
+          "ronaldo": 1000
+        },
+        "actualBricks": {
+          "messi": 1040,
+          "ronaldo": 1000
+        },
+        "expectedLedger": 100032,
+        "actualLedger": 100032,
+        "expectedRevisionDelta": 32,
+        "actualRevisionDelta": 32
+      }
+    },
+    {
+      "suite": "database",
+      "mode": "memory-control",
+      "size": 1000,
+      "check": {
+        "pass": true,
+        "integrity": "ok",
+        "expectedQuantity": 40,
+        "actualQuantity": 40,
+        "expectedBricks": {
+          "messi": 1040,
+          "ronaldo": 1000
+        },
+        "actualBricks": {
+          "messi": 1040,
+          "ronaldo": 1000
+        },
+        "expectedLedger": 1032,
+        "actualLedger": 1032,
+        "expectedRevisionDelta": 32,
+        "actualRevisionDelta": 32
+      }
+    },
+    {
+      "suite": "database",
+      "mode": "memory-control",
+      "size": 10000,
+      "check": {
+        "pass": true,
+        "integrity": "ok",
+        "expectedQuantity": 40,
+        "actualQuantity": 40,
+        "expectedBricks": {
+          "messi": 1040,
+          "ronaldo": 1000
+        },
+        "actualBricks": {
+          "messi": 1040,
+          "ronaldo": 1000
+        },
+        "expectedLedger": 10032,
+        "actualLedger": 10032,
+        "expectedRevisionDelta": 32,
+        "actualRevisionDelta": 32
+      }
+    },
+    {
+      "suite": "database",
+      "mode": "memory-control",
+      "size": 100000,
+      "check": {
+        "pass": true,
+        "integrity": "ok",
+        "expectedQuantity": 40,
+        "actualQuantity": 40,
+        "expectedBricks": {
+          "messi": 1040,
+          "ronaldo": 1000
+        },
+        "actualBricks": {
+          "messi": 1040,
+          "ronaldo": 1000
+        },
+        "expectedLedger": 100032,
+        "actualLedger": 100032,
+        "expectedRevisionDelta": 32,
+        "actualRevisionDelta": 32
+      }
+    }
+  ]
+}

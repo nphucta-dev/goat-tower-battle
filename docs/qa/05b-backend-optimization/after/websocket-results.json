@@ -1,0 +1,3397 @@
+{
+  "mode": "full",
+  "status": "measured",
+  "outputDirectory": "D:\\goat-tower-battle\\docs\\qa\\05b-backend-optimization\\after",
+  "methodology": {
+    "build": "Production emitted apps/server/dist/server.js, production web assets, dev:false",
+    "endpoint": "Random loopback ports only, unchanged localhost Origin/Host guards",
+    "database": ":memory: isolated per scenario",
+    "sampleLimit": 20000,
+    "correlationLimit": 4096,
+    "ledgerRowLimit": 20000,
+    "requestTimeoutMs": 5000,
+    "loadWarmupMs": 10000,
+    "loadMeasurementMs": 30000,
+    "repetitions": 3,
+    "clock": "Single Node performance.now() monotonic clock, fixture and Node QA clients in the same process",
+    "jitter": "Absolute scheduling error and receive inter-arrival gaps are reported separately from RTT.",
+    "sentDefinition": "Accepted by fixture peer.send(); not an application ACK. Socket receive/processed/ledger counts are separately reconciled.",
+    "localLatency": "Fixture send to matching snapshot/presentation at Node QA includes provider parse/normalize/core/in-memory commit/broadcast/event-loop scheduling; not isolated network transfer.",
+    "roles": "Node clients only. Browser rendering and admin REST polling require the separate browser benchmark."
+  },
+  "limits": {
+    "providerMessagesPerSecond": 100,
+    "upstreamMaxPayloadBytes": 65536,
+    "backendMaxClients": 32,
+    "backpressureBytes": 65536,
+    "backendHeartbeatMs": 30000,
+    "providerHeartbeatMs": 20000,
+    "fixtureDiskDatabase": "Unavailable: existing production fixture/endpoint override guards require :memory:. Disk WAL/FULL belongs to database benchmark.",
+    "browserReceiveLatency": "Unavailable in this module: Node QA transport clients are not browser renderers.",
+    "preciseBackendReceiveNormalizeCommitBroadcastStages": "Unavailable: production API does not expose monotonic T0/T1/T2/T3/T4 stamps. The local fixture-send metric includes all stages and scheduling.",
+    "physicalDisplayAudioTikTokObsLatency": "Not tested: offline local fixture only."
+  },
+  "connection": {
+    "fixtureConnectCommandToProviderConnectedMs": 21.184700000099838,
+    "qaConnectToFirstSnapshotMs": {
+      "count": 21,
+      "retained": 21,
+      "min": 0.582399999955669,
+      "max": 4.7484999999869615,
+      "mean": 1.1911190476135485,
+      "p50": 0.7240999999921769,
+      "p95": 3.0192999998107553,
+      "p99": 4.7484999999869615,
+      "percentileNote": "Fewer than 100 samples; tail percentiles are descriptive only."
+    },
+    "providerReconnectToConnectedMs": 279.66599999996834,
+    "qaManualDisconnectReconnectToSnapshotMs": 2.174299999838695,
+    "providerDiagnosticErrors": 1,
+    "providerDisconnects": 1,
+    "reconnectNote": "Provider includes unchanged 250ms production retry. QA Node client reconnects immediately; browser backoff is measured separately."
+  },
+  "rtt": {
+    "fixtureToProviderProtocolPingPongMs": {
+      "count": 824,
+      "retained": 824,
+      "min": 0.17629999993368983,
+      "max": 0.5476999999955297,
+      "mean": 0.28434150485667736,
+      "p50": 0.2794999999459833,
+      "p95": 0.37609999999403954,
+      "p99": 0.4410999999381602,
+      "percentileNote": null
+    },
+    "backendToNodeQaProtocolPingPongMs": {
+      "count": 824,
+      "retained": 824,
+      "min": 0.08509999979287386,
+      "max": 0.4607000001706183,
+      "mean": 0.13764356796514443,
+      "p50": 0.1269000000320375,
+      "p95": 0.20189999998547137,
+      "p99": 0.25300000002607703,
+      "percentileNote": null
+    },
+    "fixtureTimeouts": 0,
+    "qaTimeouts": 0,
+    "runs": [
+      {
+        "repetition": 0,
+        "warmupMs": 10000,
+        "measurementMs": 30000,
+        "elapsedMs": 30076.20490000001,
+        "fixtureToProviderProtocolPingPongMs": {
+          "count": 275,
+          "retained": 275,
+          "min": 0.1806000000797212,
+          "max": 0.48010000004433095,
+          "mean": 0.31255709090947426,
+          "p50": 0.31010000011883676,
+          "p95": 0.4174000001512468,
+          "p99": 0.4636000001337379,
+          "percentileNote": null
+        },
+        "backendToNodeQaProtocolPingPongMs": {
+          "count": 275,
+          "retained": 275,
+          "min": 0.09559999988414347,
+          "max": 0.27330000000074506,
+          "mean": 0.1562039999994026,
+          "p50": 0.14690000005066395,
+          "p95": 0.22069999994710088,
+          "p99": 0.2625000001862645,
+          "percentileNote": null
+        },
+        "fixtureTimeouts": 0,
+        "qaTimeouts": 0
+      },
+      {
+        "repetition": 1,
+        "warmupMs": 10000,
+        "measurementMs": 30000,
+        "elapsedMs": 30083.10030000005,
+        "fixtureToProviderProtocolPingPongMs": {
+          "count": 275,
+          "retained": 275,
+          "min": 0.17629999993368983,
+          "max": 0.46460000006482005,
+          "mean": 0.2691305454566397,
+          "p50": 0.26439999998547137,
+          "p95": 0.34599999990314245,
+          "p99": 0.4024000000208616,
+          "percentileNote": null
+        },
+        "backendToNodeQaProtocolPingPongMs": {
+          "count": 275,
+          "retained": 275,
+          "min": 0.08509999979287386,
+          "max": 0.2552000000141561,
+          "mean": 0.12715054545212875,
+          "p50": 0.11959999985992908,
+          "p95": 0.17810000013560057,
+          "p99": 0.2430000000167638,
+          "percentileNote": null
+        },
+        "fixtureTimeouts": 0,
+        "qaTimeouts": 0
+      },
+      {
+        "repetition": 2,
+        "warmupMs": 10000,
+        "measurementMs": 30000,
+        "elapsedMs": 30101.92280000006,
+        "fixtureToProviderProtocolPingPongMs": {
+          "count": 274,
+          "retained": 274,
+          "min": 0.1855999999679625,
+          "max": 0.5476999999955297,
+          "mean": 0.27128941606284956,
+          "p50": 0.2674000000115484,
+          "p95": 0.35619999980553985,
+          "p99": 0.4092999999411404,
+          "percentileNote": null
+        },
+        "backendToNodeQaProtocolPingPongMs": {
+          "count": 274,
+          "retained": 274,
+          "min": 0.09140000003390014,
+          "max": 0.4607000001706183,
+          "mean": 0.1295467153434594,
+          "p50": 0.1178999999538064,
+          "p95": 0.1905999998562038,
+          "p99": 0.28689999994821846,
+          "percentileNote": null
+        },
+        "fixtureTimeouts": 0,
+        "qaTimeouts": 0
+      }
+    ],
+    "directions": [
+      "Fixture server sends WebSocket protocol ping to the production provider socket; pong returns to fixture.",
+      "Node QA client sends WebSocket protocol ping to production /ws; pong returns to the same Node client."
+    ]
+  },
+  "clientScenarios": [
+    {
+      "name": "one-renderer",
+      "clients": 1,
+      "clientKind": "Node QA read-only transport subscribers; labels do not simulate browser rendering/admin polling",
+      "warmupMs": 10000,
+      "measurementMs": 30000,
+      "expected": 1500,
+      "sent": 1500,
+      "elapsedMs": 30004.72980000009,
+      "maximumUpstreamBufferedBytes": 0,
+      "countersDuringMeasurement": [
+        {
+          "snapshots": 1500,
+          "presentations": 1500,
+          "bytes": 2040414,
+          "disconnects": 0
+        }
+      ],
+      "countersAfterSlowClientResume": null,
+      "slowClientStateDuringPause": null,
+      "slowClientDisconnectObserved": null,
+      "expectedHealthyPresentationsPerClient": 1500,
+      "healthyClientsReceivedAllPresentations": true,
+      "backendBufferedAmount": {
+        "status": "unavailable",
+        "reason": "Production startServer does not expose server-side peer bufferedAmount; no threshold changes."
+      },
+      "backpressureThresholdBytes": 65536,
+      "note": null
+    },
+    {
+      "name": "renderer-admin",
+      "clients": 2,
+      "clientKind": "Node QA read-only transport subscribers; labels do not simulate browser rendering/admin polling",
+      "warmupMs": 10000,
+      "measurementMs": 30000,
+      "expected": 1500,
+      "sent": 1500,
+      "elapsedMs": 30003.720999999903,
+      "maximumUpstreamBufferedBytes": 0,
+      "countersDuringMeasurement": [
+        {
+          "snapshots": 1500,
+          "presentations": 1500,
+          "bytes": 2044890,
+          "disconnects": 0
+        },
+        {
+          "snapshots": 1500,
+          "presentations": 1500,
+          "bytes": 2044890,
+          "disconnects": 0
+        }
+      ],
+      "countersAfterSlowClientResume": null,
+      "slowClientStateDuringPause": null,
+      "slowClientDisconnectObserved": null,
+      "expectedHealthyPresentationsPerClient": 1500,
+      "healthyClientsReceivedAllPresentations": true,
+      "backendBufferedAmount": {
+        "status": "unavailable",
+        "reason": "Production startServer does not expose server-side peer bufferedAmount; no threshold changes."
+      },
+      "backpressureThresholdBytes": 65536,
+      "note": null
+    },
+    {
+      "name": "admin-game-overlay",
+      "clients": 3,
+      "clientKind": "Node QA read-only transport subscribers; labels do not simulate browser rendering/admin polling",
+      "warmupMs": 10000,
+      "measurementMs": 30000,
+      "expected": 1500,
+      "sent": 1500,
+      "elapsedMs": 30009.38270000019,
+      "maximumUpstreamBufferedBytes": 0,
+      "countersDuringMeasurement": [
+        {
+          "snapshots": 1500,
+          "presentations": 1500,
+          "bytes": 2050890,
+          "disconnects": 0
+        },
+        {
+          "snapshots": 1500,
+          "presentations": 1500,
+          "bytes": 2050890,
+          "disconnects": 0
+        },
+        {
+          "snapshots": 1500,
+          "presentations": 1500,
+          "bytes": 2050890,
+          "disconnects": 0
+        }
+      ],
+      "countersAfterSlowClientResume": null,
+      "slowClientStateDuringPause": null,
+      "slowClientDisconnectObserved": null,
+      "expectedHealthyPresentationsPerClient": 1500,
+      "healthyClientsReceivedAllPresentations": true,
+      "backendBufferedAmount": {
+        "status": "unavailable",
+        "reason": "Production startServer does not expose server-side peer bufferedAmount; no threshold changes."
+      },
+      "backpressureThresholdBytes": 65536,
+      "note": null
+    },
+    {
+      "name": "many-qa-clients",
+      "clients": 16,
+      "clientKind": "Node QA read-only transport subscribers; labels do not simulate browser rendering/admin polling",
+      "warmupMs": 10000,
+      "measurementMs": 30000,
+      "expected": 1500,
+      "sent": 1500,
+      "elapsedMs": 30008.017799999798,
+      "maximumUpstreamBufferedBytes": 0,
+      "countersDuringMeasurement": [
+        {
+          "snapshots": 1500,
+          "presentations": 1500,
+          "bytes": 2046390,
+          "disconnects": 0
+        },
+        {
+          "snapshots": 1500,
+          "presentations": 1500,
+          "bytes": 2046390,
+          "disconnects": 0
+        },
+        {
+          "snapshots": 1500,
+          "presentations": 1500,
+          "bytes": 2046390,
+          "disconnects": 0
+        },
+        {
+          "snapshots": 1500,
+          "presentations": 1500,
+          "bytes": 2046390,
+          "disconnects": 0
+        },
+        {
+          "snapshots": 1500,
+          "presentations": 1500,
+          "bytes": 2046390,
+          "disconnects": 0
+        },
+        {
+          "snapshots": 1500,
+          "presentations": 1500,
+          "bytes": 2046390,
+          "disconnects": 0
+        },
+        {
+          "snapshots": 1500,
+          "presentations": 1500,
+          "bytes": 2046390,
+          "disconnects": 0
+        },
+        {
+          "snapshots": 1500,
+          "presentations": 1500,
+          "bytes": 2046390,
+          "disconnects": 0
+        },
+        {
+          "snapshots": 1500,
+          "presentations": 1500,
+          "bytes": 2046390,
+          "disconnects": 0
+        },
+        {
+          "snapshots": 1500,
+          "presentations": 1500,
+          "bytes": 2046390,
+          "disconnects": 0
+        },
+        {
+          "snapshots": 1500,
+          "presentations": 1500,
+          "bytes": 2046390,
+          "disconnects": 0
+        },
+        {
+          "snapshots": 1500,
+          "presentations": 1500,
+          "bytes": 2046390,
+          "disconnects": 0
+        },
+        {
+          "snapshots": 1500,
+          "presentations": 1500,
+          "bytes": 2046390,
+          "disconnects": 0
+        },
+        {
+          "snapshots": 1500,
+          "presentations": 1500,
+          "bytes": 2046390,
+          "disconnects": 0
+        },
+        {
+          "snapshots": 1500,
+          "presentations": 1500,
+          "bytes": 2046390,
+          "disconnects": 0
+        },
+        {
+          "snapshots": 1500,
+          "presentations": 1500,
+          "bytes": 2046390,
+          "disconnects": 0
+        }
+      ],
+      "countersAfterSlowClientResume": null,
+      "slowClientStateDuringPause": null,
+      "slowClientDisconnectObserved": null,
+      "expectedHealthyPresentationsPerClient": 1500,
+      "healthyClientsReceivedAllPresentations": true,
+      "backendBufferedAmount": {
+        "status": "unavailable",
+        "reason": "Production startServer does not expose server-side peer bufferedAmount; no threshold changes."
+      },
+      "backpressureThresholdBytes": 65536,
+      "note": null
+    },
+    {
+      "name": "slow-client",
+      "clients": 3,
+      "clientKind": "Node QA read-only transport subscribers; labels do not simulate browser rendering/admin polling",
+      "warmupMs": 10000,
+      "measurementMs": 30000,
+      "expected": 1500,
+      "sent": 1500,
+      "elapsedMs": 30008.23999999999,
+      "maximumUpstreamBufferedBytes": 0,
+      "countersDuringMeasurement": [
+        {
+          "snapshots": 1500,
+          "presentations": 1500,
+          "bytes": 2040414,
+          "disconnects": 0
+        },
+        {
+          "snapshots": 1500,
+          "presentations": 1500,
+          "bytes": 2040414,
+          "disconnects": 0
+        },
+        {
+          "snapshots": 0,
+          "presentations": 0,
+          "bytes": 0,
+          "disconnects": 0
+        }
+      ],
+      "countersAfterSlowClientResume": [
+        {
+          "snapshots": 1500,
+          "presentations": 1500,
+          "bytes": 2040414,
+          "disconnects": 0
+        },
+        {
+          "snapshots": 1500,
+          "presentations": 1500,
+          "bytes": 2040414,
+          "disconnects": 0
+        },
+        {
+          "snapshots": 144,
+          "presentations": 144,
+          "bytes": 195442,
+          "disconnects": 1
+        }
+      ],
+      "slowClientStateDuringPause": {
+        "readyState": 1,
+        "bufferedAmount": 0
+      },
+      "slowClientDisconnectObserved": true,
+      "expectedHealthyPresentationsPerClient": 1500,
+      "healthyClientsReceivedAllPresentations": true,
+      "backendBufferedAmount": {
+        "status": "unavailable",
+        "reason": "Production startServer does not expose server-side peer bufferedAmount; no threshold changes."
+      },
+      "backpressureThresholdBytes": 65536,
+      "note": "ws.pause() blocks reads including control frames. OS buffers can absorb bounded load, and production heartbeat can also disconnect; closure cannot be attributed exclusively to backpressure without server instrumentation."
+    }
+  ],
+  "load": [
+    {
+      "targetMessagesPerSecond": 0,
+      "repetition": 0,
+      "warmupMs": 10000,
+      "measurementMs": 30000,
+      "counts": {
+        "expected": 0,
+        "sent": 0,
+        "disconnectedSlots": 0,
+        "backpressureSlots": 0,
+        "scheduleMissed": 0,
+        "elapsedMs": 30011.76319999993,
+        "firstSentAtOffsetMs": null,
+        "lastSentAtOffsetMs": null,
+        "backendReceived": 0,
+        "normalizedGiftMessages": 0,
+        "committedLedgerMessages": 0,
+        "normalizationCommitMismatch": 0,
+        "ledgerRows": 0,
+        "applied": 0,
+        "rejectedMessages": 0,
+        "unsupported": 0,
+        "duplicate": 0,
+        "providerDiagnosticErrors": 0,
+        "sentButNotReceived": 0,
+        "presentationTimeouts": 0,
+        "presentationReceived": 0
+      },
+      "achieved": {
+        "sentMessagesPerSecond": 0,
+        "receivedMessagesPerSecond": 0,
+        "processedMessagesPerSecond": 0,
+        "broadcastMessagesPerSecond": 0,
+        "broadcastBytesPerSecond": 0
+      },
+      "localFixtureSendToQaPresentationMs": {
+        "count": 0,
+        "retained": 0,
+        "min": null,
+        "max": null,
+        "mean": null,
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "percentileNote": "Fewer than 100 samples; tail percentiles are descriptive only."
+      },
+      "localFixtureSendToMatchingSnapshotMs": {
+        "count": 0,
+        "retained": 0,
+        "min": null,
+        "max": null,
+        "mean": null,
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "percentileNote": "Fewer than 100 samples; tail percentiles are descriptive only."
+      },
+      "qaArrivalGapMs": {
+        "count": 0,
+        "retained": 0,
+        "min": null,
+        "max": null,
+        "mean": null,
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "percentileNote": "Fewer than 100 samples; tail percentiles are descriptive only."
+      },
+      "absoluteSendScheduleJitterMs": {
+        "count": 0,
+        "retained": 0,
+        "min": null,
+        "max": null,
+        "mean": null,
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "percentileNote": "Fewer than 100 samples; tail percentiles are descriptive only."
+      },
+      "messageBytes": {
+        "snapshot": {
+          "count": 0,
+          "retained": 0,
+          "min": null,
+          "max": null,
+          "mean": null,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "percentileNote": "Fewer than 100 samples; tail percentiles are descriptive only."
+        },
+        "presentation": {
+          "count": 0,
+          "retained": 0,
+          "min": null,
+          "max": null,
+          "mean": null,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "percentileNote": "Fewer than 100 samples; tail percentiles are descriptive only."
+        }
+      },
+      "upstreamBufferedBytes": {
+        "count": 0,
+        "retained": 0,
+        "min": null,
+        "max": null,
+        "mean": null,
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "percentileNote": "Fewer than 100 samples; tail percentiles are descriptive only."
+      },
+      "protection": {
+        "overload": false,
+        "rateLimitObserved": false,
+        "disconnects": 0,
+        "expectedProtectionDisconnect": false
+      },
+      "correctness": {
+        "pass": true,
+        "expectedBricksDeltaFromAcceptedMessages": 0,
+        "expectedBricksDeltaWithoutRejection": 0,
+        "actualBricksDelta": 0,
+        "expectedGiftQuantityDelta": 0,
+        "actualGiftQuantityDelta": 0,
+        "ledgerMatchesProcessed": true,
+        "revisionDelta": 0,
+        "roundState": "RUNNING",
+        "winner": null,
+        "mockGiftQuantity": 0,
+        "source": "tikfinity",
+        "noSilentLoss": true,
+        "overloadNote": null
+      }
+    },
+    {
+      "targetMessagesPerSecond": 0,
+      "repetition": 1,
+      "warmupMs": 10000,
+      "measurementMs": 30000,
+      "counts": {
+        "expected": 0,
+        "sent": 0,
+        "disconnectedSlots": 0,
+        "backpressureSlots": 0,
+        "scheduleMissed": 0,
+        "elapsedMs": 30003.469900000142,
+        "firstSentAtOffsetMs": null,
+        "lastSentAtOffsetMs": null,
+        "backendReceived": 0,
+        "normalizedGiftMessages": 0,
+        "committedLedgerMessages": 0,
+        "normalizationCommitMismatch": 0,
+        "ledgerRows": 0,
+        "applied": 0,
+        "rejectedMessages": 0,
+        "unsupported": 0,
+        "duplicate": 0,
+        "providerDiagnosticErrors": 0,
+        "sentButNotReceived": 0,
+        "presentationTimeouts": 0,
+        "presentationReceived": 0
+      },
+      "achieved": {
+        "sentMessagesPerSecond": 0,
+        "receivedMessagesPerSecond": 0,
+        "processedMessagesPerSecond": 0,
+        "broadcastMessagesPerSecond": 0,
+        "broadcastBytesPerSecond": 0
+      },
+      "localFixtureSendToQaPresentationMs": {
+        "count": 0,
+        "retained": 0,
+        "min": null,
+        "max": null,
+        "mean": null,
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "percentileNote": "Fewer than 100 samples; tail percentiles are descriptive only."
+      },
+      "localFixtureSendToMatchingSnapshotMs": {
+        "count": 0,
+        "retained": 0,
+        "min": null,
+        "max": null,
+        "mean": null,
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "percentileNote": "Fewer than 100 samples; tail percentiles are descriptive only."
+      },
+      "qaArrivalGapMs": {
+        "count": 0,
+        "retained": 0,
+        "min": null,
+        "max": null,
+        "mean": null,
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "percentileNote": "Fewer than 100 samples; tail percentiles are descriptive only."
+      },
+      "absoluteSendScheduleJitterMs": {
+        "count": 0,
+        "retained": 0,
+        "min": null,
+        "max": null,
+        "mean": null,
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "percentileNote": "Fewer than 100 samples; tail percentiles are descriptive only."
+      },
+      "messageBytes": {
+        "snapshot": {
+          "count": 0,
+          "retained": 0,
+          "min": null,
+          "max": null,
+          "mean": null,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "percentileNote": "Fewer than 100 samples; tail percentiles are descriptive only."
+        },
+        "presentation": {
+          "count": 0,
+          "retained": 0,
+          "min": null,
+          "max": null,
+          "mean": null,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "percentileNote": "Fewer than 100 samples; tail percentiles are descriptive only."
+        }
+      },
+      "upstreamBufferedBytes": {
+        "count": 0,
+        "retained": 0,
+        "min": null,
+        "max": null,
+        "mean": null,
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "percentileNote": "Fewer than 100 samples; tail percentiles are descriptive only."
+      },
+      "protection": {
+        "overload": false,
+        "rateLimitObserved": false,
+        "disconnects": 0,
+        "expectedProtectionDisconnect": false
+      },
+      "correctness": {
+        "pass": true,
+        "expectedBricksDeltaFromAcceptedMessages": 0,
+        "expectedBricksDeltaWithoutRejection": 0,
+        "actualBricksDelta": 0,
+        "expectedGiftQuantityDelta": 0,
+        "actualGiftQuantityDelta": 0,
+        "ledgerMatchesProcessed": true,
+        "revisionDelta": 0,
+        "roundState": "RUNNING",
+        "winner": null,
+        "mockGiftQuantity": 0,
+        "source": "tikfinity",
+        "noSilentLoss": true,
+        "overloadNote": null
+      }
+    },
+    {
+      "targetMessagesPerSecond": 0,
+      "repetition": 2,
+      "warmupMs": 10000,
+      "measurementMs": 30000,
+      "counts": {
+        "expected": 0,
+        "sent": 0,
+        "disconnectedSlots": 0,
+        "backpressureSlots": 0,
+        "scheduleMissed": 0,
+        "elapsedMs": 29998.79249999998,
+        "firstSentAtOffsetMs": null,
+        "lastSentAtOffsetMs": null,
+        "backendReceived": 0,
+        "normalizedGiftMessages": 0,
+        "committedLedgerMessages": 0,
+        "normalizationCommitMismatch": 0,
+        "ledgerRows": 0,
+        "applied": 0,
+        "rejectedMessages": 0,
+        "unsupported": 0,
+        "duplicate": 0,
+        "providerDiagnosticErrors": 0,
+        "sentButNotReceived": 0,
+        "presentationTimeouts": 0,
+        "presentationReceived": 0
+      },
+      "achieved": {
+        "sentMessagesPerSecond": 0,
+        "receivedMessagesPerSecond": 0,
+        "processedMessagesPerSecond": 0,
+        "broadcastMessagesPerSecond": 0,
+        "broadcastBytesPerSecond": 0
+      },
+      "localFixtureSendToQaPresentationMs": {
+        "count": 0,
+        "retained": 0,
+        "min": null,
+        "max": null,
+        "mean": null,
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "percentileNote": "Fewer than 100 samples; tail percentiles are descriptive only."
+      },
+      "localFixtureSendToMatchingSnapshotMs": {
+        "count": 0,
+        "retained": 0,
+        "min": null,
+        "max": null,
+        "mean": null,
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "percentileNote": "Fewer than 100 samples; tail percentiles are descriptive only."
+      },
+      "qaArrivalGapMs": {
+        "count": 0,
+        "retained": 0,
+        "min": null,
+        "max": null,
+        "mean": null,
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "percentileNote": "Fewer than 100 samples; tail percentiles are descriptive only."
+      },
+      "absoluteSendScheduleJitterMs": {
+        "count": 0,
+        "retained": 0,
+        "min": null,
+        "max": null,
+        "mean": null,
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "percentileNote": "Fewer than 100 samples; tail percentiles are descriptive only."
+      },
+      "messageBytes": {
+        "snapshot": {
+          "count": 0,
+          "retained": 0,
+          "min": null,
+          "max": null,
+          "mean": null,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "percentileNote": "Fewer than 100 samples; tail percentiles are descriptive only."
+        },
+        "presentation": {
+          "count": 0,
+          "retained": 0,
+          "min": null,
+          "max": null,
+          "mean": null,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "percentileNote": "Fewer than 100 samples; tail percentiles are descriptive only."
+        }
+      },
+      "upstreamBufferedBytes": {
+        "count": 0,
+        "retained": 0,
+        "min": null,
+        "max": null,
+        "mean": null,
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "percentileNote": "Fewer than 100 samples; tail percentiles are descriptive only."
+      },
+      "protection": {
+        "overload": false,
+        "rateLimitObserved": false,
+        "disconnects": 0,
+        "expectedProtectionDisconnect": false
+      },
+      "correctness": {
+        "pass": true,
+        "expectedBricksDeltaFromAcceptedMessages": 0,
+        "expectedBricksDeltaWithoutRejection": 0,
+        "actualBricksDelta": 0,
+        "expectedGiftQuantityDelta": 0,
+        "actualGiftQuantityDelta": 0,
+        "ledgerMatchesProcessed": true,
+        "revisionDelta": 0,
+        "roundState": "RUNNING",
+        "winner": null,
+        "mockGiftQuantity": 0,
+        "source": "tikfinity",
+        "noSilentLoss": true,
+        "overloadNote": null
+      }
+    },
+    {
+      "targetMessagesPerSecond": 1,
+      "repetition": 0,
+      "warmupMs": 10000,
+      "measurementMs": 30000,
+      "counts": {
+        "expected": 30,
+        "sent": 30,
+        "disconnectedSlots": 0,
+        "backpressureSlots": 0,
+        "scheduleMissed": 0,
+        "elapsedMs": 30002.295099999756,
+        "firstSentAtOffsetMs": 999.4211999997497,
+        "lastSentAtOffsetMs": 30002.08669999987,
+        "backendReceived": 30,
+        "normalizedGiftMessages": 30,
+        "committedLedgerMessages": 30,
+        "normalizationCommitMismatch": 0,
+        "ledgerRows": 30,
+        "applied": 30,
+        "rejectedMessages": 0,
+        "unsupported": 0,
+        "duplicate": 0,
+        "providerDiagnosticErrors": 0,
+        "sentButNotReceived": 0,
+        "presentationTimeouts": 0,
+        "presentationReceived": 30
+      },
+      "achieved": {
+        "sentMessagesPerSecond": 0.9999235025189871,
+        "receivedMessagesPerSecond": 0.9999235025189871,
+        "processedMessagesPerSecond": 0.9999235025189871,
+        "broadcastMessagesPerSecond": 1.933185438203375,
+        "broadcastBytesPerSecond": 1294.1676585269076
+      },
+      "localFixtureSendToQaPresentationMs": {
+        "count": 30,
+        "retained": 30,
+        "min": 1.1930999998003244,
+        "max": 1.9841999998316169,
+        "mean": 1.5705899999321749,
+        "p50": 1.5603999998420477,
+        "p95": 1.9521999997086823,
+        "p99": 1.9841999998316169,
+        "percentileNote": "Fewer than 100 samples; tail percentiles are descriptive only."
+      },
+      "localFixtureSendToMatchingSnapshotMs": {
+        "count": 30,
+        "retained": 30,
+        "min": 1.1743999999016523,
+        "max": 1.9625999997369945,
+        "mean": 1.549056666654845,
+        "p50": 1.5371999996714294,
+        "p95": 1.9298000000417233,
+        "p99": 1.9625999997369945,
+        "percentileNote": "Fewer than 100 samples; tail percentiles are descriptive only."
+      },
+      "qaArrivalGapMs": {
+        "count": 57,
+        "retained": 57,
+        "min": 0.017399999778717756,
+        "max": 1013.7922000000253,
+        "mean": 491.3445789473654,
+        "p50": 0.03689999971538782,
+        "p95": 1011.1451000003144,
+        "p99": 1013.7922000000253,
+        "percentileNote": "Fewer than 100 samples; tail percentiles are descriptive only."
+      },
+      "absoluteSendScheduleJitterMs": {
+        "count": 30,
+        "retained": 30,
+        "min": 0.15209999959915876,
+        "max": 15.24890000000596,
+        "mean": 6.286369999839613,
+        "p50": 5.065099999774247,
+        "p95": 13.465699999593198,
+        "p99": 15.24890000000596,
+        "percentileNote": "Fewer than 100 samples; tail percentiles are descriptive only."
+      },
+      "messageBytes": {
+        "snapshot": {
+          "count": 29,
+          "retained": 29,
+          "min": 896,
+          "max": 896,
+          "mean": 896,
+          "p50": 896,
+          "p95": 896,
+          "p99": 896,
+          "percentileNote": "Fewer than 100 samples; tail percentiles are descriptive only."
+        },
+        "presentation": {
+          "count": 29,
+          "retained": 29,
+          "min": 440,
+          "max": 446,
+          "mean": 442.8965517241379,
+          "p50": 440,
+          "p95": 446,
+          "p99": 446,
+          "percentileNote": "Fewer than 100 samples; tail percentiles are descriptive only."
+        }
+      },
+      "upstreamBufferedBytes": {
+        "count": 40,
+        "retained": 40,
+        "min": 0,
+        "max": 0,
+        "mean": 0,
+        "p50": 0,
+        "p95": 0,
+        "p99": 0,
+        "percentileNote": "Fewer than 100 samples; tail percentiles are descriptive only."
+      },
+      "protection": {
+        "overload": false,
+        "rateLimitObserved": false,
+        "disconnects": 0,
+        "expectedProtectionDisconnect": false
+      },
+      "correctness": {
+        "pass": true,
+        "expectedBricksDeltaFromAcceptedMessages": 30,
+        "expectedBricksDeltaWithoutRejection": 30,
+        "actualBricksDelta": 30,
+        "expectedGiftQuantityDelta": 30,
+        "actualGiftQuantityDelta": 30,
+        "ledgerMatchesProcessed": true,
+        "revisionDelta": 30,
+        "roundState": "RUNNING",
+        "winner": null,
+        "mockGiftQuantity": 0,
+        "source": "tikfinity",
+        "noSilentLoss": true,
+        "overloadNote": null
+      }
+    },
+    {
+      "targetMessagesPerSecond": 1,
+      "repetition": 1,
+      "warmupMs": 10000,
+      "measurementMs": 30000,
+      "counts": {
+        "expected": 30,
+        "sent": 30,
+        "disconnectedSlots": 0,
+        "backpressureSlots": 0,
+        "scheduleMissed": 0,
+        "elapsedMs": 30001.88819999993,
+        "firstSentAtOffsetMs": 1010.9397999998182,
+        "lastSentAtOffsetMs": 30001.68479999993,
+        "backendReceived": 30,
+        "normalizedGiftMessages": 30,
+        "committedLedgerMessages": 30,
+        "normalizationCommitMismatch": 0,
+        "ledgerRows": 30,
+        "applied": 30,
+        "rejectedMessages": 0,
+        "unsupported": 0,
+        "duplicate": 0,
+        "providerDiagnosticErrors": 0,
+        "sentButNotReceived": 0,
+        "presentationTimeouts": 0,
+        "presentationReceived": 30
+      },
+      "achieved": {
+        "sentMessagesPerSecond": 0.9999370639611966,
+        "receivedMessagesPerSecond": 0.9999370639611966,
+        "processedMessagesPerSecond": 0.9999370639611966,
+        "broadcastMessagesPerSecond": 1.9332116569916469,
+        "broadcastBytesPerSecond": 1294.1852106495114
+      },
+      "localFixtureSendToQaPresentationMs": {
+        "count": 30,
+        "retained": 30,
+        "min": 1.2984000002034009,
+        "max": 2.108500000089407,
+        "mean": 1.6064633333745102,
+        "p50": 1.5872000004164875,
+        "p95": 1.9795000003650784,
+        "p99": 2.108500000089407,
+        "percentileNote": "Fewer than 100 samples; tail percentiles are descriptive only."
+      },
+      "localFixtureSendToMatchingSnapshotMs": {
+        "count": 30,
+        "retained": 30,
+        "min": 1.2804999998770654,
+        "max": 2.086600000038743,
+        "mean": 1.586559999998038,
+        "p50": 1.5668000001460314,
+        "p95": 1.9558999999426305,
+        "p99": 2.086600000038743,
+        "percentileNote": "Fewer than 100 samples; tail percentiles are descriptive only."
+      },
+      "qaArrivalGapMs": {
+        "count": 57,
+        "retained": 57,
+        "min": 0.015799999702721834,
+        "max": 1010.1611999999732,
+        "mean": 491.2032192982488,
+        "p50": 0.027799999807029963,
+        "p95": 1008.3980999998748,
+        "p99": 1010.1611999999732,
+        "percentileNote": "Fewer than 100 samples; tail percentiles are descriptive only."
+      },
+      "absoluteSendScheduleJitterMs": {
+        "count": 30,
+        "retained": 30,
+        "min": 0.37010000040754676,
+        "max": 14.882999999914318,
+        "mean": 7.315359999844804,
+        "p50": 7.7441999996080995,
+        "p95": 14.295199999585748,
+        "p99": 14.882999999914318,
+        "percentileNote": "Fewer than 100 samples; tail percentiles are descriptive only."
+      },
+      "messageBytes": {
+        "snapshot": {
+          "count": 29,
+          "retained": 29,
+          "min": 896,
+          "max": 896,
+          "mean": 896,
+          "p50": 896,
+          "p95": 896,
+          "p99": 896,
+          "percentileNote": "Fewer than 100 samples; tail percentiles are descriptive only."
+        },
+        "presentation": {
+          "count": 29,
+          "retained": 29,
+          "min": 440,
+          "max": 446,
+          "mean": 442.8965517241379,
+          "p50": 440,
+          "p95": 446,
+          "p99": 446,
+          "percentileNote": "Fewer than 100 samples; tail percentiles are descriptive only."
+        }
+      },
+      "upstreamBufferedBytes": {
+        "count": 40,
+        "retained": 40,
+        "min": 0,
+        "max": 0,
+        "mean": 0,
+        "p50": 0,
+        "p95": 0,
+        "p99": 0,
+        "percentileNote": "Fewer than 100 samples; tail percentiles are descriptive only."
+      },
+      "protection": {
+        "overload": false,
+        "rateLimitObserved": false,
+        "disconnects": 0,
+        "expectedProtectionDisconnect": false
+      },
+      "correctness": {
+        "pass": true,
+        "expectedBricksDeltaFromAcceptedMessages": 30,
+        "expectedBricksDeltaWithoutRejection": 30,
+        "actualBricksDelta": 30,
+        "expectedGiftQuantityDelta": 30,
+        "actualGiftQuantityDelta": 30,
+        "ledgerMatchesProcessed": true,
+        "revisionDelta": 30,
+        "roundState": "RUNNING",
+        "winner": null,
+        "mockGiftQuantity": 0,
+        "source": "tikfinity",
+        "noSilentLoss": true,
+        "overloadNote": null
+      }
+    },
+    {
+      "targetMessagesPerSecond": 1,
+      "repetition": 2,
+      "warmupMs": 10000,
+      "measurementMs": 30000,
+      "counts": {
+        "expected": 30,
+        "sent": 30,
+        "disconnectedSlots": 0,
+        "backpressureSlots": 0,
+        "scheduleMissed": 0,
+        "elapsedMs": 30004.172699999996,
+        "firstSentAtOffsetMs": 1007.7906999997795,
+        "lastSentAtOffsetMs": 30003.995199999772,
+        "backendReceived": 30,
+        "normalizedGiftMessages": 30,
+        "committedLedgerMessages": 30,
+        "normalizationCommitMismatch": 0,
+        "ledgerRows": 30,
+        "applied": 30,
+        "rejectedMessages": 0,
+        "unsupported": 0,
+        "duplicate": 0,
+        "providerDiagnosticErrors": 0,
+        "sentButNotReceived": 0,
+        "presentationTimeouts": 0,
+        "presentationReceived": 30
+      },
+      "achieved": {
+        "sentMessagesPerSecond": 0.9998609293433378,
+        "receivedMessagesPerSecond": 0.9998609293433378,
+        "processedMessagesPerSecond": 0.9998609293433378,
+        "broadcastMessagesPerSecond": 1.9330644633971197,
+        "broadcastBytesPerSecond": 1294.0866721514374
+      },
+      "localFixtureSendToQaPresentationMs": {
+        "count": 30,
+        "retained": 30,
+        "min": 1.3445999999530613,
+        "max": 2.153600000310689,
+        "mean": 1.6825533333700151,
+        "p50": 1.6271000001579523,
+        "p95": 2.1070999996736646,
+        "p99": 2.153600000310689,
+        "percentileNote": "Fewer than 100 samples; tail percentiles are descriptive only."
+      },
+      "localFixtureSendToMatchingSnapshotMs": {
+        "count": 30,
+        "retained": 30,
+        "min": 1.3275000001303852,
+        "max": 2.1307000000961125,
+        "mean": 1.6602000000420958,
+        "p50": 1.606099999975413,
+        "p95": 2.0833000000566244,
+        "p99": 2.1307000000961125,
+        "percentileNote": "Fewer than 100 samples; tail percentiles are descriptive only."
+      },
+      "qaArrivalGapMs": {
+        "count": 57,
+        "retained": 57,
+        "min": 0.016700000036507845,
+        "max": 1012.9512000000104,
+        "mean": 491.2736456140369,
+        "p50": 0.05780000006780028,
+        "p95": 1010.383300000336,
+        "p99": 1012.9512000000104,
+        "percentileNote": "Fewer than 100 samples; tail percentiles are descriptive only."
+      },
+      "absoluteSendScheduleJitterMs": {
+        "count": 30,
+        "retained": 30,
+        "min": 0.296100000385195,
+        "max": 14.250499999616295,
+        "mean": 7.0975333331308015,
+        "p50": 7.722399999853224,
+        "p95": 12.87859999993816,
+        "p99": 14.250499999616295,
+        "percentileNote": "Fewer than 100 samples; tail percentiles are descriptive only."
+      },
+      "messageBytes": {
+        "snapshot": {
+          "count": 29,
+          "retained": 29,
+          "min": 896,
+          "max": 896,
+          "mean": 896,
+          "p50": 896,
+          "p95": 896,
+          "p99": 896,
+          "percentileNote": "Fewer than 100 samples; tail percentiles are descriptive only."
+        },
+        "presentation": {
+          "count": 29,
+          "retained": 29,
+          "min": 440,
+          "max": 446,
+          "mean": 442.8965517241379,
+          "p50": 440,
+          "p95": 446,
+          "p99": 446,
+          "percentileNote": "Fewer than 100 samples; tail percentiles are descriptive only."
+        }
+      },
+      "upstreamBufferedBytes": {
+        "count": 40,
+        "retained": 40,
+        "min": 0,
+        "max": 0,
+        "mean": 0,
+        "p50": 0,
+        "p95": 0,
+        "p99": 0,
+        "percentileNote": "Fewer than 100 samples; tail percentiles are descriptive only."
+      },
+      "protection": {
+        "overload": false,
+        "rateLimitObserved": false,
+        "disconnects": 0,
+        "expectedProtectionDisconnect": false
+      },
+      "correctness": {
+        "pass": true,
+        "expectedBricksDeltaFromAcceptedMessages": 30,
+        "expectedBricksDeltaWithoutRejection": 30,
+        "actualBricksDelta": 30,
+        "expectedGiftQuantityDelta": 30,
+        "actualGiftQuantityDelta": 30,
+        "ledgerMatchesProcessed": true,
+        "revisionDelta": 30,
+        "roundState": "RUNNING",
+        "winner": null,
+        "mockGiftQuantity": 0,
+        "source": "tikfinity",
+        "noSilentLoss": true,
+        "overloadNote": null
+      }
+    },
+    {
+      "targetMessagesPerSecond": 10,
+      "repetition": 0,
+      "warmupMs": 10000,
+      "measurementMs": 30000,
+      "counts": {
+        "expected": 300,
+        "sent": 300,
+        "disconnectedSlots": 0,
+        "backpressureSlots": 0,
+        "scheduleMissed": 0,
+        "elapsedMs": 30009.96710000001,
+        "firstSentAtOffsetMs": 104.04190000006929,
+        "lastSentAtOffsetMs": 30009.72920000041,
+        "backendReceived": 300,
+        "normalizedGiftMessages": 300,
+        "committedLedgerMessages": 300,
+        "normalizationCommitMismatch": 0,
+        "ledgerRows": 300,
+        "applied": 300,
+        "rejectedMessages": 0,
+        "unsupported": 0,
+        "duplicate": 0,
+        "providerDiagnosticErrors": 0,
+        "sentButNotReceived": 0,
+        "presentationTimeouts": 0,
+        "presentationReceived": 300
+      },
+      "achieved": {
+        "sentMessagesPerSecond": 9.996678736778753,
+        "receivedMessagesPerSecond": 9.996678736778753,
+        "processedMessagesPerSecond": 9.996678736778753,
+        "broadcastMessagesPerSecond": 19.926712948645648,
+        "broadcastBytesPerSecond": 13380.687778228183
+      },
+      "localFixtureSendToQaPresentationMs": {
+        "count": 300,
+        "retained": 300,
+        "min": 1.1593999997712672,
+        "max": 2.82370000006631,
+        "mean": 1.600958000011742,
+        "p50": 1.5359000000171363,
+        "p95": 2.1249000001698732,
+        "p99": 2.362199999857694,
+        "percentileNote": null
+      },
+      "localFixtureSendToMatchingSnapshotMs": {
+        "count": 300,
+        "retained": 300,
+        "min": 1.1423999997787178,
+        "max": 2.776300000026822,
+        "mean": 1.5809556666823725,
+        "p50": 1.5153000000864267,
+        "p95": 2.1021000002510846,
+        "p99": 2.3382999999448657,
+        "percentileNote": null
+      },
+      "qaArrivalGapMs": {
+        "count": 597,
+        "retained": 597,
+        "min": 0.014299999922513962,
+        "max": 111.5175000000745,
+        "mean": 49.911572026800194,
+        "p50": 0.09940000018104911,
+        "p95": 109.64910000003874,
+        "p99": 110.90139999985695,
+        "percentileNote": null
+      },
+      "absoluteSendScheduleJitterMs": {
+        "count": 300,
+        "retained": 300,
+        "min": 0.07180000003427267,
+        "max": 15.20449999999255,
+        "mean": 7.298835666831582,
+        "p50": 7.447400000412017,
+        "p95": 13.996500000357628,
+        "p99": 14.73090000031516,
+        "percentileNote": null
+      },
+      "messageBytes": {
+        "snapshot": {
+          "count": 299,
+          "retained": 299,
+          "min": 898,
+          "max": 898,
+          "mean": 898,
+          "p50": 898,
+          "p95": 898,
+          "p99": 898,
+          "percentileNote": null
+        },
+        "presentation": {
+          "count": 299,
+          "retained": 299,
+          "min": 442,
+          "max": 448,
+          "mean": 444.98996655518397,
+          "p50": 442,
+          "p95": 448,
+          "p99": 448,
+          "percentileNote": null
+        }
+      },
+      "upstreamBufferedBytes": {
+        "count": 400,
+        "retained": 400,
+        "min": 0,
+        "max": 0,
+        "mean": 0,
+        "p50": 0,
+        "p95": 0,
+        "p99": 0,
+        "percentileNote": null
+      },
+      "protection": {
+        "overload": false,
+        "rateLimitObserved": false,
+        "disconnects": 0,
+        "expectedProtectionDisconnect": false
+      },
+      "correctness": {
+        "pass": true,
+        "expectedBricksDeltaFromAcceptedMessages": 300,
+        "expectedBricksDeltaWithoutRejection": 300,
+        "actualBricksDelta": 300,
+        "expectedGiftQuantityDelta": 300,
+        "actualGiftQuantityDelta": 300,
+        "ledgerMatchesProcessed": true,
+        "revisionDelta": 300,
+        "roundState": "RUNNING",
+        "winner": null,
+        "mockGiftQuantity": 0,
+        "source": "tikfinity",
+        "noSilentLoss": true,
+        "overloadNote": null
+      }
+    },
+    {
+      "targetMessagesPerSecond": 10,
+      "repetition": 1,
+      "warmupMs": 10000,
+      "measurementMs": 30000,
+      "counts": {
+        "expected": 300,
+        "sent": 300,
+        "disconnectedSlots": 0,
+        "backpressureSlots": 0,
+        "scheduleMissed": 0,
+        "elapsedMs": 30006.87630000012,
+        "firstSentAtOffsetMs": 104.41720000002533,
+        "lastSentAtOffsetMs": 30006.750700000208,
+        "backendReceived": 300,
+        "normalizedGiftMessages": 300,
+        "committedLedgerMessages": 300,
+        "normalizationCommitMismatch": 0,
+        "ledgerRows": 300,
+        "applied": 300,
+        "rejectedMessages": 0,
+        "unsupported": 0,
+        "duplicate": 0,
+        "providerDiagnosticErrors": 0,
+        "sentButNotReceived": 0,
+        "presentationTimeouts": 0,
+        "presentationReceived": 300
+      },
+      "achieved": {
+        "sentMessagesPerSecond": 9.997708425251808,
+        "receivedMessagesPerSecond": 9.997708425251808,
+        "processedMessagesPerSecond": 9.997708425251808,
+        "broadcastMessagesPerSecond": 19.928765461001937,
+        "broadcastBytesPerSecond": 13382.066029978549
+      },
+      "localFixtureSendToQaPresentationMs": {
+        "count": 300,
+        "retained": 300,
+        "min": 1.0002000001259148,
+        "max": 2.9657000000588596,
+        "mean": 1.5272856666737546,
+        "p50": 1.4826000002212822,
+        "p95": 1.9254999998956919,
+        "p99": 2.780599999707192,
+        "percentileNote": null
+      },
+      "localFixtureSendToMatchingSnapshotMs": {
+        "count": 300,
+        "retained": 300,
+        "min": 0.985700000077486,
+        "max": 2.9450000002980232,
+        "mean": 1.5086546666749443,
+        "p50": 1.4641999998129904,
+        "p95": 1.9082999997772276,
+        "p99": 2.7577999997884035,
+        "percentileNote": null
+      },
+      "qaArrivalGapMs": {
+        "count": 597,
+        "retained": 597,
+        "min": 0.013499999884516,
+        "max": 111.74550000019372,
+        "mean": 49.93248257956466,
+        "p50": 0.06700000027194619,
+        "p95": 110.45470000011846,
+        "p99": 111.32549999980256,
+        "percentileNote": null
+      },
+      "absoluteSendScheduleJitterMs": {
+        "count": 300,
+        "retained": 300,
+        "min": 0.034999999683350325,
+        "max": 15.33600000012666,
+        "mean": 7.361247000147899,
+        "p50": 7.161199999973178,
+        "p95": 14.456100000068545,
+        "p99": 15.042400000151247,
+        "percentileNote": null
+      },
+      "messageBytes": {
+        "snapshot": {
+          "count": 299,
+          "retained": 299,
+          "min": 898,
+          "max": 898,
+          "mean": 898,
+          "p50": 898,
+          "p95": 898,
+          "p99": 898,
+          "percentileNote": null
+        },
+        "presentation": {
+          "count": 299,
+          "retained": 299,
+          "min": 442,
+          "max": 448,
+          "mean": 444.98996655518397,
+          "p50": 442,
+          "p95": 448,
+          "p99": 448,
+          "percentileNote": null
+        }
+      },
+      "upstreamBufferedBytes": {
+        "count": 400,
+        "retained": 400,
+        "min": 0,
+        "max": 0,
+        "mean": 0,
+        "p50": 0,
+        "p95": 0,
+        "p99": 0,
+        "percentileNote": null
+      },
+      "protection": {
+        "overload": false,
+        "rateLimitObserved": false,
+        "disconnects": 0,
+        "expectedProtectionDisconnect": false
+      },
+      "correctness": {
+        "pass": true,
+        "expectedBricksDeltaFromAcceptedMessages": 300,
+        "expectedBricksDeltaWithoutRejection": 300,
+        "actualBricksDelta": 300,
+        "expectedGiftQuantityDelta": 300,
+        "actualGiftQuantityDelta": 300,
+        "ledgerMatchesProcessed": true,
+        "revisionDelta": 300,
+        "roundState": "RUNNING",
+        "winner": null,
+        "mockGiftQuantity": 0,
+        "source": "tikfinity",
+        "noSilentLoss": true,
+        "overloadNote": null
+      }
+    },
+    {
+      "targetMessagesPerSecond": 10,
+      "repetition": 2,
+      "warmupMs": 10000,
+      "measurementMs": 30000,
+      "counts": {
+        "expected": 300,
+        "sent": 300,
+        "disconnectedSlots": 0,
+        "backpressureSlots": 0,
+        "scheduleMissed": 0,
+        "elapsedMs": 30005.234200000297,
+        "firstSentAtOffsetMs": 104.19980000006035,
+        "lastSentAtOffsetMs": 30005.070300000254,
+        "backendReceived": 300,
+        "normalizedGiftMessages": 300,
+        "committedLedgerMessages": 300,
+        "normalizationCommitMismatch": 0,
+        "ledgerRows": 300,
+        "applied": 300,
+        "rejectedMessages": 0,
+        "unsupported": 0,
+        "duplicate": 0,
+        "providerDiagnosticErrors": 0,
+        "sentButNotReceived": 0,
+        "presentationTimeouts": 0,
+        "presentationReceived": 300
+      },
+      "achieved": {
+        "sentMessagesPerSecond": 9.998255571022906,
+        "receivedMessagesPerSecond": 9.998255571022906,
+        "processedMessagesPerSecond": 9.998255571022906,
+        "broadcastMessagesPerSecond": 19.92985610490566,
+        "broadcastBytesPerSecond": 13382.79839188844
+      },
+      "localFixtureSendToQaPresentationMs": {
+        "count": 300,
+        "retained": 300,
+        "min": 1.0443000001832843,
+        "max": 2.9597999998368323,
+        "mean": 1.4983056666655465,
+        "p50": 1.4444999997504056,
+        "p95": 1.9466999997384846,
+        "p99": 2.5619999999180436,
+        "percentileNote": null
+      },
+      "localFixtureSendToMatchingSnapshotMs": {
+        "count": 300,
+        "retained": 300,
+        "min": 1.0285000000149012,
+        "max": 2.9307999997399747,
+        "mean": 1.4799599999949957,
+        "p50": 1.4257999998517334,
+        "p95": 1.9213000000454485,
+        "p99": 2.5405000001192093,
+        "percentileNote": null
+      },
+      "qaArrivalGapMs": {
+        "count": 597,
+        "retained": 597,
+        "min": 0.013700000010430813,
+        "max": 111.98149999976158,
+        "mean": 49.92890686767216,
+        "p50": 0.06120000034570694,
+        "p95": 109.63750000018626,
+        "p99": 110.76450000004843,
+        "percentileNote": null
+      },
+      "absoluteSendScheduleJitterMs": {
+        "count": 300,
+        "retained": 300,
+        "min": 0.05389999970793724,
+        "max": 15.706699999980628,
+        "mean": 7.177058666851371,
+        "p50": 6.993500000331551,
+        "p95": 14.005600000265986,
+        "p99": 15.0293000000529,
+        "percentileNote": null
+      },
+      "messageBytes": {
+        "snapshot": {
+          "count": 299,
+          "retained": 299,
+          "min": 898,
+          "max": 898,
+          "mean": 898,
+          "p50": 898,
+          "p95": 898,
+          "p99": 898,
+          "percentileNote": null
+        },
+        "presentation": {
+          "count": 299,
+          "retained": 299,
+          "min": 442,
+          "max": 448,
+          "mean": 444.98996655518397,
+          "p50": 442,
+          "p95": 448,
+          "p99": 448,
+          "percentileNote": null
+        }
+      },
+      "upstreamBufferedBytes": {
+        "count": 400,
+        "retained": 400,
+        "min": 0,
+        "max": 0,
+        "mean": 0,
+        "p50": 0,
+        "p95": 0,
+        "p99": 0,
+        "percentileNote": null
+      },
+      "protection": {
+        "overload": false,
+        "rateLimitObserved": false,
+        "disconnects": 0,
+        "expectedProtectionDisconnect": false
+      },
+      "correctness": {
+        "pass": true,
+        "expectedBricksDeltaFromAcceptedMessages": 300,
+        "expectedBricksDeltaWithoutRejection": 300,
+        "actualBricksDelta": 300,
+        "expectedGiftQuantityDelta": 300,
+        "actualGiftQuantityDelta": 300,
+        "ledgerMatchesProcessed": true,
+        "revisionDelta": 300,
+        "roundState": "RUNNING",
+        "winner": null,
+        "mockGiftQuantity": 0,
+        "source": "tikfinity",
+        "noSilentLoss": true,
+        "overloadNote": null
+      }
+    },
+    {
+      "targetMessagesPerSecond": 25,
+      "repetition": 0,
+      "warmupMs": 10000,
+      "measurementMs": 30000,
+      "counts": {
+        "expected": 750,
+        "sent": 750,
+        "disconnectedSlots": 0,
+        "backpressureSlots": 0,
+        "scheduleMissed": 0,
+        "elapsedMs": 30012.20590000041,
+        "firstSentAtOffsetMs": 41.39160000020638,
+        "lastSentAtOffsetMs": 30012.084600000177,
+        "backendReceived": 750,
+        "normalizedGiftMessages": 750,
+        "committedLedgerMessages": 750,
+        "normalizationCommitMismatch": 0,
+        "ledgerRows": 750,
+        "applied": 750,
+        "rejectedMessages": 0,
+        "unsupported": 0,
+        "duplicate": 0,
+        "providerDiagnosticErrors": 0,
+        "sentButNotReceived": 0,
+        "presentationTimeouts": 0,
+        "presentationReceived": 750
+      },
+      "achieved": {
+        "sentMessagesPerSecond": 24.98983255342753,
+        "receivedMessagesPerSecond": 24.98983255342753,
+        "processedMessagesPerSecond": 24.98983255342753,
+        "broadcastMessagesPerSecond": 49.913025553379256,
+        "broadcastBytesPerSecond": 33517.19641507545
+      },
+      "localFixtureSendToQaPresentationMs": {
+        "count": 750,
+        "retained": 750,
+        "min": 1.0184999997727573,
+        "max": 3.8919999999925494,
+        "mean": 1.4384546666666866,
+        "p50": 1.396900000050664,
+        "p95": 1.789199999999255,
+        "p99": 3.204799999948591,
+        "percentileNote": null
+      },
+      "localFixtureSendToMatchingSnapshotMs": {
+        "count": 750,
+        "retained": 750,
+        "min": 1.0043999999761581,
+        "max": 3.8744999999180436,
+        "mean": 1.419863999998197,
+        "p50": 1.3776000002399087,
+        "p95": 1.7681999998167157,
+        "p99": 3.1884999996982515,
+        "percentileNote": null
+      },
+      "qaArrivalGapMs": {
+        "count": 1497,
+        "retained": 1497,
+        "min": 0.011599999852478504,
+        "max": 50.07449999963865,
+        "mean": 19.98840347361398,
+        "p50": 0.08120000036433339,
+        "p95": 47.600300000049174,
+        "p99": 48.370500000193715,
+        "percentileNote": null
+      },
+      "absoluteSendScheduleJitterMs": {
+        "count": 750,
+        "retained": 750,
+        "min": 0.0027000000700354576,
+        "max": 15.532300000078976,
+        "mean": 7.1592292002023505,
+        "p50": 7.133400000166148,
+        "p95": 14.116800000425428,
+        "p99": 14.983800000045449,
+        "percentileNote": null
+      },
+      "messageBytes": {
+        "snapshot": {
+          "count": 749,
+          "retained": 749,
+          "min": 898,
+          "max": 900,
+          "mean": 898.018691588785,
+          "p50": 898,
+          "p95": 898,
+          "p99": 898,
+          "percentileNote": null
+        },
+        "presentation": {
+          "count": 749,
+          "retained": 749,
+          "min": 442,
+          "max": 449,
+          "mean": 445.0053404539386,
+          "p50": 443,
+          "p95": 448,
+          "p99": 448,
+          "percentileNote": null
+        }
+      },
+      "upstreamBufferedBytes": {
+        "count": 1000,
+        "retained": 1000,
+        "min": 0,
+        "max": 0,
+        "mean": 0,
+        "p50": 0,
+        "p95": 0,
+        "p99": 0,
+        "percentileNote": null
+      },
+      "protection": {
+        "overload": false,
+        "rateLimitObserved": false,
+        "disconnects": 0,
+        "expectedProtectionDisconnect": false
+      },
+      "correctness": {
+        "pass": true,
+        "expectedBricksDeltaFromAcceptedMessages": 750,
+        "expectedBricksDeltaWithoutRejection": 750,
+        "actualBricksDelta": 750,
+        "expectedGiftQuantityDelta": 750,
+        "actualGiftQuantityDelta": 750,
+        "ledgerMatchesProcessed": true,
+        "revisionDelta": 750,
+        "roundState": "RUNNING",
+        "winner": null,
+        "mockGiftQuantity": 0,
+        "source": "tikfinity",
+        "noSilentLoss": true,
+        "overloadNote": null
+      }
+    },
+    {
+      "targetMessagesPerSecond": 25,
+      "repetition": 1,
+      "warmupMs": 10000,
+      "measurementMs": 30000,
+      "counts": {
+        "expected": 750,
+        "sent": 750,
+        "disconnectedSlots": 0,
+        "backpressureSlots": 0,
+        "scheduleMissed": 0,
+        "elapsedMs": 30010.09200000018,
+        "firstSentAtOffsetMs": 42.618300000205636,
+        "lastSentAtOffsetMs": 30009.965299999807,
+        "backendReceived": 750,
+        "normalizedGiftMessages": 750,
+        "committedLedgerMessages": 750,
+        "normalizationCommitMismatch": 0,
+        "ledgerRows": 750,
+        "applied": 750,
+        "rejectedMessages": 0,
+        "unsupported": 0,
+        "duplicate": 0,
+        "providerDiagnosticErrors": 0,
+        "sentButNotReceived": 0,
+        "presentationTimeouts": 0,
+        "presentationReceived": 750
+      },
+      "achieved": {
+        "sentMessagesPerSecond": 24.991592828172454,
+        "receivedMessagesPerSecond": 24.991592828172454,
+        "processedMessagesPerSecond": 24.991592828172454,
+        "broadcastMessagesPerSecond": 49.91654140880311,
+        "broadcastBytesPerSecond": 33519.557354239165
+      },
+      "localFixtureSendToQaPresentationMs": {
+        "count": 750,
+        "retained": 750,
+        "min": 0.9438000000081956,
+        "max": 4.0212999996729195,
+        "mean": 1.3798546666608502,
+        "p50": 1.349299999885261,
+        "p95": 1.7532999999821186,
+        "p99": 3.0476999999955297,
+        "percentileNote": null
+      },
+      "localFixtureSendToMatchingSnapshotMs": {
+        "count": 750,
+        "retained": 750,
+        "min": 0.9321000003255904,
+        "max": 3.9936999999918044,
+        "mean": 1.3626534666617711,
+        "p50": 1.3321999995969236,
+        "p95": 1.7347000003792346,
+        "p99": 3.0260999999009073,
+        "percentileNote": null
+      },
+      "qaArrivalGapMs": {
+        "count": 1497,
+        "retained": 1497,
+        "min": 0.01069999998435378,
+        "max": 50.331499999854714,
+        "mean": 19.986276619906526,
+        "p50": 0.04689999995753169,
+        "p95": 47.36299999989569,
+        "p99": 48.10439999960363,
+        "percentileNote": null
+      },
+      "absoluteSendScheduleJitterMs": {
+        "count": 750,
+        "retained": 750,
+        "min": 0.006000000052154064,
+        "max": 15.361800000071526,
+        "mean": 7.10345066668652,
+        "p50": 6.900100000202656,
+        "p95": 13.998699999880046,
+        "p99": 14.843900000210851,
+        "percentileNote": null
+      },
+      "messageBytes": {
+        "snapshot": {
+          "count": 749,
+          "retained": 749,
+          "min": 898,
+          "max": 900,
+          "mean": 898.018691588785,
+          "p50": 898,
+          "p95": 898,
+          "p99": 898,
+          "percentileNote": null
+        },
+        "presentation": {
+          "count": 749,
+          "retained": 749,
+          "min": 442,
+          "max": 449,
+          "mean": 445.0053404539386,
+          "p50": 443,
+          "p95": 448,
+          "p99": 448,
+          "percentileNote": null
+        }
+      },
+      "upstreamBufferedBytes": {
+        "count": 1000,
+        "retained": 1000,
+        "min": 0,
+        "max": 0,
+        "mean": 0,
+        "p50": 0,
+        "p95": 0,
+        "p99": 0,
+        "percentileNote": null
+      },
+      "protection": {
+        "overload": false,
+        "rateLimitObserved": false,
+        "disconnects": 0,
+        "expectedProtectionDisconnect": false
+      },
+      "correctness": {
+        "pass": true,
+        "expectedBricksDeltaFromAcceptedMessages": 750,
+        "expectedBricksDeltaWithoutRejection": 750,
+        "actualBricksDelta": 750,
+        "expectedGiftQuantityDelta": 750,
+        "actualGiftQuantityDelta": 750,
+        "ledgerMatchesProcessed": true,
+        "revisionDelta": 750,
+        "roundState": "RUNNING",
+        "winner": null,
+        "mockGiftQuantity": 0,
+        "source": "tikfinity",
+        "noSilentLoss": true,
+        "overloadNote": null
+      }
+    },
+    {
+      "targetMessagesPerSecond": 25,
+      "repetition": 2,
+      "warmupMs": 10000,
+      "measurementMs": 30000,
+      "counts": {
+        "expected": 750,
+        "sent": 750,
+        "disconnectedSlots": 0,
+        "backpressureSlots": 0,
+        "scheduleMissed": 0,
+        "elapsedMs": 30015.618900000118,
+        "firstSentAtOffsetMs": 43.520800000056624,
+        "lastSentAtOffsetMs": 30015.470600000117,
+        "backendReceived": 750,
+        "normalizedGiftMessages": 750,
+        "committedLedgerMessages": 750,
+        "normalizationCommitMismatch": 0,
+        "ledgerRows": 750,
+        "applied": 750,
+        "rejectedMessages": 0,
+        "unsupported": 0,
+        "duplicate": 0,
+        "providerDiagnosticErrors": 0,
+        "sentButNotReceived": 0,
+        "presentationTimeouts": 0,
+        "presentationReceived": 750
+      },
+      "achieved": {
+        "sentMessagesPerSecond": 24.98699102286367,
+        "receivedMessagesPerSecond": 24.98699102286367,
+        "processedMessagesPerSecond": 24.98699102286367,
+        "broadcastMessagesPerSecond": 49.907350069666364,
+        "broadcastBytesPerSecond": 33513.38525956551
+      },
+      "localFixtureSendToQaPresentationMs": {
+        "count": 750,
+        "retained": 750,
+        "min": 0.9742000000551343,
+        "max": 4.106900000013411,
+        "mean": 1.3890001333200683,
+        "p50": 1.3477000002749264,
+        "p95": 1.6842000000178814,
+        "p99": 3.3405999997630715,
+        "percentileNote": null
+      },
+      "localFixtureSendToMatchingSnapshotMs": {
+        "count": 750,
+        "retained": 750,
+        "min": 0.9597000000067055,
+        "max": 4.0786999999545515,
+        "mean": 1.3713974666651338,
+        "p50": 1.329900000244379,
+        "p95": 1.665700000245124,
+        "p99": 3.3174999998882413,
+        "percentileNote": null
+      },
+      "qaArrivalGapMs": {
+        "count": 1497,
+        "retained": 1497,
+        "min": 0.01220000023022294,
+        "max": 50.5301000000909,
+        "mean": 19.988952505010015,
+        "p50": 0.07759999996051192,
+        "p95": 47.40570000000298,
+        "p99": 48.232399999629706,
+        "percentileNote": null
+      },
+      "absoluteSendScheduleJitterMs": {
+        "count": 750,
+        "retained": 750,
+        "min": 0.01069999998435378,
+        "max": 15.470600000116974,
+        "mean": 7.094896933315322,
+        "p50": 7.015099999960512,
+        "p95": 13.9128999998793,
+        "p99": 14.974799999967217,
+        "percentileNote": null
+      },
+      "messageBytes": {
+        "snapshot": {
+          "count": 749,
+          "retained": 749,
+          "min": 898,
+          "max": 900,
+          "mean": 898.018691588785,
+          "p50": 898,
+          "p95": 898,
+          "p99": 898,
+          "percentileNote": null
+        },
+        "presentation": {
+          "count": 749,
+          "retained": 749,
+          "min": 442,
+          "max": 449,
+          "mean": 445.0053404539386,
+          "p50": 443,
+          "p95": 448,
+          "p99": 448,
+          "percentileNote": null
+        }
+      },
+      "upstreamBufferedBytes": {
+        "count": 1000,
+        "retained": 1000,
+        "min": 0,
+        "max": 0,
+        "mean": 0,
+        "p50": 0,
+        "p95": 0,
+        "p99": 0,
+        "percentileNote": null
+      },
+      "protection": {
+        "overload": false,
+        "rateLimitObserved": false,
+        "disconnects": 0,
+        "expectedProtectionDisconnect": false
+      },
+      "correctness": {
+        "pass": true,
+        "expectedBricksDeltaFromAcceptedMessages": 750,
+        "expectedBricksDeltaWithoutRejection": 750,
+        "actualBricksDelta": 750,
+        "expectedGiftQuantityDelta": 750,
+        "actualGiftQuantityDelta": 750,
+        "ledgerMatchesProcessed": true,
+        "revisionDelta": 750,
+        "roundState": "RUNNING",
+        "winner": null,
+        "mockGiftQuantity": 0,
+        "source": "tikfinity",
+        "noSilentLoss": true,
+        "overloadNote": null
+      }
+    },
+    {
+      "targetMessagesPerSecond": 50,
+      "repetition": 0,
+      "warmupMs": 10000,
+      "measurementMs": 30000,
+      "counts": {
+        "expected": 1500,
+        "sent": 1500,
+        "disconnectedSlots": 0,
+        "backpressureSlots": 0,
+        "scheduleMissed": 0,
+        "elapsedMs": 30006.7267,
+        "firstSentAtOffsetMs": 26.89450000040233,
+        "lastSentAtOffsetMs": 30006.524900000077,
+        "backendReceived": 1500,
+        "normalizedGiftMessages": 1500,
+        "committedLedgerMessages": 1500,
+        "normalizationCommitMismatch": 0,
+        "ledgerRows": 1500,
+        "applied": 1500,
+        "rejectedMessages": 0,
+        "unsupported": 0,
+        "duplicate": 0,
+        "providerDiagnosticErrors": 0,
+        "sentButNotReceived": 0,
+        "presentationTimeouts": 0,
+        "presentationReceived": 1500
+      },
+      "achieved": {
+        "sentMessagesPerSecond": 49.98879134657497,
+        "receivedMessagesPerSecond": 49.98879134657497,
+        "processedMessagesPerSecond": 49.98879134657497,
+        "broadcastMessagesPerSecond": 99.9109309713545,
+        "broadcastBytesPerSecond": 67224.06013049067
+      },
+      "localFixtureSendToQaPresentationMs": {
+        "count": 1500,
+        "retained": 1500,
+        "min": 0.7193999998271465,
+        "max": 5.921500000171363,
+        "mean": 1.3875520666604861,
+        "p50": 1.3515000003390014,
+        "p95": 1.7265000003390014,
+        "p99": 2.1156000001356006,
+        "percentileNote": null
+      },
+      "localFixtureSendToMatchingSnapshotMs": {
+        "count": 1500,
+        "retained": 1500,
+        "min": 0.7091999999247491,
+        "max": 5.902199999894947,
+        "mean": 1.369321533334131,
+        "p50": 1.3350999997928739,
+        "p95": 1.701100000180304,
+        "p99": 2.0915999999269843,
+        "percentileNote": null
+      },
+      "qaArrivalGapMs": {
+        "count": 2997,
+        "retained": 2997,
+        "min": 0.010199999902397394,
+        "max": 35.723799999803305,
+        "mean": 9.994193026359689,
+        "p50": 0.1219000001437962,
+        "p95": 31.566600000020117,
+        "p99": 32.2398000000976,
+        "percentileNote": null
+      },
+      "absoluteSendScheduleJitterMs": {
+        "count": 1500,
+        "retained": 1500,
+        "min": 0.0052999998442828655,
+        "max": 15.994300000369549,
+        "mean": 7.134537800206492,
+        "p50": 7.113800000399351,
+        "p95": 14.186600000131875,
+        "p99": 14.874500000383705,
+        "percentileNote": null
+      },
+      "messageBytes": {
+        "snapshot": {
+          "count": 1499,
+          "retained": 1499,
+          "min": 898,
+          "max": 900,
+          "mean": 899.3435623749166,
+          "p50": 900,
+          "p95": 900,
+          "p99": 900,
+          "percentileNote": null
+        },
+        "presentation": {
+          "count": 1499,
+          "retained": 1499,
+          "min": 442,
+          "max": 450,
+          "mean": 446.33622414943295,
+          "p50": 444,
+          "p95": 450,
+          "p99": 450,
+          "percentileNote": null
+        }
+      },
+      "upstreamBufferedBytes": {
+        "count": 2000,
+        "retained": 2000,
+        "min": 0,
+        "max": 0,
+        "mean": 0,
+        "p50": 0,
+        "p95": 0,
+        "p99": 0,
+        "percentileNote": null
+      },
+      "protection": {
+        "overload": false,
+        "rateLimitObserved": false,
+        "disconnects": 0,
+        "expectedProtectionDisconnect": false
+      },
+      "correctness": {
+        "pass": true,
+        "expectedBricksDeltaFromAcceptedMessages": 1500,
+        "expectedBricksDeltaWithoutRejection": 1500,
+        "actualBricksDelta": 1500,
+        "expectedGiftQuantityDelta": 1500,
+        "actualGiftQuantityDelta": 1500,
+        "ledgerMatchesProcessed": true,
+        "revisionDelta": 1500,
+        "roundState": "RUNNING",
+        "winner": null,
+        "mockGiftQuantity": 0,
+        "source": "tikfinity",
+        "noSilentLoss": true,
+        "overloadNote": null
+      }
+    },
+    {
+      "targetMessagesPerSecond": 50,
+      "repetition": 1,
+      "warmupMs": 10000,
+      "measurementMs": 30000,
+      "counts": {
+        "expected": 1500,
+        "sent": 1500,
+        "disconnectedSlots": 0,
+        "backpressureSlots": 0,
+        "scheduleMissed": 0,
+        "elapsedMs": 30007.875599999912,
+        "firstSentAtOffsetMs": 28.061300000175834,
+        "lastSentAtOffsetMs": 30007.79920000024,
+        "backendReceived": 1500,
+        "normalizedGiftMessages": 1500,
+        "committedLedgerMessages": 1500,
+        "normalizationCommitMismatch": 0,
+        "ledgerRows": 1500,
+        "applied": 1500,
+        "rejectedMessages": 0,
+        "unsupported": 0,
+        "duplicate": 0,
+        "providerDiagnosticErrors": 0,
+        "sentButNotReceived": 0,
+        "presentationTimeouts": 0,
+        "presentationReceived": 1500
+      },
+      "achieved": {
+        "sentMessagesPerSecond": 49.986877444933306,
+        "receivedMessagesPerSecond": 49.986877444933306,
+        "processedMessagesPerSecond": 49.986877444933306,
+        "broadcastMessagesPerSecond": 99.90710571994003,
+        "broadcastBytesPerSecond": 67221.48634873726
+      },
+      "localFixtureSendToQaPresentationMs": {
+        "count": 1500,
+        "retained": 1500,
+        "min": 0.7817999999970198,
+        "max": 5.906500000040978,
+        "mean": 1.420279333327897,
+        "p50": 1.4056000001728535,
+        "p95": 1.7368000000715256,
+        "p99": 1.996999999973923,
+        "percentileNote": null
+      },
+      "localFixtureSendToMatchingSnapshotMs": {
+        "count": 1500,
+        "retained": 1500,
+        "min": 0.771200000308454,
+        "max": 5.886099999770522,
+        "mean": 1.4021864666575565,
+        "p50": 1.3875000001862645,
+        "p95": 1.713699999731034,
+        "p99": 1.9763000002130866,
+        "percentileNote": null
+      },
+      "qaArrivalGapMs": {
+        "count": 2997,
+        "retained": 2997,
+        "min": 0.010299999732524157,
+        "max": 35.8285000002943,
+        "mean": 9.998323957290665,
+        "p50": 0.08960000006482005,
+        "p95": 31.59459999995306,
+        "p99": 32.44430000009015,
+        "percentileNote": null
+      },
+      "absoluteSendScheduleJitterMs": {
+        "count": 1500,
+        "retained": 1500,
+        "min": 0.002399999648332596,
+        "max": 15.849100000225008,
+        "mean": 7.132465266781238,
+        "p50": 7.02820000005886,
+        "p95": 14.150799999944866,
+        "p99": 15.136900000274181,
+        "percentileNote": null
+      },
+      "messageBytes": {
+        "snapshot": {
+          "count": 1499,
+          "retained": 1499,
+          "min": 898,
+          "max": 900,
+          "mean": 899.3435623749166,
+          "p50": 900,
+          "p95": 900,
+          "p99": 900,
+          "percentileNote": null
+        },
+        "presentation": {
+          "count": 1499,
+          "retained": 1499,
+          "min": 442,
+          "max": 450,
+          "mean": 446.33622414943295,
+          "p50": 444,
+          "p95": 450,
+          "p99": 450,
+          "percentileNote": null
+        }
+      },
+      "upstreamBufferedBytes": {
+        "count": 2000,
+        "retained": 2000,
+        "min": 0,
+        "max": 0,
+        "mean": 0,
+        "p50": 0,
+        "p95": 0,
+        "p99": 0,
+        "percentileNote": null
+      },
+      "protection": {
+        "overload": false,
+        "rateLimitObserved": false,
+        "disconnects": 0,
+        "expectedProtectionDisconnect": false
+      },
+      "correctness": {
+        "pass": true,
+        "expectedBricksDeltaFromAcceptedMessages": 1500,
+        "expectedBricksDeltaWithoutRejection": 1500,
+        "actualBricksDelta": 1500,
+        "expectedGiftQuantityDelta": 1500,
+        "actualGiftQuantityDelta": 1500,
+        "ledgerMatchesProcessed": true,
+        "revisionDelta": 1500,
+        "roundState": "RUNNING",
+        "winner": null,
+        "mockGiftQuantity": 0,
+        "source": "tikfinity",
+        "noSilentLoss": true,
+        "overloadNote": null
+      }
+    },
+    {
+      "targetMessagesPerSecond": 50,
+      "repetition": 2,
+      "warmupMs": 10000,
+      "measurementMs": 30000,
+      "counts": {
+        "expected": 1500,
+        "sent": 1500,
+        "disconnectedSlots": 0,
+        "backpressureSlots": 0,
+        "scheduleMissed": 0,
+        "elapsedMs": 30002.52339999983,
+        "firstSentAtOffsetMs": 27.78830000013113,
+        "lastSentAtOffsetMs": 30002.33380000014,
+        "backendReceived": 1500,
+        "normalizedGiftMessages": 1500,
+        "committedLedgerMessages": 1500,
+        "normalizationCommitMismatch": 0,
+        "ledgerRows": 1500,
+        "applied": 1500,
+        "rejectedMessages": 0,
+        "unsupported": 0,
+        "duplicate": 0,
+        "providerDiagnosticErrors": 0,
+        "sentButNotReceived": 0,
+        "presentationTimeouts": 0,
+        "presentationReceived": 1500
+      },
+      "achieved": {
+        "sentMessagesPerSecond": 49.9957946870565,
+        "receivedMessagesPerSecond": 49.9957946870565,
+        "processedMessagesPerSecond": 49.9957946870565,
+        "broadcastMessagesPerSecond": 99.92492831453026,
+        "broadcastBytesPerSecond": 67233.478101379
+      },
+      "localFixtureSendToQaPresentationMs": {
+        "count": 1500,
+        "retained": 1500,
+        "min": 0.7256000000052154,
+        "max": 6.188000000081956,
+        "mean": 1.3864920000092438,
+        "p50": 1.374500000383705,
+        "p95": 1.7103999997489154,
+        "p99": 2.0790000003762543,
+        "percentileNote": null
+      },
+      "localFixtureSendToMatchingSnapshotMs": {
+        "count": 1500,
+        "retained": 1500,
+        "min": 0.7156000002287328,
+        "max": 6.1691000000573695,
+        "mean": 1.3682618000019962,
+        "p50": 1.3582000001333654,
+        "p95": 1.6905999998562038,
+        "p99": 2.0567000000737607,
+        "percentileNote": null
+      },
+      "qaArrivalGapMs": {
+        "count": 2997,
+        "retained": 2997,
+        "min": 0.009999999776482582,
+        "max": 36.44259999971837,
+        "mean": 9.995934467801087,
+        "p50": 0.09480000007897615,
+        "p95": 31.60479999985546,
+        "p99": 32.23150000022724,
+        "percentileNote": null
+      },
+      "absoluteSendScheduleJitterMs": {
+        "count": 1500,
+        "retained": 1500,
+        "min": 0.0005000000819563866,
+        "max": 16.22190000023693,
+        "mean": 7.138416333357804,
+        "p50": 7.042400000151247,
+        "p95": 14.058999999891967,
+        "p99": 14.717300000134856,
+        "percentileNote": null
+      },
+      "messageBytes": {
+        "snapshot": {
+          "count": 1499,
+          "retained": 1499,
+          "min": 898,
+          "max": 900,
+          "mean": 899.3435623749166,
+          "p50": 900,
+          "p95": 900,
+          "p99": 900,
+          "percentileNote": null
+        },
+        "presentation": {
+          "count": 1499,
+          "retained": 1499,
+          "min": 442,
+          "max": 450,
+          "mean": 446.33622414943295,
+          "p50": 444,
+          "p95": 450,
+          "p99": 450,
+          "percentileNote": null
+        }
+      },
+      "upstreamBufferedBytes": {
+        "count": 2000,
+        "retained": 2000,
+        "min": 0,
+        "max": 0,
+        "mean": 0,
+        "p50": 0,
+        "p95": 0,
+        "p99": 0,
+        "percentileNote": null
+      },
+      "protection": {
+        "overload": false,
+        "rateLimitObserved": false,
+        "disconnects": 0,
+        "expectedProtectionDisconnect": false
+      },
+      "correctness": {
+        "pass": true,
+        "expectedBricksDeltaFromAcceptedMessages": 1500,
+        "expectedBricksDeltaWithoutRejection": 1500,
+        "actualBricksDelta": 1500,
+        "expectedGiftQuantityDelta": 1500,
+        "actualGiftQuantityDelta": 1500,
+        "ledgerMatchesProcessed": true,
+        "revisionDelta": 1500,
+        "roundState": "RUNNING",
+        "winner": null,
+        "mockGiftQuantity": 0,
+        "source": "tikfinity",
+        "noSilentLoss": true,
+        "overloadNote": null
+      }
+    },
+    {
+      "targetMessagesPerSecond": 95,
+      "repetition": 0,
+      "warmupMs": 10000,
+      "measurementMs": 30000,
+      "counts": {
+        "expected": 2850,
+        "sent": 2850,
+        "disconnectedSlots": 0,
+        "backpressureSlots": 0,
+        "scheduleMissed": 0,
+        "elapsedMs": 30002.033499999903,
+        "firstSentAtOffsetMs": 12.173200000077486,
+        "lastSentAtOffsetMs": 30002.00549999997,
+        "backendReceived": 2850,
+        "normalizedGiftMessages": 2850,
+        "committedLedgerMessages": 2850,
+        "normalizationCommitMismatch": 0,
+        "ledgerRows": 2850,
+        "applied": 2850,
+        "rejectedMessages": 0,
+        "unsupported": 0,
+        "duplicate": 0,
+        "providerDiagnosticErrors": 0,
+        "sentButNotReceived": 0,
+        "presentationTimeouts": 0,
+        "presentationReceived": 2850
+      },
+      "achieved": {
+        "sentMessagesPerSecond": 94.99356101978918,
+        "receivedMessagesPerSecond": 94.99356101978918,
+        "processedMessagesPerSecond": 94.99356101978918,
+        "broadcastMessagesPerSecond": 189.85379774341024,
+        "broadcastBytesPerSecond": 127860.6665111554
+      },
+      "localFixtureSendToQaPresentationMs": {
+        "count": 2850,
+        "retained": 2850,
+        "min": 0.5907000000588596,
+        "max": 9.264699999708682,
+        "mean": 1.5324919298232387,
+        "p50": 1.509000000078231,
+        "p95": 2.2888000002130866,
+        "p99": 2.594000000040978,
+        "percentileNote": null
+      },
+      "localFixtureSendToMatchingSnapshotMs": {
+        "count": 2850,
+        "retained": 2850,
+        "min": 0.5819999999366701,
+        "max": 9.239399999845773,
+        "mean": 1.5173176842084841,
+        "p50": 1.4904000000096858,
+        "p95": 2.2708000000566244,
+        "p99": 2.576200000010431,
+        "percentileNote": null
+      },
+      "qaArrivalGapMs": {
+        "count": 5695,
+        "retained": 5695,
+        "min": 0.0038999998942017555,
+        "max": 25.07400000002235,
+        "mean": 5.263376681299355,
+        "p50": 0.019299999810755253,
+        "p95": 16.442700000014156,
+        "p99": 17.146600000094622,
+        "percentileNote": null
+      },
+      "absoluteSendScheduleJitterMs": {
+        "count": 2850,
+        "retained": 2850,
+        "min": 0.0001368420198559761,
+        "max": 15.373600000049919,
+        "mean": 5.724080201291332,
+        "p50": 5.429405263159424,
+        "p95": 12.47871578950435,
+        "p99": 13.386631578672677,
+        "percentileNote": null
+      },
+      "messageBytes": {
+        "snapshot": {
+          "count": 2848,
+          "retained": 2848,
+          "min": 898,
+          "max": 900,
+          "mean": 899.9705056179776,
+          "p50": 900,
+          "p95": 900,
+          "p99": 900,
+          "percentileNote": null
+        },
+        "presentation": {
+          "count": 2848,
+          "retained": 2848,
+          "min": 442,
+          "max": 450,
+          "mean": 446.9676966292135,
+          "p50": 444,
+          "p95": 450,
+          "p99": 450,
+          "percentileNote": null
+        }
+      },
+      "upstreamBufferedBytes": {
+        "count": 3800,
+        "retained": 3800,
+        "min": 0,
+        "max": 0,
+        "mean": 0,
+        "p50": 0,
+        "p95": 0,
+        "p99": 0,
+        "percentileNote": null
+      },
+      "protection": {
+        "overload": false,
+        "rateLimitObserved": false,
+        "disconnects": 0,
+        "expectedProtectionDisconnect": false
+      },
+      "correctness": {
+        "pass": true,
+        "expectedBricksDeltaFromAcceptedMessages": 2850,
+        "expectedBricksDeltaWithoutRejection": 2850,
+        "actualBricksDelta": 2850,
+        "expectedGiftQuantityDelta": 2850,
+        "actualGiftQuantityDelta": 2850,
+        "ledgerMatchesProcessed": true,
+        "revisionDelta": 2850,
+        "roundState": "RUNNING",
+        "winner": null,
+        "mockGiftQuantity": 0,
+        "source": "tikfinity",
+        "noSilentLoss": true,
+        "overloadNote": null
+      }
+    },
+    {
+      "targetMessagesPerSecond": 95,
+      "repetition": 1,
+      "warmupMs": 10000,
+      "measurementMs": 30000,
+      "counts": {
+        "expected": 2850,
+        "sent": 2850,
+        "disconnectedSlots": 0,
+        "backpressureSlots": 0,
+        "scheduleMissed": 0,
+        "elapsedMs": 30012.67410000041,
+        "firstSentAtOffsetMs": 12.020400000270456,
+        "lastSentAtOffsetMs": 30012.511100000236,
+        "backendReceived": 2850,
+        "normalizedGiftMessages": 2850,
+        "committedLedgerMessages": 2850,
+        "normalizationCommitMismatch": 0,
+        "ledgerRows": 2850,
+        "applied": 2850,
+        "rejectedMessages": 0,
+        "unsupported": 0,
+        "duplicate": 0,
+        "providerDiagnosticErrors": 0,
+        "sentButNotReceived": 0,
+        "presentationTimeouts": 0,
+        "presentationReceived": 2850
+      },
+      "achieved": {
+        "sentMessagesPerSecond": 94.95988229852404,
+        "receivedMessagesPerSecond": 94.95988229852404,
+        "processedMessagesPerSecond": 94.95988229852404,
+        "broadcastMessagesPerSecond": 189.8531260831544,
+        "broadcastBytesPerSecond": 127860.11627001099
+      },
+      "localFixtureSendToQaPresentationMs": {
+        "count": 2850,
+        "retained": 2850,
+        "min": 0.5992000000551343,
+        "max": 10.630900000222027,
+        "mean": 1.5271308421070704,
+        "p50": 1.5043000001460314,
+        "p95": 2.282399999909103,
+        "p99": 2.6216000001877546,
+        "percentileNote": null
+      },
+      "localFixtureSendToMatchingSnapshotMs": {
+        "count": 2850,
+        "retained": 2850,
+        "min": 0.5897999997250736,
+        "max": 10.607100000139326,
+        "mean": 1.5125013684288582,
+        "p50": 1.4862000001594424,
+        "p95": 2.271699999924749,
+        "p99": 2.6019999999552965,
+        "percentileNote": null
+      },
+      "qaArrivalGapMs": {
+        "count": 5697,
+        "retained": 5697,
+        "min": 0.0037000002339482307,
+        "max": 25.063099999912083,
+        "mean": 5.263199613831839,
+        "p50": 0.01860000006854534,
+        "p95": 16.468400000128895,
+        "p99": 17.083000000100583,
+        "percentileNote": null
+      },
+      "absoluteSendScheduleJitterMs": {
+        "count": 2850,
+        "retained": 2850,
+        "min": 0.0042210528627038,
+        "max": 15.345068421214819,
+        "mean": 5.813159712091611,
+        "p50": 5.505278947763145,
+        "p95": 12.57118947384879,
+        "p99": 13.715878947637975,
+        "percentileNote": null
+      },
+      "messageBytes": {
+        "snapshot": {
+          "count": 2849,
+          "retained": 2849,
+          "min": 898,
+          "max": 900,
+          "mean": 899.970515970516,
+          "p50": 900,
+          "p95": 900,
+          "p99": 900,
+          "percentileNote": null
+        },
+        "presentation": {
+          "count": 2849,
+          "retained": 2849,
+          "min": 442,
+          "max": 450,
+          "mean": 446.96665496665497,
+          "p50": 444,
+          "p95": 450,
+          "p99": 450,
+          "percentileNote": null
+        }
+      },
+      "upstreamBufferedBytes": {
+        "count": 3800,
+        "retained": 3800,
+        "min": 0,
+        "max": 0,
+        "mean": 0,
+        "p50": 0,
+        "p95": 0,
+        "p99": 0,
+        "percentileNote": null
+      },
+      "protection": {
+        "overload": false,
+        "rateLimitObserved": false,
+        "disconnects": 0,
+        "expectedProtectionDisconnect": false
+      },
+      "correctness": {
+        "pass": true,
+        "expectedBricksDeltaFromAcceptedMessages": 2850,
+        "expectedBricksDeltaWithoutRejection": 2850,
+        "actualBricksDelta": 2850,
+        "expectedGiftQuantityDelta": 2850,
+        "actualGiftQuantityDelta": 2850,
+        "ledgerMatchesProcessed": true,
+        "revisionDelta": 2850,
+        "roundState": "RUNNING",
+        "winner": null,
+        "mockGiftQuantity": 0,
+        "source": "tikfinity",
+        "noSilentLoss": true,
+        "overloadNote": null
+      }
+    },
+    {
+      "targetMessagesPerSecond": 95,
+      "repetition": 2,
+      "warmupMs": 10000,
+      "measurementMs": 30000,
+      "counts": {
+        "expected": 2850,
+        "sent": 2850,
+        "disconnectedSlots": 0,
+        "backpressureSlots": 0,
+        "scheduleMissed": 0,
+        "elapsedMs": 30013.014399999753,
+        "firstSentAtOffsetMs": 11.740100000053644,
+        "lastSentAtOffsetMs": 30012.815500000026,
+        "backendReceived": 2850,
+        "normalizedGiftMessages": 2850,
+        "committedLedgerMessages": 2850,
+        "normalizationCommitMismatch": 0,
+        "ledgerRows": 2850,
+        "applied": 2850,
+        "rejectedMessages": 0,
+        "unsupported": 0,
+        "duplicate": 0,
+        "providerDiagnosticErrors": 0,
+        "sentButNotReceived": 0,
+        "presentationTimeouts": 0,
+        "presentationReceived": 2850
+      },
+      "achieved": {
+        "sentMessagesPerSecond": 94.95880560401235,
+        "receivedMessagesPerSecond": 94.95880560401235,
+        "processedMessagesPerSecond": 94.95880560401235,
+        "broadcastMessagesPerSecond": 189.85097344970612,
+        "broadcastBytesPerSecond": 127858.66653900755
+      },
+      "localFixtureSendToQaPresentationMs": {
+        "count": 2850,
+        "retained": 2850,
+        "min": 0.5957000004127622,
+        "max": 10.495199999772012,
+        "mean": 1.5550390877231564,
+        "p50": 1.5466999998316169,
+        "p95": 2.2545999996364117,
+        "p99": 2.534800000023097,
+        "percentileNote": null
+      },
+      "localFixtureSendToMatchingSnapshotMs": {
+        "count": 2850,
+        "retained": 2850,
+        "min": 0.5865000002086163,
+        "max": 10.465599999763072,
+        "mean": 1.5401853333320468,
+        "p50": 1.5293000000528991,
+        "p95": 2.245500000193715,
+        "p99": 2.5266999998129904,
+        "percentileNote": null
+      },
+      "qaArrivalGapMs": {
+        "count": 5697,
+        "retained": 5697,
+        "min": 0.003999999724328518,
+        "max": 24.805699999909848,
+        "mean": 5.263362980516124,
+        "p50": 0.018499999772757292,
+        "p95": 16.486800000071526,
+        "p99": 17.12429999979213,
+        "percentileNote": null
+      },
+      "absoluteSendScheduleJitterMs": {
+        "count": 2850,
+        "retained": 2850,
+        "min": 0.0034052636474370956,
+        "max": 15.767831578850746,
+        "mean": 5.825286400620744,
+        "p50": 5.618536842055619,
+        "p95": 12.544205263257027,
+        "p99": 13.531578947324306,
+        "percentileNote": null
+      },
+      "messageBytes": {
+        "snapshot": {
+          "count": 2849,
+          "retained": 2849,
+          "min": 898,
+          "max": 900,
+          "mean": 899.970515970516,
+          "p50": 900,
+          "p95": 900,
+          "p99": 900,
+          "percentileNote": null
+        },
+        "presentation": {
+          "count": 2849,
+          "retained": 2849,
+          "min": 442,
+          "max": 450,
+          "mean": 446.96665496665497,
+          "p50": 444,
+          "p95": 450,
+          "p99": 450,
+          "percentileNote": null
+        }
+      },
+      "upstreamBufferedBytes": {
+        "count": 3800,
+        "retained": 3800,
+        "min": 0,
+        "max": 0,
+        "mean": 0,
+        "p50": 0,
+        "p95": 0,
+        "p99": 0,
+        "percentileNote": null
+      },
+      "protection": {
+        "overload": false,
+        "rateLimitObserved": false,
+        "disconnects": 0,
+        "expectedProtectionDisconnect": false
+      },
+      "correctness": {
+        "pass": true,
+        "expectedBricksDeltaFromAcceptedMessages": 2850,
+        "expectedBricksDeltaWithoutRejection": 2850,
+        "actualBricksDelta": 2850,
+        "expectedGiftQuantityDelta": 2850,
+        "actualGiftQuantityDelta": 2850,
+        "ledgerMatchesProcessed": true,
+        "revisionDelta": 2850,
+        "roundState": "RUNNING",
+        "winner": null,
+        "mockGiftQuantity": 0,
+        "source": "tikfinity",
+        "noSilentLoss": true,
+        "overloadNote": null
+      }
+    },
+    {
+      "targetMessagesPerSecond": 125,
+      "repetition": 0,
+      "warmupMs": 10000,
+      "measurementMs": 30000,
+      "counts": {
+        "expected": 3750,
+        "sent": 304,
+        "disconnectedSlots": 3446,
+        "backpressureSlots": 0,
+        "scheduleMissed": 0,
+        "elapsedMs": 30014.69399999967,
+        "firstSentAtOffsetMs": 1808.5165999997407,
+        "lastSentAtOffsetMs": 28241.151699999813,
+        "backendReceived": 303,
+        "normalizedGiftMessages": 300,
+        "committedLedgerMessages": 300,
+        "normalizationCommitMismatch": 0,
+        "ledgerRows": 300,
+        "applied": 300,
+        "rejectedMessages": 3,
+        "unsupported": 0,
+        "duplicate": 0,
+        "providerDiagnosticErrors": 6,
+        "sentButNotReceived": 1,
+        "presentationTimeouts": 4,
+        "presentationReceived": 300
+      },
+      "achieved": {
+        "sentMessagesPerSecond": 10.12837245650425,
+        "receivedMessagesPerSecond": 10.095055441844696,
+        "processedMessagesPerSecond": 9.995104397866037,
+        "broadcastMessagesPerSecond": 19.990208795732073,
+        "broadcastBytesPerSecond": 13423.425206334086
+      },
+      "localFixtureSendToQaPresentationMs": {
+        "count": 300,
+        "retained": 300,
+        "min": 0.6013000002130866,
+        "max": 8.28650000039488,
+        "mean": 1.762798000004453,
+        "p50": 1.8377999998629093,
+        "p95": 2.3479999997653067,
+        "p99": 2.5416999999433756,
+        "percentileNote": null
+      },
+      "localFixtureSendToMatchingSnapshotMs": {
+        "count": 300,
+        "retained": 300,
+        "min": 0.5922000003047287,
+        "max": 8.262900000438094,
+        "mean": 1.7497360000076394,
+        "p50": 1.8319000001065433,
+        "p95": 2.3399999998509884,
+        "p99": 2.5242999996989965,
+        "percentileNote": null
+      },
+      "qaArrivalGapMs": {
+        "count": 599,
+        "retained": 599,
+        "min": 0.004000000189989805,
+        "max": 16032.718799999915,
+        "mean": 44.1277575959935,
+        "p50": 0.014800000004470348,
+        "p95": 16.26589999999851,
+        "p99": 17.228600000031292,
+        "percentileNote": null
+      },
+      "absoluteSendScheduleJitterMs": {
+        "count": 304,
+        "retained": 304,
+        "min": 0.002599999774247408,
+        "max": 13.969899999909103,
+        "mean": 5.212422039341426,
+        "p50": 5.115899999625981,
+        "p95": 11.87859999993816,
+        "p99": 13.187399999704212,
+        "percentileNote": null
+      },
+      "messageBytes": {
+        "snapshot": {
+          "count": 300,
+          "retained": 300,
+          "min": 898,
+          "max": 898,
+          "mean": 898,
+          "p50": 898,
+          "p95": 898,
+          "p99": 898,
+          "percentileNote": null
+        },
+        "presentation": {
+          "count": 300,
+          "retained": 300,
+          "min": 442,
+          "max": 448,
+          "mean": 445,
+          "p50": 442,
+          "p95": 448,
+          "p99": 448,
+          "percentileNote": null
+        }
+      },
+      "upstreamBufferedBytes": {
+        "count": 814,
+        "retained": 814,
+        "min": 0,
+        "max": 0,
+        "mean": 0,
+        "p50": 0,
+        "p95": 0,
+        "p99": 0,
+        "percentileNote": null
+      },
+      "protection": {
+        "overload": true,
+        "rateLimitObserved": true,
+        "disconnects": 3,
+        "expectedProtectionDisconnect": true
+      },
+      "correctness": {
+        "pass": true,
+        "expectedBricksDeltaFromAcceptedMessages": 300,
+        "expectedBricksDeltaWithoutRejection": 304,
+        "actualBricksDelta": 300,
+        "expectedGiftQuantityDelta": 300,
+        "actualGiftQuantityDelta": 300,
+        "ledgerMatchesProcessed": true,
+        "revisionDelta": 300,
+        "roundState": "RUNNING",
+        "winner": null,
+        "mockGiftQuantity": 0,
+        "source": "tikfinity",
+        "noSilentLoss": true,
+        "overloadNote": "Rate-limit termination has no application ACK/replay; unsent and sent-but-unreceived messages remain explicit."
+      }
+    },
+    {
+      "targetMessagesPerSecond": 125,
+      "repetition": 1,
+      "warmupMs": 10000,
+      "measurementMs": 30000,
+      "counts": {
+        "expected": 3750,
+        "sent": 303,
+        "disconnectedSlots": 3447,
+        "backpressureSlots": 0,
+        "scheduleMissed": 0,
+        "elapsedMs": 30007.532699999865,
+        "firstSentAtOffsetMs": 1782.0709000001661,
+        "lastSentAtOffsetMs": 28211.183000000194,
+        "backendReceived": 303,
+        "normalizedGiftMessages": 300,
+        "committedLedgerMessages": 300,
+        "normalizationCommitMismatch": 0,
+        "ledgerRows": 300,
+        "applied": 300,
+        "rejectedMessages": 3,
+        "unsupported": 0,
+        "duplicate": 0,
+        "providerDiagnosticErrors": 6,
+        "sentButNotReceived": 0,
+        "presentationTimeouts": 3,
+        "presentationReceived": 300
+      },
+      "achieved": {
+        "sentMessagesPerSecond": 10.0974646276067,
+        "receivedMessagesPerSecond": 10.0974646276067,
+        "processedMessagesPerSecond": 9.997489730303663,
+        "broadcastMessagesPerSecond": 19.994979460607325,
+        "broadcastBytesPerSecond": 13426.62870779782
+      },
+      "localFixtureSendToQaPresentationMs": {
+        "count": 300,
+        "retained": 300,
+        "min": 0.6189999999478459,
+        "max": 9.616200000047684,
+        "mean": 1.7551469999970868,
+        "p50": 1.7774999998509884,
+        "p95": 2.35840000025928,
+        "p99": 8.82839999999851,
+        "percentileNote": null
+      },
+      "localFixtureSendToMatchingSnapshotMs": {
+        "count": 300,
+        "retained": 300,
+        "min": 0.6103000002913177,
+        "max": 9.582200000062585,
+        "mean": 1.7424296666433414,
+        "p50": 1.7719999998807907,
+        "p95": 2.3379000001586974,
+        "p99": 8.821599999908358,
+        "percentileNote": null
+      },
+      "qaArrivalGapMs": {
+        "count": 599,
+        "retained": 599,
+        "min": 0.0038999998942017555,
+        "max": 16017.146199999843,
+        "mean": 44.122726711185685,
+        "p50": 0.014599999878555536,
+        "p95": 16.296299999579787,
+        "p99": 17.290999999735504,
+        "percentileNote": null
+      },
+      "absoluteSendScheduleJitterMs": {
+        "count": 303,
+        "retained": 303,
+        "min": 0.010300000198185444,
+        "max": 14.234800000209361,
+        "mean": 5.553869967016917,
+        "p50": 5.3171999999322,
+        "p95": 12.80379999987781,
+        "p99": 13.339399999938905,
+        "percentileNote": null
+      },
+      "messageBytes": {
+        "snapshot": {
+          "count": 300,
+          "retained": 300,
+          "min": 898,
+          "max": 898,
+          "mean": 898,
+          "p50": 898,
+          "p95": 898,
+          "p99": 898,
+          "percentileNote": null
+        },
+        "presentation": {
+          "count": 300,
+          "retained": 300,
+          "min": 442,
+          "max": 448,
+          "mean": 445,
+          "p50": 442,
+          "p95": 448,
+          "p99": 448,
+          "percentileNote": null
+        }
+      },
+      "upstreamBufferedBytes": {
+        "count": 810,
+        "retained": 810,
+        "min": 0,
+        "max": 0,
+        "mean": 0,
+        "p50": 0,
+        "p95": 0,
+        "p99": 0,
+        "percentileNote": null
+      },
+      "protection": {
+        "overload": true,
+        "rateLimitObserved": true,
+        "disconnects": 3,
+        "expectedProtectionDisconnect": true
+      },
+      "correctness": {
+        "pass": true,
+        "expectedBricksDeltaFromAcceptedMessages": 300,
+        "expectedBricksDeltaWithoutRejection": 303,
+        "actualBricksDelta": 300,
+        "expectedGiftQuantityDelta": 300,
+        "actualGiftQuantityDelta": 300,
+        "ledgerMatchesProcessed": true,
+        "revisionDelta": 300,
+        "roundState": "RUNNING",
+        "winner": null,
+        "mockGiftQuantity": 0,
+        "source": "tikfinity",
+        "noSilentLoss": true,
+        "overloadNote": "Rate-limit termination has no application ACK/replay; unsent and sent-but-unreceived messages remain explicit."
+      }
+    },
+    {
+      "targetMessagesPerSecond": 125,
+      "repetition": 2,
+      "warmupMs": 10000,
+      "measurementMs": 30000,
+      "counts": {
+        "expected": 3750,
+        "sent": 306,
+        "disconnectedSlots": 3444,
+        "backpressureSlots": 0,
+        "scheduleMissed": 0,
+        "elapsedMs": 30012.57909999974,
+        "firstSentAtOffsetMs": 1790.775399999693,
+        "lastSentAtOffsetMs": 28232.92029999988,
+        "backendReceived": 303,
+        "normalizedGiftMessages": 300,
+        "committedLedgerMessages": 300,
+        "normalizationCommitMismatch": 0,
+        "ledgerRows": 300,
+        "applied": 300,
+        "rejectedMessages": 3,
+        "unsupported": 0,
+        "duplicate": 0,
+        "providerDiagnosticErrors": 6,
+        "sentButNotReceived": 3,
+        "presentationTimeouts": 6,
+        "presentationReceived": 300
+      },
+      "achieved": {
+        "sentMessagesPerSecond": 10.19572489856437,
+        "receivedMessagesPerSecond": 10.095766811323543,
+        "processedMessagesPerSecond": 9.995808724082716,
+        "broadcastMessagesPerSecond": 19.99161744816543,
+        "broadcastBytesPerSecond": 13424.371116443088
+      },
+      "localFixtureSendToQaPresentationMs": {
+        "count": 300,
+        "retained": 300,
+        "min": 0.579799999948591,
+        "max": 3.558699999935925,
+        "mean": 1.7262110000196844,
+        "p50": 1.8401000001467764,
+        "p95": 2.406000000424683,
+        "p99": 2.8248000000603497,
+        "percentileNote": null
+      },
+      "localFixtureSendToMatchingSnapshotMs": {
+        "count": 300,
+        "retained": 300,
+        "min": 0.5709999999962747,
+        "max": 3.5413000001572073,
+        "mean": 1.7141410000172133,
+        "p50": 1.8313000001944602,
+        "p95": 2.389600000344217,
+        "p99": 2.818599999882281,
+        "percentileNote": null
+      },
+      "qaArrivalGapMs": {
+        "count": 599,
+        "retained": 599,
+        "min": 0.004000000189989805,
+        "max": 16031.986899999902,
+        "mean": 44.11762787979983,
+        "p50": 0.0142000000923872,
+        "p95": 16.14949999982491,
+        "p99": 17.113599999807775,
+        "percentileNote": null
+      },
+      "absoluteSendScheduleJitterMs": {
+        "count": 306,
+        "retained": 306,
+        "min": 0.020899999886751175,
+        "max": 13.497499999590218,
+        "mean": 5.697618300463469,
+        "p50": 5.101599999703467,
+        "p95": 12.534799999557436,
+        "p99": 13.10689999954775,
+        "percentileNote": null
+      },
+      "messageBytes": {
+        "snapshot": {
+          "count": 300,
+          "retained": 300,
+          "min": 898,
+          "max": 898,
+          "mean": 898,
+          "p50": 898,
+          "p95": 898,
+          "p99": 898,
+          "percentileNote": null
+        },
+        "presentation": {
+          "count": 300,
+          "retained": 300,
+          "min": 442,
+          "max": 448,
+          "mean": 445,
+          "p50": 442,
+          "p95": 448,
+          "p99": 448,
+          "percentileNote": null
+        }
+      },
+      "upstreamBufferedBytes": {
+        "count": 813,
+        "retained": 813,
+        "min": 0,
+        "max": 0,
+        "mean": 0,
+        "p50": 0,
+        "p95": 0,
+        "p99": 0,
+        "percentileNote": null
+      },
+      "protection": {
+        "overload": true,
+        "rateLimitObserved": true,
+        "disconnects": 3,
+        "expectedProtectionDisconnect": true
+      },
+      "correctness": {
+        "pass": true,
+        "expectedBricksDeltaFromAcceptedMessages": 300,
+        "expectedBricksDeltaWithoutRejection": 306,
+        "actualBricksDelta": 300,
+        "expectedGiftQuantityDelta": 300,
+        "actualGiftQuantityDelta": 300,
+        "ledgerMatchesProcessed": true,
+        "revisionDelta": 300,
+        "roundState": "RUNNING",
+        "winner": null,
+        "mockGiftQuantity": 0,
+        "source": "tikfinity",
+        "noSilentLoss": true,
+        "overloadNote": "Rate-limit termination has no application ACK/replay; unsent and sent-but-unreceived messages remain explicit."
+      }
+    }
+  ],
+  "correctness": {
+    "pass": true,
+    "expectedMessages": 20,
+    "backendReceived": 20,
+    "normalizedGiftMessages": 17,
+    "rejectedMessages": 2,
+    "actualRejectionDiagnostics": 2,
+    "unsupportedMessages": 1,
+    "expectedBricks": {
+      "messi": 985,
+      "ronaldo": 985
+    },
+    "actualBricks": {
+      "messi": 985,
+      "ronaldo": 985
+    },
+    "expectedGiftQuantity": 14,
+    "actualGiftQuantity": 14,
+    "comboSequence": "1 -> 2 -> 5 -> 5 final",
+    "comboQuantityByTeam": {
+      "messi": 5,
+      "ronaldo": 5
+    },
+    "expectedDuplicates": 2,
+    "duplicateCount": 2,
+    "outOfOrderZeroDelta": true,
+    "quarantined": 2,
+    "unmapped": 1,
+    "expectedLedgerRows": 15,
+    "actualLedgerRows": 15,
+    "expectedRevisionDelta": 15,
+    "actualRevisionDelta": 15,
+    "mockRejectedHttpStatus": 403,
+    "mockGiftQuantity": 0,
+    "roundState": "RUNNING",
+    "winner": null,
+    "fixtureMode": true,
+    "live": "unverified",
+    "presentationCount": 8,
+    "snapshotBeforePresentationErrors": 0,
+    "source": "tikfinity",
+    "fixtureSource": "Existing tests/fixtures/tikfinity.ts (synthetic offline data; not captured LIVE payload)"
+  },
+  "provenance": {
+    "runId": "d560bbe1-de3c-4cf7-bedd-6972f36672b3",
+    "baseline": "5df5b65446305f38e0ec86fb1f891a3eff3ccdbc",
+    "mode": "full",
+    "recordedAt": "2026-12-04T08:48:43.489Z"
+  }
+}

@@ -1,0 +1,1570 @@
+{
+  "status": "measured-comparison",
+  "noIdleSubtraction": true,
+  "osSettingsChanged": false,
+  "clock": "Node monotonic; identical monitor resolutions1and10ms in every readpressure window",
+  "idleTimerCalibration": {
+    "status": "measured",
+    "capturedAt": "2026-12-05T01:01:48.041Z",
+    "node": "v24.12.0",
+    "scope": "Separate idle Node process; no DB/browser/load. Effective timers only, not a native query of Windows timer configuration.",
+    "windowsSettingsChanged": false,
+    "clock": "performance.now monotonic",
+    "durationMs": 13037.5566,
+    "cpu": {
+      "user": 47000,
+      "system": 78000
+    },
+    "eventLoopUtilization": {
+      "idle": 12946.0666,
+      "active": 91.42029999998827,
+      "utilization": 0.007012110593184055
+    },
+    "timers": [
+      {
+        "requestedMs": 1,
+        "actualMs": {
+          "count": 200,
+          "mean": 15.42314800000001,
+          "p50": 15.546600000000126,
+          "p95": 16.21010000000024,
+          "p99": 16.751100000000065,
+          "max": 16.852600000000052
+        }
+      },
+      {
+        "requestedMs": 10,
+        "actualMs": {
+          "count": 200,
+          "mean": 15.569301499999986,
+          "p50": 15.550799999999981,
+          "p95": 16.13169999999991,
+          "p99": 16.49040000000059,
+          "max": 16.536999999999352
+        }
+      },
+      {
+        "requestedMs": 20,
+        "actualMs": {
+          "count": 200,
+          "mean": 31.101351999999974,
+          "p50": 31.08220000000074,
+          "p95": 31.972799999999552,
+          "p99": 32.274499999999534,
+          "max": 32.56590000000142
+        }
+      }
+    ],
+    "histograms": [
+      {
+        "resolution": 1,
+        "count": 891,
+        "mean": 14.622314594837261,
+        "p50": 15.515647,
+        "p95": 16.146431,
+        "p99": 16.515071,
+        "max": 16.859135
+      },
+      {
+        "resolution": 10,
+        "count": 836,
+        "mean": 15.566573626794257,
+        "p50": 15.556607,
+        "p95": 16.195583,
+        "p99": 16.547839,
+        "max": 17.121279
+      },
+      {
+        "resolution": 20,
+        "count": 418,
+        "mean": 31.12787536842105,
+        "p50": 31.113215,
+        "p95": 31.997951,
+        "p99": 32.473087,
+        "max": 32.931839
+      }
+    ],
+    "note": "200 actual elapsed timers per target after10 warmup waits. Histogram resolutions observed simultaneously. Do not subtract these quantiles from loaded quantiles or compare different-resolution quantiles as improvements."
+  },
+  "before": [
+    {
+      "condition": "idle-no-browser",
+      "repetition": 1,
+      "eventLoop": [
+        {
+          "resolution": 1,
+          "count": 2263,
+          "mean": 13.259758239505082,
+          "p50": 15.409151,
+          "p95": 16.105471,
+          "p99": 16.498687,
+          "max": 16.859135
+        },
+        {
+          "resolution": 10,
+          "count": 1929,
+          "mean": 15.540555247278384,
+          "p50": 15.540223,
+          "p95": 16.261119,
+          "p99": 16.613375,
+          "max": 17.006591
+        }
+      ],
+      "utilization": {
+        "idle": 29632.638400000003,
+        "active": 375.51950000185207,
+        "utilization": 0.012513913758159372
+      },
+      "counts": {
+        "planned": 0,
+        "sent": 0,
+        "committed": 0,
+        "received": 0,
+        "lost": 0,
+        "rejected": 0,
+        "duplicates": 0,
+        "timeout": 0,
+        "disconnect": 0,
+        "unsentSlots": 0
+      }
+    },
+    {
+      "condition": "overlay-only",
+      "repetition": 1,
+      "eventLoop": [
+        {
+          "resolution": 1,
+          "count": 2879,
+          "mean": 10.418990682875998,
+          "p50": 15.032319,
+          "p95": 16.089087,
+          "p99": 16.523263,
+          "max": 17.399807
+        },
+        {
+          "resolution": 10,
+          "count": 1926,
+          "mean": 15.570556942886812,
+          "p50": 15.540223,
+          "p95": 16.637951,
+          "p99": 17.170431,
+          "max": 22.249471
+        }
+      ],
+      "utilization": {
+        "idle": 28144.39349999999,
+        "active": 1869.0793999994785,
+        "utilization": 0.062274679315751945
+      },
+      "counts": {
+        "planned": 300,
+        "sent": 300,
+        "committed": 300,
+        "received": 300,
+        "lost": 0,
+        "rejected": 0,
+        "duplicates": 0,
+        "timeout": 0,
+        "disconnect": 0,
+        "unsentSlots": 0
+      }
+    },
+    {
+      "condition": "overview",
+      "repetition": 1,
+      "eventLoop": [
+        {
+          "resolution": 1,
+          "count": 1790,
+          "mean": 16.76173400670391,
+          "p50": 3.801087,
+          "p95": 16.187391,
+          "p99": 589.299711,
+          "max": 622.329855
+        },
+        {
+          "resolution": 10,
+          "count": 824,
+          "mean": 36.382565902912624,
+          "p50": 15.597567,
+          "p95": 22.675455,
+          "p99": 605.552639,
+          "max": 625.999871
+        }
+      ],
+      "utilization": {
+        "idle": 10268.812999999995,
+        "active": 19737.52499999953,
+        "utilization": 0.657778533321855
+      },
+      "counts": {
+        "planned": 300,
+        "sent": 153,
+        "committed": 153,
+        "received": 153,
+        "lost": 0,
+        "rejected": 0,
+        "duplicates": 0,
+        "timeout": 0,
+        "disconnect": 0,
+        "unsentSlots": 147
+      }
+    },
+    {
+      "condition": "statistics",
+      "repetition": 1,
+      "eventLoop": [
+        {
+          "resolution": 1,
+          "count": 1714,
+          "mean": 17.50096548891482,
+          "p50": 3.784703,
+          "p95": 16.080895,
+          "p99": 589.823999,
+          "max": 651.689983
+        },
+        {
+          "resolution": 10,
+          "count": 806,
+          "mean": 37.20574920099256,
+          "p50": 15.581183,
+          "p95": 22.429695,
+          "p99": 599.785471,
+          "max": 654.835711
+        }
+      ],
+      "utilization": {
+        "idle": 10192.503299999997,
+        "active": 19810.691199999288,
+        "utilization": 0.6602860638722907
+      },
+      "counts": {
+        "planned": 300,
+        "sent": 153,
+        "committed": 153,
+        "received": 153,
+        "lost": 0,
+        "rejected": 0,
+        "duplicates": 0,
+        "timeout": 0,
+        "disconnect": 0,
+        "unsentSlots": 147
+      }
+    },
+    {
+      "condition": "history",
+      "repetition": 1,
+      "eventLoop": [
+        {
+          "resolution": 1,
+          "count": 1720,
+          "mean": 17.432814437209302,
+          "p50": 3.803135,
+          "p95": 16.154623,
+          "p99": 591.921151,
+          "max": 627.048447
+        },
+        {
+          "resolution": 10,
+          "count": 814,
+          "mean": 36.824006132678136,
+          "p50": 15.597567,
+          "p95": 22.380543,
+          "p99": 603.455487,
+          "max": 633.864191
+        }
+      ],
+      "utilization": {
+        "idle": 10342.810700000002,
+        "active": 19659.158000002877,
+        "utilization": 0.6552622661725859
+      },
+      "counts": {
+        "planned": 300,
+        "sent": 153,
+        "committed": 153,
+        "received": 153,
+        "lost": 0,
+        "rejected": 0,
+        "duplicates": 0,
+        "timeout": 0,
+        "disconnect": 0,
+        "unsentSlots": 147
+      }
+    },
+    {
+      "condition": "mapping",
+      "repetition": 1,
+      "eventLoop": [
+        {
+          "resolution": 1,
+          "count": 1743,
+          "mean": 17.21750603786575,
+          "p50": 3.893247,
+          "p95": 16.064511,
+          "p99": 581.959679,
+          "max": 618.659839
+        },
+        {
+          "resolution": 10,
+          "count": 826,
+          "mean": 36.29916854237288,
+          "p50": 15.597567,
+          "p95": 22.020095,
+          "p99": 598.212607,
+          "max": 621.281279
+        }
+      ],
+      "utilization": {
+        "idle": 10549.577900000004,
+        "active": 19460.093199998053,
+        "utilization": 0.6484607290480872
+      },
+      "counts": {
+        "planned": 300,
+        "sent": 156,
+        "committed": 156,
+        "received": 156,
+        "lost": 0,
+        "rejected": 0,
+        "duplicates": 0,
+        "timeout": 0,
+        "disconnect": 0,
+        "unsentSlots": 144
+      }
+    },
+    {
+      "condition": "idle-no-browser",
+      "repetition": 2,
+      "eventLoop": [
+        {
+          "resolution": 1,
+          "count": 2160,
+          "mean": 13.888921244444445,
+          "p50": 15.499263,
+          "p95": 16.162815,
+          "p99": 16.547839,
+          "max": 17.088511
+        },
+        {
+          "resolution": 10,
+          "count": 1926,
+          "mean": 15.567977271028038,
+          "p50": 15.548415,
+          "p95": 16.293887,
+          "p99": 16.621567,
+          "max": 17.301503
+        }
+      ],
+      "utilization": {
+        "idle": 29721.840400000016,
+        "active": 293.9071000023687,
+        "utilization": 0.009791763473568178
+      },
+      "counts": {
+        "planned": 0,
+        "sent": 0,
+        "committed": 0,
+        "received": 0,
+        "lost": 0,
+        "rejected": 0,
+        "duplicates": 0,
+        "timeout": 0,
+        "disconnect": 0,
+        "unsentSlots": 0
+      }
+    },
+    {
+      "condition": "overlay-only",
+      "repetition": 2,
+      "eventLoop": [
+        {
+          "resolution": 1,
+          "count": 2895,
+          "mean": 10.367206797927462,
+          "p50": 15.032319,
+          "p95": 16.080895,
+          "p99": 16.490495,
+          "max": 17.465343
+        },
+        {
+          "resolution": 10,
+          "count": 1925,
+          "mean": 15.578837045194804,
+          "p50": 15.589375,
+          "p95": 16.539647,
+          "p99": 16.875519,
+          "max": 22.937599
+        }
+      ],
+      "utilization": {
+        "idle": 28356.86479999998,
+        "active": 1657.333500000299,
+        "utilization": 0.05521831645925667
+      },
+      "counts": {
+        "planned": 300,
+        "sent": 300,
+        "committed": 300,
+        "received": 300,
+        "lost": 0,
+        "rejected": 0,
+        "duplicates": 0,
+        "timeout": 0,
+        "disconnect": 0,
+        "unsentSlots": 0
+      }
+    },
+    {
+      "condition": "overview",
+      "repetition": 2,
+      "eventLoop": [
+        {
+          "resolution": 1,
+          "count": 1759,
+          "mean": 17.05202406822058,
+          "p50": 3.790847,
+          "p95": 16.089087,
+          "p99": 584.581119,
+          "max": 609.746943
+        },
+        {
+          "resolution": 10,
+          "count": 822,
+          "mean": 36.47875924087592,
+          "p50": 15.589375,
+          "p95": 22.331391,
+          "p99": 601.882623,
+          "max": 614.989823
+        }
+      ],
+      "utilization": {
+        "idle": 10520.259300000005,
+        "active": 19483.92390000171,
+        "utilization": 0.6493735813478367
+      },
+      "counts": {
+        "planned": 300,
+        "sent": 156,
+        "committed": 156,
+        "received": 156,
+        "lost": 0,
+        "rejected": 0,
+        "duplicates": 0,
+        "timeout": 0,
+        "disconnect": 0,
+        "unsentSlots": 144
+      }
+    },
+    {
+      "condition": "statistics",
+      "repetition": 2,
+      "eventLoop": [
+        {
+          "resolution": 1,
+          "count": 1749,
+          "mean": 17.159630527158377,
+          "p50": 3.692543,
+          "p95": 16.154623,
+          "p99": 588.775423,
+          "max": 629.145599
+        },
+        {
+          "resolution": 10,
+          "count": 807,
+          "mean": 37.160201199504336,
+          "p50": 15.646719,
+          "p95": 23.052287,
+          "p99": 603.979775,
+          "max": 631.767039
+        }
+      ],
+      "utilization": {
+        "idle": 10339.617800000007,
+        "active": 19674.17909999669,
+        "utilization": 0.6555045056628225
+      },
+      "counts": {
+        "planned": 300,
+        "sent": 153,
+        "committed": 153,
+        "received": 153,
+        "lost": 0,
+        "rejected": 0,
+        "duplicates": 0,
+        "timeout": 0,
+        "disconnect": 0,
+        "unsentSlots": 147
+      }
+    },
+    {
+      "condition": "history",
+      "repetition": 2,
+      "eventLoop": [
+        {
+          "resolution": 1,
+          "count": 1714,
+          "mean": 17.505211145857643,
+          "p50": 3.921919,
+          "p95": 16.064511,
+          "p99": 588.775423,
+          "max": 613.416959
+        },
+        {
+          "resolution": 10,
+          "count": 817,
+          "mean": 36.69328654100367,
+          "p50": 15.589375,
+          "p95": 22.249471,
+          "p99": 601.882623,
+          "max": 616.562687
+        }
+      ],
+      "utilization": {
+        "idle": 10477.218300000037,
+        "active": 19526.96339999864,
+        "utilization": 0.6508080638639614
+      },
+      "counts": {
+        "planned": 300,
+        "sent": 151,
+        "committed": 151,
+        "received": 151,
+        "lost": 0,
+        "rejected": 0,
+        "duplicates": 0,
+        "timeout": 0,
+        "disconnect": 0,
+        "unsentSlots": 149
+      }
+    },
+    {
+      "condition": "mapping",
+      "repetition": 2,
+      "eventLoop": [
+        {
+          "resolution": 1,
+          "count": 1729,
+          "mean": 17.357637737420472,
+          "p50": 3.674111,
+          "p95": 16.187391,
+          "p99": 587.202559,
+          "max": 650.117119
+        },
+        {
+          "resolution": 10,
+          "count": 818,
+          "mean": 36.660216488997555,
+          "p50": 15.597567,
+          "p95": 23.003135,
+          "p99": 601.358335,
+          "max": 652.214271
+        }
+      ],
+      "utilization": {
+        "idle": 10445.588899999973,
+        "active": 19566.62939999986,
+        "utilization": 0.6519554537559781
+      },
+      "counts": {
+        "planned": 300,
+        "sent": 153,
+        "committed": 153,
+        "received": 153,
+        "lost": 0,
+        "rejected": 0,
+        "duplicates": 0,
+        "timeout": 0,
+        "disconnect": 0,
+        "unsentSlots": 147
+      }
+    },
+    {
+      "condition": "idle-no-browser",
+      "repetition": 3,
+      "eventLoop": [
+        {
+          "resolution": 1,
+          "count": 2173,
+          "mean": 13.806821021629084,
+          "p50": 15.474687,
+          "p95": 16.162815,
+          "p99": 16.523263,
+          "max": 16.670719
+        },
+        {
+          "resolution": 10,
+          "count": 1925,
+          "mean": 15.57008118025974,
+          "p50": 15.556607,
+          "p95": 16.285695,
+          "p99": 16.596991,
+          "max": 17.039359
+        }
+      ],
+      "utilization": {
+        "idle": 29706.164700000023,
+        "active": 296.40019999962533,
+        "utilization": 0.009879162031231164
+      },
+      "counts": {
+        "planned": 0,
+        "sent": 0,
+        "committed": 0,
+        "received": 0,
+        "lost": 0,
+        "rejected": 0,
+        "duplicates": 0,
+        "timeout": 0,
+        "disconnect": 0,
+        "unsentSlots": 0
+      }
+    },
+    {
+      "condition": "overlay-only",
+      "repetition": 3,
+      "eventLoop": [
+        {
+          "resolution": 1,
+          "count": 2902,
+          "mean": 10.341081361819436,
+          "p50": 15.007743,
+          "p95": 16.080895,
+          "p99": 16.474111,
+          "max": 17.367039
+        },
+        {
+          "resolution": 10,
+          "count": 1927,
+          "mean": 15.56081027919045,
+          "p50": 15.572991,
+          "p95": 16.498687,
+          "p99": 16.875519,
+          "max": 21.856255
+        }
+      ],
+      "utilization": {
+        "idle": 28363.227899999998,
+        "active": 1648.4280999994953,
+        "utilization": 0.05492626264940272
+      },
+      "counts": {
+        "planned": 300,
+        "sent": 300,
+        "committed": 300,
+        "received": 300,
+        "lost": 0,
+        "rejected": 0,
+        "duplicates": 0,
+        "timeout": 0,
+        "disconnect": 0,
+        "unsentSlots": 0
+      }
+    },
+    {
+      "condition": "overview",
+      "repetition": 3,
+      "eventLoop": [
+        {
+          "resolution": 1,
+          "count": 1634,
+          "mean": 18.36005318971848,
+          "p50": 3.559423,
+          "p95": 16.441343,
+          "p99": 595.066879,
+          "max": 728.760319
+        },
+        {
+          "resolution": 10,
+          "count": 771,
+          "mean": 38.86690149935149,
+          "p50": 15.695871,
+          "p95": 27.361279,
+          "p99": 607.125503,
+          "max": 730.857471
+        }
+      ],
+      "utilization": {
+        "idle": 9129.205599999987,
+        "active": 20872.794900001027,
+        "utilization": 0.6957134375089529
+      },
+      "counts": {
+        "planned": 300,
+        "sent": 148,
+        "committed": 148,
+        "received": 148,
+        "lost": 0,
+        "rejected": 0,
+        "duplicates": 0,
+        "timeout": 0,
+        "disconnect": 0,
+        "unsentSlots": 152
+      }
+    },
+    {
+      "condition": "statistics",
+      "repetition": 3,
+      "eventLoop": [
+        {
+          "resolution": 1,
+          "count": 1708,
+          "mean": 17.568949658079624,
+          "p50": 3.545087,
+          "p95": 16.187391,
+          "p99": 589.823999,
+          "max": 678.428671
+        },
+        {
+          "resolution": 10,
+          "count": 801,
+          "mean": 37.42777016729089,
+          "p50": 15.663103,
+          "p95": 23.904255,
+          "p99": 603.979775,
+          "max": 683.671551
+        }
+      ],
+      "utilization": {
+        "idle": 9785.971099999966,
+        "active": 20223.70110000181,
+        "utilization": 0.6739060981812595
+      },
+      "counts": {
+        "planned": 300,
+        "sent": 152,
+        "committed": 152,
+        "received": 152,
+        "lost": 0,
+        "rejected": 0,
+        "duplicates": 0,
+        "timeout": 0,
+        "disconnect": 0,
+        "unsentSlots": 148
+      }
+    },
+    {
+      "condition": "history",
+      "repetition": 3,
+      "eventLoop": [
+        {
+          "resolution": 1,
+          "count": 1759,
+          "mean": 17.057253075611143,
+          "p50": 3.694591,
+          "p95": 16.130047,
+          "p99": 583.008255,
+          "max": 606.076927
+        },
+        {
+          "resolution": 10,
+          "count": 826,
+          "mean": 36.29611885714286,
+          "p50": 15.605759,
+          "p95": 23.560191,
+          "p99": 596.639743,
+          "max": 609.222655
+        }
+      ],
+      "utilization": {
+        "idle": 10541.237200000032,
+        "active": 19465.064100000367,
+        "utilization": 0.6486992150545429
+      },
+      "counts": {
+        "planned": 300,
+        "sent": 154,
+        "committed": 154,
+        "received": 154,
+        "lost": 0,
+        "rejected": 0,
+        "duplicates": 0,
+        "timeout": 0,
+        "disconnect": 0,
+        "unsentSlots": 146
+      }
+    },
+    {
+      "condition": "mapping",
+      "repetition": 3,
+      "eventLoop": [
+        {
+          "resolution": 1,
+          "count": 1766,
+          "mean": 16.987761214043037,
+          "p50": 3.631103,
+          "p95": 16.113663,
+          "p99": 584.581119,
+          "max": 611.844095
+        },
+        {
+          "resolution": 10,
+          "count": 824,
+          "mean": 36.37958834951456,
+          "p50": 15.581183,
+          "p95": 22.691839,
+          "p99": 596.115455,
+          "max": 617.611263
+        }
+      ],
+      "utilization": {
+        "idle": 10529.923699999985,
+        "active": 19471.331600000325,
+        "utilization": 0.6490172296223926
+      },
+      "counts": {
+        "planned": 300,
+        "sent": 155,
+        "committed": 155,
+        "received": 155,
+        "lost": 0,
+        "rejected": 0,
+        "duplicates": 0,
+        "timeout": 0,
+        "disconnect": 0,
+        "unsentSlots": 145
+      }
+    }
+  ],
+  "after": [
+    {
+      "condition": "idle-no-browser",
+      "repetition": 1,
+      "eventLoop": [
+        {
+          "resolution": 1,
+          "count": 2243,
+          "mean": 13.374158922871153,
+          "p50": 15.433727,
+          "p95": 16.195583,
+          "p99": 16.539647,
+          "max": 17.121279
+        },
+        {
+          "resolution": 10,
+          "count": 1921,
+          "mean": 15.601229026548673,
+          "p50": 15.589375,
+          "p95": 16.383999,
+          "p99": 16.736255,
+          "max": 17.842175
+        }
+      ],
+      "utilization": {
+        "idle": 29586.1284,
+        "active": 414.5127999999513,
+        "utilization": 0.013816798022302002
+      },
+      "counts": {
+        "planned": 0,
+        "sent": 0,
+        "committed": 0,
+        "received": 0,
+        "lost": 0,
+        "rejected": 0,
+        "duplicates": 0,
+        "timeout": 0,
+        "disconnect": 0,
+        "unsentSlots": 0
+      }
+    },
+    {
+      "condition": "overlay-only",
+      "repetition": 1,
+      "eventLoop": [
+        {
+          "resolution": 1,
+          "count": 2962,
+          "mean": 10.130443581363943,
+          "p50": 14.958591,
+          "p95": 16.031743,
+          "p99": 16.130047,
+          "max": 16.670719
+        },
+        {
+          "resolution": 10,
+          "count": 1927,
+          "mean": 15.558518899844318,
+          "p50": 15.622143,
+          "p95": 16.687103,
+          "p99": 17.170431,
+          "max": 22.773759
+        }
+      ],
+      "utilization": {
+        "idle": 27747.2843,
+        "active": 2261.60619999998,
+        "utilization": 0.07536453905218461
+      },
+      "counts": {
+        "planned": 300,
+        "sent": 300,
+        "committed": 300,
+        "received": 300,
+        "lost": 0,
+        "rejected": 0,
+        "duplicates": 0,
+        "timeout": 0,
+        "disconnect": 0,
+        "unsentSlots": 0
+      }
+    },
+    {
+      "condition": "overview",
+      "repetition": 1,
+      "eventLoop": [
+        {
+          "resolution": 1,
+          "count": 3185,
+          "mean": 9.421410220408164,
+          "p50": 12.287999,
+          "p95": 16.031743,
+          "p99": 16.154623,
+          "max": 16.695295
+        },
+        {
+          "resolution": 10,
+          "count": 1931,
+          "mean": 15.528868258933196,
+          "p50": 15.523839,
+          "p95": 16.547839,
+          "p99": 17.055743,
+          "max": 22.331391
+        }
+      ],
+      "utilization": {
+        "idle": 27677.94600000001,
+        "active": 2332.989199999938,
+        "utilization": 0.07773797065810673
+      },
+      "counts": {
+        "planned": 300,
+        "sent": 300,
+        "committed": 300,
+        "received": 300,
+        "lost": 0,
+        "rejected": 0,
+        "duplicates": 0,
+        "timeout": 0,
+        "disconnect": 0,
+        "unsentSlots": 0
+      }
+    },
+    {
+      "condition": "statistics",
+      "repetition": 1,
+      "eventLoop": [
+        {
+          "resolution": 1,
+          "count": 3095,
+          "mean": 9.695739450726979,
+          "p50": 14.680063,
+          "p95": 16.007167,
+          "p99": 16.179199,
+          "max": 18.530303
+        },
+        {
+          "resolution": 10,
+          "count": 1931,
+          "mean": 15.528228722941481,
+          "p50": 15.523839,
+          "p95": 16.474111,
+          "p99": 17.022975,
+          "max": 21.725183
+        }
+      ],
+      "utilization": {
+        "idle": 27875.348599999998,
+        "active": 2135.1011,
+        "utilization": 0.07114525511425442
+      },
+      "counts": {
+        "planned": 300,
+        "sent": 300,
+        "committed": 300,
+        "received": 300,
+        "lost": 0,
+        "rejected": 0,
+        "duplicates": 0,
+        "timeout": 0,
+        "disconnect": 0,
+        "unsentSlots": 0
+      }
+    },
+    {
+      "condition": "history",
+      "repetition": 1,
+      "eventLoop": [
+        {
+          "resolution": 1,
+          "count": 3280,
+          "mean": 9.148786809756098,
+          "p50": 10.903551,
+          "p95": 16.023551,
+          "p99": 16.171007,
+          "max": 16.613375
+        },
+        {
+          "resolution": 10,
+          "count": 1931,
+          "mean": 15.527829940963231,
+          "p50": 15.523839,
+          "p95": 16.482303,
+          "p99": 16.957439,
+          "max": 24.592383
+        }
+      ],
+      "utilization": {
+        "idle": 28056.919900000008,
+        "active": 1952.4147999999986,
+        "utilization": 0.06506024940299654
+      },
+      "counts": {
+        "planned": 300,
+        "sent": 300,
+        "committed": 300,
+        "received": 300,
+        "lost": 0,
+        "rejected": 0,
+        "duplicates": 0,
+        "timeout": 0,
+        "disconnect": 0,
+        "unsentSlots": 0
+      }
+    },
+    {
+      "condition": "mapping",
+      "repetition": 1,
+      "eventLoop": [
+        {
+          "resolution": 1,
+          "count": 2937,
+          "mean": 10.216839191011235,
+          "p50": 14.983167,
+          "p95": 16.039935,
+          "p99": 16.195583,
+          "max": 16.793599
+        },
+        {
+          "resolution": 10,
+          "count": 1931,
+          "mean": 15.527310251683065,
+          "p50": 15.532031,
+          "p95": 16.449535,
+          "p99": 16.891903,
+          "max": 20.922367
+        }
+      ],
+      "utilization": {
+        "idle": 28215.232800000027,
+        "active": 1793.2687999999325,
+        "utilization": 0.059758691850176716
+      },
+      "counts": {
+        "planned": 300,
+        "sent": 300,
+        "committed": 300,
+        "received": 300,
+        "lost": 0,
+        "rejected": 0,
+        "duplicates": 0,
+        "timeout": 0,
+        "disconnect": 0,
+        "unsentSlots": 0
+      }
+    },
+    {
+      "condition": "idle-no-browser",
+      "repetition": 2,
+      "eventLoop": [
+        {
+          "resolution": 1,
+          "count": 2155,
+          "mean": 13.928176794431554,
+          "p50": 15.491071,
+          "p95": 16.195583,
+          "p99": 16.523263,
+          "max": 17.154047
+        },
+        {
+          "resolution": 10,
+          "count": 1922,
+          "mean": 15.60080942351717,
+          "p50": 15.572991,
+          "p95": 16.326655,
+          "p99": 16.613375,
+          "max": 17.104895
+        }
+      ],
+      "utilization": {
+        "idle": 29697.436999999976,
+        "active": 317.9674000000232,
+        "utilization": 0.010593473796409127
+      },
+      "counts": {
+        "planned": 0,
+        "sent": 0,
+        "committed": 0,
+        "received": 0,
+        "lost": 0,
+        "rejected": 0,
+        "duplicates": 0,
+        "timeout": 0,
+        "disconnect": 0,
+        "unsentSlots": 0
+      }
+    },
+    {
+      "condition": "overlay-only",
+      "repetition": 2,
+      "eventLoop": [
+        {
+          "resolution": 1,
+          "count": 2921,
+          "mean": 10.269969352961315,
+          "p50": 14.983167,
+          "p95": 16.031743,
+          "p99": 16.211967,
+          "max": 16.678911
+        },
+        {
+          "resolution": 10,
+          "count": 1929,
+          "mean": 15.547141972006221,
+          "p50": 15.540223,
+          "p95": 16.424959,
+          "p99": 16.924671,
+          "max": 21.184511
+        }
+      ],
+      "utilization": {
+        "idle": 28317.137199999997,
+        "active": 1697.8564000000479,
+        "utilization": 0.05656694192998413
+      },
+      "counts": {
+        "planned": 300,
+        "sent": 300,
+        "committed": 300,
+        "received": 300,
+        "lost": 0,
+        "rejected": 0,
+        "duplicates": 0,
+        "timeout": 0,
+        "disconnect": 0,
+        "unsentSlots": 0
+      }
+    },
+    {
+      "condition": "overview",
+      "repetition": 2,
+      "eventLoop": [
+        {
+          "resolution": 1,
+          "count": 3172,
+          "mean": 9.461116852459018,
+          "p50": 13.664255,
+          "p95": 16.023551,
+          "p99": 16.187391,
+          "max": 16.990207
+        },
+        {
+          "resolution": 10,
+          "count": 1930,
+          "mean": 15.537715465284974,
+          "p50": 15.507455,
+          "p95": 16.424959,
+          "p99": 16.842751,
+          "max": 22.724607
+        }
+      ],
+      "utilization": {
+        "idle": 28159.632500000007,
+        "active": 1852.903500000073,
+        "utilization": 0.06173765189319783
+      },
+      "counts": {
+        "planned": 300,
+        "sent": 300,
+        "committed": 300,
+        "received": 300,
+        "lost": 0,
+        "rejected": 0,
+        "duplicates": 0,
+        "timeout": 0,
+        "disconnect": 0,
+        "unsentSlots": 0
+      }
+    },
+    {
+      "condition": "statistics",
+      "repetition": 2,
+      "eventLoop": [
+        {
+          "resolution": 1,
+          "count": 3109,
+          "mean": 9.653208064329368,
+          "p50": 14.680063,
+          "p95": 16.015359,
+          "p99": 16.154623,
+          "max": 16.990207
+        },
+        {
+          "resolution": 10,
+          "count": 1931,
+          "mean": 15.5299150616261,
+          "p50": 15.515647,
+          "p95": 16.498687,
+          "p99": 16.826367,
+          "max": 22.020095
+        }
+      ],
+      "utilization": {
+        "idle": 28144.56880000001,
+        "active": 1868.7125999999698,
+        "utilization": 0.0622628554037404
+      },
+      "counts": {
+        "planned": 300,
+        "sent": 300,
+        "committed": 300,
+        "received": 300,
+        "lost": 0,
+        "rejected": 0,
+        "duplicates": 0,
+        "timeout": 0,
+        "disconnect": 0,
+        "unsentSlots": 0
+      }
+    },
+    {
+      "condition": "history",
+      "repetition": 2,
+      "eventLoop": [
+        {
+          "resolution": 1,
+          "count": 3331,
+          "mean": 9.007007087361153,
+          "p50": 9.854975,
+          "p95": 16.023551,
+          "p99": 16.171007,
+          "max": 16.629759
+        },
+        {
+          "resolution": 10,
+          "count": 1933,
+          "mean": 15.507371240558717,
+          "p50": 15.532031,
+          "p95": 16.736255,
+          "p99": 21.004287,
+          "max": 22.069247
+        }
+      ],
+      "utilization": {
+        "idle": 27766.70630000002,
+        "active": 2237.0504000000074,
+        "utilization": 0.07455901013888722
+      },
+      "counts": {
+        "planned": 300,
+        "sent": 300,
+        "committed": 300,
+        "received": 300,
+        "lost": 0,
+        "rejected": 0,
+        "duplicates": 0,
+        "timeout": 0,
+        "disconnect": 0,
+        "unsentSlots": 0
+      }
+    },
+    {
+      "condition": "mapping",
+      "repetition": 2,
+      "eventLoop": [
+        {
+          "resolution": 1,
+          "count": 3107,
+          "mean": 9.655465238493724,
+          "p50": 14.819327,
+          "p95": 16.023551,
+          "p99": 16.195583,
+          "max": 16.875519
+        },
+        {
+          "resolution": 10,
+          "count": 1931,
+          "mean": 15.52362894251683,
+          "p50": 15.523839,
+          "p95": 16.580607,
+          "p99": 17.317887,
+          "max": 22.167551
+        }
+      ],
+      "utilization": {
+        "idle": 27878.324100000027,
+        "active": 2123.302099999797,
+        "utilization": 0.07077290030364453
+      },
+      "counts": {
+        "planned": 300,
+        "sent": 300,
+        "committed": 300,
+        "received": 300,
+        "lost": 0,
+        "rejected": 0,
+        "duplicates": 0,
+        "timeout": 0,
+        "disconnect": 0,
+        "unsentSlots": 0
+      }
+    },
+    {
+      "condition": "idle-no-browser",
+      "repetition": 3,
+      "eventLoop": [
+        {
+          "resolution": 1,
+          "count": 2192,
+          "mean": 13.677698802919709,
+          "p50": 15.491071,
+          "p95": 16.138239,
+          "p99": 16.474111,
+          "max": 17.367039
+        },
+        {
+          "resolution": 10,
+          "count": 1920,
+          "mean": 15.615323733333332,
+          "p50": 15.622143,
+          "p95": 16.326655,
+          "p99": 16.662527,
+          "max": 17.793023
+        }
+      ],
+      "utilization": {
+        "idle": 29684.15989999997,
+        "active": 327.5657999998657,
+        "utilization": 0.010914593958183068
+      },
+      "counts": {
+        "planned": 0,
+        "sent": 0,
+        "committed": 0,
+        "received": 0,
+        "lost": 0,
+        "rejected": 0,
+        "duplicates": 0,
+        "timeout": 0,
+        "disconnect": 0,
+        "unsentSlots": 0
+      }
+    },
+    {
+      "condition": "overlay-only",
+      "repetition": 3,
+      "eventLoop": [
+        {
+          "resolution": 1,
+          "count": 2944,
+          "mean": 10.190101565217391,
+          "p50": 14.983167,
+          "p95": 16.048127,
+          "p99": 16.564223,
+          "max": 23.248895
+        },
+        {
+          "resolution": 10,
+          "count": 1926,
+          "mean": 15.563745163032191,
+          "p50": 15.597567,
+          "p95": 16.859135,
+          "p99": 20.496383,
+          "max": 23.822335
+        }
+      ],
+      "utilization": {
+        "idle": 26934.83699999994,
+        "active": 3067.5580999999074,
+        "utilization": 0.10224377386457133
+      },
+      "counts": {
+        "planned": 300,
+        "sent": 300,
+        "committed": 300,
+        "received": 300,
+        "lost": 0,
+        "rejected": 0,
+        "duplicates": 0,
+        "timeout": 0,
+        "disconnect": 0,
+        "unsentSlots": 0
+      }
+    },
+    {
+      "condition": "overview",
+      "repetition": 3,
+      "eventLoop": [
+        {
+          "resolution": 1,
+          "count": 3261,
+          "mean": 9.202547478687519,
+          "p50": 12.345343,
+          "p95": 16.031743,
+          "p99": 16.392191,
+          "max": 21.512191
+        },
+        {
+          "resolution": 10,
+          "count": 1933,
+          "mean": 15.511196010346612,
+          "p50": 15.523839,
+          "p95": 16.662527,
+          "p99": 19.677183,
+          "max": 25.313279
+        }
+      ],
+      "utilization": {
+        "idle": 27054.08600000001,
+        "active": 2957.103599999915,
+        "utilization": 0.09853336836737463
+      },
+      "counts": {
+        "planned": 300,
+        "sent": 300,
+        "committed": 300,
+        "received": 300,
+        "lost": 0,
+        "rejected": 0,
+        "duplicates": 0,
+        "timeout": 0,
+        "disconnect": 0,
+        "unsentSlots": 0
+      }
+    },
+    {
+      "condition": "statistics",
+      "repetition": 3,
+      "eventLoop": [
+        {
+          "resolution": 1,
+          "count": 3193,
+          "mean": 9.39972766426558,
+          "p50": 12.394495,
+          "p95": 16.031743,
+          "p99": 16.187391,
+          "max": 17.334271
+        },
+        {
+          "resolution": 10,
+          "count": 1931,
+          "mean": 15.528714473329881,
+          "p50": 15.532031,
+          "p95": 16.556031,
+          "p99": 17.137663,
+          "max": 22.298623
+        }
+      ],
+      "utilization": {
+        "idle": 27807.472499999916,
+        "active": 2207.7652000000235,
+        "utilization": 0.07355481312746785
+      },
+      "counts": {
+        "planned": 300,
+        "sent": 300,
+        "committed": 300,
+        "received": 300,
+        "lost": 0,
+        "rejected": 0,
+        "duplicates": 0,
+        "timeout": 0,
+        "disconnect": 0,
+        "unsentSlots": 0
+      }
+    },
+    {
+      "condition": "history",
+      "repetition": 3,
+      "eventLoop": [
+        {
+          "resolution": 1,
+          "count": 3223,
+          "mean": 9.30952181197642,
+          "p50": 14.262271,
+          "p95": 16.023551,
+          "p99": 16.162815,
+          "max": 16.719871
+        },
+        {
+          "resolution": 10,
+          "count": 1930,
+          "mean": 15.532637910880828,
+          "p50": 15.556607,
+          "p95": 16.654335,
+          "p99": 21.151743,
+          "max": 22.544383
+        }
+      ],
+      "utilization": {
+        "idle": 27845.190700000036,
+        "active": 2161.046799999778,
+        "utilization": 0.07201991919179443
+      },
+      "counts": {
+        "planned": 300,
+        "sent": 300,
+        "committed": 300,
+        "received": 300,
+        "lost": 0,
+        "rejected": 0,
+        "duplicates": 0,
+        "timeout": 0,
+        "disconnect": 0,
+        "unsentSlots": 0
+      }
+    },
+    {
+      "condition": "mapping",
+      "repetition": 3,
+      "eventLoop": [
+        {
+          "resolution": 1,
+          "count": 3150,
+          "mean": 9.527164667936507,
+          "p50": 14.622719,
+          "p95": 16.023551,
+          "p99": 16.211967,
+          "max": 16.859135
+        },
+        {
+          "resolution": 10,
+          "count": 1930,
+          "mean": 15.535941239378237,
+          "p50": 15.515647,
+          "p95": 16.539647,
+          "p99": 17.154047,
+          "max": 21.823487
+        }
+      ],
+      "utilization": {
+        "idle": 27896.556100000045,
+        "active": 2115.5340999999316,
+        "utilization": 0.0704893956369601
+      },
+      "counts": {
+        "planned": 300,
+        "sent": 300,
+        "committed": 300,
+        "received": 300,
+        "lost": 0,
+        "rejected": 0,
+        "duplicates": 0,
+        "timeout": 0,
+        "disconnect": 0,
+        "unsentSlots": 0
+      }
+    }
+  ],
+  "conclusion": "Idle P95 near16ms persists at both monitor resolutions; effective timer/scheduling floor is inferred, exact Windows timer configuration is unverified. Long blocking must be assessed with P99/max and ELU, not hidden by P95 or subtracted idle quantiles."
+}

@@ -1,11 +1,12 @@
 {
+  "runId": "e4786b06-7825-48d5-8b17-a2516bd002d4",
   "mode": "full",
   "only": "all",
-  "durationMs": 4612907.3811,
-  "completedAt": "2026-12-02T20:22:41.474Z",
+  "durationMs": 79937.4299,
+  "completedAt": "2026-12-03T00:23:47.222Z",
   "environment": {
     "status": "measured",
-    "capturedAt": "2026-12-02T19:05:48.564Z",
+    "capturedAt": "2026-12-03T00:22:27.282Z",
     "baseline": "b26bb4f605f7a6b298bdb5aa7cd42f2a9ef37e24",
     "node": "v24.12.0",
     "npm": "11.6.2",
@@ -16,16 +17,16 @@
     "logicalProcessors": 16,
     "memoryBytes": {
       "total": 16989728768,
-      "availableAtStart": 5565997056
+      "availableAtStart": 5196791808
     },
     "windows": {
-      "capturedAt": "2026-12-02T19:05:46.7994225Z",
+      "capturedAt": "2026-12-03T00:22:25.5383584Z",
       "os": {
         "Caption": "Microsoft Windows 11 Home Single Language",
         "Version": "10.0.26300",
         "BuildNumber": "26300",
         "TotalVisibleMemorySize": 16591532,
-        "FreePhysicalMemory": 5287268
+        "FreePhysicalMemory": 4952908
       },
       "cpu": {
         "Name": "AMD Ryzen 7 7435HS                             ",
@@ -47,16 +48,12 @@
       "apps": [
         {
           "Name": "node",
-          "Count": 1
-        },
-        {
-          "Name": "TikFinity",
-          "Count": 7
+          "Count": 2
         }
       ]
     },
     "conditions": {
-      "build": "Emitted production server/web assets for end-to-end; source-TS Node24 core/database microbenchmarks separately labelled",
+      "build": "Emitted production server/web assets for end-to-end suites; separate source-TS Node24 in-process core/database microbenchmarks",
       "databases": "isolated memory and temporary file WAL/FULL",
       "gpuVram": {
         "status": "unavailable",
@@ -73,7 +70,5 @@
     "database",
     "websocket",
     "renderer"
-  ],
-  "runId": "supervised-session66739-node5892",
-  "provenanceAssignedAfterRun": true
+  ]
 }

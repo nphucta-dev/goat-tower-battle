@@ -1,0 +1,10 @@
+{
+    "browser":  "Edge headless",
+    "observation":  {
+                        "overlay":  "visible",
+                        "admin":  "visible"
+                    },
+    "note":  "Independent probe; before readpressure raw had no visibility field. After suite records actual per-window visibility.",
+    "method":  "Two pages in one context; overlay.bringToFront then document.visibilityState on both; native property not overridden",
+    "capturedAt":  "2026-12-04T07:45:47.5404014Z"
+}

@@ -1,5 +1,22 @@
 # Trạng thái dự án
 
+## 2026-12-05 — 05B Backend & Low Latency Optimization: hoàn tất kỹ thuật, có target tham chiếu chưa đạt
+
+Baseline `5df5b65446305f38e0ec86fb1f891a3eff3ccdbc`. QA05B riêng;208file QA05A giữ nguyên SHA256, kể cả5file dirty có trước task. Không migrate/chạy QA trên DB operator, không commit/push. Báo cáo đủ scope/clock/tails/counts/trade-off/Windowsbackup tại [QA05B](qa/05b-backend-optimization/README.md).
+
+- Migrationv3 append, v1/v2SQL kiểm byte-identical. Backfill + hai INSERTtrigger projection providerSession/team và GiftID cùng transaction ledger; index sourcehistory/round/audit/mapping. Giữ rule snapshot/quantityDelta/missingcoin/disabled/pending/quarantine/sourceisolation. Coverage và revenue115VNĐ/xu tùy chỉnh đọc hiện tại, không cache theo revision. Không sửa ledger cũ hoặc cộng bù mapping.
+- Admin giữ04B/1WS/3timer; chỉ tải view/tab hiện, TTL công bố, requesttimeout/abort/epoch, sourcePOSTresponse/mutex/HTTP409 giữ nguyên. Recent offset0/source riêng và source-tag chống hiện hàng cũ khiGET lỗi; audiosave fenceGETsettings cũ. Không CSS/layout/renderer/audioengine.
+- Full before/after readpressure100k mỗi phiên18windows. After4500sent=commit=presentation,0lost, ledger104500; before2737do blocking làm giảm số gửi, không giả cùng achievedrate. Cả2page headless aftervisible, Admin vẫn hoạt động. Requests giảm87,7–93,3%; Admin HTTPingest maxwindowP95 khoảng601→18,41ms; eventloopP99max595,07→16,39ms, max728,76→21,51ms.
+- Fullcohort42core/6DB/21providerloads+5subscriber+fixture kết thúc04/12 sau47,88phút,75oracle records đạt/cùngrunID (gồm9idleinvariantcontrols). Sequence với readpressureafter60,43phút exit0. DB100k WAL/FULL30mẫu: stats300,501→0,220ms; unmapped348,278→0,140ms; sourcehistory130,394→0,396ms. ColdSQLiteconnection/warm/postCOMMIT đo riêng, không gọi OS-cold disk.
+- /wsRTTP95 0,202ms, fixture-provider0,376ms,824mẫu/hướng.1..95/s đủ gửi/nhận/commit/present;125/s vẫn ngắt100/sguard, sent304/303/306,committed300/lượt,reject3,lost1/0/3,unsent3446/3447/3444,timeout4/3/6. Không báo đạt125/s. Có3testburst bổ sung cho gift/unsupported/invalidJSON; không coi burst là throughput.
+- MigrationQA v2 ở1k/10k/100k/1m bảo toàn hash bảng cũ, oracle/backfill/dedup/reopen/onlineWALbackup đạt; latefault rollback DDL/backfill, COMMITfault không ghi win/effect, retry1win. Startupmigration1m≈11,735s, logicalDB tăng≈2,98%; backupmain-only negativecontrol chứng minh cần backupAPI gồmWAL.
+- **Regression/target chưa đạt được công bố:** DB100kingestP95 1,847→2,354ms (+27,43%); fullcorefile maxcaseP95 5,697→13,504ms, worstCOMMITP95 12,398ms/max210,648ms, chưa đạt thamchiếu5ms. Overlay-only maxwindowHTTPP95 5,415→18,442ms cóspike chưaattribute. Fullbackend eventloopP95≈16,00–17,73ms chưa đạt10ms. Không giảmFULL/WAL, đổiresolution hoặc bỏspike đểPASS.
+- Idlecalibration200wait/target: requested1/10ms actualmean≈15,42/15,57ms,20ms≈31,10ms,ELU≈0,7%; hỗ trợ effective timerfloor, không nativeverification Windowssettings. NodeCPU windowAdmin≈64–66%→5–8%mộtcore, endRSSmax278,79→199,52MiB; scope server+generator+probe, không tổngapplication hoặc no-leak certification.
+
+Kiểm cuối: lint/typecheck/build exit0;58unit/smoke/integration (49cũ+9mới),20E2E (16cũ+4mới) đạt. QA ảnh1080×1920/390×693 và video hồi quy đã lưu/mở ảnh thật. RED evidence, failure setupkeepalive và selector/typecheck lưu rõ trong tooling-notes; WindowsE2E cần dọn đúng backendQA3031 sau20case, driver exit0. Typeannotation helper thêm sau full được chứng minh khớp sourceSHA đã đo và JavaScript transform byte-identical; không sửa raw.
+
+File production: migrations.ts, providers/tikfinity.ts; controllersAdmin và3file wiring. Mới scriptsbenchmark options/migration/readpressure, sửa run/environment/report/database, testsoracle/readmodels/options/ratelimit/adminpolling và report/storetests; docs/QA cập nhật. Core/store/server/api/sync/normalizer, assets/camera/audio/Phaser3.90.0, defaults và dependency/lockfile không đổi. Chưa OBS/LIVE/physical latency/OS-cold disk/soak8–12h; không05C–F/06.05C chỉ đề xuất đo headed/active-effect trước chỉnh renderer, không tự triển khai.
+
 ## 2026-12-03 — 05A Performance & Latency Benchmark: đã triển khai và đo baseline local/headless
 
 Baseline `b26bb4f605f7a6b298bdb5aa7cd42f2a9ef37e24`. Lượt full chạy tuần tự76,88phút, kết thúc03:22 ngày03/12 (Asia/Bangkok), SQLiteQA riêng. **Đây là baseline, chưa thực hiện tối ưu05B/C hoặc chứng nhận OBS/LIVE.**

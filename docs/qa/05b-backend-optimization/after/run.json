@@ -1,0 +1,273 @@
+{
+  "runId": "d560bbe1-de3c-4cf7-bedd-6972f36672b3",
+  "mode": "full",
+  "durationMs": 2873012.4244,
+  "completedAt": "2026-12-04T08:48:43.503Z",
+  "environment": {
+    "status": "measured",
+    "capturedAt": "2026-12-04T08:00:50.488Z",
+    "baseline": "5df5b65446305f38e0ec86fb1f891a3eff3ccdbc",
+    "workingTree": [
+      "M README.md",
+      " M apps/server/src/db/migrations.ts",
+      " M apps/server/src/providers/tikfinity.ts",
+      " M apps/web/src/pages/AdminBattle.tsx",
+      " M apps/web/src/pages/AdminPage.tsx",
+      " M apps/web/src/pages/AdminViews.tsx",
+      " M apps/web/src/pages/useAdminController.ts",
+      " M apps/web/src/pages/useProviderController.ts",
+      " M docs/API.md",
+      " M docs/ARCHITECTURE.md",
+      " M docs/STATUS.md",
+      " M docs/qa/05a-performance-baseline/bottlenecks.md",
+      " M docs/qa/05a-performance-baseline/correctness-results.json",
+      " M docs/qa/05a-performance-baseline/database-results.json",
+      " M docs/qa/05a-performance-baseline/latency-summary.json",
+      " M docs/qa/05a-performance-baseline/run.json",
+      " M scripts/benchmark/database.ts",
+      " M scripts/benchmark/environment.ts",
+      " M scripts/benchmark/report.ts",
+      " M scripts/benchmark/run.ts",
+      " M tests/unit/benchmark.test.ts",
+      " M tests/unit/store.test.ts",
+      "?? docs/qa/05b-backend-optimization/",
+      "?? qa05b-readpressure-baseline/",
+      "?? scripts/benchmark/migration.ts",
+      "?? scripts/benchmark/options.ts",
+      "?? scripts/benchmark/readpressure.ts",
+      "?? tests/e2e/admin-polling.spec.ts",
+      "?? tests/fixtures/provider-oracle.ts",
+      "?? tests/unit/benchmark-options.test.ts",
+      "?? tests/unit/read-models.test.ts"
+    ],
+    "runnerVersion": "05B-output-scope-v1",
+    "runnerHashes": {
+      "backend.ts": "946d32bdf85bb9baad41f955c3cac6b22029f18384c9bacb3976c085e5258e71",
+      "database.ts": "c491c5733af904a7b7007a07093cc16dcb4f1dce1f1e81e0f65e75a56db205cd",
+      "environment.ps1": "3a3e4f10ec248e06b2332d761b4f768926c4eb5b41162ee941db5ef026d7542f",
+      "environment.ts": "84348c6af606b16ac7ecd53421cec035892b0c2a5a8e1857f412bc43515b2596",
+      "migration.ts": "788543317d1076a09bde7cf2e072b344a38fa834f2b6795c8df50aaa4cd99f10",
+      "options.ts": "04b6ff7d9980422ce3c5cbc1057abe15a6ef33f7c0689ce14c492a719f3d34cc",
+      "readpressure.ts": "373dbb964324fb4ab874902da711740911d627286b192e751f4b032235599121",
+      "renderer.ts": "cb1c233cc4f837211e1fe2b53c52a0e8cbf02ca366d8893783b3d00fa3ef9bbf",
+      "report.ts": "6a1f2db15612ce075422a8fbf046d0e533af031099e8812c3e6678527529cd04",
+      "run.ts": "1fc72539ed6991e91512fc26dbdd9bb269d8326999904babb5e601d4bf24c771",
+      "websocket.ts": "37296e079f85e96229d88c229e6f260dc3b4ae05c832664f2aa7a45ba45488db"
+    },
+    "implementationHashes": {
+      "apps/server/src/db/migrations.ts": "2ecb4fa5dcc8e0a381fd105b847d124077a9077770f23b50300122867b914929",
+      "apps/server/src/db/store.ts": "fd1bd0520621c13d894d80860c681f940a4771954a1b2edbe8bf74454717085c",
+      "apps/server/src/core/engine.ts": "056a2718dd603c7315f88220726eed800ab18aa70db66886b2c6799aece1d215",
+      "apps/server/src/providers/tikfinity.ts": "6d3dc5868fd1b489cfc710a771638b9d775bce3f8e13dcf5c609e682228a1da3",
+      "apps/server/dist/db/migrations.js": "1ac9aed8acd544553518a2dc78965bc1fcb28c9da6a4b0f8a0889a23c0996f8a",
+      "apps/server/dist/server.js": "273ad7ab68c26bd93fa233bdb1a72b0dd8255856659c128ad231d373744b801d",
+      "apps/server/dist/core/engine.js": "29c477e4c755974aef4c792efeb20a236028dcb358d73cc832f3ff996987708a",
+      "apps/server/dist/providers/tikfinity.js": "aba29acd8eccf3d9563db954a1a3dc8d53182698fe2879901065b49e52c376f5",
+      "apps/web/dist/index.html": "1cca73ce0b809e7170cb30e5a71f46ffd56ec2bdbabaeaebe8a568116ca3fa50"
+    },
+    "configuration": {
+      "targetBricks": 10000,
+      "initialBricks": 0,
+      "autoNext": true,
+      "celebrationMs": 5000,
+      "visual": {
+        "brickStepPx": 45,
+        "cameraMs": 300,
+        "singleDropMs": 180,
+        "comboStepMs": 100,
+        "maxBatchMs": 2000,
+        "maxVisibleBricksPerTeam": 20,
+        "maxParticles": 120,
+        "cameraShake": false,
+        "animateBackground": false,
+        "showGiftLegendOnOverlay": false
+      },
+      "provider": "mock",
+      "revenueVndPerCoin": 115,
+      "tikfinityUrl": "ws://127.0.0.1:21213/",
+      "rules": [
+        {
+          "id": "messi_1",
+          "team": "messi",
+          "label": "Xây thường",
+          "action": "build",
+          "amount": 1,
+          "giftId": null,
+          "enabled": true,
+          "effectKey": "build_single",
+          "soundKey": "build_single",
+          "order": 1
+        },
+        {
+          "id": "messi_2",
+          "team": "messi",
+          "label": "Xây nhanh",
+          "action": "build",
+          "amount": 10,
+          "giftId": null,
+          "enabled": true,
+          "effectKey": "build_combo",
+          "soundKey": "build_combo",
+          "order": 2
+        },
+        {
+          "id": "messi_3",
+          "team": "messi",
+          "label": "Phá hủy",
+          "action": "break",
+          "amount": 20,
+          "giftId": null,
+          "enabled": true,
+          "effectKey": "break_small",
+          "soundKey": "break_small",
+          "order": 3
+        },
+        {
+          "id": "messi_4",
+          "team": "messi",
+          "label": "Tấn công lớn",
+          "action": "break",
+          "amount": 50,
+          "giftId": null,
+          "enabled": true,
+          "effectKey": "break_large",
+          "soundKey": "break_large",
+          "order": 4
+        },
+        {
+          "id": "messi_5",
+          "team": "messi",
+          "label": "Siêu xây dựng",
+          "action": "build",
+          "amount": 100,
+          "giftId": null,
+          "enabled": true,
+          "effectKey": "build_super",
+          "soundKey": "build_super",
+          "order": 5
+        },
+        {
+          "id": "ronaldo_1",
+          "team": "ronaldo",
+          "label": "Xây thường",
+          "action": "build",
+          "amount": 1,
+          "giftId": null,
+          "enabled": true,
+          "effectKey": "build_single",
+          "soundKey": "build_single",
+          "order": 1
+        },
+        {
+          "id": "ronaldo_2",
+          "team": "ronaldo",
+          "label": "Xây nhanh",
+          "action": "build",
+          "amount": 10,
+          "giftId": null,
+          "enabled": true,
+          "effectKey": "build_combo",
+          "soundKey": "build_combo",
+          "order": 2
+        },
+        {
+          "id": "ronaldo_3",
+          "team": "ronaldo",
+          "label": "Phá hủy",
+          "action": "break",
+          "amount": 20,
+          "giftId": null,
+          "enabled": true,
+          "effectKey": "break_small",
+          "soundKey": "break_small",
+          "order": 3
+        },
+        {
+          "id": "ronaldo_4",
+          "team": "ronaldo",
+          "label": "Tấn công lớn",
+          "action": "break",
+          "amount": 50,
+          "giftId": null,
+          "enabled": true,
+          "effectKey": "break_large",
+          "soundKey": "break_large",
+          "order": 4
+        },
+        {
+          "id": "ronaldo_5",
+          "team": "ronaldo",
+          "label": "Siêu xây dựng",
+          "action": "build",
+          "amount": 100,
+          "giftId": null,
+          "enabled": true,
+          "effectKey": "build_super",
+          "soundKey": "build_super",
+          "order": 5
+        }
+      ]
+    },
+    "node": "v24.12.0",
+    "npm": "11.6.2",
+    "platform": "win32",
+    "release": "10.0.26300",
+    "arch": "x64",
+    "cpuModel": "AMD Ryzen 7 7435HS",
+    "logicalProcessors": 16,
+    "memoryBytes": {
+      "total": 16989728768,
+      "availableAtStart": 6110011392
+    },
+    "windows": {
+      "capturedAt": "2026-12-04T08:00:48.0748916Z",
+      "os": {
+        "Caption": "Microsoft Windows 11 Home Single Language",
+        "Version": "10.0.26300",
+        "BuildNumber": "26300",
+        "TotalVisibleMemorySize": 16591532,
+        "FreePhysicalMemory": 5418004
+      },
+      "cpu": {
+        "Name": "AMD Ryzen 7 7435HS                             ",
+        "NumberOfCores": 8,
+        "NumberOfLogicalProcessors": 16
+      },
+      "gpu": {
+        "Name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+        "DriverVersion": "32.0.16.1088",
+        "CurrentHorizontalResolution": 1920,
+        "CurrentVerticalResolution": 1080,
+        "CurrentRefreshRate": 144
+      },
+      "powerPlan": "Turbo",
+      "storage": {
+        "MediaType": "SSD",
+        "BusType": "NVMe"
+      },
+      "apps": [
+        {
+          "Name": "node",
+          "Count": 1
+        }
+      ]
+    },
+    "conditions": {
+      "build": "Emitted production server/web assets for end-to-end suites; separate source-TS Node24 in-process core/database microbenchmarks",
+      "databases": "isolated memory and temporary file WAL/FULL",
+      "gpuVram": {
+        "status": "unavailable",
+        "reason": "No reliable per-process VRAM counter collected"
+      },
+      "obs": "not tested",
+      "tikTokLive": "not tested",
+      "powerSettingsChanged": false,
+      "clock": "durations use monotonic clocks; wall time only for metadata"
+    }
+  },
+  "modules": [
+    "database",
+    "backend",
+    "websocket"
+  ]
+}

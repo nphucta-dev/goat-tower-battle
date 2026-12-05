@@ -1,0 +1,23 @@
+{
+  "runId": "05b-readpressure-8790d546-2155-45f9-8f3d-51bfa022f191",
+  "startedAt": "2026-12-04T07:46:13.529Z",
+  "baselineCommit": "5df5b65446305f38e0ec86fb1f891a3eff3ccdbc",
+  "workingTree": " M README.md\n M apps/server/src/db/migrations.ts\n M apps/server/src/providers/tikfinity.ts\n M apps/web/src/pages/AdminBattle.tsx\n M apps/web/src/pages/AdminPage.tsx\n M apps/web/src/pages/AdminViews.tsx\n M apps/web/src/pages/useAdminController.ts\n M apps/web/src/pages/useProviderController.ts\n M docs/API.md\n M docs/ARCHITECTURE.md\n M docs/STATUS.md\n M docs/qa/05a-performance-baseline/bottlenecks.md\n M docs/qa/05a-performance-baseline/correctness-results.json\n M docs/qa/05a-performance-baseline/database-results.json\n M docs/qa/05a-performance-baseline/latency-summary.json\n M docs/qa/05a-performance-baseline/run.json\n M scripts/benchmark/database.ts\n M scripts/benchmark/environment.ts\n M scripts/benchmark/report.ts\n M scripts/benchmark/run.ts\n M tests/unit/store.test.ts\n?? docs/qa/05b-backend-optimization/\n?? qa05b-readpressure-baseline/\n?? scripts/benchmark/migration.ts\n?? scripts/benchmark/options.ts\n?? scripts/benchmark/readpressure.ts\n?? tests/e2e/admin-polling.spec.ts\n?? tests/fixtures/provider-oracle.ts\n?? tests/unit/benchmark-options.test.ts\n?? tests/unit/read-models.test.ts\n",
+  "node": "v24.12.0",
+  "productionRoot": "D:\\goat-tower-battle",
+  "hashes": {
+    "apps/server/dist/server.js": "273ad7ab68c26bd93fa233bdb1a72b0dd8255856659c128ad231d373744b801d",
+    "apps/server/dist/db/store.js": "d2dba2a00efce46d1190a1d9f7d64228e2f4f525d267e9bf8e0cb8bd83f1bc4f",
+    "apps/server/dist/providers/tikfinity.js": "aba29acd8eccf3d9563db954a1a3dc8d53182698fe2879901065b49e52c376f5",
+    "apps/web/dist/index.html": "1cca73ce0b809e7170cb30e5a71f46ffd56ec2bdbabaeaebe8a568116ca3fa50",
+    "scripts/benchmark/readpressure.ts": "9160385ab834cbadd4014502ec8c6cbd77ca81df738d2f01d2bba3f6d5858b25"
+  },
+  "status": "failed",
+  "finishedAt": "2026-12-04T07:46:20.604Z",
+  "completedWindows": 0,
+  "error": {
+    "name": "TypeError",
+    "message": "fetch failed",
+    "stack": "TypeError: fetch failed\n    at node:internal/deps/undici/undici:15845:13\n    at async api (file:///D:/goat-tower-battle/scripts/benchmark/readpressure.ts:120:22)\n    at async runReadpressure (file:///D:/goat-tower-battle/scripts/benchmark/readpressure.ts:137:117)\n    at async file:///D:/goat-tower-battle/scripts/benchmark/readpressure.ts:267:3"
+  }
+}

@@ -1,5 +1,7 @@
 # API milestone 04 — TikFinity local, Playable và presentation
 
+05B giữ nguyên HTTP/WS contract, phân trang và nguồn của round lịch sử. `/provider/stats` và `/provider/unmapped` đọc projection SQLite đã commit, cập nhật atomically cùng ledger; không phải TTL cache. Mapping disabled vẫn loại Gift ID khỏi catalog cho tới khi archive/remap. Coverage và revenueVndPerCoin được đọc hiện tại, kể cả khi gameplay revision chưa đổi. Không thêm endpoint ingest hay Performance Monitor; snapshot/presentation và guard localhost giữ nguyên.
+
 03C bổ sung `settings.audio` và `game.snapshot.audio`: `{master:70,sfx:70,muted:false,victory:true}`. Master/SFX0..100, booleans strict. PATCH audio là partial, gộp theo field; export/import giữ audio, config cũ thiếu audio nhận default. Lưu trong settings JSON hiện có, không migration hoặc đổi enum/luật để dịch giao diện. Snapshot audio chỉ điều khiển gain/mute; SFX phát từ committed presentation đã qua revision gate, không phát từ snapshot.
 
 Base `http://127.0.0.1:3001/api`. Backend là nguồn state duy nhất; frontend gồm dashboard và renderer. TikFinity là kết nối WebSocket outbound local, không có HTTP ingest công khai. Đã kiểm thử fixture offline; chủ dự án báo Desktop1.7.0 nhưng chưa có payload thật để xác nhận profile/version tương thích.

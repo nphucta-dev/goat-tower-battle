@@ -1,0 +1,192 @@
+{
+    "scope":  "Temporary emitted baseline copy created by05B runner; original commit recoverable from Git. Measurement JSON and captured runner source remain intact.",
+    "files":  [
+                  {
+                      "path":  "apps/server/dist/index.js",
+                      "sha256":  "DFA21C427EEDE806CC6284F2EE6D67892A06AAF3201601DC1846CE731D70C6DE",
+                      "bytes":  1122
+                  },
+                  {
+                      "path":  "apps/server/dist/index.js.map",
+                      "sha256":  "65E8767707007F6919111A4D962EEA9E7A190D960DA4FA2ADA64590D2ED5476F",
+                      "bytes":  1249
+                  },
+                  {
+                      "path":  "apps/server/dist/server.js",
+                      "sha256":  "273AD7AB68C26BD93FA233BDB1A72B0DD8255856659C128AD231D373744B801D",
+                      "bytes":  9887
+                  },
+                  {
+                      "path":  "apps/server/dist/server.js.map",
+                      "sha256":  "9D6DF8FD385C86443F20CDDB4A1C594BE15C2E4AA1EA95562320D30D696E6E3B",
+                      "bytes":  10598
+                  },
+                  {
+                      "path":  "apps/server/dist/sync.js",
+                      "sha256":  "7D2247A7682B02EC8029BE2334ECFAFD24A6761EE90C9F08BAF4B1254830FDBC",
+                      "bytes":  236
+                  },
+                  {
+                      "path":  "apps/server/dist/sync.js.map",
+                      "sha256":  "16D6E25BCA2E26B3467730EB57256D6958DCC10D8721F29DB23B8D0ACD765CC4",
+                      "bytes":  344
+                  },
+                  {
+                      "path":  "apps/server/dist/api/core.js",
+                      "sha256":  "938CE73D912E5B51EFEBD59DDD4CE348964A94D6AE4EC105A28EE71BA46CBB2C",
+                      "bytes":  5059
+                  },
+                  {
+                      "path":  "apps/server/dist/api/core.js.map",
+                      "sha256":  "5E34B3FEFBEE6854ACCD664A2325A6FEEDAEDCE5742CCABD306DFB70F53941B2",
+                      "bytes":  7282
+                  },
+                  {
+                      "path":  "apps/server/dist/core/engine.js",
+                      "sha256":  "29C477E4C755974AEF4C792EFEB20A236028DCB358D73CC832F3FF996987708A",
+                      "bytes":  17961
+                  },
+                  {
+                      "path":  "apps/server/dist/core/engine.js.map",
+                      "sha256":  "D462EA4DE8365237CBFF6D592913D1F79CEBA1707BD4A07313FB0A39FE5898E6",
+                      "bytes":  17961
+                  },
+                  {
+                      "path":  "apps/server/dist/core/errors.js",
+                      "sha256":  "90FB4FBB9DF7E34209ABB8E5681CDA4342278D44A3B0CB9D7BE8A17880100038",
+                      "bytes":  162
+                  },
+                  {
+                      "path":  "apps/server/dist/core/errors.js.map",
+                      "sha256":  "9B0B38DCF168B676B33FEC8FBFB01DF2415D599990973A126041EE9CC0788304",
+                      "bytes":  264
+                  },
+                  {
+                      "path":  "apps/server/dist/core/round.js",
+                      "sha256":  "CF8ED54191CA45B9B4504004E88C44AAA0875781089FF31C9DA4B953A4585FD8",
+                      "bytes":  2071
+                  },
+                  {
+                      "path":  "apps/server/dist/core/round.js.map",
+                      "sha256":  "6455252E5A3E5478DB75F02A54A29F8CDCAD4CEE7E887BB9DBC58A5FB138F92E",
+                      "bytes":  2520
+                  },
+                  {
+                      "path":  "apps/server/dist/db/migrations.js",
+                      "sha256":  "D89CEA5C7D9441FF0B4B99C8FEB468389C537BCB9376C9695953A9EE6F11A9AB",
+                      "bytes":  3073
+                  },
+                  {
+                      "path":  "apps/server/dist/db/migrations.js.map",
+                      "sha256":  "2034DD89BD43D88F27DF1662F40BF3B61D1F48557049414EBBB916906C8A7C4A",
+                      "bytes":  302
+                  },
+                  {
+                      "path":  "apps/server/dist/db/store.js",
+                      "sha256":  "D2DBA2A00EFCE46D1190A1D9F7D64228E2F4F525D267E9BF8E0CB8BD83F1BC4F",
+                      "bytes":  7315
+                  },
+                  {
+                      "path":  "apps/server/dist/db/store.js.map",
+                      "sha256":  "A0654ADADD1ED8DED19CF740336B8D588C3FC52F2A7B807A23942418653C0766",
+                      "bytes":  7733
+                  },
+                  {
+                      "path":  "apps/server/dist/providers/mock.js",
+                      "sha256":  "46C1522BD107557482F361070A6CED530287D09853718DA457DFA131B0B37791",
+                      "bytes":  837
+                  },
+                  {
+                      "path":  "apps/server/dist/providers/mock.js.map",
+                      "sha256":  "DDEABBA1831E0827C301E02B1E073AB85096C925D80062B79EC0079561CDFCF6",
+                      "bytes":  1014
+                  },
+                  {
+                      "path":  "apps/server/dist/providers/tikfinity-normalize.js",
+                      "sha256":  "42DD17F41D5D3DCDE83D46E71F3B1117D7281FBB058A2EC6D713DE69A73B4231",
+                      "bytes":  3590
+                  },
+                  {
+                      "path":  "apps/server/dist/providers/tikfinity-normalize.js.map",
+                      "sha256":  "AB963A168D9D53990C5ED68E2167BF650AC65B18C15516AC753FCF2E31177C57",
+                      "bytes":  4464
+                  },
+                  {
+                      "path":  "apps/server/dist/providers/tikfinity.js",
+                      "sha256":  "AA69DD92EF3BA05B23B8CC560083124F3F1D29C7CEBFE8EE2CF60DB4AAD7EFCD",
+                      "bytes":  9929
+                  },
+                  {
+                      "path":  "apps/server/dist/providers/tikfinity.js.map",
+                      "sha256":  "D06F40C7D659B9F5D916ABD11F18EA6F71BAD295DF85A14A389FD476D6CE81C6",
+                      "bytes":  9774
+                  },
+                  {
+                      "path":  "apps/web/dist/index.html",
+                      "sha256":  "A261E4F3A9EA9E6DF95AA622C51BF9DF3105888CE62511F55F2695E5A4568792",
+                      "bytes":  515
+                  },
+                  {
+                      "path":  "apps/web/dist/assets/GamePage-CjgpasAY.js",
+                      "sha256":  "EEEE3597987583D7F8039DCB05E12E4B94893C506F1F06694E9D61E08CAB7FF1",
+                      "bytes":  1221219
+                  },
+                  {
+                      "path":  "apps/web/dist/assets/index-CYrS4DtQ.js",
+                      "sha256":  "E3428F79D7271276530A03E450AC47BE6D1259EB271999A954D4378184352D35",
+                      "bytes":  382133
+                  },
+                  {
+                      "path":  "apps/web/dist/assets/index-N33awV2n.css",
+                      "sha256":  "655EFB3156F79CF87EDE0FF5621D9A689855EB3C1D7C91CE0F275474A2A8176C",
+                      "bytes":  27066
+                  },
+                  {
+                      "path":  "apps/web/dist/assets/03a/glass.png",
+                      "sha256":  "F845308C2CD0B88C1FFF589E9505EFF065B2060008D70BD23DE336049593516D",
+                      "bytes":  64956
+                  },
+                  {
+                      "path":  "apps/web/dist/assets/03a/hud.png",
+                      "sha256":  "4691B3168847DE413CB654E5A53910E6DA4547E23C0CA3E59B18F5619419DFA5",
+                      "bytes":  272714
+                  },
+                  {
+                      "path":  "apps/web/dist/assets/03a/manifest.json",
+                      "sha256":  "3718B0EF831FEE9F7C3D2148713907380DBC84ECC159949151C0FB2589510695",
+                      "bytes":  8314
+                  },
+                  {
+                      "path":  "apps/web/dist/assets/03a/messi-chibi.png",
+                      "sha256":  "9DB8D276B7C7F908C9DDA69D1131238EE9EBDE29E7097D018B282E7AAF3F1B43",
+                      "bytes":  1924892
+                  },
+                  {
+                      "path":  "apps/web/dist/assets/03a/pedestal.png",
+                      "sha256":  "CBAE682600C3D97C669FB5C885D0C9FF86BD8A73DD4857C468B4E692C5A7D1EE",
+                      "bytes":  469960
+                  },
+                  {
+                      "path":  "apps/web/dist/assets/03a/ronaldo-chibi.png",
+                      "sha256":  "A485CA757C506040085EFB7A83DC613C7CD35E628D90D2344EE8D86A54ECBD91",
+                      "bytes":  1771902
+                  },
+                  {
+                      "path":  "apps/web/dist/assets/03a/stadium.png",
+                      "sha256":  "41376B61AE56DF5F1A4ABAF5AA33477149A911880A9D53BF665D169D9A845F2E",
+                      "bytes":  2288528
+                  },
+                  {
+                      "path":  "apps/web/dist/assets/03d/manifest.json",
+                      "sha256":  "BFBE602CBB7EF35389D10C15334383FC30FF983CC75B07FFBECCC3F3FC586028",
+                      "bytes":  2199
+                  },
+                  {
+                      "path":  "config/defaults.json",
+                      "sha256":  "9BD5099ABF590FB518D96536CC72A766B95A7C9E0AB318A5841B7B58652C6943",
+                      "bytes":  3176
+                  }
+              ],
+    "baseline":  "5df5b65446305f38e0ec86fb1f891a3eff3ccdbc",
+    "capturedAt":  "2026-12-05T01:09:58.7037084Z"
+}

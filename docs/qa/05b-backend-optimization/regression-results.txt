@@ -1,0 +1,15 @@
+05B final verification 2026-12-05 (Asia/Bangkok); baseline5df5b65446305f38e0ec86fb1f891a3eff3ccdbc.
+npm.cmd run lint: EXIT0; lint.txt.
+npm.cmd run typecheck: EXIT0; typecheck.txt, final-verification-execution.json.
+npm.cmd test: EXIT0;58/58 unit/smoke/integration,0fail; unit-integration.txt.
+npm.cmd run build: EXIT0; build.txt, build-lint-final-execution.json.
+QA_PORT3031 QA_ARTIFACT_DIR=docs/qa/05b-backend-optimization/regression npm.cmd run test:e2e -- --output=docs/qa/05b-backend-optimization/regression/playwright-results: EXIT0;20/20, e2e.txt.
+E2E included production build and all16old+4newcases; screenshots/gamevideos under regression/. OwnedQAbackend cleanup needed for Windows teardown; no operator process touched.
+Full backend/database/websocket selected cohort: EXIT0,75/75 oracle records, same runIdd560bbe1-de3c-4cf7-bedd-6972f36672b3, after/correctness-results.json. Includes9idle invariant controls.
+Production readpressure before/after:18windowseach;after15nonemptywindows4500sent=committed=presented,0lost;3idlecontrols not gift PASS.
+Migration1k/10k/100k/1m: EXIT0,oldtablehashes/backfilloracle/dedup/reopen/onlineWALbackup pass; migration-execution.json.
+Additional rate-limit categories:3/3 gift/unsupported/invalidJSON burstguard pass; rate-limit-categories.txt. Not throughput125/s.
+BaselineQA05A:208SHA256 unchanged; migrationv1/v2 SQL byte-identical. Core/store/server/sync/api/normalize/game/audio/assets/config/shared/package-lock protected diff empty.
+Correctness PASS does not assert performancebudget PASS: corefilemaxP95=13.504ms>5ms;eventloopP95~=16.00..17.73ms>10ms. Keep regressions/spikes/rawdata.
+Known failed intermediate tests/typechecks/setup and Windows cleanup are documented in tooling-notes.md; no test assertions removed/weakened.
+No OBS/TikTok LIVE/physical latency/OS-cold disk/longsoak claimed. No dependency installs,operatorDBmigration,commit or push.

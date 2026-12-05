@@ -1,0 +1,258 @@
+{
+  "status": "measured-comparison",
+  "baselineCommit": "5df5b65446305f38e0ec86fb1f891a3eff3ccdbc",
+  "rawBefore": "docs/qa/05a-performance-baseline/raw-supervised-run",
+  "modules": {
+    "database": "measured",
+    "backend": "measured",
+    "websocket": "measured"
+  },
+  "provenance": {
+    "database": {
+      "runId": "d560bbe1-de3c-4cf7-bedd-6972f36672b3",
+      "baseline": "5df5b65446305f38e0ec86fb1f891a3eff3ccdbc",
+      "mode": "full",
+      "recordedAt": "2026-12-04T08:01:08.296Z"
+    },
+    "backend": {
+      "runId": "d560bbe1-de3c-4cf7-bedd-6972f36672b3",
+      "baseline": "5df5b65446305f38e0ec86fb1f891a3eff3ccdbc",
+      "mode": "full",
+      "recordedAt": "2026-12-04T08:29:11.175Z"
+    },
+    "websocket": {
+      "runId": "d560bbe1-de3c-4cf7-bedd-6972f36672b3",
+      "baseline": "5df5b65446305f38e0ec86fb1f891a3eff3ccdbc",
+      "mode": "full",
+      "recordedAt": "2026-12-04T08:48:43.489Z"
+    },
+    "beforeReadpressure": "05b-readpressure-7782fe95-848a-43b6-9200-d2554c4bfd99",
+    "afterReadpressure": "05b-readpressure-acadd307-e7a9-4abd-83f8-ba452ec6c0d6"
+  },
+  "metrics": [
+    {
+      "metric": "providerStats mean 1000",
+      "status": "measured",
+      "before": 2.06566666666666,
+      "after": 0.22788000000006528,
+      "improvementPercent": 88.96821042439569,
+      "condition": "ms; identical 05A seed/distribution, WAL/FULL, 30 warmed production wrapper reads; not HTTP"
+    },
+    {
+      "metric": "unmapped mean 1000",
+      "status": "measured",
+      "before": 2.850713333333321,
+      "after": 0.14517333333348384,
+      "improvementPercent": 94.90747345108413,
+      "condition": "ms; identical 05A seed/distribution, WAL/FULL, 30 warmed production wrapper reads; not HTTP"
+    },
+    {
+      "metric": "historySource mean 1000",
+      "status": "measured",
+      "before": 0.9991899999999987,
+      "after": 0.4182866666666693,
+      "improvementPercent": 58.13742464729732,
+      "condition": "ms; identical 05A seed/distribution, WAL/FULL, 30 warmed production wrapper reads; not HTTP"
+    },
+    {
+      "metric": "engineIngest P95 1000",
+      "status": "measured",
+      "before": 1.9975000000004002,
+      "after": 2.8869999999997162,
+      "improvementPercent": -44.53066332911829,
+      "condition": "ms; 300 actual combo messages, WAL/FULL, in-process engine. Negative improvement is a write-cost regression."
+    },
+    {
+      "metric": "providerStats mean 10000",
+      "status": "measured",
+      "before": 31.115023333333284,
+      "after": 0.11345999999994091,
+      "improvementPercent": 99.63535299721794,
+      "condition": "ms; identical 05A seed/distribution, WAL/FULL, 30 warmed production wrapper reads; not HTTP"
+    },
+    {
+      "metric": "unmapped mean 10000",
+      "status": "measured",
+      "before": 34.33094666666672,
+      "after": 0.08080999999995887,
+      "improvementPercent": 99.76461470525535,
+      "condition": "ms; identical 05A seed/distribution, WAL/FULL, 30 warmed production wrapper reads; not HTTP"
+    },
+    {
+      "metric": "historySource mean 10000",
+      "status": "measured",
+      "before": 13.26265666666665,
+      "after": 0.2486700000000686,
+      "improvementPercent": 98.12503628609299,
+      "condition": "ms; identical 05A seed/distribution, WAL/FULL, 30 warmed production wrapper reads; not HTTP"
+    },
+    {
+      "metric": "engineIngest P95 10000",
+      "status": "measured",
+      "before": 1.8953000000001339,
+      "after": 2.6942999999992026,
+      "improvementPercent": -42.15691447259074,
+      "condition": "ms; 300 actual combo messages, WAL/FULL, in-process engine. Negative improvement is a write-cost regression."
+    },
+    {
+      "metric": "providerStats mean 100000",
+      "status": "measured",
+      "before": 300.500956666667,
+      "after": 0.21990999999992103,
+      "improvementPercent": 99.92681886858556,
+      "condition": "ms; identical 05A seed/distribution, WAL/FULL, 30 warmed production wrapper reads; not HTTP"
+    },
+    {
+      "metric": "unmapped mean 100000",
+      "status": "measured",
+      "before": 348.27837666666693,
+      "after": 0.1399700000001758,
+      "improvementPercent": 99.95981088423007,
+      "condition": "ms; identical 05A seed/distribution, WAL/FULL, 30 warmed production wrapper reads; not HTTP"
+    },
+    {
+      "metric": "historySource mean 100000",
+      "status": "measured",
+      "before": 130.3938,
+      "after": 0.3955033333329387,
+      "improvementPercent": 99.69668547635476,
+      "condition": "ms; identical 05A seed/distribution, WAL/FULL, 30 warmed production wrapper reads; not HTTP"
+    },
+    {
+      "metric": "engineIngest P95 100000",
+      "status": "measured",
+      "before": 1.8470000000015716,
+      "after": 2.3536000000021886,
+      "improvementPercent": -27.428262046572062,
+      "condition": "ms; 300 actual combo messages, WAL/FULL, in-process engine. Negative improvement is a write-cost regression."
+    },
+    {
+      "metric": "Admin requests overlay-only",
+      "status": "measured",
+      "before": 0,
+      "after": 0,
+      "improvementPercent": null,
+      "condition": "count/30s window, mean across 3 runs; target10MOCK/s, achieved rates differ and are recorded"
+    },
+    {
+      "metric": "HTTP ingest window-max P95 overlay-only",
+      "status": "measured",
+      "before": 5.41540000000532,
+      "after": 18.442400000058115,
+      "improvementPercent": -240.55471433393646,
+      "condition": "ms; max of 3 per-window P95 values, not pooled P95; loopback HTTP+WAL/FULL+WS+harness, same target rate"
+    },
+    {
+      "metric": "Admin requests overview",
+      "status": "measured",
+      "before": 506,
+      "after": 62,
+      "improvementPercent": 87.74703557312253,
+      "condition": "count/30s window, mean across 3 runs; target10MOCK/s, achieved rates differ and are recorded"
+    },
+    {
+      "metric": "HTTP ingest window-max P95 overview",
+      "status": "measured",
+      "before": 592.3463999999803,
+      "after": 18.40929999994114,
+      "improvementPercent": 96.8921394643503,
+      "condition": "ms; max of 3 per-window P95 values, not pooled P95; loopback HTTP+WAL/FULL+WS+harness, same target rate"
+    },
+    {
+      "metric": "Admin requests statistics",
+      "status": "measured",
+      "before": 507.6666666666667,
+      "after": 58.333333333333336,
+      "improvementPercent": 88.50952068286277,
+      "condition": "count/30s window, mean across 3 runs; target10MOCK/s, achieved rates differ and are recorded"
+    },
+    {
+      "metric": "HTTP ingest window-max P95 statistics",
+      "status": "measured",
+      "before": 589.6925000000047,
+      "after": 7.362300000007963,
+      "improvementPercent": 98.7515018420604,
+      "condition": "ms; max of 3 per-window P95 values, not pooled P95; loopback HTTP+WAL/FULL+WS+harness, same target rate"
+    },
+    {
+      "metric": "Admin requests history",
+      "status": "measured",
+      "before": 512,
+      "after": 47,
+      "improvementPercent": 90.8203125,
+      "condition": "count/30s window, mean across 3 runs; target10MOCK/s, achieved rates differ and are recorded"
+    },
+    {
+      "metric": "HTTP ingest window-max P95 history",
+      "status": "measured",
+      "before": 600.9108000000124,
+      "after": 6.995599999965634,
+      "improvementPercent": 98.83583387085646,
+      "condition": "ms; max of 3 per-window P95 values, not pooled P95; loopback HTTP+WAL/FULL+WS+harness, same target rate"
+    },
+    {
+      "metric": "Admin requests mapping",
+      "status": "measured",
+      "before": 507.3333333333333,
+      "after": 34,
+      "improvementPercent": 93.29829172141918,
+      "condition": "count/30s window, mean across 3 runs; target10MOCK/s, achieved rates differ and are recorded"
+    },
+    {
+      "metric": "HTTP ingest window-max P95 mapping",
+      "status": "measured",
+      "before": 589.7242000000551,
+      "after": 6.869499999971595,
+      "improvementPercent": 98.83513344034873,
+      "condition": "ms; max of 3 per-window P95 values, not pooled P95; loopback HTTP+WAL/FULL+WS+harness, same target rate"
+    },
+    {
+      "metric": "API /provider/stats warm mean",
+      "status": "measured",
+      "before": 286.4443599999999,
+      "after": 3.4225900000000364,
+      "improvementPercent": 98.80514666094315,
+      "condition": "ms; 10 warmed HTTP reads on 100k file ledger, same seed; not isolated SQL"
+    },
+    {
+      "metric": "API /provider/unmapped?limit=50&offset=0 warm mean",
+      "status": "measured",
+      "before": 274.05306,
+      "after": 2.6117299999998975,
+      "improvementPercent": 99.0469984170219,
+      "condition": "ms; 10 warmed HTTP reads on 100k file ledger, same seed; not isolated SQL"
+    },
+    {
+      "metric": "API /events?source=tikfinity&limit=50&offset=0 warm mean",
+      "status": "measured",
+      "before": 131.01299999999992,
+      "after": 3.119100000000162,
+      "improvementPercent": 97.6192438918274,
+      "condition": "ms; 10 warmed HTTP reads on 100k file ledger, same seed; not isolated SQL"
+    },
+    {
+      "metric": "Core file maximum per-case ingest P95",
+      "status": "measured",
+      "before": 5.696700000029523,
+      "after": 13.504199999966659,
+      "improvementPercent": -137.05303070017158,
+      "condition": "ms; full42same rate/storage/repetition cases, max per-case P95 not pooled; engine includes trigger/index costs"
+    },
+    {
+      "metric": "WebSocket backendToNodeQaProtocolPingPongMs P95",
+      "status": "measured",
+      "before": 0.21989999990910292,
+      "after": 0.20189999998547137,
+      "improvementPercent": 8.185538849964512,
+      "condition": "ms; same full protocol ping/pong scope; not physical viewer/display latency"
+    },
+    {
+      "metric": "WebSocket fixtureToProviderProtocolPingPongMs P95",
+      "status": "measured",
+      "before": 0.4580999999307096,
+      "after": 0.37609999999403954,
+      "improvementPercent": 17.900021818177922,
+      "condition": "ms; same full protocol ping/pong scope; not physical viewer/display latency"
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "status": "measured",
+  "capturedAt": "2026-12-05T01:01:48.041Z",
+  "node": "v24.12.0",
+  "scope": "Separate idle Node process; no DB/browser/load. Effective timers only, not a native query of Windows timer configuration.",
+  "windowsSettingsChanged": false,
+  "clock": "performance.now monotonic",
+  "durationMs": 13037.5566,
+  "cpu": {
+    "user": 47000,
+    "system": 78000
+  },
+  "eventLoopUtilization": {
+    "idle": 12946.0666,
+    "active": 91.42029999998827,
+    "utilization": 0.007012110593184055
+  },
+  "timers": [
+    {
+      "requestedMs": 1,
+      "actualMs": {
+        "count": 200,
+        "mean": 15.42314800000001,
+        "p50": 15.546600000000126,
+        "p95": 16.21010000000024,
+        "p99": 16.751100000000065,
+        "max": 16.852600000000052
+      }
+    },
+    {
+      "requestedMs": 10,
+      "actualMs": {
+        "count": 200,
+        "mean": 15.569301499999986,
+        "p50": 15.550799999999981,
+        "p95": 16.13169999999991,
+        "p99": 16.49040000000059,
+        "max": 16.536999999999352
+      }
+    },
+    {
+      "requestedMs": 20,
+      "actualMs": {
+        "count": 200,
+        "mean": 31.101351999999974,
+        "p50": 31.08220000000074,
+        "p95": 31.972799999999552,
+        "p99": 32.274499999999534,
+        "max": 32.56590000000142
+      }
+    }
+  ],
+  "histograms": [
+    {
+      "resolution": 1,
+      "count": 891,
+      "mean": 14.622314594837261,
+      "p50": 15.515647,
+      "p95": 16.146431,
+      "p99": 16.515071,
+      "max": 16.859135
+    },
+    {
+      "resolution": 10,
+      "count": 836,
+      "mean": 15.566573626794257,
+      "p50": 15.556607,
+      "p95": 16.195583,
+      "p99": 16.547839,
+      "max": 17.121279
+    },
+    {
+      "resolution": 20,
+      "count": 418,
+      "mean": 31.12787536842105,
+      "p50": 31.113215,
+      "p95": 31.997951,
+      "p99": 32.473087,
+      "max": 32.931839
+    }
+  ],
+  "note": "200 actual elapsed timers per target after10 warmup waits. Histogram resolutions observed simultaneously. Do not subtract these quantiles from loaded quantiles or compare different-resolution quantiles as improvements."
+}

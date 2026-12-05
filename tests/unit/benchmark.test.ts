@@ -60,6 +60,14 @@ test('benchmark report rejects mixed runs, absent overload protection and zero-s
     datasets.websocket.clientScenarios[0]!.sent = 1;
     datasets.backend.provenance = { runId: 'different-synthetic-run' };
     assert.equal((await save()).consistentProvenance, false);
+    // Explicit module scope must ignore stale excluded files but match its own manifest.
+    await writeFile(join(path, 'run.json'), JSON.stringify({ runId: provenance.runId, mode: 'full', modules: ['database'] }));
+    assert.equal((await save()).status, 'measured-pass');
+    const scoped = JSON.parse(await readFile(join(path, 'correctness-results.json'), 'utf8')) as { modules: string[]; excludedModules: string[]; cases: unknown[] };
+    assert.deepEqual(scoped.modules, ['database']); assert.equal(scoped.cases.length, 6);
+    assert.deepEqual(scoped.excludedModules, ['backend', 'websocket', 'renderer']);
+    await writeFile(join(path, 'run.json'), JSON.stringify({ runId: 'stale-manifest', mode: 'full', modules: ['database'] }));
+    assert.equal((await save()).consistentProvenance, false);
   } finally {
     assert.ok(resolve(path).startsWith(resolve(tmpdir()) + sep)); assert.ok(basename(path).startsWith('goat-report-test-'));
     await rm(path, { recursive: true, force: true });

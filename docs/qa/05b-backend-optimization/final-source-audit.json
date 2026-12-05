@@ -1,0 +1,12 @@
+{
+  "pass": true,
+  "capturedAt": "2026-12-05T01:11:26.220Z",
+  "head": "5df5b65446305f38e0ec86fb1f891a3eff3ccdbc",
+  "requiredArtifacts": 14,
+  "baselineFilesVerified": 208,
+  "baselineChanges": [],
+  "protectedSourceDiff": "",
+  "temporaryBaselineBuildRemoved": true,
+  "beforeBuildHashesPreserved": "before-build-manifest.json",
+  "scope": "05B only; no new dependencies/graphics/audio architecture/gameplay or operator DB changes."
+}

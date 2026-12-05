@@ -10,7 +10,8 @@ interface Stats { giftQuantity: number; appliedQuantity: number; coinTotal: numb
 type StatsBySource = Record<Source, Stats>;
 
 async function request(path: string, method = 'GET', body?: unknown, signal?: AbortSignal): Promise<unknown> {
-  const response = await fetch(`/api${path}`, { method, ...(body === undefined ? {} : { headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }), ...(signal ? { signal } : {}) });
+  const timeout = AbortSignal.timeout(5000);
+  const response = await fetch(`/api${path}`, { method, ...(body === undefined ? {} : { headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }), signal: signal ? AbortSignal.any([signal, timeout]) : timeout });
   if (response.status === 204) return null;
   const data: unknown = await response.json();
   if (!response.ok) {
@@ -19,13 +20,16 @@ async function request(path: string, method = 'GET', body?: unknown, signal?: Ab
   }
   return data;
 }
-export function useAdminController() {
+export type AdminView = 'overview' | 'battle' | 'tikfinity' | 'mapping' | 'testing' | 'history' | 'statistics' | 'audio' | 'settings' | 'backup';
+export function useAdminController(view: AdminView) {
   const { snapshot, connection } = useLiveState();
   const [settings, setSettings] = useState<Settings | null>(null);
   const [settingsKey, setSettingsKey] = useState(0);
   const [rules, setRules] = useState<GiftRule[]>([]);
   const [stats, setStats] = useState<StatsBySource | null>(null);
   const [events, setEvents] = useState<LedgerRow[]>([]);
+  const [recentActivity, setRecentActivity] = useState<{ source: Source; rows: LedgerRow[] } | null>(null);
+  const [historyTab, setHistoryTab] = useState<'gifts' | 'rounds'>('gifts');
   const [rounds, setRounds] = useState<Round[]>([]);
   const [offset, setOffset] = useState(0);
   const [roundOffset, setRoundOffset] = useState(0);
@@ -48,46 +52,55 @@ export function useAdminController() {
     setSettings((current) => current ? { ...current, provider: source } : current);
   }, []);
   const dirty = useRef(true);
-  const inFlight = useRef(false);
+  const epoch = useRef(0);
+  // One entry per resource, never one per visited history page or revision.
+  const cache = useRef(new Map<string, { path: string; at: number }>());
 
   const state = snapshot?.state;
   const round = state?.round;
   const online = connection === 'connected' && snapshot !== null;
   const [editorOpen, setEditorOpen] = useState(false);
   const [loading, setLoading] = useState(true);
-  const provider = useProviderController({ onSourceChange: sourceChanged, onBusyChange: setProviderBusy, revision: snapshot?.revision });
-
-  const refresh = useCallback(async (signal: AbortSignal) => {
-    if (inFlight.current) { dirty.current = true; return; }
-    inFlight.current = true; dirty.current = false; setLoading(true);
-    try {
-      const reads: [string, (data: unknown) => void][] = [
-        ['/settings', (data) => { const next = settingsSchema.parse(data); setSettings({ ...next, provider: configuredRef.current ?? next.provider }); }],
-        ['/rules', (data) => setRules(giftRuleSchema.array().parse(data))],
-        ['/stats', (data) => setStats(data as StatsBySource)],
-        [`/events?limit=20&offset=${offset}&source=${historySource}`, (data) => setEvents(data as LedgerRow[])],
-        [`/rounds?limit=10&offset=${roundOffset}&source=${historySource}`, (data) => setRounds(roundSchema.array().parse(data))],
-      ];
-      const results = await Promise.allSettled(reads.map(async ([path, apply]) => {
-        const data = await request(path, 'GET', undefined, signal);
-        if (!signal.aborted) apply(data);
-      }));
-      if (!signal.aborted) setReadError(results.flatMap((r, index) => r.status === 'rejected' ? [`${reads[index]![0]}: ${String(r.reason)}`] : []).join('; '));
-    } catch (cause) {
-      if (!signal.aborted) setError(cause instanceof Error ? cause.message : 'Không đọc được dữ liệu. Hãy thử tải lại.');
-    } finally { inFlight.current = false; if (!signal.aborted) setLoading(false); }
-  }, [offset, roundOffset, historySource]);
-  useEffect(() => { dirty.current = true; }, [snapshot?.revision, snapshot?.sessionId]);
+  const invalidate = useCallback(() => { epoch.current++; cache.current.clear(); dirty.current = true; }, []);
+  const provider = useProviderController({ onSourceChange: sourceChanged, onBusyChange: setProviderBusy, onMutation: invalidate, view });
+  useEffect(() => { invalidate(); }, [snapshot?.sessionId, invalidate]);
   useEffect(() => {
-    const controller = new AbortController(); dirty.current = true; void refresh(controller.signal);
-    // Coalesce revision bursts; only one bounded REST batch can be active.
-    const timer = setInterval(() => { if (dirty.current && !inFlight.current) void refresh(controller.signal); }, 350);
+    const controller = new AbortController(); let reading = false;
+    const refresh = async () => {
+      if (reading || document.hidden) return;
+      const reads: { key: string; path: string; ttl: number; apply: (data: unknown) => void }[] = [];
+      const add = (key: string, path: string, ttl: number, apply: (data: unknown) => void) => reads.push({ key, path, ttl, apply });
+      add('settings', '/settings', 15000, (data) => { const next = settingsSchema.parse(data); setSettings({ ...next, provider: configuredRef.current ?? next.provider }); });
+      if (['mapping', 'testing', 'tikfinity'].includes(view)) add('rules', '/rules', 15000, (data) => setRules(giftRuleSchema.array().parse(data)));
+      if (view === 'overview' || view === 'statistics') add('stats', '/stats', 2000, (data) => setStats(data as StatsBySource));
+      if (view === 'overview' && configuredSource) add('recent', `/events?limit=3&offset=0&source=${configuredSource}`, 2000, (data) => setRecentActivity({ source: configuredSource, rows: data as LedgerRow[] }));
+      if (view === 'history' && historyTab === 'gifts') add('events', `/events?limit=20&offset=${offset}&source=${historySource}`, 2000, (data) => setEvents(data as LedgerRow[]));
+      if (view === 'history' && historyTab === 'rounds') add('rounds', `/rounds?limit=10&offset=${roundOffset}&source=${historySource}`, 2000, (data) => setRounds(roundSchema.array().parse(data)));
+      const now = Date.now();
+      const due = reads.filter(({ key, path, ttl }) => { const last = cache.current.get(key); return dirty.current || last?.path !== path || now - last.at >= ttl; });
+      if (!due.length) return;
+      reading = true; dirty.current = false; const generation = epoch.current; setLoading(true);
+      const results = await Promise.allSettled(due.map(async ({ key, path, apply }) => {
+        // Bound failed-read retries too; a failed API cannot form a tight loop.
+        const entry = { path, at: Date.now() }; cache.current.set(key, entry);
+        try {
+          const data = await request(path, 'GET', undefined, controller.signal);
+          if (!controller.signal.aborted && generation === epoch.current) apply(data);
+        } finally {
+          if ((controller.signal.aborted || generation !== epoch.current) && cache.current.get(key) === entry) cache.current.delete(key);
+        }
+      }));
+      if (!controller.signal.aborted && generation === epoch.current) setReadError(results.flatMap((r, index) => r.status === 'rejected' ? [`${due[index]!.path}: ${String(r.reason)}`] : []).join('; '));
+      reading = false; if (!controller.signal.aborted) setLoading(false);
+    };
+    void refresh(); const timer = setInterval(() => { void refresh(); }, 350);
     return () => { clearInterval(timer); controller.abort(); };
-  }, [refresh]);
+  }, [view, configuredSource, offset, roundOffset, historySource, historyTab]);
 
   async function act(work: () => Promise<unknown>, message: string) {
+    epoch.current++;
     setBusy(true); setError(''); setNotice('');
-    try { await work(); dirty.current = true; setNotice(message); }
+    try { await work(); invalidate(); setNotice(message); }
     catch (cause) { setError(cause instanceof Error ? cause.message : 'Yêu cầu thất bại. Hãy thử lại.'); }
     finally { setBusy(false); }
   }
@@ -108,6 +121,10 @@ export function useAdminController() {
       const next = await request('/settings', 'PATCH', patch);
       setSettings(settingsSchema.parse(next));
     }, 'Đã lưu cấu hình. Mục tiêu và gạch khởi đầu áp dụng từ trận kế tiếp.');
+  }
+  function audioSaved(audio: Settings['audio']) {
+    invalidate();
+    setSettings((current) => current ? { ...current, audio } : current);
   }
   function saveRule(event: FormEvent<HTMLFormElement>) {
     event.preventDefault(); if (!editor) return;
@@ -144,12 +161,13 @@ export function useAdminController() {
   const disabled = busy || providerBusy || !online;
   const mockDisabled = disabled || configuredSource !== 'mock' || state?.status !== 'RUNNING' || round?.source !== 'mock';
   const validQuantity = Number.isInteger(quantity) && quantity >= 1 && quantity <= 1_000_000;
+  const recentEvents = recentActivity?.source === configuredSource ? recentActivity.rows : [];
 
-  return { snapshot, state, round, online, connection, settings, setSettings, settingsKey, setSettingsKey, rules, stats, events, rounds,
+  return { snapshot, state, round, online, connection, settings, setSettings, settingsKey, setSettingsKey, rules, stats, events, recentEvents, rounds, historyTab, setHistoryTab,
     offset, setOffset, roundOffset, setRoundOffset, historySource, setHistorySource, editor, setEditor, editorOpen, setEditorOpen, isNewRule, setIsNewRule,
     quantity, setQuantity, mockRule, setMockRule, secondRule, setSecondRule, importText, setImportText, error, setError,
     notice, busy, disabled, mockDisabled, validQuantity, configuredSource, readError, loading, provider,
-    act, command, saveSettings, saveRule, sendMock, combo, importConfig, exportConfig, request,
+    act, command, saveSettings, audioSaved, saveRule, sendMock, combo, importConfig, exportConfig, request,
     retry: () => { dirty.current = true; },
   };
 }

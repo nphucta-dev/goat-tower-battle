@@ -1,0 +1,6 @@
+{
+  "setupRequests": 18,
+  "setupConnection": "close",
+  "measuredConnection": "default keep-alive",
+  "result": "success"
+}

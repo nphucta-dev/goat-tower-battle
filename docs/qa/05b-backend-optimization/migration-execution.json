@@ -1,0 +1,6 @@
+﻿{
+    "startedAt":  "2026-12-04T00:09:52.0038608Z",
+    "finishedAt":  "2026-12-04T00:17:49.5000098Z",
+    "command":  "node scripts/benchmark/migration.ts --full --million --output=docs/qa/05b-backend-optimization",
+    "exitCode":  0
+}

@@ -1,0 +1,77 @@
+{
+  "status": "measured-correctness-pass-for-declared-scopes",
+  "complete": true,
+  "performanceBudgetPass": false,
+  "baselineCommit": "5df5b65446305f38e0ec86fb1f891a3eff3ccdbc",
+  "moduleCohort": {
+    "runId": "d560bbe1-de3c-4cf7-bedd-6972f36672b3",
+    "consistentProvenance": true,
+    "records": 75,
+    "includesIdleInvariantControls": 9,
+    "source": "after/correctness-results.json",
+    "rendererFullExcluded": true
+  },
+  "readpressure": {
+    "runId": "05b-readpressure-acadd307-e7a9-4abd-83f8-ba452ec6c0d6",
+    "measuredWindows": 18,
+    "nonemptyGiftWindows": 15,
+    "idleControls": 3,
+    "sentAndCommittedAndPresented": 4500,
+    "finalLedger": 104500,
+    "pass": true
+  },
+  "migrations": {
+    "runId": "e169de41-a754-4e55-abe5-90cbc3995ce6",
+    "sizes": [
+      1000,
+      10000,
+      100000,
+      1000000
+    ],
+    "pass": true,
+    "originalDataHashesPreserved": true,
+    "onlineWalBackupVerified": true
+  },
+  "regression": {
+    "unitIntegration": 58,
+    "e2e": 20,
+    "lintExit": 0,
+    "typecheckExit": 0,
+    "buildExit": 0,
+    "e2eExit": 0,
+    "finalExecution": "final-verification-execution.json"
+  },
+  "baseline": {
+    "files": 208,
+    "sha256Unchanged": true
+  },
+  "referenceTargets": {
+    "providerStatsMean10ms": true,
+    "unmappedMean15ms": true,
+    "historySourceMean10ms": true,
+    "coreFileMaximumCaseP95_5ms": false,
+    "websocketRttP95_5ms": true,
+    "eventLoopMaximumCaseP95_10ms": false
+  },
+  "unverified": [
+    "TikTok LIVE",
+    "OBS",
+    "physical display/speaker latency",
+    "long soak",
+    "OS-cold disk"
+  ],
+  "note": "Correctness PASS does not mean every performance reference target passed. Idle controls assert unchanged state, not positive gift throughput. Separate suites retain separate run IDs; no mixed module cohort is claimed.",
+  "additionalRateGuardChecks": {
+    "cases": 3,
+    "categories": [
+      "gift",
+      "unsupported",
+      "invalid-json"
+    ],
+    "messagesPerBurst": 125,
+    "receivedBeforeTermination": 101,
+    "processedBeforeTermination": 100,
+    "scope": "Local fixture burst, not throughput or live data",
+    "pass": true
+  }
+}

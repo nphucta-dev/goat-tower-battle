@@ -1,0 +1,9 @@
+{
+  "pass": true,
+  "baseline": "5df5b65446305f38e0ec86fb1f891a3eff3ccdbc",
+  "versions": [
+    1,
+    2
+  ],
+  "statement": "Migration v1/v2 version and SQL strings are byte-identical to baseline; only v3 appended."
+}

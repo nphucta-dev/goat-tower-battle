@@ -1,5 +1,5 @@
 {
-  "status": "measured",
+  "status": "partial-or-mixed-provenance",
   "clocks": "Node/browser monotonic clocks are independent; no direct cross-clock subtraction. Nested SQL timings cannot be summed.",
   "backend": [
     {

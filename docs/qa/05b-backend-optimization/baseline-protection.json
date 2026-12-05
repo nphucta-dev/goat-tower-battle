@@ -1,0 +1,848 @@
+{
+    "files":  [
+                  {
+                      "sha256":  "FD84A75F59480830E9FD09F59F4E2EC4A77D16ABC042E1B867A03A4389964017",
+                      "path":  "docs/qa/05a-performance-baseline/backend-progress.json"
+                  },
+                  {
+                      "sha256":  "A5024287F4FE763BDE404AD7B42BE5179634F0249B62B6872CCEF2F6624E84E7",
+                      "path":  "docs/qa/05a-performance-baseline/backend-results.json"
+                  },
+                  {
+                      "sha256":  "079D06333862565C05BE098782505F6DE1464C1F33C5EE8A2DDAAE13CE56ACBD",
+                      "path":  "docs/qa/05a-performance-baseline/bottlenecks.md"
+                  },
+                  {
+                      "sha256":  "C682AECE4479638210DFF12205286D04B07F2E16C7C31FCDF05670442FE20E4D",
+                      "path":  "docs/qa/05a-performance-baseline/correctness-results.json"
+                  },
+                  {
+                      "sha256":  "19B3A9AABBA813C4D355EE8CEEBAE27EE8B0E94D4EE3B82AA8DF52CA0A9ADF01",
+                      "path":  "docs/qa/05a-performance-baseline/dashboard-history.png"
+                  },
+                  {
+                      "sha256":  "9DEAFFABEE8F4C0BF80BB4F6DF31EAD112C8C3A735612C593E8D3FF68B9DC2EC",
+                      "path":  "docs/qa/05a-performance-baseline/dashboard-mapping.png"
+                  },
+                  {
+                      "sha256":  "C4F984D4D0893A8130D63E2AF62C9A18DE80363FF10205815AD298868CD4F116",
+                      "path":  "docs/qa/05a-performance-baseline/dashboard-navigate-10.png"
+                  },
+                  {
+                      "sha256":  "00307123A35AFB9E79CEDBDEFDB06DA186D283E0795A1D13D090A92245AE1D0E",
+                      "path":  "docs/qa/05a-performance-baseline/dashboard-overlay-only.png"
+                  },
+                  {
+                      "sha256":  "421994DD9301F0921BACCEF2C0970B7EDC562BB5B8AC082C223665D8F679D9B6",
+                      "path":  "docs/qa/05a-performance-baseline/dashboard-overview.png"
+                  },
+                  {
+                      "sha256":  "CBA6A7DB88ABEEEC6C72320A0D7F23D73416D1E5818EE68B2B8E0D34EEEC3B58",
+                      "path":  "docs/qa/05a-performance-baseline/dashboard-statistics.png"
+                  },
+                  {
+                      "sha256":  "1087106CB7F34CB75FA93E6DD1BC1290A9537BBFBBC568002437DFD240B72310",
+                      "path":  "docs/qa/05a-performance-baseline/database-results.json"
+                  },
+                  {
+                      "sha256":  "113C7CC9C99AF6C6B123AA0502BFE1D987F94EA5BC0E4D845945D0E1D6B8D5CB",
+                      "path":  "docs/qa/05a-performance-baseline/environment.json"
+                  },
+                  {
+                      "sha256":  "C8B2FE3B6FF3450DB32D0A69A87EE171036390E158FC037282CB8FB70E92E34C",
+                      "path":  "docs/qa/05a-performance-baseline/latency-summary.json"
+                  },
+                  {
+                      "sha256":  "475AB231F5BF4650E8DAB178E4086CDA0BFAF2AE21414DAB8B2D6A07E5E75383",
+                      "path":  "docs/qa/05a-performance-baseline/lint.log"
+                  },
+                  {
+                      "sha256":  "62C43276C6903D8BA464553B29FCEDEA8D4238BAAED194AF0B7B6661F44B570A",
+                      "path":  "docs/qa/05a-performance-baseline/load-test-results.json"
+                  },
+                  {
+                      "sha256":  "EC2BF4A0E85DEEE6C0C0081E2E72B496243FA6A500E043962B132C3E0D096917",
+                      "path":  "docs/qa/05a-performance-baseline/methodology.md"
+                  },
+                  {
+                      "sha256":  "C6C2BC7F171AAB71B5B9BE5D3ED07FC126F2CA2B3B67F8A4260C75EB58FE127C",
+                      "path":  "docs/qa/05a-performance-baseline/PLAN.md"
+                  },
+                  {
+                      "sha256":  "3298B670764926548AED835F9E495471E2432C41F9D75448CB9824CC1EF641EB",
+                      "path":  "docs/qa/05a-performance-baseline/quick-run.log"
+                  },
+                  {
+                      "sha256":  "24B8403443559BCC1938C21B06F4DB168BCC349DFF624E9C74895922346FF3D0",
+                      "path":  "docs/qa/05a-performance-baseline/README.md"
+                  },
+                  {
+                      "sha256":  "E32E53BA0940ECAAF2DA1AA9B782DBA888C5FD27331973D7CBEEDBB1537228DF",
+                      "path":  "docs/qa/05a-performance-baseline/regression-results.txt"
+                  },
+                  {
+                      "sha256":  "E736FFDA475DDE4355EC7A1DDED04C7DC41F4950324D6E66324BB07D93A14485",
+                      "path":  "docs/qa/05a-performance-baseline/renderer-game-1080-A.png"
+                  },
+                  {
+                      "sha256":  "BD2969DCBA0FEDB1FDF5AF0016D1C073B0D053F13DCAD8097E3975E189396058",
+                      "path":  "docs/qa/05a-performance-baseline/renderer-game-1080-L.png"
+                  },
+                  {
+                      "sha256":  "5B572D7870729A03B4EBFBFE6A401B56F127B92E95F843BC513F070ACE5B5E97",
+                      "path":  "docs/qa/05a-performance-baseline/renderer-game-390-A.png"
+                  },
+                  {
+                      "sha256":  "5AB8800FC5008F7D918374D2A9C09F61DEB36681F20FE6F67A7E7D1E5D55C9B6",
+                      "path":  "docs/qa/05a-performance-baseline/renderer-game-390-L.png"
+                  },
+                  {
+                      "sha256":  "74B74CAA6855024E995CF5101119FCA95B0E8F2B32419896AB2F766EE9D8F6AE",
+                      "path":  "docs/qa/05a-performance-baseline/renderer-overlay-1080-A.png"
+                  },
+                  {
+                      "sha256":  "72DD824454EB989FE2AECF38AC01E694FB5415D4503FD956DCBA41740FE094A8",
+                      "path":  "docs/qa/05a-performance-baseline/renderer-overlay-1080-D.png"
+                  },
+                  {
+                      "sha256":  "248C3981788D9686D10CBA2AA779B9AE667D3EFC491AED55A9CD9079083A936B",
+                      "path":  "docs/qa/05a-performance-baseline/renderer-overlay-1080-L.png"
+                  },
+                  {
+                      "sha256":  "197AFDFB94158650B165A676387737E8E618FA59BE9BB6DA7F79C0AC531C4823",
+                      "path":  "docs/qa/05a-performance-baseline/renderer-overlay-1080-P.png"
+                  },
+                  {
+                      "sha256":  "E3ABC42D5675B668208C06001B2D1A5B02EE255B1EE7EAA2C03B6D6E8CE15264",
+                      "path":  "docs/qa/05a-performance-baseline/renderer-overlay-390-A.png"
+                  },
+                  {
+                      "sha256":  "C1F5158A5AC096C20BFA172763F5896115E33B71FC399EEAA27B486D5D18B4AB",
+                      "path":  "docs/qa/05a-performance-baseline/renderer-overlay-390-L.png"
+                  },
+                  {
+                      "sha256":  "898EE72F3E0C8F97E35E36156E334C7F3A631CDAEAA265424CDD16F1DA3555E8",
+                      "path":  "docs/qa/05a-performance-baseline/renderer-progress.json"
+                  },
+                  {
+                      "sha256":  "12A93B60C1F84ADD3CF345E0792400DBB4B6DF2319989FEAD1ECBE6A215E05C6",
+                      "path":  "docs/qa/05a-performance-baseline/renderer-results.json"
+                  },
+                  {
+                      "sha256":  "04883523EA7E840D033EB7D0F0A2BF7925EF316D08C37E3C0A9BB88EAE4E7BDA",
+                      "path":  "docs/qa/05a-performance-baseline/resource-results.json"
+                  },
+                  {
+                      "sha256":  "80C25E28C2EAF5B14DAD3E7B9A2AB0DDB8AE2E79ADE06AC085E1B20997A32C79",
+                      "path":  "docs/qa/05a-performance-baseline/run.json"
+                  },
+                  {
+                      "sha256":  "E079A212B145E9E3696CDDEF9F4398FBE1D8C1CB35494EB7B89A363B706FDFA1",
+                      "path":  "docs/qa/05a-performance-baseline/RUNNING.md"
+                  },
+                  {
+                      "sha256":  "E586A851EAF09414C5967845250C82BDCE62C26CD9594E3544EBB64EA92CA526",
+                      "path":  "docs/qa/05a-performance-baseline/supervised-provenance.json"
+                  },
+                  {
+                      "sha256":  "137F708005AD908BE0485983E149815753BD28C28DDC6472A0F3323A9712ED05",
+                      "path":  "docs/qa/05a-performance-baseline/typecheck.log"
+                  },
+                  {
+                      "sha256":  "63489B81AA0816C2E1FD72A362587A530C93B1E627A927F6C583F8906EC1E0DA",
+                      "path":  "docs/qa/05a-performance-baseline/unit-integration.log"
+                  },
+                  {
+                      "sha256":  "43EDE78D899A99B3E8060A3962D669B04BE26C8A766081ED7FE0ED2E6D5EFFBA",
+                      "path":  "docs/qa/05a-performance-baseline/websocket-progress.json"
+                  },
+                  {
+                      "sha256":  "666D049FCD5B29F24DF05B2B9833CE5A40BB5F61F4A3031A7D4BF4BD2BC903B1",
+                      "path":  "docs/qa/05a-performance-baseline/websocket-results.json"
+                  },
+                  {
+                      "sha256":  "47F942A3504CE250E62859FAA13B03018B381FBF95A5E57B9863A45ABEC3DAFC",
+                      "path":  "docs/qa/05a-performance-baseline/windows-environment.json"
+                  },
+                  {
+                      "sha256":  "173D9914D330B778245005B5F00A7F930C9FC6886B26279C024CD6CE664985A5",
+                      "path":  "docs/qa/05a-performance-baseline/quick/backend-progress.json"
+                  },
+                  {
+                      "sha256":  "8553122FC9581FE60A3C011AF0EB111D2D127E9892997B06ABC9CB6A8328A245",
+                      "path":  "docs/qa/05a-performance-baseline/quick/backend-results.json"
+                  },
+                  {
+                      "sha256":  "050280D3861FC584B82DDCC88AE09BAB1F4425F4AA9BB61978B2B3FA3931A408",
+                      "path":  "docs/qa/05a-performance-baseline/quick/bottlenecks.md"
+                  },
+                  {
+                      "sha256":  "989A496AF76217ACA7F2F691C9154A7B0AABC07A6B6D819F2131BEFF8122DAF0",
+                      "path":  "docs/qa/05a-performance-baseline/quick/correctness-results.json"
+                  },
+                  {
+                      "sha256":  "8193EA001C3BBBEA07CEA97C8D50C5F162D713CAB50B14C354AA1FF1EEE691D4",
+                      "path":  "docs/qa/05a-performance-baseline/quick/dashboard-history.png"
+                  },
+                  {
+                      "sha256":  "5421F26B972F0154CABD21B62BB17F8C0CA5EA5A5C9D8FF8505E47AF08CE1545",
+                      "path":  "docs/qa/05a-performance-baseline/quick/dashboard-mapping.png"
+                  },
+                  {
+                      "sha256":  "2F4E13174018650993175EA239BBD2CE203B57031ECFA14650F1934D2A7FBDA5",
+                      "path":  "docs/qa/05a-performance-baseline/quick/dashboard-navigate-10.png"
+                  },
+                  {
+                      "sha256":  "340D984CC7BFC28F9CECAEDDA9F101A2F7E93E6DE50A51A25A2ED1998C667A76",
+                      "path":  "docs/qa/05a-performance-baseline/quick/dashboard-overlay-only.png"
+                  },
+                  {
+                      "sha256":  "D24AFB0A6A2767654383470D6064C66AAA71FD7C4E5EB597EEE4969820201F20",
+                      "path":  "docs/qa/05a-performance-baseline/quick/dashboard-overview.png"
+                  },
+                  {
+                      "sha256":  "214B46EA4E7D5731D98FC90B76CA5D788734017DC6A453E1FF7C034E4A8CB552",
+                      "path":  "docs/qa/05a-performance-baseline/quick/dashboard-statistics.png"
+                  },
+                  {
+                      "sha256":  "7076A5169CA70D31EF2F019F78203FFA4C277F692A39BC754ABCF8473A507A44",
+                      "path":  "docs/qa/05a-performance-baseline/quick/database-results.json"
+                  },
+                  {
+                      "sha256":  "14F0A7B15BB4B45AE19807F2A8DE3AAFA21E5166BA9F2507FA6CF01305ABA62E",
+                      "path":  "docs/qa/05a-performance-baseline/quick/environment.json"
+                  },
+                  {
+                      "sha256":  "E6C8E7F1005304652F7ECC2083958514BF936A385456824DCB13DC5C87D8AA19",
+                      "path":  "docs/qa/05a-performance-baseline/quick/latency-summary.json"
+                  },
+                  {
+                      "sha256":  "056F46CF182E43EB49F703ECF02693BE93D60FE15196A95FE5B334908A6EA4BF",
+                      "path":  "docs/qa/05a-performance-baseline/quick/load-test-results.json"
+                  },
+                  {
+                      "sha256":  "5E4BE8D919C9B8F7B7A1F26C7B6EEE048345D870EFA1806F62B2F0CB2FFD3B5B",
+                      "path":  "docs/qa/05a-performance-baseline/quick/renderer-game-1080-A.png"
+                  },
+                  {
+                      "sha256":  "CA93B61F462C2B222DCE8221417A7C843FF9D1B5EC74B3613953C5E36C944CBD",
+                      "path":  "docs/qa/05a-performance-baseline/quick/renderer-game-1080-D.png"
+                  },
+                  {
+                      "sha256":  "63657F12E628AB60044B5A04EFF276DC3CB12A0353CBBFC14780BEDA202422C4",
+                      "path":  "docs/qa/05a-performance-baseline/quick/renderer-game-1080-L.png"
+                  },
+                  {
+                      "sha256":  "6F7C68BFE922394A92B38250D77D9AB7779BEDDEF93DF49A2D024AA5948F2F32",
+                      "path":  "docs/qa/05a-performance-baseline/quick/renderer-game-1080-P.png"
+                  },
+                  {
+                      "sha256":  "D84F84FDCC2185A2F3A54ADFF16BEFA43F9F26ABDC85CCAF5918C4CC93012319",
+                      "path":  "docs/qa/05a-performance-baseline/quick/renderer-game-390-A.png"
+                  },
+                  {
+                      "sha256":  "E1E72ACFA1814F97F7059E68BDBEE9EBFF5F689EF2ED89CF260C49FE4735C63D",
+                      "path":  "docs/qa/05a-performance-baseline/quick/renderer-game-390-D.png"
+                  },
+                  {
+                      "sha256":  "0E835482185995E53A06B2A9B725D7D974D22B3567C61A0983110D3103042883",
+                      "path":  "docs/qa/05a-performance-baseline/quick/renderer-game-390-L.png"
+                  },
+                  {
+                      "sha256":  "91C82152AF86D8FD7D7CF94700C1E6D843044E2407A0A7D70BB1899662CF2224",
+                      "path":  "docs/qa/05a-performance-baseline/quick/renderer-game-390-P.png"
+                  },
+                  {
+                      "sha256":  "74B74CAA6855024E995CF5101119FCA95B0E8F2B32419896AB2F766EE9D8F6AE",
+                      "path":  "docs/qa/05a-performance-baseline/quick/renderer-overlay-1080-A.png"
+                  },
+                  {
+                      "sha256":  "A5C3102636049C3524C3E9EF5947683708F63F1D6A175D97B994C7ADB3E0133E",
+                      "path":  "docs/qa/05a-performance-baseline/quick/renderer-overlay-1080-D.png"
+                  },
+                  {
+                      "sha256":  "A3D079C32150E51B7A6B3D88E6008E32FDFE42FB72742791DE8447478240EA7A",
+                      "path":  "docs/qa/05a-performance-baseline/quick/renderer-overlay-1080-L.png"
+                  },
+                  {
+                      "sha256":  "18B05729649D3DCCA4D0E07116B8F7C85C23CC9E5A22F57E6D06663EBB3F9AD8",
+                      "path":  "docs/qa/05a-performance-baseline/quick/renderer-overlay-1080-P.png"
+                  },
+                  {
+                      "sha256":  "E3ABC42D5675B668208C06001B2D1A5B02EE255B1EE7EAA2C03B6D6E8CE15264",
+                      "path":  "docs/qa/05a-performance-baseline/quick/renderer-overlay-390-A.png"
+                  },
+                  {
+                      "sha256":  "B8B57B3024B651527253C265C514B39594595C6B7D36725E9381B883EDDC79C9",
+                      "path":  "docs/qa/05a-performance-baseline/quick/renderer-overlay-390-D.png"
+                  },
+                  {
+                      "sha256":  "4AB3F05BE9515B78F51F9379FF6F589620CC6AE2D44844AC3C4D5BB84A51382B",
+                      "path":  "docs/qa/05a-performance-baseline/quick/renderer-overlay-390-L.png"
+                  },
+                  {
+                      "sha256":  "5076245E1A7EFC4C3BBF443F9D08B1494FB95746F5E69575671A36CC690B36B9",
+                      "path":  "docs/qa/05a-performance-baseline/quick/renderer-overlay-390-P.png"
+                  },
+                  {
+                      "sha256":  "6D8CBB8AD8BD50AE5BD725C2E366570079154E53365610B553B8534D0D0F1798",
+                      "path":  "docs/qa/05a-performance-baseline/quick/renderer-progress.json"
+                  },
+                  {
+                      "sha256":  "53E7E3ADEE279814965893B0B70D899493A6AD60FEFE4FA6DE0FAEDC4F92346D",
+                      "path":  "docs/qa/05a-performance-baseline/quick/renderer-results.json"
+                  },
+                  {
+                      "sha256":  "C0C433B096D7F537E6A04652C8A5CD45D8BA7EA5D6F2DC8D21072F555F913CC9",
+                      "path":  "docs/qa/05a-performance-baseline/quick/resource-results.json"
+                  },
+                  {
+                      "sha256":  "E4FA07660E612C0B76FF5127339273E46601014F67F70474BE268D07579695B2",
+                      "path":  "docs/qa/05a-performance-baseline/quick/run.json"
+                  },
+                  {
+                      "sha256":  "36934C82690A815FDB354E3C8FDB4679749C71E5139CE0807808CF0DC5FADAB6",
+                      "path":  "docs/qa/05a-performance-baseline/quick/websocket-progress.json"
+                  },
+                  {
+                      "sha256":  "4F019693D1679C2E4C28581470F10AAEAE1F94004F20144DAE32CD3033D32D44",
+                      "path":  "docs/qa/05a-performance-baseline/quick/websocket-results.json"
+                  },
+                  {
+                      "sha256":  "F31D460D6C43DD73BA48CF664E6DE17C98D78A4144E78F5DC2BFF8F350BA3176",
+                      "path":  "docs/qa/05a-performance-baseline/quick-initial/backend-results.json"
+                  },
+                  {
+                      "sha256":  "97E3EF64B903E25C371733D2255AE7FB3D42F29F29D5D339A21959C8FEE6DC6E",
+                      "path":  "docs/qa/05a-performance-baseline/quick-initial/dashboard-history.png"
+                  },
+                  {
+                      "sha256":  "5421F26B972F0154CABD21B62BB17F8C0CA5EA5A5C9D8FF8505E47AF08CE1545",
+                      "path":  "docs/qa/05a-performance-baseline/quick-initial/dashboard-mapping.png"
+                  },
+                  {
+                      "sha256":  "DF3E37E318335DB506E3E87D4F915A0C322781E7EBAE17F506A5CEC4A77D521E",
+                      "path":  "docs/qa/05a-performance-baseline/quick-initial/dashboard-navigate-10.png"
+                  },
+                  {
+                      "sha256":  "381B0174387D0CD2506DB806065397A0B74511738F59884E6279AFED1142797B",
+                      "path":  "docs/qa/05a-performance-baseline/quick-initial/dashboard-overlay-only.png"
+                  },
+                  {
+                      "sha256":  "0D0BDA7188E84F816B840F152302365C6F70BD0E35137FA56B02138F9CE103B0",
+                      "path":  "docs/qa/05a-performance-baseline/quick-initial/dashboard-overview.png"
+                  },
+                  {
+                      "sha256":  "EE6145B80EA3194224D2DC3A7C01C4F3F0DAE69254D7A374C5C97DD4574CEE42",
+                      "path":  "docs/qa/05a-performance-baseline/quick-initial/dashboard-statistics.png"
+                  },
+                  {
+                      "sha256":  "B288D7548835966A93B7C3C045A6B75E47388B83C3019881823183B823EC7D1A",
+                      "path":  "docs/qa/05a-performance-baseline/quick-initial/database-results.json"
+                  },
+                  {
+                      "sha256":  "EA2276F0A3BC5E5F3FA2E5D6643B9C01DC6C80B6302A7232208601692ECA3081",
+                      "path":  "docs/qa/05a-performance-baseline/quick-initial/environment.json"
+                  },
+                  {
+                      "sha256":  "5E4BE8D919C9B8F7B7A1F26C7B6EEE048345D870EFA1806F62B2F0CB2FFD3B5B",
+                      "path":  "docs/qa/05a-performance-baseline/quick-initial/renderer-game-1080-A.png"
+                  },
+                  {
+                      "sha256":  "5B9D5C2CA04CBC54F91924399335985651CB3C2CD6E391F9FB1645A4154307B5",
+                      "path":  "docs/qa/05a-performance-baseline/quick-initial/renderer-game-1080-D.png"
+                  },
+                  {
+                      "sha256":  "6208EC40805D883FDFD62E77163FD0F6B43A7970D9A62ED1D93E6A44F0B5172A",
+                      "path":  "docs/qa/05a-performance-baseline/quick-initial/renderer-game-1080-L.png"
+                  },
+                  {
+                      "sha256":  "6F7C68BFE922394A92B38250D77D9AB7779BEDDEF93DF49A2D024AA5948F2F32",
+                      "path":  "docs/qa/05a-performance-baseline/quick-initial/renderer-game-1080-P.png"
+                  },
+                  {
+                      "sha256":  "D84F84FDCC2185A2F3A54ADFF16BEFA43F9F26ABDC85CCAF5918C4CC93012319",
+                      "path":  "docs/qa/05a-performance-baseline/quick-initial/renderer-game-390-A.png"
+                  },
+                  {
+                      "sha256":  "CAE5BCC0C55D7ED9CC81ABEB1604C7B9E20F4A1E91C887DB0E46597FE54B3E01",
+                      "path":  "docs/qa/05a-performance-baseline/quick-initial/renderer-game-390-D.png"
+                  },
+                  {
+                      "sha256":  "B9AE07762E568D6FB0C1BD690E162A855627113D253BB86B9AE6FEA47C60C126",
+                      "path":  "docs/qa/05a-performance-baseline/quick-initial/renderer-game-390-L.png"
+                  },
+                  {
+                      "sha256":  "91C82152AF86D8FD7D7CF94700C1E6D843044E2407A0A7D70BB1899662CF2224",
+                      "path":  "docs/qa/05a-performance-baseline/quick-initial/renderer-game-390-P.png"
+                  },
+                  {
+                      "sha256":  "74B74CAA6855024E995CF5101119FCA95B0E8F2B32419896AB2F766EE9D8F6AE",
+                      "path":  "docs/qa/05a-performance-baseline/quick-initial/renderer-overlay-1080-A.png"
+                  },
+                  {
+                      "sha256":  "53BC1F27986A45DBEDCD70F68D47B5D35797E760631BBE1A7FAC6E6FE903B5DF",
+                      "path":  "docs/qa/05a-performance-baseline/quick-initial/renderer-overlay-1080-D.png"
+                  },
+                  {
+                      "sha256":  "08251722BCA13F0E3F9E81760C6D4A31244A90E1F8B467FEA99BEE8FED2C827F",
+                      "path":  "docs/qa/05a-performance-baseline/quick-initial/renderer-overlay-1080-L.png"
+                  },
+                  {
+                      "sha256":  "18B05729649D3DCCA4D0E07116B8F7C85C23CC9E5A22F57E6D06663EBB3F9AD8",
+                      "path":  "docs/qa/05a-performance-baseline/quick-initial/renderer-overlay-1080-P.png"
+                  },
+                  {
+                      "sha256":  "E3ABC42D5675B668208C06001B2D1A5B02EE255B1EE7EAA2C03B6D6E8CE15264",
+                      "path":  "docs/qa/05a-performance-baseline/quick-initial/renderer-overlay-390-A.png"
+                  },
+                  {
+                      "sha256":  "728EACB8AC64AF353218438FB38D82AF0DAE8D0C6DF57E4D7666BA35A571D095",
+                      "path":  "docs/qa/05a-performance-baseline/quick-initial/renderer-overlay-390-D.png"
+                  },
+                  {
+                      "sha256":  "28C1BA80DD2DBF2A4C5BB5F680CAA85DE2BD03E43653BE2A268173AC227A6033",
+                      "path":  "docs/qa/05a-performance-baseline/quick-initial/renderer-overlay-390-L.png"
+                  },
+                  {
+                      "sha256":  "5076245E1A7EFC4C3BBF443F9D08B1494FB95746F5E69575671A36CC690B36B9",
+                      "path":  "docs/qa/05a-performance-baseline/quick-initial/renderer-overlay-390-P.png"
+                  },
+                  {
+                      "sha256":  "28A1CFD041B3FC358DF4E6711F971B5C6BF973633CB11BD8814B275C51B8ED5A",
+                      "path":  "docs/qa/05a-performance-baseline/quick-initial/renderer-results.json"
+                  },
+                  {
+                      "sha256":  "31AA6F92CFB8F6587577488BD28882872181E44E34F2C883F5DC2FAE8D124FC5",
+                      "path":  "docs/qa/05a-performance-baseline/quick-initial/run.json"
+                  },
+                  {
+                      "sha256":  "F7AAEBD8C6276F2DF765C26408A5D3855F3F12D2C1D113929480F56BE2CF47B4",
+                      "path":  "docs/qa/05a-performance-baseline/quick-initial/websocket-results.json"
+                  },
+                  {
+                      "sha256":  "DE16A5A68E21D367A93E4D82DCCA3520D83C94DCF651F57AB0D584E0469A0306",
+                      "path":  "docs/qa/05a-performance-baseline/raw-supervised-run/backend-results.json"
+                  },
+                  {
+                      "sha256":  "DEE32F2C78222689F8E160EF36B5CCC38BF1C4629010BDAA28CB74DF1980CDF0",
+                      "path":  "docs/qa/05a-performance-baseline/raw-supervised-run/database-results.json"
+                  },
+                  {
+                      "sha256":  "2262FA7DEEAC9D691C8CCDE1219DAB5ACECDF1FEF09974A5CE60ADDC354E96A1",
+                      "path":  "docs/qa/05a-performance-baseline/raw-supervised-run/renderer-results.json"
+                  },
+                  {
+                      "sha256":  "A34AA36AC284BE3EE539F5896A085F2E780407658AE51999FBAAEB1CED78568D",
+                      "path":  "docs/qa/05a-performance-baseline/raw-supervised-run/run.json"
+                  },
+                  {
+                      "sha256":  "5D96D2AB37D87C49A3099356586C7C702BA6E5291D8D9D5E96CE77D0B6BFE068",
+                      "path":  "docs/qa/05a-performance-baseline/raw-supervised-run/websocket-results.json"
+                  },
+                  {
+                      "sha256":  "4FAAFE0D8EEC71D19FCC7894031999DB14CCB18A548F91A634C166C9B55E406F",
+                      "path":  "docs/qa/05a-performance-baseline/regression/attack-large-count.png"
+                  },
+                  {
+                      "sha256":  "92FFD5F975AAE15E0360E299135DDDF481F45309ED571F697E241B1EB3C3D354",
+                      "path":  "docs/qa/05a-performance-baseline/regression/audio-desktop.png"
+                  },
+                  {
+                      "sha256":  "D2CAB5D60D9A78C2E3804DF339F1E05F795E87EB61EB93897178213A0072CF4B",
+                      "path":  "docs/qa/05a-performance-baseline/regression/audio-mobile.png"
+                  },
+                  {
+                      "sha256":  "C2A473249C70DD499776FB9118E51E1D2227096680C40BDEC8053FDDDBABDA0F",
+                      "path":  "docs/qa/05a-performance-baseline/regression/backup-desktop.png"
+                  },
+                  {
+                      "sha256":  "7C81AE9CE0AB584488405E9AE3A31373831E9DA3F9A6ACF3FEC5E65D05D61DEC",
+                      "path":  "docs/qa/05a-performance-baseline/regression/backup-mobile.png"
+                  },
+                  {
+                      "sha256":  "B65C541997603F08A8E4B855D5B3A96E8C87920AF3206B502375D7DDE928ED9A",
+                      "path":  "docs/qa/05a-performance-baseline/regression/battle-desktop.png"
+                  },
+                  {
+                      "sha256":  "0A1054F83ABAEB32DE01D237BD4EB5AE3FEE1BDAF579F03F44FB0C7C114BC46D",
+                      "path":  "docs/qa/05a-performance-baseline/regression/battle-mobile.png"
+                  },
+                  {
+                      "sha256":  "88A504C17BFA8C5EBB3F669223F9B42F8FB342CE3C653B2551E89DD53B853E46",
+                      "path":  "docs/qa/05a-performance-baseline/regression/break-crack.png"
+                  },
+                  {
+                      "sha256":  "DD3902BD999D484662E3BF25E07616D9F22927C60A34DBFE049A22D8E2EA7598",
+                      "path":  "docs/qa/05a-performance-baseline/regression/break-frame.png"
+                  },
+                  {
+                      "sha256":  "DE9FE5031345E66A2A9898C7B4F80971EFBD8AA4161BFF2BA56157A3755298D8",
+                      "path":  "docs/qa/05a-performance-baseline/regression/break-shards.png"
+                  },
+                  {
+                      "sha256":  "F8824335D5843E9CBADE0F2E3588A80EC60D2B1D97E989E177C6328F228F73BA",
+                      "path":  "docs/qa/05a-performance-baseline/regression/break-small-frame.png"
+                  },
+                  {
+                      "sha256":  "BB322A050D59D95DC668D593E1DA6CE037F8F762DF0E524D1E8D18D09DFB815E",
+                      "path":  "docs/qa/05a-performance-baseline/regression/break-small.png"
+                  },
+                  {
+                      "sha256":  "8F597308D5C2BA5FDE627CAA3799749A3C0ABB5CC4BC05EF6AC4248C55067C4A",
+                      "path":  "docs/qa/05a-performance-baseline/regression/break-small.webm"
+                  },
+                  {
+                      "sha256":  "3CEEE489F39A7552C1C655DE09A8CA24FCB42524BA8D4FC8E103CAB7641DAF03",
+                      "path":  "docs/qa/05a-performance-baseline/regression/break.webm"
+                  },
+                  {
+                      "sha256":  "2864C9FFC8B04309F1194C09EB1B2F8DA3F3223EFE8BF4C12DFFF8A76334A0E9",
+                      "path":  "docs/qa/05a-performance-baseline/regression/burst-1080x1920.png"
+                  },
+                  {
+                      "sha256":  "7ED3967C28E9841D54E3CA6C93F4B7C028B7B9F14B67044423C310C3D8E3EF46",
+                      "path":  "docs/qa/05a-performance-baseline/regression/combo-build-frame.png"
+                  },
+                  {
+                      "sha256":  "D4136003515BEA154E687D8DF4BC8C0DFAA54FF4DD5511CB7A1FC5BCFC1C9D6E",
+                      "path":  "docs/qa/05a-performance-baseline/regression/combo-build.webm"
+                  },
+                  {
+                      "sha256":  "A2A82D1E7145DF74ED5C3E666C62A182C4B76B46BBE1126A6B448769574B8AEA",
+                      "path":  "docs/qa/05a-performance-baseline/regression/combo.png"
+                  },
+                  {
+                      "sha256":  "338F2CF50EA4DCE1A49E887CD307FC62062A5E938212A3084D546B369DFC0106",
+                      "path":  "docs/qa/05a-performance-baseline/regression/dashboard-desktop.png"
+                  },
+                  {
+                      "sha256":  "7B7BB69C980C6D410C26DB14066F36D1F7DA3E19FD84703668A3EADC53D0D3A6",
+                      "path":  "docs/qa/05a-performance-baseline/regression/dashboard-mobile.png"
+                  },
+                  {
+                      "sha256":  "A4F3D20A77181C92F83610C1548625B0AE357AFA7F5FD36E6991214E9CED5817",
+                      "path":  "docs/qa/05a-performance-baseline/regression/effect-budgets.json"
+                  },
+                  {
+                      "sha256":  "A731E4D6D4A33B0E088DF3C96E98972535C71D18730B8A96FDD1EE13C50E7083",
+                      "path":  "docs/qa/05a-performance-baseline/regression/empty-state.png"
+                  },
+                  {
+                      "sha256":  "3F3D4B5FBD80BF86326BEE94B1626DFE521014E4D592976C5E604EB0F4AA8400",
+                      "path":  "docs/qa/05a-performance-baseline/regression/energy-1080x1920.png"
+                  },
+                  {
+                      "sha256":  "5B66E161D6AFB0537D3BB36F915E336B07C1F2FC92749217412FEFA4D2C5EA19",
+                      "path":  "docs/qa/05a-performance-baseline/regression/error-state.png"
+                  },
+                  {
+                      "sha256":  "B3ABB26E498ADA0ABF25585241E46F85D8E0B085AB9A429BA572C30FC71786AA",
+                      "path":  "docs/qa/05a-performance-baseline/regression/frame-sample.json"
+                  },
+                  {
+                      "sha256":  "D833D9DB12ED6E848BBB159377BDF92DF87B2BDB340934CCCAFD884C5383EAA8",
+                      "path":  "docs/qa/05a-performance-baseline/regression/gameplay-demo.webm"
+                  },
+                  {
+                      "sha256":  "2C966D3C6929BC52570709D0472058123E678C25E03DA5663EF52BED765CDE6D",
+                      "path":  "docs/qa/05a-performance-baseline/regression/gameplay-with-audio.webm"
+                  },
+                  {
+                      "sha256":  "788B40111CE0C885A570E91098A36CE1C3B05F595FED2CE8B182B40B5815E96D",
+                      "path":  "docs/qa/05a-performance-baseline/regression/guard409-controls.png"
+                  },
+                  {
+                      "sha256":  "BE823B94DBF19D722889D2795B116D7E9D80BE3182679211F82479B5A3F6A662",
+                      "path":  "docs/qa/05a-performance-baseline/regression/guard409.png"
+                  },
+                  {
+                      "sha256":  "97695D343BE270A47C51BE9965B19DC8BDDF577BA9666279497F97B863EA1FF4",
+                      "path":  "docs/qa/05a-performance-baseline/regression/history-desktop.png"
+                  },
+                  {
+                      "sha256":  "39F94A4E30D00A4C44C3D931F33C8565DE66A9BE0A7D5D6D708286D11D633B39",
+                      "path":  "docs/qa/05a-performance-baseline/regression/history-mobile.png"
+                  },
+                  {
+                      "sha256":  "D76034EDDA69FFE825003481F80849680E86EEE326E15D9B442AB6A7907E96A5",
+                      "path":  "docs/qa/05a-performance-baseline/regression/http409.png"
+                  },
+                  {
+                      "sha256":  "30FE71F0E71919D83EC7F07175C2FE476A49E9B45BD6BB99B7D60FB2E80652D2",
+                      "path":  "docs/qa/05a-performance-baseline/regression/hud-0-1080.png"
+                  },
+                  {
+                      "sha256":  "E659035039879C9B6758EEB237708AC5F3AF2C5A2C5AD8C32BD9D763A2F7AE88",
+                      "path":  "docs/qa/05a-performance-baseline/regression/hud-0-390.png"
+                  },
+                  {
+                      "sha256":  "C4FEC4A7478E377AD7B2DB4607B6544434706E2D690691AA279A490E7C8A9A16",
+                      "path":  "docs/qa/05a-performance-baseline/regression/hud-1-1080.png"
+                  },
+                  {
+                      "sha256":  "E4450DB3050C3EF7950B89010A6FD6ED23C954AF3E6CF402A047375CF2C4BC00",
+                      "path":  "docs/qa/05a-performance-baseline/regression/hud-1-390.png"
+                  },
+                  {
+                      "sha256":  "2F285BD4A55E41BB0062140239E1CF347F32C126E84D99A36AAA984F507EEB02",
+                      "path":  "docs/qa/05a-performance-baseline/regression/hud-10000-1080.png"
+                  },
+                  {
+                      "sha256":  "D9ABDFC086AB552AE7EBB9B2F0BE521BF08D085834B9B8691AC2C62525343E7A",
+                      "path":  "docs/qa/05a-performance-baseline/regression/hud-10000-390.png"
+                  },
+                  {
+                      "sha256":  "819D452F6FB614A46442620AE7C0ED21205693C7C2CFF373A9C7629EACCBBF4B",
+                      "path":  "docs/qa/05a-performance-baseline/regression/hud-100000-1080.png"
+                  },
+                  {
+                      "sha256":  "73D3C3AFBDC840C4E694A71AF8AC936BB94EE3F67C2E731B1AE1063BF9FDA0DA",
+                      "path":  "docs/qa/05a-performance-baseline/regression/hud-100000-390.png"
+                  },
+                  {
+                      "sha256":  "BFA2886C65452419F8DDC1351A4264FCA1474BC8EFCBD90B951637F4A88B09D5",
+                      "path":  "docs/qa/05a-performance-baseline/regression/hud-1000000-1080.png"
+                  },
+                  {
+                      "sha256":  "2D51DA939577E6CF7C0255A6DD7A3C63CB8530283FC159EE27B56F45AA0E9B95",
+                      "path":  "docs/qa/05a-performance-baseline/regression/hud-1000000-390.png"
+                  },
+                  {
+                      "sha256":  "D4B5A7BB694B90AF582D3806E8D30AC951F34CD85BDFD4582FE4F58B9780BB85",
+                      "path":  "docs/qa/05a-performance-baseline/regression/hud-999-1080.png"
+                  },
+                  {
+                      "sha256":  "15EE3A21C5B637B9F88AD03D5D49B40D74127D3F2CC30CEE3835ED6E457D9930",
+                      "path":  "docs/qa/05a-performance-baseline/regression/hud-999-390.png"
+                  },
+                  {
+                      "sha256":  "035CF8CBB83DF985CA20ACC01257B5BE85F01189720707DE9BC2C5004E97BEDC",
+                      "path":  "docs/qa/05a-performance-baseline/regression/hud-ronaldo-1000000-390.png"
+                  },
+                  {
+                      "sha256":  "CD43FCBEF8E969CE0480FD62B9BDC29553C1AADD7595B09E6A63CD34590639AE",
+                      "path":  "docs/qa/05a-performance-baseline/regression/layout-audit.json"
+                  },
+                  {
+                      "sha256":  "7FB9080F18773295068D86D80ABAE47FF4DD6D19CBA91A6FB85AC8179A96EA31",
+                      "path":  "docs/qa/05a-performance-baseline/regression/listener-debug.json"
+                  },
+                  {
+                      "sha256":  "871B84DB26EFB540AC8E130BD420B6D825E7B618D7414CD37CEF3A962F19CB77",
+                      "path":  "docs/qa/05a-performance-baseline/regression/loading-state.png"
+                  },
+                  {
+                      "sha256":  "0CC7B0F6BD8304CE38491B252EB729D15562E4DF217E81472E0C80D60A4E4780",
+                      "path":  "docs/qa/05a-performance-baseline/regression/mapping-desktop.png"
+                  },
+                  {
+                      "sha256":  "E9B02CB364584F13A86B8A410AA45D982369D5F198B2DFD331539E0FC2DDEA1B",
+                      "path":  "docs/qa/05a-performance-baseline/regression/mapping-mobile.png"
+                  },
+                  {
+                      "sha256":  "A2B5CF1C9F66826B05D35DBB7E1DC380130BA39FEDB27E05817B63550BCE0BE4",
+                      "path":  "docs/qa/05a-performance-baseline/regression/mobile-drawer.png"
+                  },
+                  {
+                      "sha256":  "D3B47721BF7BF1BE05E970F31DBB85078FEEDD280F9BBC21F500232266C1E173",
+                      "path":  "docs/qa/05a-performance-baseline/regression/overlay-1080x1920.png"
+                  },
+                  {
+                      "sha256":  "90CA539ED221F2C6BB6B28A136E211C2C598D0AA4216278551A7EC6596FE0637",
+                      "path":  "docs/qa/05a-performance-baseline/regression/overlay-390x693.png"
+                  },
+                  {
+                      "sha256":  "87473DF2A412775CD4169465AE71B48D885EA8BA6ADE29C928C1678AAD8C202C",
+                      "path":  "docs/qa/05a-performance-baseline/regression/overview-1366x768.png"
+                  },
+                  {
+                      "sha256":  "2D36840A6A18C687D3E9CE6CDB3AFA7CF07FEAED3F1418C4AB8B0228299D19D4",
+                      "path":  "docs/qa/05a-performance-baseline/regression/overview-1920x1080.png"
+                  },
+                  {
+                      "sha256":  "58168A900ECFC94DC276A9D75D547CCD0EB3BF5A63D2D64EE1394671F3639D41",
+                      "path":  "docs/qa/05a-performance-baseline/regression/overview-390x693.png"
+                  },
+                  {
+                      "sha256":  "7B099E4200DA583413F4400AFED4086F0D94B8274B7B6B02EC11AF2352EA20E3",
+                      "path":  "docs/qa/05a-performance-baseline/regression/overview-768x1024.png"
+                  },
+                  {
+                      "sha256":  "2E5DC9A4D829D43AAFD7D1FFB245A393301F8D510D93F580742FF16CCAD7B44C",
+                      "path":  "docs/qa/05a-performance-baseline/regression/overview-desktop.png"
+                  },
+                  {
+                      "sha256":  "58168A900ECFC94DC276A9D75D547CCD0EB3BF5A63D2D64EE1394671F3639D41",
+                      "path":  "docs/qa/05a-performance-baseline/regression/overview-mobile.png"
+                  },
+                  {
+                      "sha256":  "E4ACF2FC2DA0EE233A7A4033969B5FEE6C305452EFE8659C31CD11DC895073BE",
+                      "path":  "docs/qa/05a-performance-baseline/regression/particle-rebase-window.json"
+                  },
+                  {
+                      "sha256":  "1876A98CDCE06F4B27182EB4053562989F3539DE56A0777D7D65C6DDEF2771EC",
+                      "path":  "docs/qa/05a-performance-baseline/regression/pedestal-after-break-1080x1920.png"
+                  },
+                  {
+                      "sha256":  "2BE4A0B26048F7CC018A40C7FC0EAF61657C7A4237A5EDA0DA5D08A9FB659658",
+                      "path":  "docs/qa/05a-performance-baseline/regression/pedestal-contact.json"
+                  },
+                  {
+                      "sha256":  "9C6095341D43C0AB3861EE8E5BF59E034AD4D639E686CCEFADCD94357BD009C6",
+                      "path":  "docs/qa/05a-performance-baseline/regression/polish-budget.json"
+                  },
+                  {
+                      "sha256":  "3261403D9F001F50E720EDB068F944348E11DF54FD489667162391E74F1227CE",
+                      "path":  "docs/qa/05a-performance-baseline/regression/production-admin.png"
+                  },
+                  {
+                      "sha256":  "28A20C6963505DEE3752E86A083F7A29ABACC2863BFD1CEC51D0047DA15BE8EC",
+                      "path":  "docs/qa/05a-performance-baseline/regression/production-game.png"
+                  },
+                  {
+                      "sha256":  "FC562ACBB56C2F5E8C93583A3A28B4D6F8DDDD927C296715845A6ADB4B2E8DF4",
+                      "path":  "docs/qa/05a-performance-baseline/regression/production-overlay-1080x1920.png"
+                  },
+                  {
+                      "sha256":  "8F5CD10F4FEC60756DB8FFE3C4CB58D5F666015426F8615F283669E3B4C94520",
+                      "path":  "docs/qa/05a-performance-baseline/regression/production-overlay-390x693.png"
+                  },
+                  {
+                      "sha256":  "ECDBE4D810CD72FA6049C6F7B15FEA8F96DEB4F0B8B36F5AA27FDC428CBF38A3",
+                      "path":  "docs/qa/05a-performance-baseline/regression/provider-dashboard.png"
+                  },
+                  {
+                      "sha256":  "501E2C11B8E3807ED7A8D723059217792D755126199E8EEF18EA1A47271C5FCF",
+                      "path":  "docs/qa/05a-performance-baseline/regression/provider-mobile.png"
+                  },
+                  {
+                      "sha256":  "5E5598F985C8725E3CB54FF64B61406D95E425342C149E861A96D3C3A35DDA37",
+                      "path":  "docs/qa/05a-performance-baseline/regression/reduced-motion-390x693.png"
+                  },
+                  {
+                      "sha256":  "8F5CD10F4FEC60756DB8FFE3C4CB58D5F666015426F8615F283669E3B4C94520",
+                      "path":  "docs/qa/05a-performance-baseline/regression/reset-mobile.png"
+                  },
+                  {
+                      "sha256":  "D3A422E627A9F34DEC25CD8A546BD149E14EA7D26087118395E2BCBE1E7F8403",
+                      "path":  "docs/qa/05a-performance-baseline/regression/rule-editor.png"
+                  },
+                  {
+                      "sha256":  "BC7B8C067F995EA573C33AA3BF61C8EB426DB84BB8F0542D0144691A4EA955FB",
+                      "path":  "docs/qa/05a-performance-baseline/regression/settings-desktop.png"
+                  },
+                  {
+                      "sha256":  "0419BE12490408390E2A08F71BD4ED1587789955519CA8E3F3ED29F9902CF814",
+                      "path":  "docs/qa/05a-performance-baseline/regression/settings-mobile.png"
+                  },
+                  {
+                      "sha256":  "860FA5DD7FF8D640061C057FF88ECBB733B2C1158E348EF96259B40398A58AE8",
+                      "path":  "docs/qa/05a-performance-baseline/regression/sidebar-collapsed.png"
+                  },
+                  {
+                      "sha256":  "DC76173098380A8D2F271722CBD241CFEA53D3754E0DC03CBDAAD302F6953FEA",
+                      "path":  "docs/qa/05a-performance-baseline/regression/simultaneous-burst.png"
+                  },
+                  {
+                      "sha256":  "4C3DFDF9100091F79B1C1501D348FA63A66BE81930173E5231D28CED1F04102D",
+                      "path":  "docs/qa/05a-performance-baseline/regression/single-build-frame.png"
+                  },
+                  {
+                      "sha256":  "62C0B8E9FD7C7DCF6A9F35E24C7E7900ACBDF86B5044728AAB2F5D32CAFF440E",
+                      "path":  "docs/qa/05a-performance-baseline/regression/single-build.webm"
+                  },
+                  {
+                      "sha256":  "FB2357689FDC45961053BD2135C46AEF2DC1FF9AB4B81013D37CB0CCC28FBFC7",
+                      "path":  "docs/qa/05a-performance-baseline/regression/single-falling.png"
+                  },
+                  {
+                      "sha256":  "9BBD5ED9672797A09E03FBD0027322BCDE3C9F2E51CDFFC8C56932275599D7FD",
+                      "path":  "docs/qa/05a-performance-baseline/regression/source-active.png"
+                  },
+                  {
+                      "sha256":  "56A9777653BB34808E5A3D2C3C6332B30BB37985C28BD2E28A0B9789DA6505F9",
+                      "path":  "docs/qa/05a-performance-baseline/regression/source-mobile.png"
+                  },
+                  {
+                      "sha256":  "7F3F2705C8C2F9CF99609B05AE5E13B250423ED6900A96C081C1FF325346401D",
+                      "path":  "docs/qa/05a-performance-baseline/regression/source-selected.png"
+                  },
+                  {
+                      "sha256":  "1721B2214B96DC1F93BF84B0083B200BE5242356A9074F986BA917347B6D5E5F",
+                      "path":  "docs/qa/05a-performance-baseline/regression/statistics-desktop.png"
+                  },
+                  {
+                      "sha256":  "35273CB5B7570F04FB804D91019962D77B30986ABEB1099B1AEE498002F48A3C",
+                      "path":  "docs/qa/05a-performance-baseline/regression/statistics-mobile.png"
+                  },
+                  {
+                      "sha256":  "A94094844DC45EEEA56DE9A52D7C69855D2E121E13E199B21D3D3C76F3AE28F6",
+                      "path":  "docs/qa/05a-performance-baseline/regression/stats-failure-evidence.json"
+                  },
+                  {
+                      "sha256":  "60C72197DB61ECFA0FF59705C1D286D06898F9935C80ADF6B5AB147F7844243D",
+                      "path":  "docs/qa/05a-performance-baseline/regression/stats-failure.png"
+                  },
+                  {
+                      "sha256":  "E3201A6B529DA548FF3743B28309DF95EC9D52475360C81CAAF8F830E66A026B",
+                      "path":  "docs/qa/05a-performance-baseline/regression/stopped-round.png"
+                  },
+                  {
+                      "sha256":  "DC60C140FDFD6100D597433C5938957DA36E1A5746BA11E69B99D78DD1EFE3B4",
+                      "path":  "docs/qa/05a-performance-baseline/regression/super-build-frame.png"
+                  },
+                  {
+                      "sha256":  "99507B51DD6B47A1342355FB1CE6668A71AFB7B71CD4E1FCAD525EDB43C73112",
+                      "path":  "docs/qa/05a-performance-baseline/regression/super-build.webm"
+                  },
+                  {
+                      "sha256":  "8005A037F4CBF15BBDED1E421FEB1CB179BDCF86784160F3905DED3ADA503CC9",
+                      "path":  "docs/qa/05a-performance-baseline/regression/super.png"
+                  },
+                  {
+                      "sha256":  "D187D239EF744129B9DAABF58A9A0BFE720C848EDB39A3EE0E06860155BB164B",
+                      "path":  "docs/qa/05a-performance-baseline/regression/testing-desktop.png"
+                  },
+                  {
+                      "sha256":  "11059EC84D303A92AC7C5DD06417B532FB07B11AB3AF559AE296B122397D459F",
+                      "path":  "docs/qa/05a-performance-baseline/regression/testing-mobile.png"
+                  },
+                  {
+                      "sha256":  "480479EB64692F48A9A80DB85924CA824EDDCDA124B06814CC7B098B656CF6F9",
+                      "path":  "docs/qa/05a-performance-baseline/regression/tikfinity-desktop.png"
+                  },
+                  {
+                      "sha256":  "04508F33033242F8A143DDAC15B7268043CF3F7811ED408BB68F4B08E9A2A666",
+                      "path":  "docs/qa/05a-performance-baseline/regression/tikfinity-mobile.png"
+                  },
+                  {
+                      "sha256":  "A5904994696CF5E5916B9559149ED7BCF0B66D8138D6D037B35C9D2069361DD8",
+                      "path":  "docs/qa/05a-performance-baseline/regression/victory-frame.png"
+                  },
+                  {
+                      "sha256":  "6EB04D4426F9850FBB6F7EA8B8F832946CAE9712515DC925CF4089BD347C09CC",
+                      "path":  "docs/qa/05a-performance-baseline/regression/victory.png"
+                  },
+                  {
+                      "sha256":  "4EB267B56F25790CB24B7F7A027B540ECBBB2730ADEFD3BC83B67FA308BC6469",
+                      "path":  "docs/qa/05a-performance-baseline/regression/victory.webm"
+                  },
+                  {
+                      "sha256":  "F31D460D6C43DD73BA48CF664E6DE17C98D78A4144E78F5DC2BFF8F350BA3176",
+                      "path":  "docs/qa/05a-performance-baseline/selfcheck-backend/backend-results.json"
+                  }
+              ],
+    "initialWorkingTree":  [
+                               " M docs/qa/05a-performance-baseline/bottlenecks.md",
+                               " M docs/qa/05a-performance-baseline/correctness-results.json",
+                               " M docs/qa/05a-performance-baseline/database-results.json",
+                               " M docs/qa/05a-performance-baseline/latency-summary.json",
+                               " M docs/qa/05a-performance-baseline/run.json",
+                               "?? .qa05b-readpressure-baseline/",
+                               "?? docs/qa/05b-backend-optimization/",
+                               "?? tests/e2e/admin-polling.spec.ts"
+                           ],
+    "baseline":  "5df5b65446305f38e0ec86fb1f891a3eff3ccdbc",
+    "capturedAt":  "2026-12-03T00:35:12.4162259Z"
+}

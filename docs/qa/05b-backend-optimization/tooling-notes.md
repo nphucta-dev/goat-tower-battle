@@ -1,0 +1,10 @@
+# Ghi chú kiểm thử thật
+
+- RED readmodel: chưa có projection/migrationv3,3/4case fail đúng nguyên nhân; một case atomicity vốn đã pass. Cleanup test được sửa để không để handleDB che lỗi assertion bằng EPERM.
+- RED UI: polling tabẩn, recent pagination và recent sau configuredsourcechange+GET503. Có screenshot/trace; một targetedGREEN gặp label selector không match, đã sửa locator, giữ failure evidence. Audio heldGET có positive regression trong full20case, không tuyên bố đã chạy RED riêng cho case này.
+- Typecheck lần đầu thiếu finalTrusted ở các fixture typed, đã bổ sung. Lần kiểm cuối phát hiện TS7022/TS7024 ở hai biến cold/warm trong helper cache benchmark; đã thêm kiểu hàngSQL và importtype. Runtime không thay đổi: source trước đo được tái tạo khớp chính xác SHA256 đã ghi, transformTypeScript trước/sau cho JavaScript byte-identical. Xem runner-type-only-equivalence.json và after/database-runner-measured.ts.txt. Không sửa số benchmark hoặc chạy lại full chỉ để đổi type annotation.
+- E2E20case đều hoàn tất, Windows webServer teardown chờ processQA. PID28664 được đối chiếu đúng QA3031 rồi dọn bằng processAPI; driver trả exit0/20passed. Không dừng operator. Lệnh đọc CIM trong sandbox ban đầu bị accessdenied; kiểm cleanup dùng quyền công cụ, không yêu cầu sửa ExecutionPolicy hoặc chạy ứng dụng bằng Administrator.
+- Lượt readpressureafter đầu fail setup0window do keep-alive stale sau seed đồng bộ; đã RED/GREEN và archive. Không retry mutation hoặc đổi backend để giấu lỗi.
+- SQLite và stripTypeScriptTypes có ExperimentalWarning; Vite vẫn warning chunkgame≈1,22MB như baseline. PowerShellredirect stderr có thể định dạng warning thành NativeCommandError tronglog; trạng thái dựa exitcode và summary thực, không dựa màu chữ.
+
+Logs cuối: lint.txt, typecheck.txt, unit-integration.txt, build.txt, e2e.txt; executionJSON tương ứng ghi exitcodes. File final-tooling-execution.json giữ lần typecheckfail trước sửa; typecheck-final-execution.json là kết quả sửa cuối, không xóa bằng chứng lần đầu.

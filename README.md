@@ -1,5 +1,7 @@
 # GOAT Tower Battle V1.0
 
+05B đã tối ưu backend/SQLite và tải dữ liệu Admin; [báo cáo QA05B](docs/qa/05b-backend-optimization/README.md) có full before/after,58unit/integration và20E2E, cùng các target chưa đạt/trade-offCOMMIT. Schema v3 cần backup trước khi chủ dự án dùng với DB thật. Những phép đo trong nhiệm vụ chỉ chạy trên DB QA, không tự migrate dữ liệu operator.
+
 03D Visual Polish đã thêm kính thoi pseudo-3D, bệ đồng phẳng và điện/beam/pulse theo kỹ năng; giữ camera/gameplay/TikFinity/audio hiện có. [QA03D](docs/qa/03d-polish/README.md) có ảnh1080/mobile và6video effect. Chờ chủ dự án nghiệm thu visual; không tự xác minh quyền thương mại asset/reference.
 
 Milestone04: provider TikFinity local, mapping Gift ID thủ công, combo/dedup qua Game Core, thống kê tách MOCK và dashboard kết nối. Đã kiểm thử bằng WebSocket fixture offline; **chưa kiểm chứng payload thực tế của TikFinity Desktop1.7.0 hoặc TikTok LIVE**. Số phiên bản1.7.0 do chủ dự án cung cấp. Profile hiện tại chỉ nhận payload flat được tài liệu hóa, không tự đoán cấu trúc phiên bản khác. Xem [QA04](docs/qa/04-tikfinity/README.md).
@@ -136,3 +138,34 @@ Remove-Item Env:GOAT_DB_PATH,Env:GOAT_TIKFINITY_FIXTURE,Env:GOAT_PORT
 ```
 
 Fixture mode hoặc endpoint test khác mặc định bị từ chối nếu DB không phải `:memory:`. Provider thường từ chối envelope có `fixture:true`; fixture không đi vào thống kê/doanh thu production. Automated integration/E2E tự tạo WebSocket server local cổng ngẫu nhiên nên không cần chạy script demo này.
+
+## Backup, migration v3 và khôi phục trên Windows (05B)
+
+Trước khi áp dụng build05B vào dữ liệu thật, xuất cấu hình và tạo backup SQLite nhất quán. Export JSON chỉ chứa settings/rules, không thay backup DB. Không copy riêng file `.sqlite` khi backend đang chạy: receipt đã commit có thể còn trong WAL.
+
+Node24 có online backup đọc được toàn bộ snapshot đã commit, kể cả WAL. Lệnh sau **do operator chủ động chạy**; không khởi tạo GameStore hoặc chạy migration trên DB nguồn. Đổi tên đích mỗi lần, không ghi đè backup cũ:
+
+```powershell
+cd D:\goat-tower-battle
+New-Item -ItemType Directory -Path backups -Force | Out-Null
+node --input-type=module -e "import { DatabaseSync, backup } from 'node:sqlite'; import { existsSync } from 'node:fs'; if(existsSync(process.argv[2])) throw Error('Backup target already exists'); const db=new DatabaseSync(process.argv[1],{readOnly:true,timeout:1000}); try { await backup(db,process.argv[2]); } finally { db.close(); }" data/goat-tower-battle.sqlite backups/goat-pre05b.sqlite
+node --input-type=module -e "import { DatabaseSync } from 'node:sqlite'; const db=new DatabaseSync(process.argv[1],{readOnly:true}); try { console.log(db.prepare('PRAGMA integrity_check').get(),db.prepare('PRAGMA user_version').get()); } finally { db.close(); }" backups/goat-pre05b.sqlite
+```
+
+Chỉ tiếp tục khi command exit0 và integrity_check=`ok`. Lưu backup ở nơi riêng, không commit/upload DB hoặc thông tin người tặng. Dừng backend bằng Ctrl+C, chạy kiểm thử/build, rồi `npm.cmd start`: constructor tự chạy migrationv3 một transaction trước khi mở HTTP. Ledger/rules/history/streak/audit/revision được giữ; backfill và index làm lần mở đầu lâu hơn. SQLite vẫn WAL/synchronous=FULL. Nếu lỗi, migration rollback và server không tiếp tục với schema dở dang; giữ lỗi và backup để điều tra, không xóa DB để chạy lại.
+
+Khôi phục: dừng mọi kết nối backend tới DB trước. Lưu riêng bộ DB/WAL/SHM hiện tại; đặt bản backup đã kiểm tra vào đúng đường dẫn, không để WAL/SHM của DB khác bên cạnh bản khôi phục. Nếu quay lại build05A thì dùng backup schema v2; build cũ từ chối schema mới. Không mở backup bằng GameStore chỉ để kiểm tra, vì điều đó có thể chạy migration trên bản backup.
+
+## Benchmark 05B tách khỏi QA05A
+
+Sau build, luôn chỉ rõ output mới. Đường dẫn `--output` là chính xác, không tự thêm thư mục quick. Không chạy các lệnh benchmark mặc định05A trong khi nghiệm thu05B.
+
+```powershell
+npm.cmd run build
+node scripts/benchmark/run.ts --only=database,backend,websocket --output=docs/qa/05b-backend-optimization/quick-check
+node scripts/benchmark/run.ts --full --only=database,backend,websocket --output=docs/qa/05b-backend-optimization/after
+node scripts/benchmark/migration.ts --full --million --output=docs/qa/05b-backend-optimization/migration-check
+node scripts/benchmark/readpressure.ts --full --size=100000 --output=docs/qa/05b-backend-optimization/readpressure-check
+```
+
+Mỗi output giữ runID/hash/cấu hình riêng; không gộp các module khác phiên để tuyên bố full PASS. Full backend/WebSocket có warmup10s/measure30s và nhiều repetition, mất hàng chục phút. Chạy tuần tự, không cùng E2E hoặc benchmark khác. Ctrl+C yêu cầu runner chính dừng sau module hiện tại để cleanup, không dừng tức thì. Script chỉ tạo/xóa DB QA tạm đã kiểm tra đường dẫn; không cần mở TikFinity, LIVE hoặc gửi quà thật.

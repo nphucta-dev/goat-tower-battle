@@ -25,7 +25,7 @@
   - [x] Mở ảnh thật/sửa lỗi visual; Impeccable source0finding, rendered còn3cảnh báo nested-card theo thiết kế; manual audit17/20. Không coi audit thay nghiệm thu hoặc chứng nhận WCAG/LIVE.
   - [ ] Owner nghiệm thu giao diện04B; không triển khai05/06 từ nhiệm vụ này.
 - [x] 05A – Performance & Latency Benchmark (2026-12-03): runner/opt-in probes, full42core/6DB/21provider/35renderer+6dashboard đã đo tuần tự76,88phút;49unit/integration và16E2E đạt. Báo cáo ở docs/qa/05a-performance-baseline/README.md. EventloopP95chưa đạt10ms; headed/OBS/GPUutil/1mDB/soak chưađo. Đây làbaseline, khôngđánh dấuđã tốiưu05B/C.
-- [ ] 05B – Backend Optimization: chỉ thực hiện sau baseline05A và yêu cầu tiếp theo.
+- [x] 05B – Backend & Low Latency Optimization (2026-12-05): projection/migrationv3 atomic, index và Admin theo view; full75oracle + readpressure100k18windows + migration1m +58unit/integration/20E2E đạt. P1reads giảm99,7–99,96%, Adminrequests giảm87,7–93,3%; corefile worstP95 và eventloopP95 chưa đạt target, trade-off công bố trong QA05B. Không áp migrationDBoperator hoặc chứng nhận OBS/LIVE; không05C–F/06.
 - [ ] 05C – Rendering Optimization: chưa bắt đầu.
 - [ ] 05D – Performance Monitor: chưa bắt đầu.
 - [ ] 05E – Stability & Stress Test: chưa bắt đầu; không suy độ ổn định dài hạn từ short benchmark.

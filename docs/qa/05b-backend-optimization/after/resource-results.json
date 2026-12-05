@@ -1,0 +1,2079 @@
+{
+  "scope": "Node/harness CPU and memory, CDP per-target heap/task metrics; not total application RAM or per-game GPU",
+  "backend": [
+    {
+      "mode": "disk-WAL-FULL",
+      "rate": 0,
+      "repetition": 1,
+      "cpu": {
+        "userMs": 15,
+        "systemMs": 0,
+        "percentOfOneCore": 0.049983745119474655
+      },
+      "memory": {
+        "scope": "benchmark Node process; includes generator/instrumentation; bytes; peak sampled after each message",
+        "start": {
+          "rss": 76800000,
+          "heapTotal": 18366464,
+          "heapUsed": 16257296,
+          "external": 9369474,
+          "arrayBuffers": 27111
+        },
+        "end": {
+          "rss": 77012992,
+          "heapTotal": 18366464,
+          "heapUsed": 16401560,
+          "external": 9369474,
+          "arrayBuffers": 27111
+        },
+        "peak": {
+          "rss": 76800000,
+          "heapTotal": 18366464,
+          "heapUsed": 16257296,
+          "external": 9369474,
+          "arrayBuffers": 27111
+        }
+      },
+      "eventLoopDelay": {
+        "unit": "ms",
+        "count": 1951,
+        "min": 0.00512,
+        "max": 17.481727,
+        "mean": 15.381621962070733,
+        "p50": 15.572991,
+        "p95": 16.154623,
+        "p99": 16.531455
+      },
+      "eventLoopUtilization": {
+        "idle": 29936.408900000002,
+        "active": 73.42709999989165,
+        "utilization": 0.0024467677863981635
+      }
+    },
+    {
+      "mode": "disk-WAL-FULL",
+      "rate": 0,
+      "repetition": 2,
+      "cpu": {
+        "userMs": 16,
+        "systemMs": 16,
+        "percentOfOneCore": 0.10663161187969994
+      },
+      "memory": {
+        "scope": "benchmark Node process; includes generator/instrumentation; bytes; peak sampled after each message",
+        "start": {
+          "rss": 78458880,
+          "heapTotal": 18366464,
+          "heapUsed": 17043672,
+          "external": 9369474,
+          "arrayBuffers": 27111
+        },
+        "end": {
+          "rss": 78684160,
+          "heapTotal": 19415040,
+          "heapUsed": 16393096,
+          "external": 9369474,
+          "arrayBuffers": 27111
+        },
+        "peak": {
+          "rss": 78458880,
+          "heapTotal": 18366464,
+          "heapUsed": 17043672,
+          "external": 9369474,
+          "arrayBuffers": 27111
+        }
+      },
+      "eventLoopDelay": {
+        "unit": "ms",
+        "count": 1938,
+        "min": 0.005632,
+        "max": 18.825215,
+        "mean": 15.484900920536635,
+        "p50": 15.564799,
+        "p95": 16.236543,
+        "p99": 16.572415
+      },
+      "eventLoopUtilization": {
+        "idle": 29937.3566,
+        "active": 72.60500000003958,
+        "utilization": 0.0024193633090166798
+      }
+    },
+    {
+      "mode": "disk-WAL-FULL",
+      "rate": 0,
+      "repetition": 3,
+      "cpu": {
+        "userMs": 78,
+        "systemMs": 78,
+        "percentOfOneCore": 0.519828558808543
+      },
+      "memory": {
+        "scope": "benchmark Node process; includes generator/instrumentation; bytes; peak sampled after each message",
+        "start": {
+          "rss": 79724544,
+          "heapTotal": 19415040,
+          "heapUsed": 17085024,
+          "external": 9369474,
+          "arrayBuffers": 27111
+        },
+        "end": {
+          "rss": 79773696,
+          "heapTotal": 18366464,
+          "heapUsed": 16432384,
+          "external": 9369474,
+          "arrayBuffers": 27111
+        },
+        "peak": {
+          "rss": 79724544,
+          "heapTotal": 19415040,
+          "heapUsed": 17085024,
+          "external": 9369474,
+          "arrayBuffers": 27111
+        }
+      },
+      "eventLoopDelay": {
+        "unit": "ms",
+        "count": 1941,
+        "min": 0.004608,
+        "max": 17.317887,
+        "mean": 15.46098613086038,
+        "p50": 15.515647,
+        "p95": 16.130047,
+        "p99": 16.457727
+      },
+      "eventLoopUtilization": {
+        "idle": 29937.237500000003,
+        "active": 72.72000000001572,
+        "utilization": 0.0024231957009607785
+      }
+    },
+    {
+      "mode": "disk-WAL-FULL",
+      "rate": 1,
+      "repetition": 1,
+      "cpu": {
+        "userMs": 78,
+        "systemMs": 47,
+        "percentOfOneCore": 0.4166501756527144
+      },
+      "memory": {
+        "scope": "benchmark Node process; includes generator/instrumentation; bytes; peak sampled after each message",
+        "start": {
+          "rss": 79876096,
+          "heapTotal": 18366464,
+          "heapUsed": 17245120,
+          "external": 9369474,
+          "arrayBuffers": 27111
+        },
+        "end": {
+          "rss": 78929920,
+          "heapTotal": 18366464,
+          "heapUsed": 16755336,
+          "external": 9369474,
+          "arrayBuffers": 27111
+        },
+        "peak": {
+          "rss": 80162816,
+          "heapUsed": 17397424,
+          "heapTotal": 18366464,
+          "external": 9369474,
+          "arrayBuffers": 27111
+        }
+      },
+      "eventLoopDelay": {
+        "unit": "ms",
+        "count": 1977,
+        "min": 0.006144,
+        "max": 20.054015,
+        "mean": 15.173375352554375,
+        "p50": 15.499263,
+        "p95": 16.097279,
+        "p99": 16.367615
+      },
+      "eventLoopUtilization": {
+        "idle": 29843.6201,
+        "active": 157.65219999983674,
+        "utilization": 0.0052548504751192705
+      }
+    },
+    {
+      "mode": "disk-WAL-FULL",
+      "rate": 1,
+      "repetition": 2,
+      "cpu": {
+        "userMs": 187,
+        "systemMs": 125,
+        "percentOfOneCore": 1.039646430111072
+      },
+      "memory": {
+        "scope": "benchmark Node process; includes generator/instrumentation; bytes; peak sampled after each message",
+        "start": {
+          "rss": 79253504,
+          "heapTotal": 18366464,
+          "heapUsed": 16732640,
+          "external": 9369474,
+          "arrayBuffers": 27111
+        },
+        "end": {
+          "rss": 79339520,
+          "heapTotal": 18366464,
+          "heapUsed": 17535808,
+          "external": 9369474,
+          "arrayBuffers": 27111
+        },
+        "peak": {
+          "rss": 79339520,
+          "heapUsed": 17514032,
+          "heapTotal": 18366464,
+          "external": 9369474,
+          "arrayBuffers": 27111
+        }
+      },
+      "eventLoopDelay": {
+        "unit": "ms",
+        "count": 1966,
+        "min": 0.006144,
+        "max": 18.628607,
+        "mean": 15.263400366225838,
+        "p50": 15.532031,
+        "p95": 16.105471,
+        "p99": 16.334847
+      },
+      "eventLoopUtilization": {
+        "idle": 29853.13339999999,
+        "active": 157.19840000005206,
+        "utilization": 0.005238142685248546
+      }
+    },
+    {
+      "mode": "disk-WAL-FULL",
+      "rate": 1,
+      "repetition": 3,
+      "cpu": {
+        "userMs": 141,
+        "systemMs": 47,
+        "percentOfOneCore": 0.6264928963320117
+      },
+      "memory": {
+        "scope": "benchmark Node process; includes generator/instrumentation; bytes; peak sampled after each message",
+        "start": {
+          "rss": 80076800,
+          "heapTotal": 18366464,
+          "heapUsed": 17396376,
+          "external": 9369474,
+          "arrayBuffers": 27111
+        },
+        "end": {
+          "rss": 80130048,
+          "heapTotal": 18628608,
+          "heapUsed": 17315064,
+          "external": 9369474,
+          "arrayBuffers": 27111
+        },
+        "peak": {
+          "rss": 80130048,
+          "heapUsed": 17666552,
+          "heapTotal": 18628608,
+          "external": 9369474,
+          "arrayBuffers": 27111
+        }
+      },
+      "eventLoopDelay": {
+        "unit": "ms",
+        "count": 1977,
+        "min": 0.005632,
+        "max": 19.546111,
+        "mean": 15.177485855336368,
+        "p50": 15.507455,
+        "p95": 16.097279,
+        "p99": 16.318463
+      },
+      "eventLoopUtilization": {
+        "idle": 29850.7071,
+        "active": 157.68279999983497,
+        "utilization": 0.005254623807718382
+      }
+    },
+    {
+      "mode": "disk-WAL-FULL",
+      "rate": 10,
+      "repetition": 1,
+      "cpu": {
+        "userMs": 641,
+        "systemMs": 78,
+        "percentOfOneCore": 2.39568609637618
+      },
+      "memory": {
+        "scope": "benchmark Node process; includes generator/instrumentation; bytes; peak sampled after each message",
+        "start": {
+          "rss": 80756736,
+          "heapTotal": 18628608,
+          "heapUsed": 17588200,
+          "external": 9369474,
+          "arrayBuffers": 27111
+        },
+        "end": {
+          "rss": 81694720,
+          "heapTotal": 20725760,
+          "heapUsed": 18149368,
+          "external": 9369474,
+          "arrayBuffers": 27111
+        },
+        "peak": {
+          "rss": 81604608,
+          "heapUsed": 18544016,
+          "heapTotal": 20201472,
+          "external": 9369474,
+          "arrayBuffers": 27111
+        }
+      },
+      "eventLoopDelay": {
+        "unit": "ms",
+        "count": 2202,
+        "min": 0.007168,
+        "max": 20.479999,
+        "mean": 13.628647818346957,
+        "p50": 15.376383,
+        "p95": 16.138239,
+        "p99": 16.572415
+      },
+      "eventLoopUtilization": {
+        "idle": 29136.89280000003,
+        "active": 875.4454000000842,
+        "utilization": 0.02916951668897563
+      }
+    },
+    {
+      "mode": "disk-WAL-FULL",
+      "rate": 10,
+      "repetition": 2,
+      "cpu": {
+        "userMs": 656,
+        "systemMs": 172,
+        "percentOfOneCore": 2.7598384022620843
+      },
+      "memory": {
+        "scope": "benchmark Node process; includes generator/instrumentation; bytes; peak sampled after each message",
+        "start": {
+          "rss": 82767872,
+          "heapTotal": 19677184,
+          "heapUsed": 18509168,
+          "external": 9369474,
+          "arrayBuffers": 27111
+        },
+        "end": {
+          "rss": 83591168,
+          "heapTotal": 21512192,
+          "heapUsed": 19118024,
+          "external": 9369474,
+          "arrayBuffers": 27111
+        },
+        "peak": {
+          "rss": 83513344,
+          "heapUsed": 19577080,
+          "heapTotal": 21250048,
+          "external": 9369474,
+          "arrayBuffers": 27111
+        }
+      },
+      "eventLoopDelay": {
+        "unit": "ms",
+        "count": 2204,
+        "min": 0.004096,
+        "max": 19.185663,
+        "mean": 13.611190127041743,
+        "p50": 15.376383,
+        "p95": 16.146431,
+        "p99": 16.678911
+      },
+      "eventLoopUtilization": {
+        "idle": 29147.69419999997,
+        "active": 854.1311000001733,
+        "utilization": 0.02846930449928889
+      }
+    },
+    {
+      "mode": "disk-WAL-FULL",
+      "rate": 10,
+      "repetition": 3,
+      "cpu": {
+        "userMs": 454,
+        "systemMs": 234,
+        "percentOfOneCore": 2.2926197707138294
+      },
+      "memory": {
+        "scope": "benchmark Node process; includes generator/instrumentation; bytes; peak sampled after each message",
+        "start": {
+          "rss": 84320256,
+          "heapTotal": 20463616,
+          "heapUsed": 19199296,
+          "external": 9369474,
+          "arrayBuffers": 27111
+        },
+        "end": {
+          "rss": 86806528,
+          "heapTotal": 22560768,
+          "heapUsed": 20185608,
+          "external": 9369474,
+          "arrayBuffers": 27111
+        },
+        "peak": {
+          "rss": 86732800,
+          "heapUsed": 20487088,
+          "heapTotal": 22036480,
+          "external": 9369474,
+          "arrayBuffers": 27111
+        }
+      },
+      "eventLoopDelay": {
+        "unit": "ms",
+        "count": 2213,
+        "min": 0.003072,
+        "max": 24.428543,
+        "mean": 13.55916019159512,
+        "p50": 15.302655,
+        "p95": 16.080895,
+        "p99": 16.400383
+      },
+      "eventLoopUtilization": {
+        "idle": 29153.947000000044,
+        "active": 855.4422999998787,
+        "utilization": 0.02850582167628053
+      }
+    },
+    {
+      "mode": "disk-WAL-FULL",
+      "rate": 25,
+      "repetition": 1,
+      "cpu": {
+        "userMs": 1156,
+        "systemMs": 313,
+        "percentOfOneCore": 4.89455898799045
+      },
+      "memory": {
+        "scope": "benchmark Node process; includes generator/instrumentation; bytes; peak sampled after each message",
+        "start": {
+          "rss": 87568384,
+          "heapTotal": 23085056,
+          "heapUsed": 20295920,
+          "external": 9369474,
+          "arrayBuffers": 27111
+        },
+        "end": {
+          "rss": 89010176,
+          "heapTotal": 27279360,
+          "heapUsed": 23369504,
+          "external": 9369474,
+          "arrayBuffers": 27111
+        },
+        "peak": {
+          "rss": 90238976,
+          "heapUsed": 23586976,
+          "heapTotal": 27279360,
+          "external": 9369474,
+          "arrayBuffers": 27111
+        }
+      },
+      "eventLoopDelay": {
+        "unit": "ms",
+        "count": 2598,
+        "min": 0.002048,
+        "max": 19.808255,
+        "mean": 11.551525739799846,
+        "p50": 13.778943,
+        "p95": 16.064511,
+        "p99": 17.907711
+      },
+      "eventLoopUtilization": {
+        "idle": 28089.776199999964,
+        "active": 1923.190600000089,
+        "utilization": 0.06407865682909047
+      }
+    },
+    {
+      "mode": "disk-WAL-FULL",
+      "rate": 25,
+      "repetition": 2,
+      "cpu": {
+        "userMs": 969,
+        "systemMs": 391,
+        "percentOfOneCore": 4.531869660282925
+      },
+      "memory": {
+        "scope": "benchmark Node process; includes generator/instrumentation; bytes; peak sampled after each message",
+        "start": {
+          "rss": 89952256,
+          "heapTotal": 27279360,
+          "heapUsed": 23153480,
+          "external": 9369474,
+          "arrayBuffers": 27111
+        },
+        "end": {
+          "rss": 87633920,
+          "heapTotal": 27201536,
+          "heapUsed": 14495096,
+          "external": 9369474,
+          "arrayBuffers": 27111
+        },
+        "peak": {
+          "rss": 90275840,
+          "heapUsed": 24245744,
+          "heapTotal": 27541504,
+          "external": 9369474,
+          "arrayBuffers": 27111
+        }
+      },
+      "eventLoopDelay": {
+        "unit": "ms",
+        "count": 2613,
+        "min": 0.004096,
+        "max": 22.102015,
+        "mean": 11.483846882510525,
+        "p50": 13.721599,
+        "p95": 16.072703,
+        "p99": 18.071551
+      },
+      "eventLoopUtilization": {
+        "idle": 28073.290399999998,
+        "active": 1936.4475999998976,
+        "utilization": 0.06452730776922826
+      }
+    },
+    {
+      "mode": "disk-WAL-FULL",
+      "rate": 25,
+      "repetition": 3,
+      "cpu": {
+        "userMs": 641,
+        "systemMs": 250,
+        "percentOfOneCore": 2.969218105898778
+      },
+      "memory": {
+        "scope": "benchmark Node process; includes generator/instrumentation; bytes; peak sampled after each message",
+        "start": {
+          "rss": 88580096,
+          "heapTotal": 27201536,
+          "heapUsed": 16225496,
+          "external": 9369474,
+          "arrayBuffers": 27111
+        },
+        "end": {
+          "rss": 88641536,
+          "heapTotal": 27201536,
+          "heapUsed": 17776560,
+          "external": 9369474,
+          "arrayBuffers": 27111
+        },
+        "peak": {
+          "rss": 91803648,
+          "heapUsed": 19252744,
+          "heapTotal": 27201536,
+          "external": 9369474,
+          "arrayBuffers": 27111
+        }
+      },
+      "eventLoopDelay": {
+        "unit": "ms",
+        "count": 2587,
+        "min": 0.001536,
+        "max": 21.954559,
+        "mean": 11.598651373792038,
+        "p50": 13.836287,
+        "p95": 16.105471,
+        "p99": 18.202623
+      },
+      "eventLoopUtilization": {
+        "idle": 28080.550199999998,
+        "active": 1927.4040000000386,
+        "utilization": 0.06422977011875193
+      }
+    },
+    {
+      "mode": "disk-WAL-FULL",
+      "rate": 50,
+      "repetition": 1,
+      "cpu": {
+        "userMs": 1657,
+        "systemMs": 516,
+        "percentOfOneCore": 7.2428308498717335
+      },
+      "memory": {
+        "scope": "benchmark Node process; includes generator/instrumentation; bytes; peak sampled after each message",
+        "start": {
+          "rss": 90034176,
+          "heapTotal": 27201536,
+          "heapUsed": 18100016,
+          "external": 9369474,
+          "arrayBuffers": 27111
+        },
+        "end": {
+          "rss": 98537472,
+          "heapTotal": 35512320,
+          "heapUsed": 17456264,
+          "external": 9365558,
+          "arrayBuffers": 27111
+        },
+        "peak": {
+          "rss": 99397632,
+          "heapUsed": 21764864,
+          "heapTotal": 35512320,
+          "external": 9369474,
+          "arrayBuffers": 27111
+        }
+      },
+      "eventLoopDelay": {
+        "unit": "ms",
+        "count": 2953,
+        "min": 0.002048,
+        "max": 35.160063,
+        "mean": 10.159179334913647,
+        "p50": 12.959743,
+        "p95": 16.203775,
+        "p99": 28.606463
+      },
+      "eventLoopUtilization": {
+        "idle": 23891.89770000003,
+        "active": 6110.243199999968,
+        "utilization": 0.20366023945977696
+      }
+    },
+    {
+      "mode": "disk-WAL-FULL",
+      "rate": 50,
+      "repetition": 2,
+      "cpu": {
+        "userMs": 1625,
+        "systemMs": 969,
+        "percentOfOneCore": 8.646920828492878
+      },
+      "memory": {
+        "scope": "benchmark Node process; includes generator/instrumentation; bytes; peak sampled after each message",
+        "start": {
+          "rss": 97345536,
+          "heapTotal": 35512320,
+          "heapUsed": 19025824,
+          "external": 9365558,
+          "arrayBuffers": 27111
+        },
+        "end": {
+          "rss": 101797888,
+          "heapTotal": 37548032,
+          "heapUsed": 24081312,
+          "external": 9365558,
+          "arrayBuffers": 27111
+        },
+        "peak": {
+          "rss": 101273600,
+          "heapUsed": 24872200,
+          "heapTotal": 37007360,
+          "external": 9365558,
+          "arrayBuffers": 27111
+        }
+      },
+      "eventLoopDelay": {
+        "unit": "ms",
+        "count": 2904,
+        "min": 0.003072,
+        "max": 230.162431,
+        "mean": 10.32962768044077,
+        "p50": 12.926975,
+        "p95": 16.515071,
+        "p99": 29.671423
+      },
+      "eventLoopUtilization": {
+        "idle": 23880.167799999996,
+        "active": 6119.001400000125,
+        "utilization": 0.20397236200794855
+      }
+    },
+    {
+      "mode": "disk-WAL-FULL",
+      "rate": 50,
+      "repetition": 3,
+      "cpu": {
+        "userMs": 1672,
+        "systemMs": 625,
+        "percentOfOneCore": 7.652871709624164
+      },
+      "memory": {
+        "scope": "benchmark Node process; includes generator/instrumentation; bytes; peak sampled after each message",
+        "start": {
+          "rss": 102801408,
+          "heapTotal": 37548032,
+          "heapUsed": 25532400,
+          "external": 9365558,
+          "arrayBuffers": 27111
+        },
+        "end": {
+          "rss": 111308800,
+          "heapTotal": 49422336,
+          "heapUsed": 29790744,
+          "external": 9365558,
+          "arrayBuffers": 27111
+        },
+        "peak": {
+          "rss": 103485440,
+          "heapUsed": 27327872,
+          "heapTotal": 49143808,
+          "external": 9365558,
+          "arrayBuffers": 27111
+        }
+      },
+      "eventLoopDelay": {
+        "unit": "ms",
+        "count": 3015,
+        "min": 0.001536,
+        "max": 211.288063,
+        "mean": 9.949313316086236,
+        "p50": 12.984319,
+        "p95": 16.121855,
+        "p99": 28.114943
+      },
+      "eventLoopUtilization": {
+        "idle": 24821.99430000002,
+        "active": 5192.922899999772,
+        "utilization": 0.17301140181055732
+      }
+    },
+    {
+      "mode": "disk-WAL-FULL",
+      "rate": 95,
+      "repetition": 1,
+      "cpu": {
+        "userMs": 2328,
+        "systemMs": 765,
+        "percentOfOneCore": 10.309957454242259
+      },
+      "memory": {
+        "scope": "benchmark Node process; includes generator/instrumentation; bytes; peak sampled after each message",
+        "start": {
+          "rss": 114860032,
+          "heapTotal": 49143808,
+          "heapUsed": 16461664,
+          "external": 9365558,
+          "arrayBuffers": 27111
+        },
+        "end": {
+          "rss": 127250432,
+          "heapTotal": 54804480,
+          "heapUsed": 29195584,
+          "external": 9365558,
+          "arrayBuffers": 27111
+        },
+        "peak": {
+          "rss": 124862464,
+          "heapUsed": 32326592,
+          "heapTotal": 54059008,
+          "external": 9365558,
+          "arrayBuffers": 27111
+        }
+      },
+      "eventLoopDelay": {
+        "unit": "ms",
+        "count": 3370,
+        "min": 0.002048,
+        "max": 31.670271,
+        "mean": 8.901020182789319,
+        "p50": 11.665407,
+        "p95": 17.039359,
+        "p99": 18.759679
+      },
+      "eventLoopUtilization": {
+        "idle": 24418.76030000008,
+        "active": 5581.389099999913,
+        "utilization": 0.18604537682735386
+      }
+    },
+    {
+      "mode": "disk-WAL-FULL",
+      "rate": 95,
+      "repetition": 2,
+      "cpu": {
+        "userMs": 2031,
+        "systemMs": 969,
+        "percentOfOneCore": 9.996048961687404
+      },
+      "memory": {
+        "scope": "benchmark Node process; includes generator/instrumentation; bytes; peak sampled after each message",
+        "start": {
+          "rss": 131432448,
+          "heapTotal": 55853056,
+          "heapUsed": 32801960,
+          "external": 9365558,
+          "arrayBuffers": 27111
+        },
+        "end": {
+          "rss": 120348672,
+          "heapTotal": 55709696,
+          "heapUsed": 24271752,
+          "external": 9365558,
+          "arrayBuffers": 27111
+        },
+        "peak": {
+          "rss": 131727360,
+          "heapUsed": 34510336,
+          "heapTotal": 56115200,
+          "external": 9365558,
+          "arrayBuffers": 27111
+        }
+      },
+      "eventLoopDelay": {
+        "unit": "ms",
+        "count": 3367,
+        "min": 0.001536,
+        "max": 32.997375,
+        "mean": 8.909376779328781,
+        "p50": 11.575295,
+        "p95": 17.072127,
+        "p99": 19.234815
+      },
+      "eventLoopUtilization": {
+        "idle": 24275.321400000015,
+        "active": 5736.581400000025,
+        "utilization": 0.19114354188832094
+      }
+    },
+    {
+      "mode": "disk-WAL-FULL",
+      "rate": 95,
+      "repetition": 3,
+      "cpu": {
+        "userMs": 2391,
+        "systemMs": 1172,
+        "percentOfOneCore": 11.87498611863115
+      },
+      "memory": {
+        "scope": "benchmark Node process; includes generator/instrumentation; bytes; peak sampled after each message",
+        "start": {
+          "rss": 131309568,
+          "heapTotal": 55709696,
+          "heapUsed": 27422560,
+          "external": 9365558,
+          "arrayBuffers": 27111
+        },
+        "end": {
+          "rss": 129912832,
+          "heapTotal": 56233984,
+          "heapUsed": 15458464,
+          "external": 9365558,
+          "arrayBuffers": 27111
+        },
+        "peak": {
+          "rss": 131416064,
+          "heapUsed": 33935736,
+          "heapTotal": 56418304,
+          "external": 9365558,
+          "arrayBuffers": 27111
+        }
+      },
+      "eventLoopDelay": {
+        "unit": "ms",
+        "count": 3381,
+        "min": 0.001024,
+        "max": 35.454975,
+        "mean": 8.873807351671104,
+        "p50": 11.583487,
+        "p95": 17.055743,
+        "p99": 19.169279
+      },
+      "eventLoopUtilization": {
+        "idle": 24366.362199999974,
+        "active": 5637.954599999939,
+        "utilization": 0.18790478175460257
+      }
+    },
+    {
+      "mode": "disk-WAL-FULL",
+      "rate": 125,
+      "repetition": 1,
+      "cpu": {
+        "userMs": 3453,
+        "systemMs": 984,
+        "percentOfOneCore": 14.788135758312492
+      },
+      "memory": {
+        "scope": "benchmark Node process; includes generator/instrumentation; bytes; peak sampled after each message",
+        "start": {
+          "rss": 132575232,
+          "heapTotal": 56233984,
+          "heapUsed": 18554968,
+          "external": 9365558,
+          "arrayBuffers": 27111
+        },
+        "end": {
+          "rss": 166674432,
+          "heapTotal": 87728128,
+          "heapUsed": 48197104,
+          "external": 9365558,
+          "arrayBuffers": 27111
+        },
+        "peak": {
+          "rss": 161378304,
+          "heapUsed": 42151008,
+          "heapTotal": 90509312,
+          "external": 9365558,
+          "arrayBuffers": 27111
+        }
+      },
+      "eventLoopDelay": {
+        "unit": "ms",
+        "count": 3267,
+        "min": 0.001024,
+        "max": 36.732927,
+        "mean": 9.182583419651056,
+        "p50": 11.493375,
+        "p95": 17.301503,
+        "p99": 20.185087
+      },
+      "eventLoopUtilization": {
+        "idle": 23657.049499999965,
+        "active": 6346.757400000235,
+        "utilization": 0.21153173732764535
+      }
+    },
+    {
+      "mode": "disk-WAL-FULL",
+      "rate": 125,
+      "repetition": 2,
+      "cpu": {
+        "userMs": 2500,
+        "systemMs": 1359,
+        "percentOfOneCore": 12.862623145034044
+      },
+      "memory": {
+        "scope": "benchmark Node process; includes generator/instrumentation; bytes; peak sampled after each message",
+        "start": {
+          "rss": 148705280,
+          "heapTotal": 87244800,
+          "heapUsed": 18857288,
+          "external": 9365558,
+          "arrayBuffers": 27111
+        },
+        "end": {
+          "rss": 173281280,
+          "heapTotal": 88776704,
+          "heapUsed": 27873112,
+          "external": 9365558,
+          "arrayBuffers": 27111
+        },
+        "peak": {
+          "rss": 167837696,
+          "heapUsed": 47763536,
+          "heapTotal": 90324992,
+          "external": 9365558,
+          "arrayBuffers": 27111
+        }
+      },
+      "eventLoopDelay": {
+        "unit": "ms",
+        "count": 3229,
+        "min": 0.001536,
+        "max": 31.997951,
+        "mean": 9.290109740476929,
+        "p50": 11.624447,
+        "p95": 17.301503,
+        "p99": 20.381695
+      },
+      "eventLoopUtilization": {
+        "idle": 23711.12619999994,
+        "active": 6290.5616000000155,
+        "utilization": 0.20967359043046987
+      }
+    },
+    {
+      "mode": "disk-WAL-FULL",
+      "rate": 125,
+      "repetition": 3,
+      "cpu": {
+        "userMs": 2047,
+        "systemMs": 890,
+        "percentOfOneCore": 9.787172779399242
+      },
+      "memory": {
+        "scope": "benchmark Node process; includes generator/instrumentation; bytes; peak sampled after each message",
+        "start": {
+          "rss": 173305856,
+          "heapTotal": 88776704,
+          "heapUsed": 32422520,
+          "external": 9365558,
+          "arrayBuffers": 27111
+        },
+        "end": {
+          "rss": 173072384,
+          "heapTotal": 88817664,
+          "heapUsed": 23650168,
+          "external": 9365558,
+          "arrayBuffers": 27111
+        },
+        "peak": {
+          "rss": 179757056,
+          "heapUsed": 48292944,
+          "heapTotal": 90546176,
+          "external": 9365558,
+          "arrayBuffers": 27111
+        }
+      },
+      "eventLoopDelay": {
+        "unit": "ms",
+        "count": 3262,
+        "min": 0.001536,
+        "max": 24.018943,
+        "mean": 9.19888119681177,
+        "p50": 11.403263,
+        "p95": 17.727487,
+        "p99": 19.939327
+      },
+      "eventLoopUtilization": {
+        "idle": 23735.22470000002,
+        "active": 6273.48899999971,
+        "utilization": 0.20905557841353814
+      }
+    },
+    {
+      "mode": "memory-control",
+      "rate": 0,
+      "repetition": 1,
+      "cpu": {
+        "userMs": 63,
+        "systemMs": 15,
+        "percentOfOneCore": 0.2598892092301043
+      },
+      "memory": {
+        "scope": "benchmark Node process; includes generator/instrumentation; bytes; peak sampled after each message",
+        "start": {
+          "rss": 157159424,
+          "heapTotal": 89710592,
+          "heapUsed": 25087504,
+          "external": 9365558,
+          "arrayBuffers": 27111
+        },
+        "end": {
+          "rss": 155852800,
+          "heapTotal": 89710592,
+          "heapUsed": 25205184,
+          "external": 9365558,
+          "arrayBuffers": 27111
+        },
+        "peak": {
+          "rss": 157159424,
+          "heapTotal": 89710592,
+          "heapUsed": 25087504,
+          "external": 9365558,
+          "arrayBuffers": 27111
+        }
+      },
+      "eventLoopDelay": {
+        "unit": "ms",
+        "count": 1937,
+        "min": 0.006144,
+        "max": 17.006591,
+        "mean": 15.494455376355187,
+        "p50": 15.589375,
+        "p95": 16.211967,
+        "p99": 16.564223
+      },
+      "eventLoopUtilization": {
+        "idle": 29946.110199999996,
+        "active": 66.71540000010282,
+        "utilization": 0.0022228963340293626
+      }
+    },
+    {
+      "mode": "memory-control",
+      "rate": 0,
+      "repetition": 2,
+      "cpu": {
+        "userMs": 78,
+        "systemMs": 16,
+        "percentOfOneCore": 0.313234334577775
+      },
+      "memory": {
+        "scope": "benchmark Node process; includes generator/instrumentation; bytes; peak sampled after each message",
+        "start": {
+          "rss": 157200384,
+          "heapTotal": 90611712,
+          "heapUsed": 26643384,
+          "external": 9365558,
+          "arrayBuffers": 27111
+        },
+        "end": {
+          "rss": 164597760,
+          "heapTotal": 90611712,
+          "heapUsed": 26761848,
+          "external": 9365558,
+          "arrayBuffers": 27111
+        },
+        "peak": {
+          "rss": 157200384,
+          "heapTotal": 90611712,
+          "heapUsed": 26643384,
+          "external": 9365558,
+          "arrayBuffers": 27111
+        }
+      },
+      "eventLoopDelay": {
+        "unit": "ms",
+        "count": 1949,
+        "min": 0.006144,
+        "max": 17.186815,
+        "mean": 15.397317549512572,
+        "p50": 15.548415,
+        "p95": 16.105471,
+        "p99": 16.359423
+      },
+      "eventLoopUtilization": {
+        "idle": 29940.348699999973,
+        "active": 69.18079999973997,
+        "utilization": 0.002305294389895071
+      }
+    },
+    {
+      "mode": "memory-control",
+      "rate": 0,
+      "repetition": 3,
+      "cpu": {
+        "userMs": 94,
+        "systemMs": 15,
+        "percentOfOneCore": 0.3631916583206166
+      },
+      "memory": {
+        "scope": "benchmark Node process; includes generator/instrumentation; bytes; peak sampled after each message",
+        "start": {
+          "rss": 165879808,
+          "heapTotal": 91521024,
+          "heapUsed": 28211232,
+          "external": 9365558,
+          "arrayBuffers": 27111
+        },
+        "end": {
+          "rss": 165879808,
+          "heapTotal": 91521024,
+          "heapUsed": 28329664,
+          "external": 9365558,
+          "arrayBuffers": 27111
+        },
+        "peak": {
+          "rss": 165879808,
+          "heapTotal": 91521024,
+          "heapUsed": 28211232,
+          "external": 9365558,
+          "arrayBuffers": 27111
+        }
+      },
+      "eventLoopDelay": {
+        "unit": "ms",
+        "count": 1945,
+        "min": 0.003584,
+        "max": 16.637951,
+        "mean": 15.430126757840616,
+        "p50": 15.572991,
+        "p95": 16.097279,
+        "p99": 16.252927
+      },
+      "eventLoopUtilization": {
+        "idle": 29949.830399999977,
+        "active": 61.92569999990519,
+        "utilization": 0.002063381422718727
+      }
+    },
+    {
+      "mode": "memory-control",
+      "rate": 1,
+      "repetition": 1,
+      "cpu": {
+        "userMs": 63,
+        "systemMs": 32,
+        "percentOfOneCore": 0.31653151298614707
+      },
+      "memory": {
+        "scope": "benchmark Node process; includes generator/instrumentation; bytes; peak sampled after each message",
+        "start": {
+          "rss": 167190528,
+          "heapTotal": 92438528,
+          "heapUsed": 29886608,
+          "external": 9365558,
+          "arrayBuffers": 27111
+        },
+        "end": {
+          "rss": 167309312,
+          "heapTotal": 92438528,
+          "heapUsed": 32170880,
+          "external": 9365558,
+          "arrayBuffers": 27111
+        },
+        "peak": {
+          "rss": 167297024,
+          "heapUsed": 32011112,
+          "heapTotal": 92438528,
+          "external": 9365558,
+          "arrayBuffers": 27111
+        }
+      },
+      "eventLoopDelay": {
+        "unit": "ms",
+        "count": 1967,
+        "min": 0.003072,
+        "max": 16.596991,
+        "mean": 15.257806153533298,
+        "p50": 15.548415,
+        "p95": 16.154623,
+        "p99": 16.392191
+      },
+      "eventLoopUtilization": {
+        "idle": 29934.35970000003,
+        "active": 78.51129999978002,
+        "utilization": 0.0026159210160127807
+      }
+    },
+    {
+      "mode": "memory-control",
+      "rate": 1,
+      "repetition": 2,
+      "cpu": {
+        "userMs": 62,
+        "systemMs": 31,
+        "percentOfOneCore": 0.30996744721869257
+      },
+      "memory": {
+        "scope": "benchmark Node process; includes generator/instrumentation; bytes; peak sampled after each message",
+        "start": {
+          "rss": 168726528,
+          "heapTotal": 93405184,
+          "heapUsed": 33773640,
+          "external": 9365558,
+          "arrayBuffers": 27111
+        },
+        "end": {
+          "rss": 168939520,
+          "heapTotal": 93405184,
+          "heapUsed": 36054952,
+          "external": 9365558,
+          "arrayBuffers": 27111
+        },
+        "peak": {
+          "rss": 168927232,
+          "heapUsed": 35896040,
+          "heapTotal": 93405184,
+          "external": 9365558,
+          "arrayBuffers": 27111
+        }
+      },
+      "eventLoopDelay": {
+        "unit": "ms",
+        "count": 1964,
+        "min": 0.00512,
+        "max": 16.547839,
+        "mean": 15.276074623217921,
+        "p50": 15.540223,
+        "p95": 16.171007,
+        "p99": 16.375807
+      },
+      "eventLoopUtilization": {
+        "idle": 29925.177600000054,
+        "active": 78.01599999982864,
+        "utilization": 0.002600256527352773
+      }
+    },
+    {
+      "mode": "memory-control",
+      "rate": 1,
+      "repetition": 3,
+      "cpu": {
+        "userMs": 156,
+        "systemMs": 0,
+        "percentOfOneCore": 0.5198934461052434
+      },
+      "memory": {
+        "scope": "benchmark Node process; includes generator/instrumentation; bytes; peak sampled after each message",
+        "start": {
+          "rss": 170332160,
+          "heapTotal": 94420992,
+          "heapUsed": 37704136,
+          "external": 9365558,
+          "arrayBuffers": 27111
+        },
+        "end": {
+          "rss": 170369024,
+          "heapTotal": 94420992,
+          "heapUsed": 39985392,
+          "external": 9365558,
+          "arrayBuffers": 27111
+        },
+        "peak": {
+          "rss": 170369024,
+          "heapUsed": 39826600,
+          "heapTotal": 94420992,
+          "external": 9365558,
+          "arrayBuffers": 27111
+        }
+      },
+      "eventLoopDelay": {
+        "unit": "ms",
+        "count": 1964,
+        "min": 0.005632,
+        "max": 17.055743,
+        "mean": 15.277754395112018,
+        "p50": 15.548415,
+        "p95": 16.089087,
+        "p99": 16.236543
+      },
+      "eventLoopUtilization": {
+        "idle": 29925.9249000001,
+        "active": 80.27779999969061,
+        "utilization": 0.0026753735153462513
+      }
+    },
+    {
+      "mode": "memory-control",
+      "rate": 10,
+      "repetition": 1,
+      "cpu": {
+        "userMs": 469,
+        "systemMs": 0,
+        "percentOfOneCore": 1.5633626932847184
+      },
+      "memory": {
+        "scope": "benchmark Node process; includes generator/instrumentation; bytes; peak sampled after each message",
+        "start": {
+          "rss": 173412352,
+          "heapTotal": 95477760,
+          "heapUsed": 45798488,
+          "external": 9365558,
+          "arrayBuffers": 27111
+        },
+        "end": {
+          "rss": 168427520,
+          "heapTotal": 24068096,
+          "heapUsed": 15258288,
+          "external": 9365558,
+          "arrayBuffers": 27111
+        },
+        "peak": {
+          "rss": 174870528,
+          "heapUsed": 47765424,
+          "heapTotal": 95477760,
+          "external": 9365558,
+          "arrayBuffers": 27111
+        }
+      },
+      "eventLoopDelay": {
+        "unit": "ms",
+        "count": 2184,
+        "min": 0.005632,
+        "max": 17.301503,
+        "mean": 13.735534183150184,
+        "p50": 15.400959,
+        "p95": 16.097279,
+        "p99": 16.441343
+      },
+      "eventLoopUtilization": {
+        "idle": 29633.151100000017,
+        "active": 366.33299999998417,
+        "utilization": 0.012211309993826998
+      }
+    },
+    {
+      "mode": "memory-control",
+      "rate": 10,
+      "repetition": 2,
+      "cpu": {
+        "userMs": 328,
+        "systemMs": 31,
+        "percentOfOneCore": 1.1965461944073317
+      },
+      "memory": {
+        "scope": "benchmark Node process; includes generator/instrumentation; bytes; peak sampled after each message",
+        "start": {
+          "rss": 169025536,
+          "heapTotal": 23572480,
+          "heapUsed": 16084048,
+          "external": 9365558,
+          "arrayBuffers": 27111
+        },
+        "end": {
+          "rss": 169500672,
+          "heapTotal": 24621056,
+          "heapUsed": 16942840,
+          "external": 9365558,
+          "arrayBuffers": 27111
+        },
+        "peak": {
+          "rss": 169496576,
+          "heapUsed": 17102040,
+          "heapTotal": 23572480,
+          "external": 9365558,
+          "arrayBuffers": 27111
+        }
+      },
+      "eventLoopDelay": {
+        "unit": "ms",
+        "count": 2190,
+        "min": 0.007168,
+        "max": 17.104895,
+        "mean": 13.69959592328767,
+        "p50": 15.376383,
+        "p95": 16.138239,
+        "p99": 16.506879
+      },
+      "eventLoopUtilization": {
+        "idle": 29644.67579999985,
+        "active": 358.39419999998063,
+        "utilization": 0.011945250935986971
+      }
+    },
+    {
+      "mode": "memory-control",
+      "rate": 10,
+      "repetition": 3,
+      "cpu": {
+        "userMs": 359,
+        "systemMs": 78,
+        "percentOfOneCore": 1.456538874800919
+      },
+      "memory": {
+        "scope": "benchmark Node process; includes generator/instrumentation; bytes; peak sampled after each message",
+        "start": {
+          "rss": 170434560,
+          "heapTotal": 24150016,
+          "heapUsed": 17381968,
+          "external": 9365558,
+          "arrayBuffers": 27111
+        },
+        "end": {
+          "rss": 170434560,
+          "heapTotal": 25198592,
+          "heapUsed": 17866736,
+          "external": 9365558,
+          "arrayBuffers": 27111
+        },
+        "peak": {
+          "rss": 170434560,
+          "heapUsed": 18425968,
+          "heapTotal": 24150016,
+          "external": 9365558,
+          "arrayBuffers": 27111
+        }
+      },
+      "eventLoopDelay": {
+        "unit": "ms",
+        "count": 2182,
+        "min": 0.00512,
+        "max": 17.252351,
+        "mean": 13.74966309074244,
+        "p50": 15.392767,
+        "p95": 16.154623,
+        "p99": 16.515071
+      },
+      "eventLoopUtilization": {
+        "idle": 29647.688099999912,
+        "active": 354.9958999999799,
+        "utilization": 0.01183213808471206
+      }
+    },
+    {
+      "mode": "memory-control",
+      "rate": 25,
+      "repetition": 1,
+      "cpu": {
+        "userMs": 1000,
+        "systemMs": 16,
+        "percentOfOneCore": 3.3864036559827366
+      },
+      "memory": {
+        "scope": "benchmark Node process; includes generator/instrumentation; bytes; peak sampled after each message",
+        "start": {
+          "rss": 171364352,
+          "heapTotal": 27897856,
+          "heapUsed": 18975488,
+          "external": 9365558,
+          "arrayBuffers": 27111
+        },
+        "end": {
+          "rss": 171397120,
+          "heapTotal": 27897856,
+          "heapUsed": 20462168,
+          "external": 9365558,
+          "arrayBuffers": 27111
+        },
+        "peak": {
+          "rss": 171397120,
+          "heapUsed": 21599144,
+          "heapTotal": 27897856,
+          "external": 9365558,
+          "arrayBuffers": 27111
+        }
+      },
+      "eventLoopDelay": {
+        "unit": "ms",
+        "count": 2544,
+        "min": 0.007168,
+        "max": 17.301503,
+        "mean": 11.792075874213838,
+        "p50": 15.015935,
+        "p95": 16.097279,
+        "p99": 16.547839
+      },
+      "eventLoopUtilization": {
+        "idle": 29217.142100000056,
+        "active": 785.2405000000726,
+        "utilization": 0.026172604705069966
+      }
+    },
+    {
+      "mode": "memory-control",
+      "rate": 25,
+      "repetition": 2,
+      "cpu": {
+        "userMs": 1313,
+        "systemMs": 47,
+        "percentOfOneCore": 4.533181955277245
+      },
+      "memory": {
+        "scope": "benchmark Node process; includes generator/instrumentation; bytes; peak sampled after each message",
+        "start": {
+          "rss": 171548672,
+          "heapTotal": 27897856,
+          "heapUsed": 21268008,
+          "external": 9365558,
+          "arrayBuffers": 27111
+        },
+        "end": {
+          "rss": 169664512,
+          "heapTotal": 27987968,
+          "heapUsed": 16718280,
+          "external": 9365558,
+          "arrayBuffers": 27111
+        },
+        "peak": {
+          "rss": 171552768,
+          "heapUsed": 22283272,
+          "heapTotal": 27987968,
+          "external": 9365558,
+          "arrayBuffers": 27111
+        }
+      },
+      "eventLoopDelay": {
+        "unit": "ms",
+        "count": 2569,
+        "min": 0.001536,
+        "max": 17.711103,
+        "mean": 11.677807408330091,
+        "p50": 15.015935,
+        "p95": 16.072703,
+        "p99": 16.482303
+      },
+      "eventLoopUtilization": {
+        "idle": 29222.084100000095,
+        "active": 778.9670999995433,
+        "utilization": 0.02596466019829174
+      }
+    },
+    {
+      "mode": "memory-control",
+      "rate": 25,
+      "repetition": 3,
+      "cpu": {
+        "userMs": 797,
+        "systemMs": 0,
+        "percentOfOneCore": 2.65593149597547
+      },
+      "memory": {
+        "scope": "benchmark Node process; includes generator/instrumentation; bytes; peak sampled after each message",
+        "start": {
+          "rss": 170024960,
+          "heapTotal": 27987968,
+          "heapUsed": 14237136,
+          "external": 9365558,
+          "arrayBuffers": 27111
+        },
+        "end": {
+          "rss": 170479616,
+          "heapTotal": 27987968,
+          "heapUsed": 15935832,
+          "external": 9365558,
+          "arrayBuffers": 27111
+        },
+        "peak": {
+          "rss": 170479616,
+          "heapUsed": 18544616,
+          "heapTotal": 27987968,
+          "external": 9365558,
+          "arrayBuffers": 27111
+        }
+      },
+      "eventLoopDelay": {
+        "unit": "ms",
+        "count": 2554,
+        "min": 0.005632,
+        "max": 17.514495,
+        "mean": 11.749173124510571,
+        "p50": 15.015935,
+        "p95": 16.097279,
+        "p99": 16.572415
+      },
+      "eventLoopUtilization": {
+        "idle": 29200.833299999824,
+        "active": 807.5339999997523,
+        "utilization": 0.026910294449767138
+      }
+    },
+    {
+      "mode": "memory-control",
+      "rate": 50,
+      "repetition": 1,
+      "cpu": {
+        "userMs": 1187,
+        "systemMs": 47,
+        "percentOfOneCore": 4.112734560308722
+      },
+      "memory": {
+        "scope": "benchmark Node process; includes generator/instrumentation; bytes; peak sampled after each message",
+        "start": {
+          "rss": 170848256,
+          "heapTotal": 27987968,
+          "heapUsed": 18747440,
+          "external": 9365558,
+          "arrayBuffers": 27111
+        },
+        "end": {
+          "rss": 171696128,
+          "heapTotal": 36823040,
+          "heapUsed": 14526952,
+          "external": 9365558,
+          "arrayBuffers": 27111
+        },
+        "peak": {
+          "rss": 171696128,
+          "heapUsed": 20731440,
+          "heapTotal": 36823040,
+          "external": 9365558,
+          "arrayBuffers": 27111
+        }
+      },
+      "eventLoopDelay": {
+        "unit": "ms",
+        "count": 3137,
+        "min": 0.001536,
+        "max": 17.661951,
+        "mean": 9.564423262990116,
+        "p50": 14.295039,
+        "p95": 16.048127,
+        "p99": 16.875519
+      },
+      "eventLoopUtilization": {
+        "idle": 28529.826899999985,
+        "active": 1474.593300000066,
+        "utilization": 0.0491458688476861
+      }
+    },
+    {
+      "mode": "memory-control",
+      "rate": 50,
+      "repetition": 2,
+      "cpu": {
+        "userMs": 1985,
+        "systemMs": 78,
+        "percentOfOneCore": 6.8760245605731045
+      },
+      "memory": {
+        "scope": "benchmark Node process; includes generator/instrumentation; bytes; peak sampled after each message",
+        "start": {
+          "rss": 172716032,
+          "heapTotal": 36823040,
+          "heapUsed": 17448480,
+          "external": 9365558,
+          "arrayBuffers": 27111
+        },
+        "end": {
+          "rss": 172924928,
+          "heapTotal": 37269504,
+          "heapUsed": 21073216,
+          "external": 9365558,
+          "arrayBuffers": 27111
+        },
+        "peak": {
+          "rss": 172924928,
+          "heapUsed": 23720512,
+          "heapTotal": 37269504,
+          "external": 9365558,
+          "arrayBuffers": 27111
+        }
+      },
+      "eventLoopDelay": {
+        "unit": "ms",
+        "count": 3109,
+        "min": 0.00256,
+        "max": 18.399231,
+        "mean": 9.64999262528144,
+        "p50": 14.303231,
+        "p95": 16.039935,
+        "p99": 16.957439
+      },
+      "eventLoopUtilization": {
+        "idle": 28542.29239999992,
+        "active": 1460.5544999998529,
+        "utilization": 0.04868053037993084
+      }
+    },
+    {
+      "mode": "memory-control",
+      "rate": 50,
+      "repetition": 3,
+      "cpu": {
+        "userMs": 1235,
+        "systemMs": 16,
+        "percentOfOneCore": 4.16875479294333
+      },
+      "memory": {
+        "scope": "benchmark Node process; includes generator/instrumentation; bytes; peak sampled after each message",
+        "start": {
+          "rss": 173301760,
+          "heapTotal": 37269504,
+          "heapUsed": 24046136,
+          "external": 9365558,
+          "arrayBuffers": 27111
+        },
+        "end": {
+          "rss": 173883392,
+          "heapTotal": 39567360,
+          "heapUsed": 27462976,
+          "external": 9365558,
+          "arrayBuffers": 27111
+        },
+        "peak": {
+          "rss": 173490176,
+          "heapUsed": 26809120,
+          "heapTotal": 39026688,
+          "external": 9365558,
+          "arrayBuffers": 27111
+        }
+      },
+      "eventLoopDelay": {
+        "unit": "ms",
+        "count": 3126,
+        "min": 0.007168,
+        "max": 17.367039,
+        "mean": 9.599489146513116,
+        "p50": 14.319615,
+        "p95": 15.998975,
+        "p99": 16.769023
+      },
+      "eventLoopUtilization": {
+        "idle": 28580.258099999977,
+        "active": 1428.7462000001688,
+        "utilization": 0.04761058333415487
+      }
+    },
+    {
+      "mode": "memory-control",
+      "rate": 95,
+      "repetition": 1,
+      "cpu": {
+        "userMs": 2797,
+        "systemMs": 63,
+        "percentOfOneCore": 9.533291799958768
+      },
+      "memory": {
+        "scope": "benchmark Node process; includes generator/instrumentation; bytes; peak sampled after each message",
+        "start": {
+          "rss": 172937216,
+          "heapTotal": 36376576,
+          "heapUsed": 17723624,
+          "external": 9365558,
+          "arrayBuffers": 27111
+        },
+        "end": {
+          "rss": 168947712,
+          "heapTotal": 52039680,
+          "heapUsed": 24739080,
+          "external": 9365558,
+          "arrayBuffers": 27111
+        },
+        "peak": {
+          "rss": 173916160,
+          "heapUsed": 29637432,
+          "heapTotal": 51777536,
+          "external": 9365558,
+          "arrayBuffers": 27111
+        }
+      },
+      "eventLoopDelay": {
+        "unit": "ms",
+        "count": 3362,
+        "min": 0.001536,
+        "max": 17.547263,
+        "mean": 8.922804692444974,
+        "p50": 13.746175,
+        "p95": 16.113663,
+        "p99": 16.769023
+      },
+      "eventLoopUtilization": {
+        "idle": 27661.017100000056,
+        "active": 2339.1432000000495,
+        "utilization": 0.07797102337483315
+      }
+    },
+    {
+      "mode": "memory-control",
+      "rate": 95,
+      "repetition": 2,
+      "cpu": {
+        "userMs": 1453,
+        "systemMs": 63,
+        "percentOfOneCore": 5.052437704542913
+      },
+      "memory": {
+        "scope": "benchmark Node process; includes generator/instrumentation; bytes; peak sampled after each message",
+        "start": {
+          "rss": 172343296,
+          "heapTotal": 52563968,
+          "heapUsed": 30300568,
+          "external": 9365558,
+          "arrayBuffers": 27111
+        },
+        "end": {
+          "rss": 173228032,
+          "heapTotal": 53166080,
+          "heapUsed": 15678056,
+          "external": 9365558,
+          "arrayBuffers": 27111
+        },
+        "peak": {
+          "rss": 173899776,
+          "heapUsed": 34613576,
+          "heapTotal": 56692736,
+          "external": 9365558,
+          "arrayBuffers": 27111
+        }
+      },
+      "eventLoopDelay": {
+        "unit": "ms",
+        "count": 3347,
+        "min": 0.005632,
+        "max": 17.956863,
+        "mean": 8.96457212787571,
+        "p50": 13.828095,
+        "p95": 16.089087,
+        "p99": 16.695295
+      },
+      "eventLoopUtilization": {
+        "idle": 27719.508099999977,
+        "active": 2285.846300000092,
+        "utilization": 0.07618127983184517
+      }
+    },
+    {
+      "mode": "memory-control",
+      "rate": 95,
+      "repetition": 3,
+      "cpu": {
+        "userMs": 2234,
+        "systemMs": 31,
+        "percentOfOneCore": 7.549202653215773
+      },
+      "memory": {
+        "scope": "benchmark Node process; includes generator/instrumentation; bytes; peak sampled after each message",
+        "start": {
+          "rss": 173240320,
+          "heapTotal": 53166080,
+          "heapUsed": 21276568,
+          "external": 9365558,
+          "arrayBuffers": 27111
+        },
+        "end": {
+          "rss": 174006272,
+          "heapTotal": 55197696,
+          "heapUsed": 28130744,
+          "external": 9365558,
+          "arrayBuffers": 27111
+        },
+        "peak": {
+          "rss": 174018560,
+          "heapUsed": 33333416,
+          "heapTotal": 55197696,
+          "external": 9365558,
+          "arrayBuffers": 27111
+        }
+      },
+      "eventLoopDelay": {
+        "unit": "ms",
+        "count": 3341,
+        "min": 0.006144,
+        "max": 17.317887,
+        "mean": 8.979827701885663,
+        "p50": 13.877247,
+        "p95": 16.138239,
+        "p99": 16.777215
+      },
+      "eventLoopUtilization": {
+        "idle": 27732.53330000001,
+        "active": 2270.6676000000443,
+        "utilization": 0.075680845106098
+      }
+    },
+    {
+      "mode": "memory-control",
+      "rate": 125,
+      "repetition": 1,
+      "cpu": {
+        "userMs": 2532,
+        "systemMs": 125,
+        "percentOfOneCore": 8.855105245958654
+      },
+      "memory": {
+        "scope": "benchmark Node process; includes generator/instrumentation; bytes; peak sampled after each message",
+        "start": {
+          "rss": 174632960,
+          "heapTotal": 56246272,
+          "heapUsed": 33588128,
+          "external": 9365558,
+          "arrayBuffers": 27111
+        },
+        "end": {
+          "rss": 173981696,
+          "heapTotal": 87990272,
+          "heapUsed": 34874272,
+          "external": 9365558,
+          "arrayBuffers": 27111
+        },
+        "peak": {
+          "rss": 174637056,
+          "heapUsed": 34921696,
+          "heapTotal": 87953408,
+          "external": 9365558,
+          "arrayBuffers": 27111
+        }
+      },
+      "eventLoopDelay": {
+        "unit": "ms",
+        "count": 3246,
+        "min": 0.001536,
+        "max": 17.907711,
+        "mean": 9.238959162045594,
+        "p50": 13.877247,
+        "p95": 16.121855,
+        "p99": 16.990207
+      },
+      "eventLoopUtilization": {
+        "idle": 27399.081999999937,
+        "active": 2606.2374999998137,
+        "utilization": 0.08685918175275005
+      }
+    },
+    {
+      "mode": "memory-control",
+      "rate": 125,
+      "repetition": 2,
+      "cpu": {
+        "userMs": 3063,
+        "systemMs": 16,
+        "percentOfOneCore": 10.260082494595444
+      },
+      "memory": {
+        "scope": "benchmark Node process; includes generator/instrumentation; bytes; peak sampled after each message",
+        "start": {
+          "rss": 187920384,
+          "heapTotal": 87506944,
+          "heapUsed": 39772224,
+          "external": 9365558,
+          "arrayBuffers": 27111
+        },
+        "end": {
+          "rss": 185524224,
+          "heapTotal": 89759744,
+          "heapUsed": 47367232,
+          "external": 9365558,
+          "arrayBuffers": 27111
+        },
+        "peak": {
+          "rss": 188997632,
+          "heapUsed": 46863440,
+          "heapTotal": 89276416,
+          "external": 9365558,
+          "arrayBuffers": 27111
+        }
+      },
+      "eventLoopDelay": {
+        "unit": "ms",
+        "count": 3266,
+        "min": 0.003584,
+        "max": 18.038783,
+        "mean": 9.188166309859154,
+        "p50": 13.721599,
+        "p95": 16.064511,
+        "p99": 16.957439
+      },
+      "eventLoopUtilization": {
+        "idle": 27201.07620000001,
+        "active": 2808.473100000061,
+        "utilization": 0.09358598064650223
+      }
+    },
+    {
+      "mode": "memory-control",
+      "rate": 125,
+      "repetition": 3,
+      "cpu": {
+        "userMs": 3031,
+        "systemMs": 0,
+        "percentOfOneCore": 10.101542531873287
+      },
+      "memory": {
+        "scope": "benchmark Node process; includes generator/instrumentation; bytes; peak sampled after each message",
+        "start": {
+          "rss": 167731200,
+          "heapTotal": 90062848,
+          "heapUsed": 25600784,
+          "external": 9365558,
+          "arrayBuffers": 27111
+        },
+        "end": {
+          "rss": 184270848,
+          "heapTotal": 88215552,
+          "heapUsed": 26574648,
+          "external": 9365558,
+          "arrayBuffers": 27111
+        },
+        "peak": {
+          "rss": 185536512,
+          "heapUsed": 48588280,
+          "heapTotal": 90587136,
+          "external": 9365558,
+          "arrayBuffers": 27111
+        }
+      },
+      "eventLoopDelay": {
+        "unit": "ms",
+        "count": 3238,
+        "min": 0.001536,
+        "max": 17.924095,
+        "mean": 9.262080790611488,
+        "p50": 13.852671,
+        "p95": 16.031743,
+        "p99": 16.990207
+      },
+      "eventLoopUtilization": {
+        "idle": 27426.828800000018,
+        "active": 2578.5187999999616,
+        "utilization": 0.08593530841149007
+      }
+    }
+  ],
+  "renderer": [],
+  "dashboard": {
+    "status": "not tested"
+  },
+  "gpuUtilization": {
+    "status": "not tested",
+    "reason": "No validated attribution counter collected; shared GPU process cannot be assigned to a tab"
+  },
+  "totalBrowserMemory": {
+    "status": "not tested",
+    "reason": "CDP heap is not total browser working set"
+  },
+  "physicalVram": {
+    "status": "unavailable",
+    "reason": "CIM adapter RAM is not a reliable dedicated/shared VRAM measurement"
+  }
+}

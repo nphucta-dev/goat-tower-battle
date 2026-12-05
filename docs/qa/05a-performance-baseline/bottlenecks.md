@@ -4,9 +4,9 @@ Các số sau là mean ms của query thực tế, cùng schema, DB file WAL/FUL
 
 | Event rows | Provider stats | Unmapped | History source |
 | --- | --- | --- | --- |
-| 1000 | 2.066 | 2.851 | 0.999 |
-| 10000 | 31.115 | 34.331 | 13.263 |
-| 100000 | 300.501 | 348.278 | 130.394 |
+| 1000 | 1.926 | 2.866 | 0.939 |
+| 10000 | 29.595 | 33.068 | 12.886 |
+| 100000 | 289.169 | 340.512 | 123.054 |
 
 | Ưu tiên | Evidence/module | Điều kiện/ảnh hưởng | Đề xuất và rủi ro | Mốc |
 | --- | --- | --- | --- | --- |

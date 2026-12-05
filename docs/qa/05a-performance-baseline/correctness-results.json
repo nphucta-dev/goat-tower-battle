@@ -1,7 +1,7 @@
 {
-  "complete": true,
-  "consistentProvenance": true,
-  "status": "measured-pass",
+  "complete": false,
+  "consistentProvenance": false,
+  "status": "incomplete-or-failed-checks",
   "cases": [
     {
       "suite": "backend",

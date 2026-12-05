@@ -101,14 +101,10 @@ export class TikfinityProvider {
   }
 
   unmapped(limit = 50, offset = 0) {
-    return this.engine.store.db.prepare(`SELECT json_extract(e.data,'$.event.giftId') AS giftId,
-      MAX(json_extract(e.data,'$.event.giftName')) AS giftName, SUM(json_extract(e.data,'$.quantityDelta')) AS quantity,
-      MAX(json_extract(e.data,'$.receivedAt')) AS lastReceivedAt FROM event_ledger e
-      WHERE e.source='tikfinity' AND e.status NOT IN ('pending','quarantined')
-      AND json_type(e.data,'$.event.giftId')='text'
-      AND NOT EXISTS (SELECT 1 FROM gift_rules r WHERE r.archived=0
-        AND json_extract(r.data,'$.giftId')=json_extract(e.data,'$.event.giftId'))
-      GROUP BY json_extract(e.data,'$.event.giftId') ORDER BY lastReceivedAt DESC LIMIT ? OFFSET ?`).all(limit, offset);
+    return this.engine.store.db.prepare(`SELECT g.gift_id AS giftId, g.gift_name AS giftName,
+      g.quantity, g.last_received_at AS lastReceivedAt FROM provider_gift_totals g
+      WHERE NOT EXISTS (SELECT 1 FROM gift_rules r WHERE r.archived=0 AND r.gift_id=g.gift_id)
+      ORDER BY g.last_received_at DESC LIMIT ? OFFSET ?`).all(limit, offset);
   }
   incomeComplete(sessionOnly = false) {
     if (this.fixtures || this.status.errors > 0 || this.status.reconnects > 0) return false;
@@ -116,20 +112,19 @@ export class TikfinityProvider {
       ${sessionOnly ? "AND json_extract(data,'$.providerSessionId')=?" : ''} LIMIT 1`).get(...(sessionOnly ? [this.sessionId] : []));
   }
   stats() {
-    const rows = this.engine.store.db.prepare(`SELECT CASE WHEN json_extract(data,'$.rule.enabled')=1 THEN json_extract(data,'$.rule.team') ELSE NULL END AS team,
-      SUM(json_extract(data,'$.quantityDelta')) AS gifts,
-      SUM(CASE WHEN json_type(data,'$.event.coinValue') IS NULL THEN json_extract(data,'$.quantityDelta') ELSE 0 END) AS missing,
-      SUM(COALESCE(json_extract(data,'$.event.coinValue'),0)*json_extract(data,'$.quantityDelta')) AS coins
-      FROM event_ledger WHERE source='tikfinity' AND status NOT IN ('pending','quarantined')
-      AND json_extract(data,'$.event.providerSessionId')=? GROUP BY team`).all(this.sessionId);
+    const rows = this.engine.store.db.prepare(`SELECT NULLIF(team,'') AS team, gifts, missing, coins
+      FROM provider_session_totals WHERE session_id=?`).all(this.sessionId);
+    // Coverage and exchange rate can change without a gameplay revision; read live.
+    const coverageComplete = this.incomeComplete(true);
+    const revenueVndPerCoin = this.engine.store.settings().revenueVndPerCoin;
     const summarize = (selected: typeof rows) => {
       const gifts = selected.reduce((a, r) => a + Number(r['gifts']), 0);
       const missing = selected.reduce((a, r) => a + Number(r['missing']), 0);
-      const coins = !this.incomeComplete(true) || !gifts || missing ? null : selected.reduce((a, r) => a + Number(r['coins']), 0);
+      const coins = !coverageComplete || !gifts || missing ? null : selected.reduce((a, r) => a + Number(r['coins']), 0);
       return { gifts, missingCoinQuantity: missing, coinTotal: coins,
-        estimatedNetVnd: coins === null ? null : coins * this.engine.store.settings().revenueVndPerCoin };
+        estimatedNetVnd: coins === null ? null : coins * revenueVndPerCoin };
     };
-    return { scope: 'local-provider-session-not-verified-live-room', fixtureMode: this.fixtures, coverageComplete: this.incomeComplete(true),
+    return { scope: 'local-provider-session-not-verified-live-room', fixtureMode: this.fixtures, coverageComplete,
       total: summarize(rows), messi: summarize(rows.filter((r) => r['team'] === 'messi')),
       ronaldo: summarize(rows.filter((r) => r['team'] === 'ronaldo')), unattributed: summarize(rows.filter((r) => r['team'] == null)) };
   }

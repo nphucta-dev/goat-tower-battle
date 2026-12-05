@@ -1,0 +1,1866 @@
+{
+  "complete": true,
+  "modules": [
+    "database",
+    "backend",
+    "websocket"
+  ],
+  "excludedModules": [
+    "renderer"
+  ],
+  "consistentProvenance": true,
+  "status": "measured-pass",
+  "cases": [
+    {
+      "suite": "backend",
+      "mode": "disk-WAL-FULL",
+      "rate": 0,
+      "repetition": 1,
+      "check": {
+        "pass": true,
+        "expectedBricks": {
+          "messi": 1000,
+          "ronaldo": 1000
+        },
+        "actualBricks": {
+          "messi": 1000,
+          "ronaldo": 1000
+        },
+        "expectedGiftQuantity": 0,
+        "actualGiftQuantity": 0,
+        "expectedLedger": 0,
+        "actualLedger": 0,
+        "expectedRevisionDelta": 0,
+        "actualRevisionDelta": 0,
+        "duplicateCount": 0,
+        "combo": "1→2→5→5 final→3 out-of-order gives 5; finalized→6 quarantined (when full cycle fits)",
+        "sourceIsolation": "mock events are ignored by live-source round; their statistics remain separate",
+        "winner": null,
+        "roundStatus": "RUNNING"
+      }
+    },
+    {
+      "suite": "backend",
+      "mode": "disk-WAL-FULL",
+      "rate": 0,
+      "repetition": 2,
+      "check": {
+        "pass": true,
+        "expectedBricks": {
+          "messi": 1000,
+          "ronaldo": 1000
+        },
+        "actualBricks": {
+          "messi": 1000,
+          "ronaldo": 1000
+        },
+        "expectedGiftQuantity": 0,
+        "actualGiftQuantity": 0,
+        "expectedLedger": 0,
+        "actualLedger": 0,
+        "expectedRevisionDelta": 0,
+        "actualRevisionDelta": 0,
+        "duplicateCount": 0,
+        "combo": "1→2→5→5 final→3 out-of-order gives 5; finalized→6 quarantined (when full cycle fits)",
+        "sourceIsolation": "mock events are ignored by live-source round; their statistics remain separate",
+        "winner": null,
+        "roundStatus": "RUNNING"
+      }
+    },
+    {
+      "suite": "backend",
+      "mode": "disk-WAL-FULL",
+      "rate": 0,
+      "repetition": 3,
+      "check": {
+        "pass": true,
+        "expectedBricks": {
+          "messi": 1000,
+          "ronaldo": 1000
+        },
+        "actualBricks": {
+          "messi": 1000,
+          "ronaldo": 1000
+        },
+        "expectedGiftQuantity": 0,
+        "actualGiftQuantity": 0,
+        "expectedLedger": 0,
+        "actualLedger": 0,
+        "expectedRevisionDelta": 0,
+        "actualRevisionDelta": 0,
+        "duplicateCount": 0,
+        "combo": "1→2→5→5 final→3 out-of-order gives 5; finalized→6 quarantined (when full cycle fits)",
+        "sourceIsolation": "mock events are ignored by live-source round; their statistics remain separate",
+        "winner": null,
+        "roundStatus": "RUNNING"
+      }
+    },
+    {
+      "suite": "backend",
+      "mode": "disk-WAL-FULL",
+      "rate": 1,
+      "repetition": 1,
+      "check": {
+        "pass": true,
+        "expectedBricks": {
+          "messi": 1112,
+          "ronaldo": 983
+        },
+        "actualBricks": {
+          "messi": 1112,
+          "ronaldo": 983
+        },
+        "expectedGiftQuantity": 40,
+        "actualGiftQuantity": 40,
+        "expectedLedger": 26,
+        "actualLedger": 26,
+        "expectedRevisionDelta": 26,
+        "actualRevisionDelta": 26,
+        "duplicateCount": 2,
+        "combo": "1→2→5→5 final→3 out-of-order gives 5; finalized→6 quarantined (when full cycle fits)",
+        "sourceIsolation": "mock events are ignored by live-source round; their statistics remain separate",
+        "winner": null,
+        "roundStatus": "RUNNING"
+      }
+    },
+    {
+      "suite": "backend",
+      "mode": "disk-WAL-FULL",
+      "rate": 1,
+      "repetition": 2,
+      "check": {
+        "pass": true,
+        "expectedBricks": {
+          "messi": 1112,
+          "ronaldo": 983
+        },
+        "actualBricks": {
+          "messi": 1112,
+          "ronaldo": 983
+        },
+        "expectedGiftQuantity": 40,
+        "actualGiftQuantity": 40,
+        "expectedLedger": 26,
+        "actualLedger": 26,
+        "expectedRevisionDelta": 26,
+        "actualRevisionDelta": 26,
+        "duplicateCount": 2,
+        "combo": "1→2→5→5 final→3 out-of-order gives 5; finalized→6 quarantined (when full cycle fits)",
+        "sourceIsolation": "mock events are ignored by live-source round; their statistics remain separate",
+        "winner": null,
+        "roundStatus": "RUNNING"
+      }
+    },
+    {
+      "suite": "backend",
+      "mode": "disk-WAL-FULL",
+      "rate": 1,
+      "repetition": 3,
+      "check": {
+        "pass": true,
+        "expectedBricks": {
+          "messi": 1112,
+          "ronaldo": 983
+        },
+        "actualBricks": {
+          "messi": 1112,
+          "ronaldo": 983
+        },
+        "expectedGiftQuantity": 40,
+        "actualGiftQuantity": 40,
+        "expectedLedger": 26,
+        "actualLedger": 26,
+        "expectedRevisionDelta": 26,
+        "actualRevisionDelta": 26,
+        "duplicateCount": 2,
+        "combo": "1→2→5→5 final→3 out-of-order gives 5; finalized→6 quarantined (when full cycle fits)",
+        "sourceIsolation": "mock events are ignored by live-source round; their statistics remain separate",
+        "winner": null,
+        "roundStatus": "RUNNING"
+      }
+    },
+    {
+      "suite": "backend",
+      "mode": "disk-WAL-FULL",
+      "rate": 10,
+      "repetition": 1,
+      "check": {
+        "pass": true,
+        "expectedBricks": {
+          "messi": 2914,
+          "ronaldo": 837
+        },
+        "actualBricks": {
+          "messi": 2914,
+          "ronaldo": 837
+        },
+        "expectedGiftQuantity": 387,
+        "actualGiftQuantity": 387,
+        "expectedLedger": 262,
+        "actualLedger": 262,
+        "expectedRevisionDelta": 262,
+        "actualRevisionDelta": 262,
+        "duplicateCount": 19,
+        "combo": "1→2→5→5 final→3 out-of-order gives 5; finalized→6 quarantined (when full cycle fits)",
+        "sourceIsolation": "mock events are ignored by live-source round; their statistics remain separate",
+        "winner": null,
+        "roundStatus": "RUNNING"
+      }
+    },
+    {
+      "suite": "backend",
+      "mode": "disk-WAL-FULL",
+      "rate": 10,
+      "repetition": 2,
+      "check": {
+        "pass": true,
+        "expectedBricks": {
+          "messi": 2914,
+          "ronaldo": 837
+        },
+        "actualBricks": {
+          "messi": 2914,
+          "ronaldo": 837
+        },
+        "expectedGiftQuantity": 387,
+        "actualGiftQuantity": 387,
+        "expectedLedger": 262,
+        "actualLedger": 262,
+        "expectedRevisionDelta": 262,
+        "actualRevisionDelta": 262,
+        "duplicateCount": 19,
+        "combo": "1→2→5→5 final→3 out-of-order gives 5; finalized→6 quarantined (when full cycle fits)",
+        "sourceIsolation": "mock events are ignored by live-source round; their statistics remain separate",
+        "winner": null,
+        "roundStatus": "RUNNING"
+      }
+    },
+    {
+      "suite": "backend",
+      "mode": "disk-WAL-FULL",
+      "rate": 10,
+      "repetition": 3,
+      "check": {
+        "pass": true,
+        "expectedBricks": {
+          "messi": 2914,
+          "ronaldo": 837
+        },
+        "actualBricks": {
+          "messi": 2914,
+          "ronaldo": 837
+        },
+        "expectedGiftQuantity": 387,
+        "actualGiftQuantity": 387,
+        "expectedLedger": 262,
+        "actualLedger": 262,
+        "expectedRevisionDelta": 262,
+        "actualRevisionDelta": 262,
+        "duplicateCount": 19,
+        "combo": "1→2→5→5 final→3 out-of-order gives 5; finalized→6 quarantined (when full cycle fits)",
+        "sourceIsolation": "mock events are ignored by live-source round; their statistics remain separate",
+        "winner": null,
+        "roundStatus": "RUNNING"
+      }
+    },
+    {
+      "suite": "backend",
+      "mode": "disk-WAL-FULL",
+      "rate": 25,
+      "repetition": 1,
+      "check": {
+        "pass": true,
+        "expectedBricks": {
+          "messi": 5882,
+          "ronaldo": 623
+        },
+        "actualBricks": {
+          "messi": 5882,
+          "ronaldo": 623
+        },
+        "expectedGiftQuantity": 985,
+        "actualGiftQuantity": 985,
+        "expectedLedger": 656,
+        "actualLedger": 656,
+        "expectedRevisionDelta": 656,
+        "actualRevisionDelta": 656,
+        "duplicateCount": 47,
+        "combo": "1→2→5→5 final→3 out-of-order gives 5; finalized→6 quarantined (when full cycle fits)",
+        "sourceIsolation": "mock events are ignored by live-source round; their statistics remain separate",
+        "winner": null,
+        "roundStatus": "RUNNING"
+      }
+    },
+    {
+      "suite": "backend",
+      "mode": "disk-WAL-FULL",
+      "rate": 25,
+      "repetition": 2,
+      "check": {
+        "pass": true,
+        "expectedBricks": {
+          "messi": 5882,
+          "ronaldo": 623
+        },
+        "actualBricks": {
+          "messi": 5882,
+          "ronaldo": 623
+        },
+        "expectedGiftQuantity": 985,
+        "actualGiftQuantity": 985,
+        "expectedLedger": 656,
+        "actualLedger": 656,
+        "expectedRevisionDelta": 656,
+        "actualRevisionDelta": 656,
+        "duplicateCount": 47,
+        "combo": "1→2→5→5 final→3 out-of-order gives 5; finalized→6 quarantined (when full cycle fits)",
+        "sourceIsolation": "mock events are ignored by live-source round; their statistics remain separate",
+        "winner": null,
+        "roundStatus": "RUNNING"
+      }
+    },
+    {
+      "suite": "backend",
+      "mode": "disk-WAL-FULL",
+      "rate": 25,
+      "repetition": 3,
+      "check": {
+        "pass": true,
+        "expectedBricks": {
+          "messi": 5882,
+          "ronaldo": 623
+        },
+        "actualBricks": {
+          "messi": 5882,
+          "ronaldo": 623
+        },
+        "expectedGiftQuantity": 985,
+        "actualGiftQuantity": 985,
+        "expectedLedger": 656,
+        "actualLedger": 656,
+        "expectedRevisionDelta": 656,
+        "actualRevisionDelta": 656,
+        "duplicateCount": 47,
+        "combo": "1→2→5→5 final→3 out-of-order gives 5; finalized→6 quarantined (when full cycle fits)",
+        "sourceIsolation": "mock events are ignored by live-source round; their statistics remain separate",
+        "winner": null,
+        "roundStatus": "RUNNING"
+      }
+    },
+    {
+      "suite": "backend",
+      "mode": "disk-WAL-FULL",
+      "rate": 50,
+      "repetition": 1,
+      "check": {
+        "pass": true,
+        "expectedBricks": {
+          "messi": 10864,
+          "ronaldo": 237
+        },
+        "actualBricks": {
+          "messi": 10864,
+          "ronaldo": 237
+        },
+        "expectedGiftQuantity": 1962,
+        "actualGiftQuantity": 1962,
+        "expectedLedger": 1312,
+        "actualLedger": 1312,
+        "expectedRevisionDelta": 1312,
+        "actualRevisionDelta": 1312,
+        "duplicateCount": 94,
+        "combo": "1→2→5→5 final→3 out-of-order gives 5; finalized→6 quarantined (when full cycle fits)",
+        "sourceIsolation": "mock events are ignored by live-source round; their statistics remain separate",
+        "winner": null,
+        "roundStatus": "RUNNING"
+      }
+    },
+    {
+      "suite": "backend",
+      "mode": "disk-WAL-FULL",
+      "rate": 50,
+      "repetition": 2,
+      "check": {
+        "pass": true,
+        "expectedBricks": {
+          "messi": 10864,
+          "ronaldo": 237
+        },
+        "actualBricks": {
+          "messi": 10864,
+          "ronaldo": 237
+        },
+        "expectedGiftQuantity": 1962,
+        "actualGiftQuantity": 1962,
+        "expectedLedger": 1312,
+        "actualLedger": 1312,
+        "expectedRevisionDelta": 1312,
+        "actualRevisionDelta": 1312,
+        "duplicateCount": 94,
+        "combo": "1→2→5→5 final→3 out-of-order gives 5; finalized→6 quarantined (when full cycle fits)",
+        "sourceIsolation": "mock events are ignored by live-source round; their statistics remain separate",
+        "winner": null,
+        "roundStatus": "RUNNING"
+      }
+    },
+    {
+      "suite": "backend",
+      "mode": "disk-WAL-FULL",
+      "rate": 50,
+      "repetition": 3,
+      "check": {
+        "pass": true,
+        "expectedBricks": {
+          "messi": 10864,
+          "ronaldo": 237
+        },
+        "actualBricks": {
+          "messi": 10864,
+          "ronaldo": 237
+        },
+        "expectedGiftQuantity": 1962,
+        "actualGiftQuantity": 1962,
+        "expectedLedger": 1312,
+        "actualLedger": 1312,
+        "expectedRevisionDelta": 1312,
+        "actualRevisionDelta": 1312,
+        "duplicateCount": 94,
+        "combo": "1→2→5→5 final→3 out-of-order gives 5; finalized→6 quarantined (when full cycle fits)",
+        "sourceIsolation": "mock events are ignored by live-source round; their statistics remain separate",
+        "winner": null,
+        "roundStatus": "RUNNING"
+      }
+    },
+    {
+      "suite": "backend",
+      "mode": "disk-WAL-FULL",
+      "rate": 95,
+      "repetition": 1,
+      "check": {
+        "pass": true,
+        "expectedBricks": {
+          "messi": 19869,
+          "ronaldo": 12
+        },
+        "actualBricks": {
+          "messi": 19869,
+          "ronaldo": 12
+        },
+        "expectedGiftQuantity": 3740,
+        "actualGiftQuantity": 3740,
+        "expectedLedger": 2494,
+        "actualLedger": 2494,
+        "expectedRevisionDelta": 2494,
+        "actualRevisionDelta": 2494,
+        "duplicateCount": 178,
+        "combo": "1→2→5→5 final→3 out-of-order gives 5; finalized→6 quarantined (when full cycle fits)",
+        "sourceIsolation": "mock events are ignored by live-source round; their statistics remain separate",
+        "winner": null,
+        "roundStatus": "RUNNING"
+      }
+    },
+    {
+      "suite": "backend",
+      "mode": "disk-WAL-FULL",
+      "rate": 95,
+      "repetition": 2,
+      "check": {
+        "pass": true,
+        "expectedBricks": {
+          "messi": 19869,
+          "ronaldo": 12
+        },
+        "actualBricks": {
+          "messi": 19869,
+          "ronaldo": 12
+        },
+        "expectedGiftQuantity": 3740,
+        "actualGiftQuantity": 3740,
+        "expectedLedger": 2494,
+        "actualLedger": 2494,
+        "expectedRevisionDelta": 2494,
+        "actualRevisionDelta": 2494,
+        "duplicateCount": 178,
+        "combo": "1→2→5→5 final→3 out-of-order gives 5; finalized→6 quarantined (when full cycle fits)",
+        "sourceIsolation": "mock events are ignored by live-source round; their statistics remain separate",
+        "winner": null,
+        "roundStatus": "RUNNING"
+      }
+    },
+    {
+      "suite": "backend",
+      "mode": "disk-WAL-FULL",
+      "rate": 95,
+      "repetition": 3,
+      "check": {
+        "pass": true,
+        "expectedBricks": {
+          "messi": 19869,
+          "ronaldo": 12
+        },
+        "actualBricks": {
+          "messi": 19869,
+          "ronaldo": 12
+        },
+        "expectedGiftQuantity": 3740,
+        "actualGiftQuantity": 3740,
+        "expectedLedger": 2494,
+        "actualLedger": 2494,
+        "expectedRevisionDelta": 2494,
+        "actualRevisionDelta": 2494,
+        "duplicateCount": 178,
+        "combo": "1→2→5→5 final→3 out-of-order gives 5; finalized→6 quarantined (when full cycle fits)",
+        "sourceIsolation": "mock events are ignored by live-source round; their statistics remain separate",
+        "winner": null,
+        "roundStatus": "RUNNING"
+      }
+    },
+    {
+      "suite": "backend",
+      "mode": "disk-WAL-FULL",
+      "rate": 125,
+      "repetition": 1,
+      "check": {
+        "pass": true,
+        "expectedBricks": {
+          "messi": 25810,
+          "ronaldo": 12
+        },
+        "actualBricks": {
+          "messi": 25810,
+          "ronaldo": 12
+        },
+        "expectedGiftQuantity": 4921,
+        "actualGiftQuantity": 4921,
+        "expectedLedger": 3282,
+        "actualLedger": 3282,
+        "expectedRevisionDelta": 3282,
+        "actualRevisionDelta": 3282,
+        "duplicateCount": 234,
+        "combo": "1→2→5→5 final→3 out-of-order gives 5; finalized→6 quarantined (when full cycle fits)",
+        "sourceIsolation": "mock events are ignored by live-source round; their statistics remain separate",
+        "winner": null,
+        "roundStatus": "RUNNING"
+      }
+    },
+    {
+      "suite": "backend",
+      "mode": "disk-WAL-FULL",
+      "rate": 125,
+      "repetition": 2,
+      "check": {
+        "pass": true,
+        "expectedBricks": {
+          "messi": 25810,
+          "ronaldo": 12
+        },
+        "actualBricks": {
+          "messi": 25810,
+          "ronaldo": 12
+        },
+        "expectedGiftQuantity": 4921,
+        "actualGiftQuantity": 4921,
+        "expectedLedger": 3282,
+        "actualLedger": 3282,
+        "expectedRevisionDelta": 3282,
+        "actualRevisionDelta": 3282,
+        "duplicateCount": 234,
+        "combo": "1→2→5→5 final→3 out-of-order gives 5; finalized→6 quarantined (when full cycle fits)",
+        "sourceIsolation": "mock events are ignored by live-source round; their statistics remain separate",
+        "winner": null,
+        "roundStatus": "RUNNING"
+      }
+    },
+    {
+      "suite": "backend",
+      "mode": "disk-WAL-FULL",
+      "rate": 125,
+      "repetition": 3,
+      "check": {
+        "pass": true,
+        "expectedBricks": {
+          "messi": 25810,
+          "ronaldo": 12
+        },
+        "actualBricks": {
+          "messi": 25810,
+          "ronaldo": 12
+        },
+        "expectedGiftQuantity": 4921,
+        "actualGiftQuantity": 4921,
+        "expectedLedger": 3282,
+        "actualLedger": 3282,
+        "expectedRevisionDelta": 3282,
+        "actualRevisionDelta": 3282,
+        "duplicateCount": 234,
+        "combo": "1→2→5→5 final→3 out-of-order gives 5; finalized→6 quarantined (when full cycle fits)",
+        "sourceIsolation": "mock events are ignored by live-source round; their statistics remain separate",
+        "winner": null,
+        "roundStatus": "RUNNING"
+      }
+    },
+    {
+      "suite": "backend",
+      "mode": "memory-control",
+      "rate": 0,
+      "repetition": 1,
+      "check": {
+        "pass": true,
+        "expectedBricks": {
+          "messi": 1000,
+          "ronaldo": 1000
+        },
+        "actualBricks": {
+          "messi": 1000,
+          "ronaldo": 1000
+        },
+        "expectedGiftQuantity": 0,
+        "actualGiftQuantity": 0,
+        "expectedLedger": 0,
+        "actualLedger": 0,
+        "expectedRevisionDelta": 0,
+        "actualRevisionDelta": 0,
+        "duplicateCount": 0,
+        "combo": "1→2→5→5 final→3 out-of-order gives 5; finalized→6 quarantined (when full cycle fits)",
+        "sourceIsolation": "mock events are ignored by live-source round; their statistics remain separate",
+        "winner": null,
+        "roundStatus": "RUNNING"
+      }
+    },
+    {
+      "suite": "backend",
+      "mode": "memory-control",
+      "rate": 0,
+      "repetition": 2,
+      "check": {
+        "pass": true,
+        "expectedBricks": {
+          "messi": 1000,
+          "ronaldo": 1000
+        },
+        "actualBricks": {
+          "messi": 1000,
+          "ronaldo": 1000
+        },
+        "expectedGiftQuantity": 0,
+        "actualGiftQuantity": 0,
+        "expectedLedger": 0,
+        "actualLedger": 0,
+        "expectedRevisionDelta": 0,
+        "actualRevisionDelta": 0,
+        "duplicateCount": 0,
+        "combo": "1→2→5→5 final→3 out-of-order gives 5; finalized→6 quarantined (when full cycle fits)",
+        "sourceIsolation": "mock events are ignored by live-source round; their statistics remain separate",
+        "winner": null,
+        "roundStatus": "RUNNING"
+      }
+    },
+    {
+      "suite": "backend",
+      "mode": "memory-control",
+      "rate": 0,
+      "repetition": 3,
+      "check": {
+        "pass": true,
+        "expectedBricks": {
+          "messi": 1000,
+          "ronaldo": 1000
+        },
+        "actualBricks": {
+          "messi": 1000,
+          "ronaldo": 1000
+        },
+        "expectedGiftQuantity": 0,
+        "actualGiftQuantity": 0,
+        "expectedLedger": 0,
+        "actualLedger": 0,
+        "expectedRevisionDelta": 0,
+        "actualRevisionDelta": 0,
+        "duplicateCount": 0,
+        "combo": "1→2→5→5 final→3 out-of-order gives 5; finalized→6 quarantined (when full cycle fits)",
+        "sourceIsolation": "mock events are ignored by live-source round; their statistics remain separate",
+        "winner": null,
+        "roundStatus": "RUNNING"
+      }
+    },
+    {
+      "suite": "backend",
+      "mode": "memory-control",
+      "rate": 1,
+      "repetition": 1,
+      "check": {
+        "pass": true,
+        "expectedBricks": {
+          "messi": 1112,
+          "ronaldo": 983
+        },
+        "actualBricks": {
+          "messi": 1112,
+          "ronaldo": 983
+        },
+        "expectedGiftQuantity": 40,
+        "actualGiftQuantity": 40,
+        "expectedLedger": 26,
+        "actualLedger": 26,
+        "expectedRevisionDelta": 26,
+        "actualRevisionDelta": 26,
+        "duplicateCount": 2,
+        "combo": "1→2→5→5 final→3 out-of-order gives 5; finalized→6 quarantined (when full cycle fits)",
+        "sourceIsolation": "mock events are ignored by live-source round; their statistics remain separate",
+        "winner": null,
+        "roundStatus": "RUNNING"
+      }
+    },
+    {
+      "suite": "backend",
+      "mode": "memory-control",
+      "rate": 1,
+      "repetition": 2,
+      "check": {
+        "pass": true,
+        "expectedBricks": {
+          "messi": 1112,
+          "ronaldo": 983
+        },
+        "actualBricks": {
+          "messi": 1112,
+          "ronaldo": 983
+        },
+        "expectedGiftQuantity": 40,
+        "actualGiftQuantity": 40,
+        "expectedLedger": 26,
+        "actualLedger": 26,
+        "expectedRevisionDelta": 26,
+        "actualRevisionDelta": 26,
+        "duplicateCount": 2,
+        "combo": "1→2→5→5 final→3 out-of-order gives 5; finalized→6 quarantined (when full cycle fits)",
+        "sourceIsolation": "mock events are ignored by live-source round; their statistics remain separate",
+        "winner": null,
+        "roundStatus": "RUNNING"
+      }
+    },
+    {
+      "suite": "backend",
+      "mode": "memory-control",
+      "rate": 1,
+      "repetition": 3,
+      "check": {
+        "pass": true,
+        "expectedBricks": {
+          "messi": 1112,
+          "ronaldo": 983
+        },
+        "actualBricks": {
+          "messi": 1112,
+          "ronaldo": 983
+        },
+        "expectedGiftQuantity": 40,
+        "actualGiftQuantity": 40,
+        "expectedLedger": 26,
+        "actualLedger": 26,
+        "expectedRevisionDelta": 26,
+        "actualRevisionDelta": 26,
+        "duplicateCount": 2,
+        "combo": "1→2→5→5 final→3 out-of-order gives 5; finalized→6 quarantined (when full cycle fits)",
+        "sourceIsolation": "mock events are ignored by live-source round; their statistics remain separate",
+        "winner": null,
+        "roundStatus": "RUNNING"
+      }
+    },
+    {
+      "suite": "backend",
+      "mode": "memory-control",
+      "rate": 10,
+      "repetition": 1,
+      "check": {
+        "pass": true,
+        "expectedBricks": {
+          "messi": 2914,
+          "ronaldo": 837
+        },
+        "actualBricks": {
+          "messi": 2914,
+          "ronaldo": 837
+        },
+        "expectedGiftQuantity": 387,
+        "actualGiftQuantity": 387,
+        "expectedLedger": 262,
+        "actualLedger": 262,
+        "expectedRevisionDelta": 262,
+        "actualRevisionDelta": 262,
+        "duplicateCount": 19,
+        "combo": "1→2→5→5 final→3 out-of-order gives 5; finalized→6 quarantined (when full cycle fits)",
+        "sourceIsolation": "mock events are ignored by live-source round; their statistics remain separate",
+        "winner": null,
+        "roundStatus": "RUNNING"
+      }
+    },
+    {
+      "suite": "backend",
+      "mode": "memory-control",
+      "rate": 10,
+      "repetition": 2,
+      "check": {
+        "pass": true,
+        "expectedBricks": {
+          "messi": 2914,
+          "ronaldo": 837
+        },
+        "actualBricks": {
+          "messi": 2914,
+          "ronaldo": 837
+        },
+        "expectedGiftQuantity": 387,
+        "actualGiftQuantity": 387,
+        "expectedLedger": 262,
+        "actualLedger": 262,
+        "expectedRevisionDelta": 262,
+        "actualRevisionDelta": 262,
+        "duplicateCount": 19,
+        "combo": "1→2→5→5 final→3 out-of-order gives 5; finalized→6 quarantined (when full cycle fits)",
+        "sourceIsolation": "mock events are ignored by live-source round; their statistics remain separate",
+        "winner": null,
+        "roundStatus": "RUNNING"
+      }
+    },
+    {
+      "suite": "backend",
+      "mode": "memory-control",
+      "rate": 10,
+      "repetition": 3,
+      "check": {
+        "pass": true,
+        "expectedBricks": {
+          "messi": 2914,
+          "ronaldo": 837
+        },
+        "actualBricks": {
+          "messi": 2914,
+          "ronaldo": 837
+        },
+        "expectedGiftQuantity": 387,
+        "actualGiftQuantity": 387,
+        "expectedLedger": 262,
+        "actualLedger": 262,
+        "expectedRevisionDelta": 262,
+        "actualRevisionDelta": 262,
+        "duplicateCount": 19,
+        "combo": "1→2→5→5 final→3 out-of-order gives 5; finalized→6 quarantined (when full cycle fits)",
+        "sourceIsolation": "mock events are ignored by live-source round; their statistics remain separate",
+        "winner": null,
+        "roundStatus": "RUNNING"
+      }
+    },
+    {
+      "suite": "backend",
+      "mode": "memory-control",
+      "rate": 25,
+      "repetition": 1,
+      "check": {
+        "pass": true,
+        "expectedBricks": {
+          "messi": 5882,
+          "ronaldo": 623
+        },
+        "actualBricks": {
+          "messi": 5882,
+          "ronaldo": 623
+        },
+        "expectedGiftQuantity": 985,
+        "actualGiftQuantity": 985,
+        "expectedLedger": 656,
+        "actualLedger": 656,
+        "expectedRevisionDelta": 656,
+        "actualRevisionDelta": 656,
+        "duplicateCount": 47,
+        "combo": "1→2→5→5 final→3 out-of-order gives 5; finalized→6 quarantined (when full cycle fits)",
+        "sourceIsolation": "mock events are ignored by live-source round; their statistics remain separate",
+        "winner": null,
+        "roundStatus": "RUNNING"
+      }
+    },
+    {
+      "suite": "backend",
+      "mode": "memory-control",
+      "rate": 25,
+      "repetition": 2,
+      "check": {
+        "pass": true,
+        "expectedBricks": {
+          "messi": 5882,
+          "ronaldo": 623
+        },
+        "actualBricks": {
+          "messi": 5882,
+          "ronaldo": 623
+        },
+        "expectedGiftQuantity": 985,
+        "actualGiftQuantity": 985,
+        "expectedLedger": 656,
+        "actualLedger": 656,
+        "expectedRevisionDelta": 656,
+        "actualRevisionDelta": 656,
+        "duplicateCount": 47,
+        "combo": "1→2→5→5 final→3 out-of-order gives 5; finalized→6 quarantined (when full cycle fits)",
+        "sourceIsolation": "mock events are ignored by live-source round; their statistics remain separate",
+        "winner": null,
+        "roundStatus": "RUNNING"
+      }
+    },
+    {
+      "suite": "backend",
+      "mode": "memory-control",
+      "rate": 25,
+      "repetition": 3,
+      "check": {
+        "pass": true,
+        "expectedBricks": {
+          "messi": 5882,
+          "ronaldo": 623
+        },
+        "actualBricks": {
+          "messi": 5882,
+          "ronaldo": 623
+        },
+        "expectedGiftQuantity": 985,
+        "actualGiftQuantity": 985,
+        "expectedLedger": 656,
+        "actualLedger": 656,
+        "expectedRevisionDelta": 656,
+        "actualRevisionDelta": 656,
+        "duplicateCount": 47,
+        "combo": "1→2→5→5 final→3 out-of-order gives 5; finalized→6 quarantined (when full cycle fits)",
+        "sourceIsolation": "mock events are ignored by live-source round; their statistics remain separate",
+        "winner": null,
+        "roundStatus": "RUNNING"
+      }
+    },
+    {
+      "suite": "backend",
+      "mode": "memory-control",
+      "rate": 50,
+      "repetition": 1,
+      "check": {
+        "pass": true,
+        "expectedBricks": {
+          "messi": 10864,
+          "ronaldo": 237
+        },
+        "actualBricks": {
+          "messi": 10864,
+          "ronaldo": 237
+        },
+        "expectedGiftQuantity": 1962,
+        "actualGiftQuantity": 1962,
+        "expectedLedger": 1312,
+        "actualLedger": 1312,
+        "expectedRevisionDelta": 1312,
+        "actualRevisionDelta": 1312,
+        "duplicateCount": 94,
+        "combo": "1→2→5→5 final→3 out-of-order gives 5; finalized→6 quarantined (when full cycle fits)",
+        "sourceIsolation": "mock events are ignored by live-source round; their statistics remain separate",
+        "winner": null,
+        "roundStatus": "RUNNING"
+      }
+    },
+    {
+      "suite": "backend",
+      "mode": "memory-control",
+      "rate": 50,
+      "repetition": 2,
+      "check": {
+        "pass": true,
+        "expectedBricks": {
+          "messi": 10864,
+          "ronaldo": 237
+        },
+        "actualBricks": {
+          "messi": 10864,
+          "ronaldo": 237
+        },
+        "expectedGiftQuantity": 1962,
+        "actualGiftQuantity": 1962,
+        "expectedLedger": 1312,
+        "actualLedger": 1312,
+        "expectedRevisionDelta": 1312,
+        "actualRevisionDelta": 1312,
+        "duplicateCount": 94,
+        "combo": "1→2→5→5 final→3 out-of-order gives 5; finalized→6 quarantined (when full cycle fits)",
+        "sourceIsolation": "mock events are ignored by live-source round; their statistics remain separate",
+        "winner": null,
+        "roundStatus": "RUNNING"
+      }
+    },
+    {
+      "suite": "backend",
+      "mode": "memory-control",
+      "rate": 50,
+      "repetition": 3,
+      "check": {
+        "pass": true,
+        "expectedBricks": {
+          "messi": 10864,
+          "ronaldo": 237
+        },
+        "actualBricks": {
+          "messi": 10864,
+          "ronaldo": 237
+        },
+        "expectedGiftQuantity": 1962,
+        "actualGiftQuantity": 1962,
+        "expectedLedger": 1312,
+        "actualLedger": 1312,
+        "expectedRevisionDelta": 1312,
+        "actualRevisionDelta": 1312,
+        "duplicateCount": 94,
+        "combo": "1→2→5→5 final→3 out-of-order gives 5; finalized→6 quarantined (when full cycle fits)",
+        "sourceIsolation": "mock events are ignored by live-source round; their statistics remain separate",
+        "winner": null,
+        "roundStatus": "RUNNING"
+      }
+    },
+    {
+      "suite": "backend",
+      "mode": "memory-control",
+      "rate": 95,
+      "repetition": 1,
+      "check": {
+        "pass": true,
+        "expectedBricks": {
+          "messi": 19869,
+          "ronaldo": 12
+        },
+        "actualBricks": {
+          "messi": 19869,
+          "ronaldo": 12
+        },
+        "expectedGiftQuantity": 3740,
+        "actualGiftQuantity": 3740,
+        "expectedLedger": 2494,
+        "actualLedger": 2494,
+        "expectedRevisionDelta": 2494,
+        "actualRevisionDelta": 2494,
+        "duplicateCount": 178,
+        "combo": "1→2→5→5 final→3 out-of-order gives 5; finalized→6 quarantined (when full cycle fits)",
+        "sourceIsolation": "mock events are ignored by live-source round; their statistics remain separate",
+        "winner": null,
+        "roundStatus": "RUNNING"
+      }
+    },
+    {
+      "suite": "backend",
+      "mode": "memory-control",
+      "rate": 95,
+      "repetition": 2,
+      "check": {
+        "pass": true,
+        "expectedBricks": {
+          "messi": 19869,
+          "ronaldo": 12
+        },
+        "actualBricks": {
+          "messi": 19869,
+          "ronaldo": 12
+        },
+        "expectedGiftQuantity": 3740,
+        "actualGiftQuantity": 3740,
+        "expectedLedger": 2494,
+        "actualLedger": 2494,
+        "expectedRevisionDelta": 2494,
+        "actualRevisionDelta": 2494,
+        "duplicateCount": 178,
+        "combo": "1→2→5→5 final→3 out-of-order gives 5; finalized→6 quarantined (when full cycle fits)",
+        "sourceIsolation": "mock events are ignored by live-source round; their statistics remain separate",
+        "winner": null,
+        "roundStatus": "RUNNING"
+      }
+    },
+    {
+      "suite": "backend",
+      "mode": "memory-control",
+      "rate": 95,
+      "repetition": 3,
+      "check": {
+        "pass": true,
+        "expectedBricks": {
+          "messi": 19869,
+          "ronaldo": 12
+        },
+        "actualBricks": {
+          "messi": 19869,
+          "ronaldo": 12
+        },
+        "expectedGiftQuantity": 3740,
+        "actualGiftQuantity": 3740,
+        "expectedLedger": 2494,
+        "actualLedger": 2494,
+        "expectedRevisionDelta": 2494,
+        "actualRevisionDelta": 2494,
+        "duplicateCount": 178,
+        "combo": "1→2→5→5 final→3 out-of-order gives 5; finalized→6 quarantined (when full cycle fits)",
+        "sourceIsolation": "mock events are ignored by live-source round; their statistics remain separate",
+        "winner": null,
+        "roundStatus": "RUNNING"
+      }
+    },
+    {
+      "suite": "backend",
+      "mode": "memory-control",
+      "rate": 125,
+      "repetition": 1,
+      "check": {
+        "pass": true,
+        "expectedBricks": {
+          "messi": 25810,
+          "ronaldo": 12
+        },
+        "actualBricks": {
+          "messi": 25810,
+          "ronaldo": 12
+        },
+        "expectedGiftQuantity": 4921,
+        "actualGiftQuantity": 4921,
+        "expectedLedger": 3282,
+        "actualLedger": 3282,
+        "expectedRevisionDelta": 3282,
+        "actualRevisionDelta": 3282,
+        "duplicateCount": 234,
+        "combo": "1→2→5→5 final→3 out-of-order gives 5; finalized→6 quarantined (when full cycle fits)",
+        "sourceIsolation": "mock events are ignored by live-source round; their statistics remain separate",
+        "winner": null,
+        "roundStatus": "RUNNING"
+      }
+    },
+    {
+      "suite": "backend",
+      "mode": "memory-control",
+      "rate": 125,
+      "repetition": 2,
+      "check": {
+        "pass": true,
+        "expectedBricks": {
+          "messi": 25810,
+          "ronaldo": 12
+        },
+        "actualBricks": {
+          "messi": 25810,
+          "ronaldo": 12
+        },
+        "expectedGiftQuantity": 4921,
+        "actualGiftQuantity": 4921,
+        "expectedLedger": 3282,
+        "actualLedger": 3282,
+        "expectedRevisionDelta": 3282,
+        "actualRevisionDelta": 3282,
+        "duplicateCount": 234,
+        "combo": "1→2→5→5 final→3 out-of-order gives 5; finalized→6 quarantined (when full cycle fits)",
+        "sourceIsolation": "mock events are ignored by live-source round; their statistics remain separate",
+        "winner": null,
+        "roundStatus": "RUNNING"
+      }
+    },
+    {
+      "suite": "backend",
+      "mode": "memory-control",
+      "rate": 125,
+      "repetition": 3,
+      "check": {
+        "pass": true,
+        "expectedBricks": {
+          "messi": 25810,
+          "ronaldo": 12
+        },
+        "actualBricks": {
+          "messi": 25810,
+          "ronaldo": 12
+        },
+        "expectedGiftQuantity": 4921,
+        "actualGiftQuantity": 4921,
+        "expectedLedger": 3282,
+        "actualLedger": 3282,
+        "expectedRevisionDelta": 3282,
+        "actualRevisionDelta": 3282,
+        "duplicateCount": 234,
+        "combo": "1→2→5→5 final→3 out-of-order gives 5; finalized→6 quarantined (when full cycle fits)",
+        "sourceIsolation": "mock events are ignored by live-source round; their statistics remain separate",
+        "winner": null,
+        "roundStatus": "RUNNING"
+      }
+    },
+    {
+      "suite": "database",
+      "mode": "disk-WAL-FULL",
+      "size": 1000,
+      "check": {
+        "pass": true,
+        "integrity": "ok",
+        "expectedQuantity": 375,
+        "actualQuantity": 375,
+        "expectedBricks": {
+          "messi": 1375,
+          "ronaldo": 1000
+        },
+        "actualBricks": {
+          "messi": 1375,
+          "ronaldo": 1000
+        },
+        "expectedLedger": 1300,
+        "actualLedger": 1300,
+        "expectedRevisionDelta": 300,
+        "actualRevisionDelta": 300
+      }
+    },
+    {
+      "suite": "database",
+      "mode": "disk-WAL-FULL",
+      "size": 10000,
+      "check": {
+        "pass": true,
+        "integrity": "ok",
+        "expectedQuantity": 375,
+        "actualQuantity": 375,
+        "expectedBricks": {
+          "messi": 1375,
+          "ronaldo": 1000
+        },
+        "actualBricks": {
+          "messi": 1375,
+          "ronaldo": 1000
+        },
+        "expectedLedger": 10300,
+        "actualLedger": 10300,
+        "expectedRevisionDelta": 300,
+        "actualRevisionDelta": 300
+      }
+    },
+    {
+      "suite": "database",
+      "mode": "disk-WAL-FULL",
+      "size": 100000,
+      "check": {
+        "pass": true,
+        "integrity": "ok",
+        "expectedQuantity": 375,
+        "actualQuantity": 375,
+        "expectedBricks": {
+          "messi": 1375,
+          "ronaldo": 1000
+        },
+        "actualBricks": {
+          "messi": 1375,
+          "ronaldo": 1000
+        },
+        "expectedLedger": 100300,
+        "actualLedger": 100300,
+        "expectedRevisionDelta": 300,
+        "actualRevisionDelta": 300
+      }
+    },
+    {
+      "suite": "database",
+      "mode": "memory-control",
+      "size": 1000,
+      "check": {
+        "pass": true,
+        "integrity": "ok",
+        "expectedQuantity": 375,
+        "actualQuantity": 375,
+        "expectedBricks": {
+          "messi": 1375,
+          "ronaldo": 1000
+        },
+        "actualBricks": {
+          "messi": 1375,
+          "ronaldo": 1000
+        },
+        "expectedLedger": 1300,
+        "actualLedger": 1300,
+        "expectedRevisionDelta": 300,
+        "actualRevisionDelta": 300
+      }
+    },
+    {
+      "suite": "database",
+      "mode": "memory-control",
+      "size": 10000,
+      "check": {
+        "pass": true,
+        "integrity": "ok",
+        "expectedQuantity": 375,
+        "actualQuantity": 375,
+        "expectedBricks": {
+          "messi": 1375,
+          "ronaldo": 1000
+        },
+        "actualBricks": {
+          "messi": 1375,
+          "ronaldo": 1000
+        },
+        "expectedLedger": 10300,
+        "actualLedger": 10300,
+        "expectedRevisionDelta": 300,
+        "actualRevisionDelta": 300
+      }
+    },
+    {
+      "suite": "database",
+      "mode": "memory-control",
+      "size": 100000,
+      "check": {
+        "pass": true,
+        "integrity": "ok",
+        "expectedQuantity": 375,
+        "actualQuantity": 375,
+        "expectedBricks": {
+          "messi": 1375,
+          "ronaldo": 1000
+        },
+        "actualBricks": {
+          "messi": 1375,
+          "ronaldo": 1000
+        },
+        "expectedLedger": 100300,
+        "actualLedger": 100300,
+        "expectedRevisionDelta": 300,
+        "actualRevisionDelta": 300
+      }
+    },
+    {
+      "suite": "websocket",
+      "check": {
+        "pass": true,
+        "expectedMessages": 20,
+        "backendReceived": 20,
+        "normalizedGiftMessages": 17,
+        "rejectedMessages": 2,
+        "actualRejectionDiagnostics": 2,
+        "unsupportedMessages": 1,
+        "expectedBricks": {
+          "messi": 985,
+          "ronaldo": 985
+        },
+        "actualBricks": {
+          "messi": 985,
+          "ronaldo": 985
+        },
+        "expectedGiftQuantity": 14,
+        "actualGiftQuantity": 14,
+        "comboSequence": "1 -> 2 -> 5 -> 5 final",
+        "comboQuantityByTeam": {
+          "messi": 5,
+          "ronaldo": 5
+        },
+        "expectedDuplicates": 2,
+        "duplicateCount": 2,
+        "outOfOrderZeroDelta": true,
+        "quarantined": 2,
+        "unmapped": 1,
+        "expectedLedgerRows": 15,
+        "actualLedgerRows": 15,
+        "expectedRevisionDelta": 15,
+        "actualRevisionDelta": 15,
+        "mockRejectedHttpStatus": 403,
+        "mockGiftQuantity": 0,
+        "roundState": "RUNNING",
+        "winner": null,
+        "fixtureMode": true,
+        "live": "unverified",
+        "presentationCount": 8,
+        "snapshotBeforePresentationErrors": 0,
+        "source": "tikfinity",
+        "fixtureSource": "Existing tests/fixtures/tikfinity.ts (synthetic offline data; not captured LIVE payload)"
+      }
+    },
+    {
+      "suite": "websocket-clients",
+      "check": {
+        "pass": true
+      },
+      "name": "one-renderer",
+      "clients": 1,
+      "sent": 1500,
+      "expected": 1500
+    },
+    {
+      "suite": "websocket-clients",
+      "check": {
+        "pass": true
+      },
+      "name": "renderer-admin",
+      "clients": 2,
+      "sent": 1500,
+      "expected": 1500
+    },
+    {
+      "suite": "websocket-clients",
+      "check": {
+        "pass": true
+      },
+      "name": "admin-game-overlay",
+      "clients": 3,
+      "sent": 1500,
+      "expected": 1500
+    },
+    {
+      "suite": "websocket-clients",
+      "check": {
+        "pass": true
+      },
+      "name": "many-qa-clients",
+      "clients": 16,
+      "sent": 1500,
+      "expected": 1500
+    },
+    {
+      "suite": "websocket-clients",
+      "check": {
+        "pass": true
+      },
+      "name": "slow-client",
+      "clients": 3,
+      "sent": 1500,
+      "expected": 1500
+    },
+    {
+      "suite": "provider-load",
+      "targetMessagesPerSecond": 0,
+      "repetition": 0,
+      "check": {
+        "pass": true,
+        "expectedBricksDeltaFromAcceptedMessages": 0,
+        "expectedBricksDeltaWithoutRejection": 0,
+        "actualBricksDelta": 0,
+        "expectedGiftQuantityDelta": 0,
+        "actualGiftQuantityDelta": 0,
+        "ledgerMatchesProcessed": true,
+        "revisionDelta": 0,
+        "roundState": "RUNNING",
+        "winner": null,
+        "mockGiftQuantity": 0,
+        "source": "tikfinity",
+        "noSilentLoss": true,
+        "overloadNote": null
+      }
+    },
+    {
+      "suite": "provider-load",
+      "targetMessagesPerSecond": 0,
+      "repetition": 1,
+      "check": {
+        "pass": true,
+        "expectedBricksDeltaFromAcceptedMessages": 0,
+        "expectedBricksDeltaWithoutRejection": 0,
+        "actualBricksDelta": 0,
+        "expectedGiftQuantityDelta": 0,
+        "actualGiftQuantityDelta": 0,
+        "ledgerMatchesProcessed": true,
+        "revisionDelta": 0,
+        "roundState": "RUNNING",
+        "winner": null,
+        "mockGiftQuantity": 0,
+        "source": "tikfinity",
+        "noSilentLoss": true,
+        "overloadNote": null
+      }
+    },
+    {
+      "suite": "provider-load",
+      "targetMessagesPerSecond": 0,
+      "repetition": 2,
+      "check": {
+        "pass": true,
+        "expectedBricksDeltaFromAcceptedMessages": 0,
+        "expectedBricksDeltaWithoutRejection": 0,
+        "actualBricksDelta": 0,
+        "expectedGiftQuantityDelta": 0,
+        "actualGiftQuantityDelta": 0,
+        "ledgerMatchesProcessed": true,
+        "revisionDelta": 0,
+        "roundState": "RUNNING",
+        "winner": null,
+        "mockGiftQuantity": 0,
+        "source": "tikfinity",
+        "noSilentLoss": true,
+        "overloadNote": null
+      }
+    },
+    {
+      "suite": "provider-load",
+      "targetMessagesPerSecond": 1,
+      "repetition": 0,
+      "check": {
+        "pass": true,
+        "expectedBricksDeltaFromAcceptedMessages": 30,
+        "expectedBricksDeltaWithoutRejection": 30,
+        "actualBricksDelta": 30,
+        "expectedGiftQuantityDelta": 30,
+        "actualGiftQuantityDelta": 30,
+        "ledgerMatchesProcessed": true,
+        "revisionDelta": 30,
+        "roundState": "RUNNING",
+        "winner": null,
+        "mockGiftQuantity": 0,
+        "source": "tikfinity",
+        "noSilentLoss": true,
+        "overloadNote": null
+      }
+    },
+    {
+      "suite": "provider-load",
+      "targetMessagesPerSecond": 1,
+      "repetition": 1,
+      "check": {
+        "pass": true,
+        "expectedBricksDeltaFromAcceptedMessages": 30,
+        "expectedBricksDeltaWithoutRejection": 30,
+        "actualBricksDelta": 30,
+        "expectedGiftQuantityDelta": 30,
+        "actualGiftQuantityDelta": 30,
+        "ledgerMatchesProcessed": true,
+        "revisionDelta": 30,
+        "roundState": "RUNNING",
+        "winner": null,
+        "mockGiftQuantity": 0,
+        "source": "tikfinity",
+        "noSilentLoss": true,
+        "overloadNote": null
+      }
+    },
+    {
+      "suite": "provider-load",
+      "targetMessagesPerSecond": 1,
+      "repetition": 2,
+      "check": {
+        "pass": true,
+        "expectedBricksDeltaFromAcceptedMessages": 30,
+        "expectedBricksDeltaWithoutRejection": 30,
+        "actualBricksDelta": 30,
+        "expectedGiftQuantityDelta": 30,
+        "actualGiftQuantityDelta": 30,
+        "ledgerMatchesProcessed": true,
+        "revisionDelta": 30,
+        "roundState": "RUNNING",
+        "winner": null,
+        "mockGiftQuantity": 0,
+        "source": "tikfinity",
+        "noSilentLoss": true,
+        "overloadNote": null
+      }
+    },
+    {
+      "suite": "provider-load",
+      "targetMessagesPerSecond": 10,
+      "repetition": 0,
+      "check": {
+        "pass": true,
+        "expectedBricksDeltaFromAcceptedMessages": 300,
+        "expectedBricksDeltaWithoutRejection": 300,
+        "actualBricksDelta": 300,
+        "expectedGiftQuantityDelta": 300,
+        "actualGiftQuantityDelta": 300,
+        "ledgerMatchesProcessed": true,
+        "revisionDelta": 300,
+        "roundState": "RUNNING",
+        "winner": null,
+        "mockGiftQuantity": 0,
+        "source": "tikfinity",
+        "noSilentLoss": true,
+        "overloadNote": null
+      }
+    },
+    {
+      "suite": "provider-load",
+      "targetMessagesPerSecond": 10,
+      "repetition": 1,
+      "check": {
+        "pass": true,
+        "expectedBricksDeltaFromAcceptedMessages": 300,
+        "expectedBricksDeltaWithoutRejection": 300,
+        "actualBricksDelta": 300,
+        "expectedGiftQuantityDelta": 300,
+        "actualGiftQuantityDelta": 300,
+        "ledgerMatchesProcessed": true,
+        "revisionDelta": 300,
+        "roundState": "RUNNING",
+        "winner": null,
+        "mockGiftQuantity": 0,
+        "source": "tikfinity",
+        "noSilentLoss": true,
+        "overloadNote": null
+      }
+    },
+    {
+      "suite": "provider-load",
+      "targetMessagesPerSecond": 10,
+      "repetition": 2,
+      "check": {
+        "pass": true,
+        "expectedBricksDeltaFromAcceptedMessages": 300,
+        "expectedBricksDeltaWithoutRejection": 300,
+        "actualBricksDelta": 300,
+        "expectedGiftQuantityDelta": 300,
+        "actualGiftQuantityDelta": 300,
+        "ledgerMatchesProcessed": true,
+        "revisionDelta": 300,
+        "roundState": "RUNNING",
+        "winner": null,
+        "mockGiftQuantity": 0,
+        "source": "tikfinity",
+        "noSilentLoss": true,
+        "overloadNote": null
+      }
+    },
+    {
+      "suite": "provider-load",
+      "targetMessagesPerSecond": 25,
+      "repetition": 0,
+      "check": {
+        "pass": true,
+        "expectedBricksDeltaFromAcceptedMessages": 750,
+        "expectedBricksDeltaWithoutRejection": 750,
+        "actualBricksDelta": 750,
+        "expectedGiftQuantityDelta": 750,
+        "actualGiftQuantityDelta": 750,
+        "ledgerMatchesProcessed": true,
+        "revisionDelta": 750,
+        "roundState": "RUNNING",
+        "winner": null,
+        "mockGiftQuantity": 0,
+        "source": "tikfinity",
+        "noSilentLoss": true,
+        "overloadNote": null
+      }
+    },
+    {
+      "suite": "provider-load",
+      "targetMessagesPerSecond": 25,
+      "repetition": 1,
+      "check": {
+        "pass": true,
+        "expectedBricksDeltaFromAcceptedMessages": 750,
+        "expectedBricksDeltaWithoutRejection": 750,
+        "actualBricksDelta": 750,
+        "expectedGiftQuantityDelta": 750,
+        "actualGiftQuantityDelta": 750,
+        "ledgerMatchesProcessed": true,
+        "revisionDelta": 750,
+        "roundState": "RUNNING",
+        "winner": null,
+        "mockGiftQuantity": 0,
+        "source": "tikfinity",
+        "noSilentLoss": true,
+        "overloadNote": null
+      }
+    },
+    {
+      "suite": "provider-load",
+      "targetMessagesPerSecond": 25,
+      "repetition": 2,
+      "check": {
+        "pass": true,
+        "expectedBricksDeltaFromAcceptedMessages": 750,
+        "expectedBricksDeltaWithoutRejection": 750,
+        "actualBricksDelta": 750,
+        "expectedGiftQuantityDelta": 750,
+        "actualGiftQuantityDelta": 750,
+        "ledgerMatchesProcessed": true,
+        "revisionDelta": 750,
+        "roundState": "RUNNING",
+        "winner": null,
+        "mockGiftQuantity": 0,
+        "source": "tikfinity",
+        "noSilentLoss": true,
+        "overloadNote": null
+      }
+    },
+    {
+      "suite": "provider-load",
+      "targetMessagesPerSecond": 50,
+      "repetition": 0,
+      "check": {
+        "pass": true,
+        "expectedBricksDeltaFromAcceptedMessages": 1500,
+        "expectedBricksDeltaWithoutRejection": 1500,
+        "actualBricksDelta": 1500,
+        "expectedGiftQuantityDelta": 1500,
+        "actualGiftQuantityDelta": 1500,
+        "ledgerMatchesProcessed": true,
+        "revisionDelta": 1500,
+        "roundState": "RUNNING",
+        "winner": null,
+        "mockGiftQuantity": 0,
+        "source": "tikfinity",
+        "noSilentLoss": true,
+        "overloadNote": null
+      }
+    },
+    {
+      "suite": "provider-load",
+      "targetMessagesPerSecond": 50,
+      "repetition": 1,
+      "check": {
+        "pass": true,
+        "expectedBricksDeltaFromAcceptedMessages": 1500,
+        "expectedBricksDeltaWithoutRejection": 1500,
+        "actualBricksDelta": 1500,
+        "expectedGiftQuantityDelta": 1500,
+        "actualGiftQuantityDelta": 1500,
+        "ledgerMatchesProcessed": true,
+        "revisionDelta": 1500,
+        "roundState": "RUNNING",
+        "winner": null,
+        "mockGiftQuantity": 0,
+        "source": "tikfinity",
+        "noSilentLoss": true,
+        "overloadNote": null
+      }
+    },
+    {
+      "suite": "provider-load",
+      "targetMessagesPerSecond": 50,
+      "repetition": 2,
+      "check": {
+        "pass": true,
+        "expectedBricksDeltaFromAcceptedMessages": 1500,
+        "expectedBricksDeltaWithoutRejection": 1500,
+        "actualBricksDelta": 1500,
+        "expectedGiftQuantityDelta": 1500,
+        "actualGiftQuantityDelta": 1500,
+        "ledgerMatchesProcessed": true,
+        "revisionDelta": 1500,
+        "roundState": "RUNNING",
+        "winner": null,
+        "mockGiftQuantity": 0,
+        "source": "tikfinity",
+        "noSilentLoss": true,
+        "overloadNote": null
+      }
+    },
+    {
+      "suite": "provider-load",
+      "targetMessagesPerSecond": 95,
+      "repetition": 0,
+      "check": {
+        "pass": true,
+        "expectedBricksDeltaFromAcceptedMessages": 2850,
+        "expectedBricksDeltaWithoutRejection": 2850,
+        "actualBricksDelta": 2850,
+        "expectedGiftQuantityDelta": 2850,
+        "actualGiftQuantityDelta": 2850,
+        "ledgerMatchesProcessed": true,
+        "revisionDelta": 2850,
+        "roundState": "RUNNING",
+        "winner": null,
+        "mockGiftQuantity": 0,
+        "source": "tikfinity",
+        "noSilentLoss": true,
+        "overloadNote": null
+      }
+    },
+    {
+      "suite": "provider-load",
+      "targetMessagesPerSecond": 95,
+      "repetition": 1,
+      "check": {
+        "pass": true,
+        "expectedBricksDeltaFromAcceptedMessages": 2850,
+        "expectedBricksDeltaWithoutRejection": 2850,
+        "actualBricksDelta": 2850,
+        "expectedGiftQuantityDelta": 2850,
+        "actualGiftQuantityDelta": 2850,
+        "ledgerMatchesProcessed": true,
+        "revisionDelta": 2850,
+        "roundState": "RUNNING",
+        "winner": null,
+        "mockGiftQuantity": 0,
+        "source": "tikfinity",
+        "noSilentLoss": true,
+        "overloadNote": null
+      }
+    },
+    {
+      "suite": "provider-load",
+      "targetMessagesPerSecond": 95,
+      "repetition": 2,
+      "check": {
+        "pass": true,
+        "expectedBricksDeltaFromAcceptedMessages": 2850,
+        "expectedBricksDeltaWithoutRejection": 2850,
+        "actualBricksDelta": 2850,
+        "expectedGiftQuantityDelta": 2850,
+        "actualGiftQuantityDelta": 2850,
+        "ledgerMatchesProcessed": true,
+        "revisionDelta": 2850,
+        "roundState": "RUNNING",
+        "winner": null,
+        "mockGiftQuantity": 0,
+        "source": "tikfinity",
+        "noSilentLoss": true,
+        "overloadNote": null
+      }
+    },
+    {
+      "suite": "provider-load",
+      "targetMessagesPerSecond": 125,
+      "repetition": 0,
+      "check": {
+        "pass": true,
+        "expectedBricksDeltaFromAcceptedMessages": 300,
+        "expectedBricksDeltaWithoutRejection": 304,
+        "actualBricksDelta": 300,
+        "expectedGiftQuantityDelta": 300,
+        "actualGiftQuantityDelta": 300,
+        "ledgerMatchesProcessed": true,
+        "revisionDelta": 300,
+        "roundState": "RUNNING",
+        "winner": null,
+        "mockGiftQuantity": 0,
+        "source": "tikfinity",
+        "noSilentLoss": true,
+        "overloadNote": "Rate-limit termination has no application ACK/replay; unsent and sent-but-unreceived messages remain explicit."
+      }
+    },
+    {
+      "suite": "provider-load",
+      "targetMessagesPerSecond": 125,
+      "repetition": 1,
+      "check": {
+        "pass": true,
+        "expectedBricksDeltaFromAcceptedMessages": 300,
+        "expectedBricksDeltaWithoutRejection": 303,
+        "actualBricksDelta": 300,
+        "expectedGiftQuantityDelta": 300,
+        "actualGiftQuantityDelta": 300,
+        "ledgerMatchesProcessed": true,
+        "revisionDelta": 300,
+        "roundState": "RUNNING",
+        "winner": null,
+        "mockGiftQuantity": 0,
+        "source": "tikfinity",
+        "noSilentLoss": true,
+        "overloadNote": "Rate-limit termination has no application ACK/replay; unsent and sent-but-unreceived messages remain explicit."
+      }
+    },
+    {
+      "suite": "provider-load",
+      "targetMessagesPerSecond": 125,
+      "repetition": 2,
+      "check": {
+        "pass": true,
+        "expectedBricksDeltaFromAcceptedMessages": 300,
+        "expectedBricksDeltaWithoutRejection": 306,
+        "actualBricksDelta": 300,
+        "expectedGiftQuantityDelta": 300,
+        "actualGiftQuantityDelta": 300,
+        "ledgerMatchesProcessed": true,
+        "revisionDelta": 300,
+        "roundState": "RUNNING",
+        "winner": null,
+        "mockGiftQuantity": 0,
+        "source": "tikfinity",
+        "noSilentLoss": true,
+        "overloadNote": "Rate-limit termination has no application ACK/replay; unsent and sent-but-unreceived messages remain explicit."
+      }
+    }
+  ]
+}

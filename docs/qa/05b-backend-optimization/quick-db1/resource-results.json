@@ -1,0 +1,20 @@
+{
+  "scope": "Node/harness CPU and memory, CDP per-target heap/task metrics; not total application RAM or per-game GPU",
+  "backend": [],
+  "renderer": [],
+  "dashboard": {
+    "status": "not tested"
+  },
+  "gpuUtilization": {
+    "status": "not tested",
+    "reason": "No validated attribution counter collected; shared GPU process cannot be assigned to a tab"
+  },
+  "totalBrowserMemory": {
+    "status": "not tested",
+    "reason": "CDP heap is not total browser working set"
+  },
+  "physicalVram": {
+    "status": "unavailable",
+    "reason": "CIM adapter RAM is not a reliable dedicated/shared VRAM measurement"
+  }
+}

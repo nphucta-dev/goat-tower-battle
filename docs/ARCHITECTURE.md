@@ -1,5 +1,15 @@
 # Kiến trúc
 
+## 05B — projection SQLite trong transaction, không thay Game Core
+
+Migration v3 bổ sung `provider_session_totals(session_id,team,gifts,missing,coins)` và `provider_gift_totals(gift_id,gift_name,quantity,last_received_at)`. Backfill từ ledger cũ trong transaction migration; hai AFTER INSERT trigger cập nhật projection ngay trong transaction ghi ledger. Dedup UNIQUE và rollback vẫn do SQLite quyết định. Không sửa v1/v2, không sửa receipt/rule snapshot lịch sử, không cập nhật projection ở observer sau COMMIT.
+
+Stats chỉ đọc các bucket của provider session hiện tại; nguồn TIKFINITY và status ngoài pending/quarantined giữ đúng SQL trước05B. Phe lấy từ rule snapshot enabled lúc xử lý, không tra mapping mới để sửa doanh thu lịch sử. Catalog tổng hợp mọi receipt TIKFINITY hợp lệ theo Gift ID; lúc đọc mới loại ID đã map vào rule chưa archive, kể cả disabled. Vì vậy map/remap/archive/import/restore có hiệu lực ngay ở query, không cần sửa lịch sử hoặc cộng bù điểm.
+
+`incomeComplete`, audit gap và tỷ lệ tiền vẫn đọc tại thời điểm request; không cache tiền theo gameplay revision. Không có cache event ID hoặc cache lịch sử trong RAM. Projection bền vững tăng cùng dữ liệu lịch sử; chưa có retention nên không tự xóa. Index mới phục vụ source + sequence của ledger, source của rounds, action/session của audit và Gift ID chưa archive. Ledger vẫn append-only; nếu sau này có chính sách sửa/xóa receipt, phải thiết kế migration/projection tương ứng trước khi áp dụng.
+
+Admin giữ một WS authoritative và ba timer hiện có. Chỉ đọc dataset của view/tab hiện, giới hạn freshness theo resource; mutation local invalidates, request có timeout/abort/epoch. Recent activity có nguồn cấu hình và offset0 riêng; không phụ thuộc trang lịch sử. Không thay CSS/layout/renderer/audio engine hoặc protocol snapshot/presentation. Quy trình backup/migration ở README; QA05B chỉ dùng DB tạm, không tự áp dụng schema lên DB operator.
+
 ## Hiện tại04 — TikFinity local và giới hạn xác minh
 
 `TikfinityProvider` sở hữu một WebSocket outbound tới127.0.0.1:21213. Dashboard gọi REST localhost để chọn source/connect/disconnect/map, không nhận rồi tự cộng quà ở frontend. Provider normalize profile `legacy-flat-v1` trước khi gọi `GameEngine.ingest`; ledger/streak/score/winner/stats vẫn nằm trong transaction SQLite hiện có. Chỉ observer sau COMMIT mới gửi snapshot/presentation; dedup/ignored/rollback không tạo audio hoặc FX. Không đổi migrations/gameplay hoặc thêm dependency.

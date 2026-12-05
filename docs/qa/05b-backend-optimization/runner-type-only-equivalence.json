@@ -1,0 +1,9 @@
+{
+  "recordedRunnerSha256": "c491c5733af904a7b7007a07093cc16dcb4f1dce1f1e81e0f65e75a56db205cd",
+  "reconstructedMeasuredSourceSha256": "c491c5733af904a7b7007a07093cc16dcb4f1dce1f1e81e0f65e75a56db205cd",
+  "currentSourceSha256": "90258675e0042c2d059d5ef4c0a3542ad5e256b4c8293b3da314a79f214868d0",
+  "transformedJavaScriptSha256": "418eb0db0f5175132ab44b99f2aad935e5f4a723ae226bcdc7766daf7ffc4cb3",
+  "measuredHashMatches": true,
+  "runtimeEquivalent": true,
+  "note": "Measured source reconstructed by removing only the final erased row-type annotations and type-only import addition; exact SHA256 matches original run environment. Both produce byte-identical transformed JavaScript. No numeric benchmark data edited."
+}
